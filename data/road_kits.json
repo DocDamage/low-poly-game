@@ -1,0 +1,82 @@
+{
+	"format": 2,
+	"comment": "Road kits for the Road tool. A kit is a set of square tiles of one size from one pack; the tool picks the piece and its rotation for every cell from which of its four neighbours are road. 'pack' is only shown as a hint. Each piece names an asset id and 'open': the sides that piece connects to when placed unrotated (N = -Z, E = +X, S = +Z, W = -X); or 'parts' instead of 'asset': several assets, each with 'at' [x, z] metres from the cell centre and an optional 'rot'. Required: straight. Optional: corner, t and cross (cells that would need a missing one are left out), end (the straight when missing), single (a lone tile; the straight when missing) and approach (a straight with a crosswalk, placed next to junctions; 'zebra' is the side its crosswalk is on). 'curves': wide bend pieces, each covering a block of 'size' x 'size' cells, 'open' = the directions its two arms run from the corner cell. 'default_bend': the curve size used until the user picks one (1 = tight corners). 'decor': items placed along straight tiles when Decorate is on, given for a road running north-south on its east side ('at' [x, z] metres from the cell centre, 'rot' degrees, 'y' height above the tile); 'side' a = that side, b = the opposite side, both = each; 'every' and 'phase' count cells along the road. A copy of this file in the library folder replaces this one.",
+	"kits": [
+		{
+			"id": "lpr_street12",
+			"name": "Street 12 m",
+			"pack": "Low Poly Roads",
+			"tile": 12.0,
+			"pieces": {
+				"straight": {"asset": "roads/PLUS/gltf/Road1::Road1", "open": "NS"},
+				"corner": {"asset": "roads/PLUS/gltf/Road10_90angle_Corner::Road10_90angle_Corner", "open": "NE"},
+				"t": {"asset": "roads/PLUS/gltf/Road2_T::Road2_T", "open": "NEW"},
+				"cross": {"asset": "roads/PLUS/gltf/Road2_X::Road2_X", "open": "NESW"},
+				"end": {"asset": "roads/PLUS/gltf/Road6_End::Road6_End", "open": "N"},
+				"approach": {"asset": "roads/PLUS/gltf/Road3_Crossing::Road3_Crossing", "open": "NS", "zebra": "S"}
+			},
+			"curves": [
+				{"size": 2, "name": "24 m curves", "asset": "roads/PLUS/gltf/Road1_Curve3::Road1_Curve3", "open": "NE"},
+				{"size": 4, "name": "48 m curves", "asset": "roads/PLUS/gltf/Road1_Curve4::Road1_Curve4", "open": "NE"}
+			],
+			"decor": {
+				"name": "Lamps and benches",
+				"items": [
+					{"asset": "Casual Town Pack::Prop_006", "every": 2, "phase": 0, "side": "both", "at": [4.0, 0.0], "rot": 180, "y": 0.48},
+					{"asset": "Casual Town Pack::Prop_056", "every": 4, "phase": 1, "side": "a", "at": [5.4, 0.0], "rot": 270, "y": 0.48}
+				]
+			}
+		},
+		{
+			"id": "lpr_lot12",
+			"name": "Parking lot 12 m",
+			"pack": "Low Poly Roads",
+			"tile": 12.0,
+			"pieces": {
+				"straight": {"asset": "roads/PLUS/gltf/Road8::Road8", "open": "NS"},
+				"corner": {"asset": "roads/PLUS/gltf/Road6_CornerL::Road6_CornerL", "open": "NW"},
+				"t": {"asset": "roads/PLUS/gltf/Road9::Road9", "open": "NEW"},
+				"cross": {"asset": "roads/PLUS/gltf/Road7::Road7", "open": "NESW"},
+				"end": {"asset": "roads/PLUS/gltf/Road6_End::Road6_End", "open": "N"},
+				"single": {"asset": "roads/PLUS/gltf/Road8::Road8", "open": "NS"}
+			}
+		},
+		{
+			"id": "lpr_dirt6",
+			"name": "Dirt road 6 m",
+			"pack": "Low Poly Roads",
+			"tile": 6.0,
+			"default_bend": 2,
+			"comment": "The pack has only a straight dirt tile and a 12 m curve: ends, tight corners and junctions use the straight, ruts along the through road.",
+			"pieces": {
+				"straight": {"asset": "roads/PLUS/gltf/Dirt_Road_1_6m::Dirt_Road_1_6m", "open": "EW"},
+				"corner": {"asset": "roads/PLUS/gltf/Dirt_Road_1_6m::Dirt_Road_1_6m", "open": "NE"},
+				"t": {"asset": "roads/PLUS/gltf/Dirt_Road_1_6m::Dirt_Road_1_6m", "open": "EWS"},
+				"cross": {"asset": "roads/PLUS/gltf/Dirt_Road_1_6m::Dirt_Road_1_6m", "open": "NESW"},
+				"end": {"asset": "roads/PLUS/gltf/Dirt_Road_1_6m::Dirt_Road_1_6m", "open": "E"}
+			},
+			"curves": [
+				{"size": 2, "name": "12 m curves", "asset": "roads/PLUS/gltf/Dirt_Road_1_Curve_1::Dirt_Road_1_Curve_1", "open": "SE"}
+			]
+		},
+		{
+			"id": "lpr_highway24",
+			"name": "Highway 24 m",
+			"pack": "Low Poly Roads",
+			"tile": 24.0,
+			"default_bend": 8,
+			"comment": "A two-lane carriageway of the pack's 12 m shoulder strips. The pack has no junction or tight corner for it: bends are its 192 m curve, so an arm needs 7 tiles (168 m) of straight road before it.",
+			"pieces": {
+				"straight": {"open": "NS", "parts": [
+					{"asset": "roads/PLUS/gltf/Highway_1_Segment_Shoulder_1_L::Highway_1_Segment_Shoulder_1_L", "at": [-6.0, -6.0]},
+					{"asset": "roads/PLUS/gltf/Highway_1_Segment_Shoulder_1_L::Highway_1_Segment_Shoulder_1_L", "at": [-6.0, 6.0]},
+					{"asset": "roads/PLUS/gltf/Highway_1_Segment_Shoulder_1_R::Highway_1_Segment_Shoulder_1_R", "at": [6.0, -6.0]},
+					{"asset": "roads/PLUS/gltf/Highway_1_Segment_Shoulder_1_R::Highway_1_Segment_Shoulder_1_R", "at": [6.0, 6.0]}
+				]}
+			},
+			"curves": [
+				{"size": 8, "name": "192 m curves", "asset": "roads/PLUS/gltf/Highway_1_TwoLane_Curve_Big_Inner_L::Highway_1_TwoLane_Curve_Big_Inner_L", "open": "SW"}
+			]
+		}
+	]
+}

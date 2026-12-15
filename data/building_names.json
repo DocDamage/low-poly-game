@@ -1,0 +1,523 @@
+{
+  "Casual Town Pack::Building_001": {
+    "name": "Blue Corner Apartments"
+  },
+  "Casual Town Pack::Building_002": {
+    "name": "Blue Apartments with Storefront"
+  },
+  "Casual Town Pack::Building_003": {
+    "name": "Orange Market Apartments"
+  },
+  "Casual Town Pack::Building_004": {
+    "name": "Olive Garden Apartments"
+  },
+  "Casual Town Pack::Building_005": {
+    "name": "Navy Trim Apartments"
+  },
+  "Casual Town Pack::Building_006": {
+    "name": "Open Frame Rooftop Shelter"
+  },
+  "Casual Town Pack::Building_007": {
+    "name": "Sandstone Duplex Offices"
+  },
+  "Casual Town Pack::Building_008": {
+    "name": "Crimson Duplex Offices"
+  },
+  "Casual Town Pack::Building_009": {
+    "name": "Blue Duplex Offices"
+  },
+  "Casual Town Pack::Building_010": {
+    "name": "Blue Courtyard Apartments"
+  },
+  "Casual Town Pack::Building_011": {
+    "name": "Green Donut Shop"
+  },
+  "Casual Town Pack::Building_012": {
+    "name": "Amber Duplex Offices"
+  },
+  "Casual Town Pack::Building_013": {
+    "name": "Blue Auto Service Garage"
+  },
+  "Casual Town Pack::Building_014": {
+    "name": "Charcoal Auto Showroom"
+  },
+  "Casual Town Pack::Building_015": {
+    "name": "Pink Coffee Shop"
+  },
+  "Casual Town Pack::Building_016": {
+    "name": "Green Coffee Shop"
+  },
+  "Casual Town Pack::Building_017": {
+    "name": "Green Trim Warehouse"
+  },
+  "Casual Town Pack::Building_018": {
+    "name": "Slate Roof Garage"
+  },
+  "Casual Town Pack::Building_019": {
+    "name": "Olive Roof Garage"
+  },
+  "Casual Town Pack::Building_020": {
+    "name": "Pink Awning Boutique"
+  },
+  "Casual Town Pack::Building_021": {
+    "name": "Yellow Burger Restaurant"
+  },
+  "Casual Town Pack::Building_022": {
+    "name": "Lavender Storefront"
+  },
+  "Casual Town Pack::Building_023": {
+    "name": "Brown Burger Restaurant"
+  },
+  "Casual Town Pack::Building_024": {
+    "name": "Red Burger Restaurant"
+  },
+  "Casual Town Pack::Building_025": {
+    "name": "White Service Depot"
+  },
+  "Casual Town Pack::Building_026": {
+    "name": "Pink Corner Store"
+  },
+  "Casual Town Pack::Building_027": {
+    "name": "Red Trim Shop"
+  },
+  "Casual Town Pack::Building_028": {
+    "name": "Orange Trim Shop"
+  },
+  "Casual Town Pack::Building_029": {
+    "name": "Red Annex Workshop"
+  },
+  "Casual Town Pack::Building_030": {
+    "name": "Sky Blue Suburban House"
+  },
+  "Casual Town Pack::Building_031": {
+    "name": "Terracotta Suburban House"
+  },
+  "Casual Town Pack::Building_032": {
+    "name": "Gold Dormer House"
+  },
+  "Casual Town Pack::Building_033": {
+    "name": "Green Stripe Corner Shop"
+  },
+  "Casual Town Pack::Building_034": {
+    "name": "Pink Striped Awning Shop"
+  },
+  "Casual Town Pack::Building_035": {
+    "name": "Yellow Corner Kiosk"
+  },
+  "Casual Town Pack::Building_036": {
+    "name": "Purple Gable Shop"
+  },
+  "Casual Town Pack::Building_037": {
+    "name": "Blue Toy Store"
+  },
+  "City Set - Low Poly Pack::Building_001": {
+    "name": "Domed City Hall"
+  },
+  "City Set - Low Poly Pack::Building_002": {
+    "name": "Ferris Wheel"
+  },
+  "City Set - Low Poly Pack::Building_003": {
+    "name": "Purple Playground Climber",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_004": {
+    "name": "Green Playground Climber",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_005": {
+    "name": "Blue Bench Workshop"
+  },
+  "City Set - Low Poly Pack::Building_006": {
+    "name": "Overhead Cable Support",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_007": {
+    "name": "Clock Tower School"
+  },
+  "City Set - Low Poly Pack::Building_008": {
+    "name": "Elevated Footbridge"
+  },
+  "City Set - Low Poly Pack::Building_009": {
+    "name": "Yellow Gantry Left Support",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_010": {
+    "name": "Yellow Gantry Right Support",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_011": {
+    "name": "Green Gabled House"
+  },
+  "City Set - Low Poly Pack::Building_012": {
+    "name": "Walled Courtyard House"
+  },
+  "City Set - Low Poly Pack::Building_013": {
+    "name": "Rooftop Helipad Hospital"
+  },
+  "City Set - Low Poly Pack::Building_014": {
+    "name": "Raised Pedestrian Walkway"
+  },
+  "City Set - Low Poly Pack::Building_015": {
+    "name": "Overhead Wire Pole",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_016": {
+    "name": "Mobile Scissor Lift",
+    "category": "Vehicles"
+  },
+  "City Set - Low Poly Pack::Building_017": {
+    "name": "Skate Halfpipe"
+  },
+  "City Set - Low Poly Pack::Building_018": {
+    "name": "Blue Bungalow"
+  },
+  "City Set - Low Poly Pack::Building_019": {
+    "name": "Orange Tanker Trailer",
+    "category": "Vehicles"
+  },
+  "City Set - Low Poly Pack::Building_020": {
+    "name": "Fenced Sports Court"
+  },
+  "City Set - Low Poly Pack::Building_021": {
+    "name": "Rose Bungalow"
+  },
+  "City Set - Low Poly Pack::Building_022": {
+    "name": "Fenced Goal Court"
+  },
+  "City Set - Low Poly Pack::Building_023": {
+    "name": "Timber Barrier",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_024": {
+    "name": "Overhead Wires",
+    "category": "Props"
+  },
+  "City Set - Low Poly Pack::Building_025": {
+    "name": "Suspended Light Strand",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_001": {
+    "name": "Square Yellow Wall Module"
+  },
+  "Cute Town Asset Pack::Building_002": {
+    "name": "Wide Yellow Wall Module"
+  },
+  "Cute Town Asset Pack::Building_003": {
+    "name": "Stepped Slate Roof"
+  },
+  "Cute Town Asset Pack::Building_004": {
+    "name": "Slate Gable Roof"
+  },
+  "Cute Town Asset Pack::Building_005": {
+    "name": "Iron Balcony Railing",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_006": {
+    "name": "Yellow Floor Module"
+  },
+  "Cute Town Asset Pack::Building_007": {
+    "name": "Yellow Corner Walls"
+  },
+  "Cute Town Asset Pack::Building_008": {
+    "name": "Yellow Corner Walls with Column"
+  },
+  "Cute Town Asset Pack::Building_009": {
+    "name": "Violet Flower Box House"
+  },
+  "Cute Town Asset Pack::Building_010": {
+    "name": "Teal Balcony House"
+  },
+  "Cute Town Asset Pack::Building_011": {
+    "name": "Brown Balcony House"
+  },
+  "Cute Town Asset Pack::Building_012": {
+    "name": "Berry Townhouse"
+  },
+  "Cute Town Asset Pack::Building_013": {
+    "name": "Blue Porch House Shell"
+  },
+  "Cute Town Asset Pack::Building_014": {
+    "name": "Green Porch House Shell"
+  },
+  "Cute Town Asset Pack::Building_015": {
+    "name": "Orange Porch House"
+  },
+  "Cute Town Asset Pack::Building_016": {
+    "name": "Yellow Cottage"
+  },
+  "Cute Town Asset Pack::Building_017": {
+    "name": "Pizza Restaurant"
+  },
+  "Cute Town Asset Pack::Building_018": {
+    "name": "Sushi Restaurant"
+  },
+  "Cute Town Asset Pack::Building_019": {
+    "name": "Computer Store"
+  },
+  "Cute Town Asset Pack::Building_020": {
+    "name": "Blue Electronics Shop"
+  },
+  "Cute Town Asset Pack::Building_021": {
+    "name": "Striped Canopy",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_022": {
+    "name": "Dark Curved Canopy",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_023": {
+    "name": "Darts Club"
+  },
+  "Cute Town Asset Pack::Building_024": {
+    "name": "Mobile Phone Store"
+  },
+  "Cute Town Asset Pack::Building_025": {
+    "name": "Tennis Club"
+  },
+  "Cute Town Asset Pack::Building_026": {
+    "name": "Stereo Store"
+  },
+  "Cute Town Asset Pack::Building_027": {
+    "name": "Bowling Alley"
+  },
+  "Cute Town Asset Pack::Building_028": {
+    "name": "Yellow Marquee with Lights",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_029": {
+    "name": "Boxing Gym"
+  },
+  "Cute Town Asset Pack::Building_030": {
+    "name": "Yellow Sign Tower",
+    "category": "Props"
+  },
+  "Cute Town Asset Pack::Building_031": {
+    "name": "Burger Stand"
+  },
+  "Cute Town Asset Pack::Building_032": {
+    "name": "Pet Shop"
+  },
+  "Cute Town Asset Pack::Building_033": {
+    "name": "Orange Utility Truck",
+    "category": "Vehicles"
+  },
+  "Cute Town Asset Pack::Building_034": {
+    "name": "Round Leafy Tree",
+    "category": "Nature"
+  },
+  "Cute Town Asset Pack::Building_035": {
+    "name": "Leaf Scatter",
+    "category": "Nature"
+  },
+  "Mini City Islands::Building_001": {
+    "name": "Brick Apartments with Fire Escape"
+  },
+  "Mini City Islands::Building_002": {
+    "name": "Octagonal Glass Office Tower"
+  },
+  "Mini City Islands::Building_003": {
+    "name": "Octagonal Helipad Tower"
+  },
+  "Mini City Islands::Building_004": {
+    "name": "Square Glass Office Tower"
+  },
+  "Mini City Islands::Building_005": {
+    "name": "Stone Office Tower"
+  },
+  "Mini City Islands::Building_006": {
+    "name": "White Steeple Church"
+  },
+  "Mini City Islands::Building_007": {
+    "name": "Mixed Color Row Apartments"
+  },
+  "Mini City Islands::Building_008": {
+    "name": "Water Tower on Concrete Frame"
+  },
+  "Mini City Islands::Building_009": {
+    "name": "Teal Walkup Apartments"
+  },
+  "Mini City Islands::Building_010": {
+    "name": "Brick Walkup Apartments"
+  },
+  "Mini City Islands::Building_011": {
+    "name": "Corner Apartments with Roof Gardens"
+  },
+  "Mini City Islands::Building_012": {
+    "name": "Office Interior with Desks"
+  },
+  "Mini City Islands::Building_013": {
+    "name": "Olive Fire Escape Apartments"
+  },
+  "Mini City Islands::Building_014": {
+    "name": "Blue Skylight House"
+  },
+  "Mini City Islands::Building_015": {
+    "name": "Concrete Stairwell Block"
+  },
+  "Mini City Islands::Building_016": {
+    "name": "Double Sign Burger Restaurant"
+  },
+  "Mini City Islands::Building_017": {
+    "name": "Teal Ranch House"
+  },
+  "Mini City Islands::Building_018": {
+    "name": "Two Story Brick House"
+  },
+  "Mini City Islands::Building_019": {
+    "name": "Medical Helipad Building"
+  },
+  "Mini City Islands::Building_020": {
+    "name": "Yellow Gable House"
+  },
+  "Mini City Islands::Building_021": {
+    "name": "Brown Courtyard House"
+  },
+  "Mini City Islands::Building_022": {
+    "name": "Hillside House with Garage"
+  },
+  "Mini City Islands::Building_023": {
+    "name": "Red Chimney House"
+  },
+  "Mini City Islands::Building_024": {
+    "name": "Maroon Front Step House"
+  },
+  "Mini City Islands::Building_025": {
+    "name": "Double Bay Garage"
+  },
+  "Mini City Islands::Building_026": {
+    "name": "Rooftop Garden Terrace"
+  },
+  "Mini City Islands::Building_027": {
+    "name": "Brown Gable Roof"
+  },
+  "Polygonia Low Poly City Pack::Building_001": {
+    "name": "Meadow Patch",
+    "category": "Nature"
+  },
+  "Polygonia Low Poly City Pack::Building_002": {
+    "name": "Pink Glass Office Building"
+  },
+  "Polygonia Low Poly City Pack::Building_003": {
+    "name": "Coral Satellite Dish Apartments"
+  },
+  "Polygonia Low Poly City Pack::Building_004": {
+    "name": "Lemon Glass Office Building"
+  },
+  "Polygonia Low Poly City Pack::Building_005": {
+    "name": "Amber Glass Office Building"
+  },
+  "Polygonia Low Poly City Pack::Building_006": {
+    "name": "Turquoise Office Tower"
+  },
+  "Polygonia Low Poly City Pack::Building_007": {
+    "name": "White Trim Office Tower"
+  },
+  "Polygonia Low Poly City Pack::Building_008": {
+    "name": "Round Office Tower with Helipad"
+  },
+  "Polygonia Low Poly City Pack::Building_009": {
+    "name": "Magenta Apartments"
+  },
+  "Polygonia Low Poly City Pack::Building_010": {
+    "name": "Coral Twin Apartment Blocks"
+  },
+  "Polygonia Low Poly City Pack::Building_011": {
+    "name": "Gold Balcony Apartments"
+  },
+  "Polygonia Low Poly City Pack::Building_012": {
+    "name": "Salmon Courtyard Apartments"
+  },
+  "Polygonia Low Poly City Pack::Building_013": {
+    "name": "Yellow Courtyard Apartments"
+  },
+  "Polygonia Low Poly City Pack::Building_014": {
+    "name": "Yellow Cabin Cargo Ship",
+    "category": "Vehicles"
+  },
+  "Polygonia Low Poly City Pack::Building_015": {
+    "name": "Cyan Cabin Cargo Ship",
+    "category": "Vehicles"
+  },
+  "Polygonia Low Poly City Pack::Building_016": {
+    "name": "Orange Cabin Cargo Ship",
+    "category": "Vehicles"
+  },
+  "Polygonia Low Poly City Pack::Building_017": {
+    "name": "Yellow Container Ship",
+    "category": "Vehicles"
+  },
+  "Polygonia Low Poly City Pack::Building_018": {
+    "name": "White Container Ship",
+    "category": "Vehicles"
+  },
+  "Polygonia Low Poly City Pack::Building_019": {
+    "name": "Pink Roof Beach House"
+  },
+  "Polygonia Low Poly City Pack::Building_020": {
+    "name": "Blue Roof Warehouse"
+  },
+  "Polygonia Low Poly City Pack::Building_021": {
+    "name": "Peach Porch House"
+  },
+  "Polygonia Low Poly City Pack::Building_022": {
+    "name": "Orange Roof Beach House"
+  },
+  "Polygonia Low Poly City Pack::Building_023": {
+    "name": "Violet Roof Beach House"
+  },
+  "Polygonia Low Poly City Pack::Building_024": {
+    "name": "Red Stripe Helicopter",
+    "category": "Vehicles"
+  },
+  "Stylize Cute Town::Building_001": {
+    "name": "Blue Compact Car",
+    "category": "Vehicles"
+  },
+  "Stylize Cute Town::Building_002": {
+    "name": "Charcoal Compact Car",
+    "category": "Vehicles"
+  },
+  "Stylize Cute Town::Building_003": {
+    "name": "Red Compact Car",
+    "category": "Vehicles"
+  },
+  "Stylize Cute Town::Building_004": {
+    "name": "Timber Water Tower"
+  },
+  "Stylize Cute Town::Building_005": {
+    "name": "Short Timber Beam",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_006": {
+    "name": "Long Timber Beam",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_007": {
+    "name": "Black Balcony Platform",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_008": {
+    "name": "Concrete Enclosure",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_009": {
+    "name": "Green Snowcap Block",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_010": {
+    "name": "Orange Snowcap Block",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_011": {
+    "name": "Red Snowcap Block",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_012": {
+    "name": "Blue Snowcap Block",
+    "category": "Props"
+  },
+  "Stylize Cute Town::Building_013": {
+    "name": "Slate Snowcap Block",
+    "category": "Props"
+  }
+}

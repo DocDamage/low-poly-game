@@ -1,0 +1,77 @@
+{
+	"version": 1,
+	"comment": "Default grouping and categorization rules. Patterns in 'match' are globs on the source path relative to the asset folder (forward slashes, case-insensitive); separate alternatives with '|'. A user copy at <library>/import_rules.json overrides this file.",
+	"flat_tile_category": "Terrain",
+	"exclude_name_regex": [
+		"(?i)showcase",
+		"(?i)delete_?me",
+		"(?i)^(label|labels|text)([_.\\s]|$)",
+		"(?i)_labels?$",
+		"(?i)^(helper|guide|ref|reference)([_.\\s]|$)",
+		"(?i)^skp_camera",
+		"(?i)^(camera|light|lamp_light|sun)(\\.\\d+)?$"
+	],
+	"exclude_collection_regex": [
+		"(?i)showcase",
+		"(?i)^(cameras?|lights?|lighting_rig|helpers?|guides?)$"
+	],
+	"prefab_collection_regex": [
+		"(?i)diorama",
+		"(?i)demo_?scene"
+	],
+	"nondescript_name_regex": "(?i)^(material\\d*|object_?\\d*|mesh_?\\d*|node_?\\d*|geom.*|3dgeom.*|group_?\\d*|polysurface\\d*|pcube\\d*|_?\\d+(_\\d+)*|defaultmaterial|sketchfab.*|root(_\\d+)?|gltf_?scene_?root_?node.*|collada.*|assembly.*)([._]\\d+)*(#\\d+)?$",
+	"sources": [
+		{"match":"Ultima City/Road Bend.glb|Ultima City/Road Straight.glb|Ultima City/Road Bridge.glb|Ultima City/Road Junction.glb|Ultima City/Road Crossing.glb","pack":"Ultima City","category":"Roads","tags":["ultima","isometric","city"]},
+		{"match":"Ultima City/Parking Court.glb|Ultima City/Pump Tower.glb|Ultima City/Paved Plaza.glb|Ultima City/Construction Tower.glb","pack":"Ultima City","category":"Props","tags":["ultima","isometric","city"]},
+		{"match":"Ultima City/Garden Beds.glb","pack":"Ultima City","category":"Nature","tags":["ultima","isometric","city"]},
+		{"match":"Ultima City/*","pack":"Ultima City","category":"Buildings","tags":["ultima","isometric","city"]},
+		{"match": "RaceTracks/racetrack_*|racetrack_*", "mode": "prefab_file", "pack": "Race Track Pack", "prefab_name": "Race track {stem}"},
+		{"match": "RaceTracks/props*", "pack": "Race Track Pack", "default_category": "Props"},
+		{"match": "Asset pack*", "mode": "prefab_file", "pack": "Low Poly Ultimate Asset Pack", "prefab_name": "Ultimate pack overview (merged scene)"},
+		{"match": "Zone_*", "pack": "Low Poly Ultimate Asset Pack"},
+		{"match": "WildWest_Hex*", "mode": "platforms", "anchor_regex": "^(Platform|Large)", "pack": "Wild West Pack", "prefab_name": "Hex diorama {anchor}"},
+		{"match": "WildWest_*", "pack": "Wild West Pack"},
+		{"match": "War_pack_*", "pack": "War Pack 001", "default_category": "Military"},
+		{"match": "Food pack*", "split_islands": true, "pack": "Food Pack 002 (Supermarket)", "default_category": "Food", "item_name": "Supermarket item"},
+		{"match": "bread_pack*", "split_islands": true, "pack": "Food Pack 002 (Bakery)", "default_category": "Food", "item_name": "Bakery item"},
+		{"match": "meat_and_cheese*", "split_islands": true, "pack": "Food Pack 002 (Meat & Cheese)", "default_category": "Food", "item_name": "Deli item"},
+		{"match": "list1_detailed*", "pack": "Low Poly Farming Pack (Farm)"},
+		{"match": "list2_detailed*", "pack": "Low Poly Farming Pack (Medieval City)"},
+		{"match": "LowpolyVehicleMegaPack/*", "pack": "Low Poly Vehicles Mega Pack", "default_category": "Vehicles"},
+		{"match": "weapon*", "pack": "Weapon Low Poly Pack", "default_category": "Weapons"},
+		{"match": "Casual Town*", "pack": "Low Poly City Pack (Casual Town)"},
+		{"match": "City Set*", "pack": "Low Poly City Pack (City Set)"},
+		{"match": "Cute Town*", "pack": "Low Poly City Pack (Cute Town)"},
+		{"match": "Mini City*", "pack": "Low Poly City Pack (Mini City Islands)"},
+		{"match": "Polygonia*", "pack": "Low Poly City Pack (Coastal City)"},
+		{"match": "Stylize*", "pack": "Low Poly City Pack (Stylized Cute Town)"},
+		{"match": "Low Poly Fish Pack 40/*", "mode": "asset_file", "pack": "Low Poly Fish Pack 40", "category": "Animals", "tags": ["fish", "sea-life"], "scale": 0.3, "forward": "+x", "rename": [["^Fish (.+)$", "$1"], ["^Legendary (.+)$", "$1 (legendary)"]], "comment": "Lukami Ch.'s stylised fish (the Faceted GLBs), 3x life size and more in the source: shown at 0.3."},
+		{"match": "Ocean Animals/squid*", "forward": "-z", "comment": "Swims mantle first, its arms trailing."},
+		{"match": "Ocean Animals/*", "mode": "asset_file", "pack": "Ocean Animals", "category": "Animals", "tags": ["sea-life"], "scale": 0.15, "forward": "+z", "rename": [["(?i)^baracuda$", "Barracuda"]], "comment": "Rigged sea animals modelled at about ten times life size (a 35 m shark): shown at 0.15."},
+		{"match": "roads/SOURCE/*", "mode": "ignore", "comment": "Blender originals of the glb pieces in roads/PLUS/gltf: indexing both would list every piece twice."},
+		{"match": "roads/*", "pack": "Low Poly Roads"}
+	],
+	"starter": {
+		"comment": "The drawer's first list: packs (globs on pack names) and the categories shown from them, in this order. Assets with one of the tags are added after those.",
+		"label": "City starter",
+		"packs": ["Low Poly City Pack*", "Low Poly Fish Pack 40", "Ocean Animals"],
+		"categories": ["Buildings", "Roads", "Nature", "Animals", "Vehicles"],
+		"tags": ["street"]
+	},
+	"category_order": ["Buildings", "Roads", "Terrain", "Nature", "Animals", "Vehicles", "Furniture", "Props", "Food", "Weapons", "Military", "Characters", "Prefabs", "Uncategorized"],
+	"category_priority": ["Food", "Weapons", "Military", "Vehicles", "Characters", "Furniture", "Buildings", "Roads", "Terrain", "Nature", "Props"],
+	"weak_tokens": ["prop", "props", "item", "items", "misc", "object", "objects", "asset", "assets", "detail", "details", "decoration", "decorations"],
+	"keywords": {
+		"Buildings": ["building", "buildings", "house", "houses", "home", "barn", "shed", "church", "chapel", "tower", "towers", "shop", "store", "hotel", "saloon", "bank", "office", "apartment", "apartments", "skyscraper", "garage", "warehouse", "factory", "greenhouse", "hut", "cabin", "castle", "fort", "fortification", "fortifications", "station", "hospital", "school", "mill", "windmill", "silo", "stable", "lighthouse", "temple", "mansion", "cottage", "villa", "tavern", "inn", "jail", "stadium", "grandstand", "grandstands", "structure", "structures", "wall", "walls", "gate", "roof", "kiosk", "pavilion", "stand", "booth", "hangar", "terminal", "airport", "landmark", "landmarks", "monument", "arch", "bridge"],
+		"Roads": ["road", "roads", "street", "streets", "crossing", "crosswalk", "intersection", "junction", "roundabout", "path", "paths", "sidewalk", "pavement", "curb", "kerb", "kerbs", "highway", "lane", "asphalt", "parking", "railway", "rail", "rails", "railroad", "runway", "taxiway"],
+		"Terrain": ["ground", "terrain", "tile", "tiles", "dirt", "platform", "platforms", "island", "islands", "hill", "cliff", "water", "sand", "beach", "mountain", "floor", "groundtile", "dirttile", "hex", "landscape", "soil", "field", "lake", "river", "ocean", "pond"],
+		"Nature": ["tree", "trees", "bush", "bushes", "shrub", "plant", "plants", "flower", "flowers", "rock", "rocks", "stone", "stones", "boulder", "grass", "grasspatch", "foliage", "foilage", "hedge", "palm", "palmtree", "palmtrees", "pine", "cactus", "crop", "crops", "log", "stump", "mushroom", "leaf", "leaves", "vine", "reed", "fern", "bamboo", "flora", "forest", "wheat", "corn", "nature", "vegetation"],
+		"Vehicles": ["car", "cars", "truck", "trucks", "bus", "buses", "bike", "bikes", "bicycle", "motorbike", "motorcycle", "scooter", "vehicle", "vehicles", "aircraft", "airplane", "plane", "jet", "helicopter", "ship", "ships", "boat", "boats", "yacht", "train", "locomotive", "wagon", "tram", "tractor", "racecar", "kart", "van", "taxi", "ambulance", "firetruck", "police", "emergency", "excavator", "bulldozer", "forklift", "trailer", "harvester", "combine", "spaceship", "ufo", "submarine", "baler", "mower", "seeder", "sprayer", "cultivator", "harrow", "machinery", "cart", "carriage"],
+		"Furniture": ["chair", "chairs", "table", "tables", "bed", "sofa", "couch", "bench", "shelf", "shelves", "desk", "cabinet", "wardrobe", "stool", "armchair", "bookcase", "bookshelf", "counter", "fridge", "refrigerator", "cooler", "oven", "stove", "sink", "toilet", "bathtub", "furniture", "interior", "rack", "dresser", "nightstand"],
+		"Props": ["barrel", "barrels", "crate", "crates", "box", "boxes", "sign", "signs", "billboard", "billboards", "fence", "fences", "lamp", "lamppost", "streetlight", "light", "lights", "lighting", "pole", "bin", "trash", "hydrant", "banner", "banners", "flag", "flags", "barrier", "barriers", "tire", "tires", "tirestack", "cone", "mailbox", "statue", "fountain", "well", "ladder", "umbrella", "stall", "stalls", "tent", "tents", "pallet", "sack", "bucket", "pipe", "antenna", "adboard", "fencegrill", "metalrail", "concretebarrier", "trough", "haybale", "hay", "powerline"],
+		"Food": ["food", "bread", "loaf", "baguette", "croissant", "donut", "doughnut", "bagel", "cake", "pie", "pastry", "cookie", "muffin", "cupcake", "bun", "meat", "steak", "sausage", "ham", "bacon", "cheese", "salami", "chicken", "fish", "fruit", "apple", "banana", "orange", "vegetable", "salad", "sandwich", "burger", "pizza", "pasta", "egg", "eggs", "milk", "drink", "beverage", "beverages", "juice", "soda", "coffee", "deli", "grocery", "groceries", "bakery", "snack", "candy", "chocolate", "pumpkin"],
+		"Weapons": ["weapon", "weapons", "gun", "guns", "rifle", "pistol", "revolver", "shotgun", "sniper", "sword", "swords", "knife", "dagger", "daggers", "axe", "axes", "halberd", "spear", "bow", "bows", "crossbow", "crossbows", "arrow", "arrows", "shield", "shields", "mace", "maces", "hammer", "hammers", "staff", "staffs", "scepter", "wand", "chakram", "chakrams", "grenade", "bomb", "dynamite", "dynamites", "ammo", "launcher", "katana", "blade", "potion", "potions"],
+		"Military": ["military", "army", "tank", "tanks", "soldier", "soldiers", "war", "bunker", "sandbag", "sandbags", "artillery", "cannon", "howitzer", "jeep", "humvee", "apc", "barracks", "trench", "barbed", "flak", "sherman", "tiger", "panzer", "bomber", "fighter"],
+		"Characters": ["person", "people", "character", "characters", "villager", "villagers", "farmer", "man", "woman", "human", "npc", "chibi", "figure", "pedestrian", "citizen"]
+	}
+}

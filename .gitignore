@@ -1,0 +1,60 @@
+# Public source tree. Track only reviewed source types in the directories below.
+# Keep local asset packs, Godot imports, generated models, media and saves out.
+*
+!/.gitignore
+!/.gitattributes
+!/.wbignore
+!/README.md
+!/project.godot
+!/export_presets.cfg
+!/Launch *.cmd
+
+!/scripts/
+!/scripts/**/
+!/scripts/**/*.gd
+!/scripts/**/*.gd.uid
+!/scripts/**/*.gdshader
+!/scripts/**/*.gdshader.uid
+!/scenes/
+!/scenes/main.tscn
+!/tests/
+!/tests/**/
+!/tests/**/*.gd
+!/tests/**/*.gd.uid
+!/tests/**/*.tscn
+!/docs/
+!/docs/*.md
+!/data/
+!/data/building_names.json
+!/data/import_rules.json
+!/data/road_kits.json
+
+# Project tools and procedural layout specifications only.
+!/RailSource/
+!/RailSource/.gdignore
+!/RailSource/build_rail.py
+!/tools/
+!/tools/**/
+!/tools/**/.gdignore
+!/tools/**/*.py
+!/tools/**/*.gd
+!/tools/**/*.gd.uid
+!/tools/story_radio.ps1
+!/tools/blender/StreetSource/landmarks.json
+!/tools/blender/StreetSource/plans.json
+
+# Only the starter worlds belong in Git. These reference local asset IDs.
+!/build/
+!/build/.gdignore
+!/build/Examples/
+!/build/Examples/Harbor.world.json
+!/build/Examples/MarketSquare.world.json
+!/build/Examples/NewAvalon.world.json
+!/build/Examples/PierDistrict.world.json
+!/build/Examples/UltimaCity.world.json
+!/build/Examples/WorldExhibition.world.json
+
+**/__pycache__/
+**/.venv/
+**/_WorldBuilderLibrary/
+**/.godot/

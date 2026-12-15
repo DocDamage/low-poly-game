@@ -1,0 +1,67 @@
+# New Avalon
+
+Run **Launch New Avalon.cmd** for Citizen or **Launch Story.cmd** to start or resume the story. Both launch the Godot project. The separate Windows export does not automatically pick up project edits.
+
+New Avalon uses a 4 × 4 km world. Its harbor comes from Pier District. The other districts combine the project's city kits with landmarks from World Exhibition. Use Save to keep your own copy. For a different starting appearance, use Phone → Profile & cars, then choose Story from Modes. Story and Citizen share the current world.
+
+## First morning
+
+You start at 07:00 with $1,800. Rent is $175 every seven days. The first payment is due on day 8. A normal day lasts 30 minutes and a year lasts 84 days. The clock runs while you browse your phone. Pause from the top bar when you need time.
+
+- Press **P** or the controller View button to use the phone. Press Esc to close it.
+- Choose **Apartment → Step outside** to start walking. Use WASD and V to switch camera. Press B near a bench to rest for half an hour.
+- Open **Jobs**. Apply, accept an offer, then start work between 07:00 and 21:00. Completing three shifts raises the next shift's pay. Some jobs need you to travel to a site and reopen Jobs.
+- For a delivery, stop at the marked road access point to pick up cargo. Drive to the second marker and stop to unload it. Esc cancels the route and returns undelivered cargo.
+- For fishing, face the water and press R to cast. Follow the fishing prompts, then open Jobs to sell the catch. Fish sold to Eddie become actual inventory at the harbor restaurant.
+- For restaurant work, visit the sushi restaurant through Jobs, then open Jobs again to start. Stay for three customer orders. Lunch and dinner are the busiest times.
+- For fuel, use **Garage** to route to a gas station. Reopen Garage within 25 metres of the station to pay.
+- To furnish a home, stand inside and face an open spot. **Decorate** places a piece 1.2 metres ahead. The last item can be returned.
+- Use **Neighbors** to talk or help out. Trust changes once a day per person. Two positive interactions make a friend. Use Election to see your progress.
+- **Businesses** lets you buy shops, set prices, hire, order fish and link two owned restaurants. Each branch keeps its own stock and balance sheet.
+- **Story** shows the current lead. Choose **Replay opening** to see the live introduction again. Esc skips it and keeps the photograph.
+
+## Somewhere Between Here and Tomorrow
+
+Start with **Launch Story.cmd**. It continues the autosave when one exists. **Modes → Continue Story** does the same from the role menu. To start over, open the World Builder launcher in an empty session and choose **Story**. If there is a previous autosave you can keep it or replace it. A manual world save is independent of these two Story slots.
+
+### Finding a lead
+
+The first conversation takes place on the Fairhaven pavement. Use **Q** by the gold diamond to investigate. If you are too far away, Q opens the Story app. The tracker shows a bearing relative to your view. The map shows the driveable road approach. Walk the last few metres or stop the car. Look for an entrance if the objective is indoors.
+
+**Y** opens the journal. The print, later evidence, choices and your typed notes live here. **P → Story** shows the active lead, route options and the chapter checkpoint. Esc backs out of a conversation without committing the answer. After leaving street view, you can use **Story → Return to street**.
+
+- Take an offer through **Jobs** and finish a paid shift. For Eddie, either serve three customers on duty at the sushi restaurant or sell him two fresh catches. There is a table service action in Story while working inside.
+- The employee’s case can surface while landing a catch near the wharf. Another route follows a fish delivery to Eddie’s. At the civic library, type your profile name in the newspaper index.
+- At the cab rank, press Q to start Mrs Bell’s special trip. Drive north, then enter the vacant Old Town block and brake near the marker. If you abandon the cab, return to the rank for another attempt.
+- Some mornings the city changes at 07:00. Watch for the crossing and the Bell Hotel before 07:45. If you miss the window, use **Wait here until 07:00** on a time-sensitive lead. Waiting advances bills and needs. The radio follows your sound settings.
+- Walk through the tunnel with WASD. Shift runs. For the train, **W** applies power, **S** reverses and **Space** brakes. Stop within three metres of both gold lines. Esc returns to Union. Once you learn to change years, use the Story app at Union to cross between them. The tracker tells you when a lead belongs to the other year.
+- Fern can survive through ownership or three tenant signatures. For restoration, choose three different occupants for the arcade. The new lots join the ordinary world and its economy.
+- **Cast** lists residents by their current location. Visit someone and talk, follow their favor, then check back. Trust opens dinner, home visits and possible dates. Check **Messages** to take calls. **Mysteries** tracks four optional discoveries.
+- File the city ballot in **Election** at Council. Four endorsements unlock a mayoral bid. Ratify your choice at the Green. The decision about your own future comes later. Free play keeps the resulting city and your relationships.
+
+Story uses automatic world saves after progress and during play. **Save Story** writes immediately. **Restart chapter** returns to the start of that chapter and discards subsequent progress. Active vehicle jobs and train driving restart from the corresponding mission when reloaded. The files are in the Godot user data folder under `avalon/story.world.json` and `avalon/chapter.world.json`.
+
+### Map compatibility
+
+Opening an earlier New Avalon save with the untouched original layout upgrades the streets, buildings and facility locations in memory. Saves with custom street or building layouts keep those edits. The map generator checks building footprints, trees, facility pads, cycle lanes and sidewalks. The joined street geometry is used by the generated flat map. Hand-editing the road network returns it to the general-purpose road renderer.
+
+## Developer checks
+
+Run `py -3.13 tools/new_avalon.py` from the project with Pillow installed to regenerate the example. `py -3.13 tools/avalon_layout.py` checks it without writing. Use an isolated APPDATA directory for tests so the Story slots stay separate from players’ data.
+
+Use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
+
+| Script | What it exercises |
+| --- | --- |
+| `tests/test_avalon.gd` | Citizen economy, navigation, jobs and reload |
+| `tests/test_avalon_roads.gd -- --shots` | Connectivity, grade, joined endpoints and rendered junctions |
+| `tests/test_avalon_story.gd` | All chapters, service, fishing, ownership, mayoral construction, hidden ending and Continue |
+| `tests/test_avalon_story.gd -- --alternate` | Fish sales, freight, petition, modernization and 1928 |
+| `tests/test_avalon_story.gd -- --green` | The public trust and going home |
+| `tests/test_avalon_story.gd -- --stay` | Staying in Avalon and keeping the apartment after a reload |
+| `tests/test_avalon_continue.gd -- --avalon --story` | Cold launch and chapter restart immediately after a campaign test |
+| `tests/test_avalon_movie.gd -- --full` | The 11 live shots, investigation and journal input, hotel and tunnel |
+| `tests/test_avalon_layout.gd -- "path/to/legacy.world.json"` | Original starter layout upgrade and custom edit protection |
+
+The campaign checks navigate directly between objectives and simulate selected inputs. They do not time a normal playthrough. The rendered checks require a graphical renderer. The Windows voice clips can be regenerated with `tools/story_radio.ps1` and ffmpeg.
+

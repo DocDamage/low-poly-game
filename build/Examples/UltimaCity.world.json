@@ -1,0 +1,1096 @@
+{
+	"format": "lowpoly-world-builder/world",
+	"version": 1,
+	"app_version": "1.0.0",
+	"name": "Ultima City",
+	"saved": "2026-12-15 01:43:56",
+	"asset_root_hint": "",
+	"grid": {
+		"spacing": 1,
+		"origin": [
+			0,
+			0
+		],
+		"snap": true,
+		"visible": false,
+		"placement_height": 0,
+		"rotation_step": 90
+	},
+	"world": {
+		"size": [
+			1000,
+			1000
+		],
+		"overlap_mode": "same_layer"
+	},
+	"ground": {
+		"color": [
+			0.29,
+			0.46,
+			0.33
+		]
+	},
+	"cover": "",
+	"city": {
+		"paths": [],
+		"views": [
+			{
+				"target": [
+					0,
+					5,
+					-6
+				],
+				"yaw": -10,
+				"pitch": -39,
+				"distance": 150,
+				"ortho": true
+			},
+			{
+				"target": [
+					0,
+					5,
+					-40
+				],
+				"yaw": 22,
+				"pitch": -25,
+				"distance": 55,
+				"ortho": true
+			}
+		]
+	},
+	"water": {},
+	"terrain": {},
+	"camera": {
+		"target": [
+			0,
+			5,
+			-6
+		],
+		"yaw": -10,
+		"pitch": -39,
+		"distance": 150,
+		"ortho": true
+	},
+	"objects": [
+		{
+			"uid": "ultima00",
+			"asset": {
+				"id": "Ultima City/Stone Office Building::Stone Office Building",
+				"name": "Stone Office Building",
+				"source": "Ultima City/Stone Office Building.glb",
+				"group": "Stone Office Building",
+				"size": [
+					16.9889,
+					20.4746,
+					18
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-67.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima01",
+			"asset": {
+				"id": "Ultima City/Civic Hall::Civic Hall",
+				"name": "Civic Hall",
+				"source": "Ultima City/Civic Hall.glb",
+				"group": "Civic Hall",
+				"size": [
+					26,
+					17.8881,
+					19.4014
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-40.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima02",
+			"asset": {
+				"id": "Ultima City/Ivory Apartments::Ivory Apartments",
+				"name": "Ivory Apartments",
+				"source": "Ultima City/Ivory Apartments.glb",
+				"group": "Ivory Apartments",
+				"size": [
+					16,
+					13.2205,
+					10.6858
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-13.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima03",
+			"asset": {
+				"id": "Ultima City/Stone Bank::Stone Bank",
+				"name": "Stone Bank",
+				"source": "Ultima City/Stone Bank.glb",
+				"group": "Stone Bank",
+				"size": [
+					15,
+					10.8777,
+					12.0276
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				13.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima04",
+			"asset": {
+				"id": "Ultima City/Brick School::Brick School",
+				"name": "Brick School",
+				"source": "Ultima City/Brick School.glb",
+				"group": "Brick School",
+				"size": [
+					21,
+					11.4268,
+					17.8177
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				40.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima05",
+			"asset": {
+				"id": "Ultima City/Fire Station::Fire Station",
+				"name": "Fire Station",
+				"source": "Ultima City/Fire Station.glb",
+				"group": "Fire Station",
+				"size": [
+					19,
+					17.2185,
+					13.5544
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				67.5,
+				0,
+				-54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima10",
+			"asset": {
+				"id": "Ultima City/Rail Station::Rail Station",
+				"name": "Rail Station",
+				"source": "Ultima City/Rail Station.glb",
+				"group": "Rail Station",
+				"size": [
+					12.6161,
+					9.7717,
+					14
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-67.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima11",
+			"asset": {
+				"id": "Ultima City/Brick Shop::Brick Shop",
+				"name": "Brick Shop",
+				"source": "Ultima City/Brick Shop.glb",
+				"group": "Brick Shop",
+				"size": [
+					8.9848,
+					7.5565,
+					10
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-40.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima12",
+			"asset": {
+				"id": "Ultima City/Corner Store::Corner Store",
+				"name": "Corner Store",
+				"source": "Ultima City/Corner Store.glb",
+				"group": "Corner Store",
+				"size": [
+					13,
+					6.9983,
+					12.2145
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-13.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima13",
+			"asset": {
+				"id": "Ultima City/Awning Shop::Awning Shop",
+				"name": "Awning Shop",
+				"source": "Ultima City/Awning Shop.glb",
+				"group": "Awning Shop",
+				"size": [
+					7.7339,
+					6.9845,
+					9
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				13.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima14",
+			"asset": {
+				"id": "Ultima City/Timber Workshop::Timber Workshop",
+				"name": "Timber Workshop",
+				"source": "Ultima City/Timber Workshop.glb",
+				"group": "Timber Workshop",
+				"size": [
+					11.1809,
+					8.2349,
+					13
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				40.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima15",
+			"asset": {
+				"id": "Ultima City/Blue Warehouse::Blue Warehouse",
+				"name": "Blue Warehouse",
+				"source": "Ultima City/Blue Warehouse.glb",
+				"group": "Blue Warehouse",
+				"size": [
+					16.8632,
+					8.813,
+					18
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				67.5,
+				0,
+				-27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima20",
+			"asset": {
+				"id": "Ultima City/Stone Workshop::Stone Workshop",
+				"name": "Stone Workshop",
+				"source": "Ultima City/Stone Workshop.glb",
+				"group": "Stone Workshop",
+				"size": [
+					11,
+					8.1914,
+					10.0162
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-67.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima21",
+			"asset": {
+				"id": "Ultima City/Brick Townhouse::Brick Townhouse",
+				"name": "Brick Townhouse",
+				"source": "Ultima City/Brick Townhouse.glb",
+				"group": "Brick Townhouse",
+				"size": [
+					7.4836,
+					11.6977,
+					9
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-40.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima22",
+			"asset": {
+				"id": "Ultima City/Amber Family House::Amber Family House",
+				"name": "Amber Family House",
+				"source": "Ultima City/Amber Family House.glb",
+				"group": "Amber Family House",
+				"size": [
+					11,
+					7.6409,
+					7.8084
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-13.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima23",
+			"asset": {
+				"id": "Ultima City/Gabled House::Gabled House",
+				"name": "Gabled House",
+				"source": "Ultima City/Gabled House.glb",
+				"group": "Gabled House",
+				"size": [
+					8.6752,
+					8.5396,
+					10
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				13.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima24",
+			"asset": {
+				"id": "Ultima City/White Bungalow::White Bungalow",
+				"name": "White Bungalow",
+				"source": "Ultima City/White Bungalow.glb",
+				"group": "White Bungalow",
+				"size": [
+					10.6342,
+					5.7087,
+					11
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				40.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima25",
+			"asset": {
+				"id": "Ultima City/Red Garage::Red Garage",
+				"name": "Red Garage",
+				"source": "Ultima City/Red Garage.glb",
+				"group": "Red Garage",
+				"size": [
+					14,
+					6.1353,
+					10.3269
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				67.5,
+				0,
+				0
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima30",
+			"asset": {
+				"id": "Ultima City/Playground Park::Playground Park",
+				"name": "Playground Park",
+				"source": "Ultima City/Playground Park.glb",
+				"group": "Playground Park",
+				"size": [
+					15.9811,
+					7.9754,
+					16
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-67.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima31",
+			"asset": {
+				"id": "Ultima City/Garden Beds::Garden Beds",
+				"name": "Garden Beds",
+				"source": "Ultima City/Garden Beds.glb",
+				"group": "Garden Beds",
+				"size": [
+					8.9982,
+					3.8522,
+					9
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-40.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "nature",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima32",
+			"asset": {
+				"id": "Ultima City/Pocket Park::Pocket Park",
+				"name": "Pocket Park",
+				"source": "Ultima City/Pocket Park.glb",
+				"group": "Pocket Park",
+				"size": [
+					11.9733,
+					5.4507,
+					12
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-13.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "structure",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima33",
+			"asset": {
+				"id": "Ultima City/Paved Plaza::Paved Plaza",
+				"name": "Paved Plaza",
+				"source": "Ultima City/Paved Plaza.glb",
+				"group": "Paved Plaza",
+				"size": [
+					11.9953,
+					2.6149,
+					12
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				13.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "prop",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima34",
+			"asset": {
+				"id": "Ultima City/Pump Tower::Pump Tower",
+				"name": "Pump Tower",
+				"source": "Ultima City/Pump Tower.glb",
+				"group": "Pump Tower",
+				"size": [
+					5,
+					12.7562,
+					4.7058
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				40.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "prop",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima35",
+			"asset": {
+				"id": "Ultima City/Construction Tower::Construction Tower",
+				"name": "Construction Tower",
+				"source": "Ultima City/Construction Tower.glb",
+				"group": "Construction Tower",
+				"size": [
+					4.9977,
+					10.566,
+					5
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				67.5,
+				0,
+				27
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "prop",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima40",
+			"asset": {
+				"id": "Ultima City/Road Bend::Road Bend",
+				"name": "Road Bend",
+				"source": "Ultima City/Road Bend.glb",
+				"group": "Road Bend",
+				"size": [
+					11.991,
+					1.6999,
+					12
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-67.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "road",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima41",
+			"asset": {
+				"id": "Ultima City/Road Straight::Road Straight",
+				"name": "Road Straight",
+				"source": "Ultima City/Road Straight.glb",
+				"group": "Road Straight",
+				"size": [
+					11.8819,
+					1.1311,
+					12
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-40.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "road",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima42",
+			"asset": {
+				"id": "Ultima City/Road Bridge::Road Bridge",
+				"name": "Road Bridge",
+				"source": "Ultima City/Road Bridge.glb",
+				"group": "Road Bridge",
+				"size": [
+					12,
+					2.6889,
+					9.3371
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				-13.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "road",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima43",
+			"asset": {
+				"id": "Ultima City/Road Crossing::Road Crossing",
+				"name": "Road Crossing",
+				"source": "Ultima City/Road Crossing.glb",
+				"group": "Road Crossing",
+				"size": [
+					11.952,
+					0.7542,
+					12
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				13.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "road",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima44",
+			"asset": {
+				"id": "Ultima City/Road Junction::Road Junction",
+				"name": "Road Junction",
+				"source": "Ultima City/Road Junction.glb",
+				"group": "Road Junction",
+				"size": [
+					12,
+					0.9077,
+					10.3536
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				40.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "road",
+			"placement": {
+				"mode": "ground"
+			}
+		},
+		{
+			"uid": "ultima45",
+			"asset": {
+				"id": "Ultima City/Parking Court::Parking Court",
+				"name": "Parking Court",
+				"source": "Ultima City/Parking Court.glb",
+				"group": "Parking Court",
+				"size": [
+					16,
+					1.508,
+					15.9994
+				],
+				"pack": "Ultima City"
+			},
+			"position": [
+				67.5,
+				0,
+				54
+			],
+			"rotation_deg": [
+				0,
+				0,
+				0
+			],
+			"scale": [
+				1,
+				1,
+				1
+			],
+			"layer": "prop",
+			"placement": {
+				"mode": "ground"
+			}
+		}
+	]
+}
