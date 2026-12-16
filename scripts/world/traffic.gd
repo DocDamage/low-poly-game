@@ -1016,7 +1016,7 @@ func _advance(agent: Dictionary, dt: float) -> void:
 
 
 func _wildlife() -> void:
-	for i in 8:
+	for i in (0 if w.city.get("avalon",false) else 8):
 		var bird := Node3D.new()
 		detail.add_child(bird)
 		Street.part(bird,"Gull",Vector3.ZERO)

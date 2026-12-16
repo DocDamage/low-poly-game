@@ -1,6 +1,5 @@
 extends Node3D
 const Animal=preload("res://scripts/quad/wildlife/animal.gd")
-const Flock=preload("res://scripts/quad/wildlife/flock.gd")
 const Sites=preload("res://scripts/quad/sites.gd")
 var area
 var flocks=[]
@@ -52,7 +51,7 @@ func scenery(rows):
 			if key=="Bromeliad":batch.visibility_range_end=119
 			add_child(batch)
 
-func build(parent,id,phone):
+func build(parent,id,phone,sky,center):
 	parent.add_child(self)
 	name="Wildlife"
 	host=phone
@@ -60,12 +59,8 @@ func build(parent,id,phone):
 	Animal.prepare()
 	var catalog=Animal.library()
 	sightings=host.main.life.trade.player().get_or_add("wildlife_log",{})
-	if area=="gardens":
-		flocks.append(Flock.new().build(self,Vector3.ZERO,["Cardinal","BlueJay","Sparrow","Dove","Finch","Robin","Starling","Crow"]))
-		return
-	if area=="coast":
-		flocks.append(Flock.new().build(self,Vector3.ZERO,["Tern","Pelican","Gull","Cormorant","Puffin"],true))
-		return
+	flocks=sky.stations.get(center,[])
+	if area in ["gardens","coast"]:return
 	Animal.prop(self,id.capitalize()+"Ground",Vector3.ZERO)
 	scenery(catalog.lots[id])
 	if id=="zoo":
@@ -84,7 +79,6 @@ func build(parent,id,phone):
 				animals.append(animal)
 				residents.append(animal)
 			pens.append([anchor+Vector3(0,0,24),animals,treat])
-		flocks.append(Flock.new().build(self,Vector3(0,0,-27),["Finch","BlueJay","Dove","Sparrow"]))
 	else:
 		label(Sites.TITLE[id].to_upper(),Vector3(0,4.32,294.23),.008)
 		var keys=catalog.herds[id]
@@ -97,8 +91,6 @@ func build(parent,id,phone):
 				for j in (1 if key in ["Jaguar","Tiger"] else 3):
 					var pos=Vector3(x+6*j,.04,z-4*j)
 					residents.append(Animal.new().spawn(self,key,pos,residents.size()))
-		for spot in [Vector3(-6,0,249),Vector3(22,0,-3),Vector3(-147,0,-206)]:
-			flocks.append(Flock.new().build(self,spot,["Macaw","Toucan","Ibis"] if jungle else ["Dove","Finch","Starling"],false,true))
 
 func avoid(at,index):
 	var point=Vector2(at.x,at.z)
@@ -125,10 +117,7 @@ func tick(cam,dt):
 	hint=""
 	for i in flocks.size():
 		var flock=flocks[i]
-		var dist=visitor.distance_to(flock.position)
-		flock.visible=dist<174
-		if not flock.visible:continue
-		flock.step(clock,delta,cam.hour)
+		var dist=cam.current.distance_to(flock.global_position)
 		if dist<18 and flock.nesting:
 			flock_index=i
 			hint="Refill seed tray  /  "+str(flock.deliveries)+" nest deliveries"
@@ -188,7 +177,7 @@ func use():
 			animal.feeding=true
 		shown="Keeper station open   /   "+pen[1][0].species.capitalize()
 	elif flock_index>=0:
-		flocks[flock_index].refill_until=clock+16.
+		flocks[flock_index].refill_until=maxf(clock,flocks[flock_index].sky.clock)+16.
 		shown="Seed tray refilled"
 		for b in flocks[flock_index].birds:
 			if b.position.distance_to(Vector3(0,1.6,4))<5:record(b.species,b.task)
@@ -198,6 +187,6 @@ func use():
 	else:
 		for flock in flocks:
 			for b in flock.birds:
-				if visitor.distance_to(flock.position+b.position)<45:record(b.species,b.task)
+				if host.cam.current.distance_to(b.global_position)<45:record(b.species,b.task)
 		shown="Wildlife journal   /   "+str(sightings.size())+" species   •   Phone → Field trips"
 	return true

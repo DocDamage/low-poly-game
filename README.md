@@ -29,6 +29,8 @@ Open **Phone → Field trips** on foot or use **Map → Leisure**. Each wildlife
 | Juniper Bird Garden | Refill the seed tray. Follow birds between the power lines, ground, feeder and nest. |
 | Tern Point Seabird Watch | Watch gulls, pelicans, terns, puffins and cormorants fly, fish and roost on the southern coast. |
 
+Wild birds move throughout New Avalon. Look for flocks between trees and rooftops, canopy birds in the forest and fishing flights offshore. The map pins mark good observation sites. Birds can be away when you arrive.
+
 The wildlife library includes 28 land and semiaquatic animal designs and 16 bird types. **Field notes** on the Field trips page records the latest observed activity, place and time per species. See the [wildlife guide](docs/NEW_AVALON.md#wildlife-and-birdwatching) for controls and tests.
 
 ## Skate from anywhere on foot

@@ -96,6 +96,7 @@ func run():
 				await snap(visitor,place,a.position+Vector3(5,3,6),a.position+Vector3.UP,"reserve")
 			"gardens":
 				var flock=place.flocks[0]
+				start_cycle(flock)
 				var seen={}
 				for j in 1440:
 					flock.step(j*.1,.1,11.)
@@ -109,6 +110,7 @@ func run():
 				await snap(visitor,place,Vector3(3,3,9),Vector3(1,2.1,3),"garden")
 			"coast":
 				var flock=place.flocks[0]
+				start_cycle(flock)
 				for j in 133:flock.step(j*.1,.1,13.)
 				check("Fly" in flock.states and "Fish" in flock.states,"Flight and fishing")
 				await snap(visitor,place,Vector3(10,5,-10),Vector3(0,4,21),"coast")
@@ -124,3 +126,16 @@ func snap(view,place,eye,target,key):
 	await process_frame
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("res://build/wild-"+key+".png")
+
+
+# These scripted cycles start at t=0. Persistent families may already have
+# scheduled departures on the live city clock before the test takes control.
+func start_cycle(flock):
+	flock.age=-1.
+	flock.construction=0
+	flock.deliveries=0
+	flock.attendant=0
+	for trip in flock.trips:
+		trip.active=false
+		trip.depart=-1.
+		trip.count=0

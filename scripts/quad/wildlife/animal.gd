@@ -62,6 +62,7 @@ func spawn(parent,key,at,i):
 
 func pose(action,dt,rate=1.):
 	task=action
+	if bird and not visible:return
 	phase=fposmod(phase+dt*rate,1.)
 	var samples=data.clips[action]
 	var frame=phase*32.

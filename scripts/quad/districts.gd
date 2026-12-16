@@ -8,6 +8,7 @@ var prompt
 var source
 const Habitat=preload("res://scripts/quad/wildlife/habitat.gd")
 var satellites={}
+var sky
 var wildlife
 
 
@@ -30,7 +31,7 @@ func mount(id):
 	loaded[id]=root
 	if id in Sites.WILD:
 		var habitat=Habitat.new()
-		habitat.build(root,id,phone)
+		habitat.build(root,id,phone,sky,Sites.ORIGIN[id])
 	else:part(root,id+"Walk")
 	match id:
 		"campus":
@@ -78,7 +79,14 @@ func sync(cam,dt,playing=""):
 		loaded.clear()
 		for n in satellites.values():n.queue_free()
 		satellites.clear()
+		if sky:
+			sky.queue_free()
+			sky=null
 		source=world
+	if enabled and not sky:
+		sky=preload("res://scripts/quad/wildlife/flyways.gd").new()
+		sky.setup(self,world)
+	if sky:sky.tick(cam,dt,enabled)
 	wildlife=null
 	for i in Sites.EXTRA_BIRDS.size():
 		var site=Sites.EXTRA_BIRDS[i]
@@ -86,7 +94,7 @@ func sync(cam,dt,playing=""):
 		if enabled and point.distance_to(center)<180:
 			if not satellites.has(i):
 				var satellite=Habitat.new()
-				satellite.build(self,site[0],phone)
+				satellite.build(self,site[0],phone,sky,center)
 				satellite.position=Vector3(center.x,.065,center.y)
 				satellites[i]=satellite
 			satellites[i].tick(cam,dt)

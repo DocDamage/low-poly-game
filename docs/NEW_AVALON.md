@@ -535,11 +535,19 @@ Open **Phone → Field trips** outdoors on foot and scroll to Wildlife. Use **E*
 - **Juniper Bird Garden** has a wire perch, seed tray and nesting platform. The daytime routine compresses nest building and chick care into a repeating cycle. Watch for an adult carrying twigs and then food.
 - **Tern Point** and three other coastal bird colonies have resting rocks and fishing flights. Visit during the day to see active flocks.
 
-Each sighting updates a species entry under **Field notes** on the Field trips page. Wildlife streams in near the player. The journal persists with the player. Individual animal positions and nest progress reset when a habitat unloads.
+Each sighting updates a species entry under **Field notes** on the Field trips page. The journal persists with the player. Land animals stream in with each habitat. Wild flocks and nest activity continue across neighborhood changes within the same session. Reloading a save starts a new flight simulation.
+
+### Watching wild birds beyond the map pins
+
+- City flocks travel between trees, lawns, rooftops and wire perches. Watch for departures in daylight and returns near dusk. Refilling a feeder can bring a bird back from a trip, so allow time for it to fly home.
+- Nesting adults take turns between care cycles. One stays close to the chicks while its partner ranges farther afield.
+- Macaws and toucans move through the canopy. Ibises seek water. Watch offshore for terns and pelicans approaching the surface and for puffins and cormorants diving below it.
+- The city uses simplified species routines and compressed time. Wild birds can cross district boundaries. The zoo's exhibit pairs remain in their enclosures.
 
 Run the graphical checks with local assets and a test user profile.
 
 ```sh
+godot --path . --script tests/test_flyways.gd
 godot --path . --script tests/test_wildlife.gd
 godot --path . --script tests/test_wildlife.gd -- --story-test
 godot --path . --script tests/test_districts.gd
