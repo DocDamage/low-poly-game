@@ -1,4 +1,5 @@
 extends RefCounted
+const Sites=preload("res://scripts/quad/sites.gd")
 ## Walk collisions from nearby placed objects, story scenery or the active room.
 ## This helper only keeps the nearby objects for the duration of one frame.
 const RADIUS := .29
@@ -50,9 +51,11 @@ var samples := {}
 var indoor_floor := -INF
 # Only a Walk controller with a swimming motor may leave dry ground.
 var swim_enabled := false
+var in_avalon := false
 
 func scan(cam, feet: Vector3):
 	world = cam.ed.world
+	in_avalon = world.get("city") is Dictionary and world.city.get("avalon",false)
 	streets = cam.ed.avenues
 	ops = cam.main.ops
 	area = world.world_rect().grow(-.12)
@@ -70,6 +73,15 @@ func scan(cam, feet: Vector3):
 	var low := minf(feet.y, terrain) - 2.
 	var high := maxf(feet.y, terrain) + 5.
 	var box := AABB(Vector3(feet.x - 4., low, feet.z - 4.), Vector3(8., high - low, 8.))
+	if in_avalon:
+		var xy=Vector2(feet.x,feet.z)
+		if xy.distance_squared_to(Sites.ORIGIN.billa)<102400:
+			for item in Sites.island(xy,"solid"):
+				solids.append(Solid.new("resort",Vector3(item[0].x,1.,item[0].y),Vector3(item[1].x*2,3,item[1].y*2),Basis(Vector3.UP,item[2])))
+		for row in Sites.barriers():
+			var center=Vector3(row[0].x,0.,row[0].y)
+			if box.intersects(AABB(center-Vector3(row[1].x,0,row[1].z)*.5,row[1])):
+				solids.append(Solid.new("venue",center,row[1],Basis.IDENTITY))
 	for obj in world.query_aabb(box):
 		if not obj.visible: continue
 		if obj.layer == "road":
@@ -98,8 +110,39 @@ func scan(cam, feet: Vector3):
 		item.climb = upright and maxf(size.x, size.z) >= .65
 		item.mesh = obj.loaded and obj.layer in ["structure", "vehicle"]
 		solids.append(item)
+	if cam is Object and cam.get("arcade_pulse"):
+		for job in cam.arcade_pulse.jobs:
+			if not job.site or not job.bounds.grow(6.).has_point(feet):continue
+			var base=job.bounds.get_center()-Vector3.UP*job.bounds.size.y*.5
+			var shell=Solid.new("construction",base,job.bounds.size+Vector3(1.3,0,1.3),Basis.IDENTITY)
+			shell.climb=false
+			solids.append(shell)
+			for deck in job.decks:
+				solids.append(Solid.new("workdeck",deck[0],deck[1],deck[2]))
+			for worker in job.crew.values():
+				var work=Solid.new("bench",worker.global_position,Vector3(1.4,2.,1.5),worker.global_basis)
+				work.climb=false
+				solids.append(work)
+	if cam is Object and cam.get("posts"):
+		for node in cam.get_tree().get_nodes_in_group("breakable_sites"):
+			if not node.is_visible_in_tree() or node.get_parent().get_parent() not in [cam.posts.base,cam.posts.port]:continue
+			var bounds:AABB=node.world_aabb()
+			if bounds.grow(5.).has_point(feet):
+				var at=bounds.get_center()-Vector3.UP*bounds.size.y*.5
+				solids.append(Solid.new(node.uid,at,bounds.size,Basis.IDENTITY))
+		for pair in cam.posts.barriers:
+			if pair[0].distance_squared_to(feet)<1600:
+				solids.append(Solid.new("post/"+str(pair[0]),pair[0],pair[1],Basis.IDENTITY))
 	# The six temporary 1928 facades are generated outside BuilderWorld.
 	var stage = cam.main.hud.phone.tale.stage
+	if stage and feet.z < -2250 and stage is Node:
+		for chunk in stage.county.solids.values():
+			for item in chunk:
+				if item.size()>2 and not item[2].visible:continue
+				var rect:Rect2=item[0]
+				var at=rect.get_center()
+				if rect.grow(5.).has_point(Vector2(feet.x,feet.z)):
+					solids.append(Solid.new("county/"+str(at),Vector3(at.x,0,at.y),Vector3(rect.size.x,item[1],rect.size.y),Basis.IDENTITY))
 	if stage and stage.vintage:
 		for rect in stage.occupied:
 			var at: Vector2 = rect.get_center()
@@ -110,10 +153,11 @@ func scan(cam, feet: Vector3):
 		cam.expedition.add_collisions(self, feet)
 
 func _scan_room(base: Vector3, fit):
+	if fit is Object:base.y+=fit.floor_offset
 	indoor_floor = base.y
 	var extent: Vector2 = Vector2.ONE * fit.LIMIT
 	area = Rect2(Vector2(base.x, base.z) - extent, extent * 2.)
-	var ceiling := Solid.new("ceiling", base + Vector3.UP * fit.CEILING, Vector3(12, .2, 12), Basis.IDENTITY)
+	var ceiling := Solid.new("ceiling", base + Vector3.UP * fit.CEILING, Vector3(2.*fit.LIMIT+1., .2, 2.*fit.LIMIT+1.), Basis.IDENTITY)
 	ceiling.climb = false
 	solids.append(ceiling)
 	for rect in fit.obstacles:
@@ -150,6 +194,12 @@ func ground(p: Vector3) -> float:
 	if samples.has(point):
 		road = samples[point][1]
 		return samples[point][0]
+	if in_avalon:
+		var surface_y=Sites.surface(point)
+		if surface_y!=null:
+			road=false
+			samples[point]=[surface_y,false,0.]
+			return surface_y
 	var y: float = world.terrain.height_at(point)
 	road = false
 	for tile in roads:
@@ -160,6 +210,9 @@ func ground(p: Vector3) -> float:
 	if deck != null:
 		y = deck
 		road = true
+	if preload("res://scripts/leisure/heron.gd").deck(point) and preload("res://scripts/leisure/heron.gd").enabled(world):
+		samples[point]=[.116,false,0.]
+		return .116
 	var dry: bool = road or not world.water.has_water_cell(point)
 	for dock in docks:
 		if dock.contains(p, .04):

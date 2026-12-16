@@ -58,9 +58,9 @@ func construct() -> void:
 			for i in 14:box(Vector3(-35+i*5,.16,0),Vector3(3,.02,.12),CREAM)
 			for i in 10:box(Vector3(0,.16,i-4.5),Vector3(4,.02,.47),CREAM)
 			for i in 3:
-				var n:=moving(build_node(),["Cycle hire","Scooter hire","Crosstown truck"][i],"Interiors_Truck" if i==2 else "")
-				model(z(10,[150,152,137][i]),Vector3.ZERO,[1.87,1.27,5.4][i],180,n)
+				var n:=moving(road_vehicle("Parcel",Vector3.ZERO,5.4) if i==2 else build_node(),["Cycle hire","Scooter hire","Crosstown truck"][i],"Interiors_Truck" if i==2 else "")
 				if i<2:
+					model(z(10,[150,152][i]),Vector3.ZERO,[1.87,1.27][i],180,n)
 					var rider:=person(Vector3(0,.4 if i==0 else .12,0),18+i,0,false,n)
 					if i==0:rider.sit(false)
 				cast.append(n)

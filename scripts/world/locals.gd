@@ -25,15 +25,7 @@ var clock:=0.
 
 func assign(body,finish:Vector3,kind:String,id:int,facing:=PI):
 	var role:String=JOBS.get(kind,"cook" if kind in Street.FOOD else ("sales associate" if kind in Street.GOODS else "guide"))
-	var tag:=Label3D.new()
-	tag.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-	tag.position.y=2.04
-	tag.visibility_range_end=5.6
-	tag.pixel_size=.0026
-	tag.font_size=39
-	tag.outline_size=9
 	body.rotation.y=facing
-	body.add_child(tag)
 	var job:String=NAMES[id%NAMES.size()]+" • "+role
 	var duties:=["checking orders","stocking shelves"] if kind in Street.GOODS else ["taking orders","prepping food"]
 	if kind=="Dispensary":duties=["checking the register","counting sealed jars"]
@@ -42,7 +34,7 @@ func assign(body,finish:Vector3,kind:String,id:int,facing:=PI):
 	elif role in ["nurse","neurologist","cardiologist","pediatrician"]:duties=["checking charts","making rounds"]
 	elif kind not in Street.FOOD and kind not in Street.GOODS:
 		duties={"Homes":["planning dinner","tidying up"],"School":["grading essays","helping students"],"Cinema":["checking tickets","checking sound"],"Office":["reviewing reports","taking calls"],"Cosmos":["mapping stars","calibrating optics"]}.get(kind,["greeting visitors","checking the floor"])
-	crew.append({"body":body,"route":[body.position,finish],"target":1,"wait":float(id%6),"speed":.64+(id%5)*.15,"tag":tag,"job":job,"tasks":duties,"angle":facing,"id":id,"talk":0})
+	crew.append({"body":body,"route":[body.position,finish],"target":1,"wait":float(id%6),"speed":.64+(id%5)*.15,"job":job,"tasks":duties,"angle":facing,"id":id,"talk":0})
 
 func populate(fit,life,kind:String,id:int,large:bool):
 	var depth:float=fit.plan.depth if large else 11.
@@ -130,8 +122,6 @@ func chat(cam,person:Dictionary):
 
 func _process(dt):
 	clock+=dt
-	var cam=get_tree().current_scene.cinema
-	var prompt:="   [←]" if cam.pad.active else "   [T]"
 	for p in crew:
 		var body=p.body
 		p.wait-=dt
@@ -158,9 +148,9 @@ func _process(dt):
 			if p.talk>0:body.perform("wave",fposmod(clock,2.),0.)
 			elif task in ["checking the seedlings","packing coolers","stocking shelves"]:body.perform("water",fposmod(beat*.23,1.),0.)
 			elif task in ["checking the register","sorting seed packets","counting sealed jars","weighing the catch"]:body.perform("reach",fposmod(beat*.38,1.),0.)
-			p.tag.text=p.job+"\n"+task+prompt
+
 			continue
-		p.tag.text=p.job+prompt
+
 		var goal:Vector3=p.route[p.target]
 		var diff:Vector3=goal-body.position
 		if diff.length()<.035:

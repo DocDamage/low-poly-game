@@ -76,7 +76,7 @@ func rebuild() -> void:
 	for id in ed.selection.selected:
 		selected[id] = true
 	for o in w.objects.values():
-		if o.asset_id.begins_with("@site/Landmark/") or o.has_meta("period_car"):continue
+		if o.asset_id.begins_with("@site/Landmark/") or o.has_meta("period_car") or (o._model and o._model.has_node("AvalonMotor")):continue
 		if not o.loaded or not o.visible or selected.has(o.uid) or o.bent:
 			continue
 		if o.layer not in ["nature", "prop", "structure", "vehicle"]:

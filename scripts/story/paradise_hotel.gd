@@ -40,16 +40,11 @@ func setup(the_movie):
 		actor.set_process(false)
 		for s in [-1,1]:
 			var lid=stage.group(actor.head,Vector3(.07*s,.16,-.184))
-			var shape=Props.new()
-			shape.drum(Vector3.ZERO,.034,.014,actor.skin.to_html(false),Basis(Vector3.RIGHT,PI*.5),12)
-			shape.panel(Vector3(0,-.001,-.008),Vector3(.053,.004,.003),"633d38",0.,Basis(Vector3.BACK,.067*s))
-			shape.bake(lid)
+			var lid_mesh=Props.mount(lid,"hotelshape"+str(eyes.size()))
+			lid_mesh.material_override.albedo_color=actor.skin
 			eyes.append(lid)
 	lips=stage.group(ruth.head,Vector3(0,.064,-.165))
-	var mouth=Props.new()
-	mouth.drum(Vector3.ZERO,.036,.006,"532330",Basis(Vector3.RIGHT,PI*.5),12)
-	mouth.drum(Vector3(0,-.014,-.004),.015,.004,"cf6062",Basis(Vector3.RIGHT,PI*.5),10)
-	mouth.bake(lips)
+	Props.mount(lips,"hotelmouth0")
 	_make_heels()
 	_make_smoke()
 	key=stage.glow(self,Vector3.ZERO,4.2)
@@ -57,29 +52,10 @@ func setup(the_movie):
 
 func _make_heels():
 	heels=stage.group(self)
-	var d=Props.new()
-	# The two ankle straps meet at the hand. A separate slope, toe cap,
-	# lining and brass heel tip give each pump a legible side silhouette.
-	for s in [-1,1]:
-		var p:=Vector3(.022*s,-.135+.046*s,.058*s)
-		d.beam(Vector3.ZERO,p+Vector3(-.043,.01,0),.013,"d94641")
-		d.beam(Vector3.ZERO,p+Vector3(.012,.02,0),.013,"f56953")
-		d.panel(p+Vector3(-.017,0,0),Vector3(.096,.054,.089),"b4253c",.031)
-		d.panel(p+Vector3(-.011,.024,0),Vector3(.072,.019,.065),"ffc37d",.029)
-		d.beam(p+Vector3(-.038,-.012,0),p+Vector3(-.051,-.142,0),.018,"86263d")
-		d.panel(p+Vector3(-.051,-.14,0),Vector3(.023,.014,.024),"ffc875")
-		d.panel(p+Vector3(.066,-.074,0),Vector3(.188,.026,.086),"e44045",.028,Basis(Vector3.BACK,-.723))
-		d.panel(p+Vector3(.157,-.121,0),Vector3(.159,.042,.101),"db2c3d",.046)
-		d.panel(p+Vector3(.161,-.089,0),Vector3(.116,.043,.094),"f94e4b",.039,Basis(Vector3.BACK,-.176))
-		d.panel(p+Vector3(.168,-.146,0),Vector3(.153,.009,.082),"ffc190",.038)
-	d.bake(heels)
+	Props.mount(heels,"hoteld0")
 
 func _make_smoke():
-	var puff=SphereMesh.new()
-	puff.radius=.5
-	puff.height=1.
-	puff.radial_segments=10
-	puff.rings=5
+	var puff=preload("res://scripts/story/location_art.gd").mesh("Puff")
 	for i in 16:
 		var cloud=MeshInstance3D.new()
 		cloud.mesh=puff
@@ -91,7 +67,9 @@ func _make_smoke():
 		street.add_child(cloud)
 		smoke.append(cloud)
 	for s in [-1,1]:
-		tracks.append(stage.block(street,Vector3(1,.003,.21),PARKED+Vector3(-1.49,-.009,.889*s),"24222d"))
+		var track=preload("res://scripts/story/location_art.gd").place(street,"Tread")
+		track.position=PARKED+Vector3(-1.49,-.009,.889*s)
+		tracks.append(track)
 
 func sample(seconds:float):
 	time=seconds

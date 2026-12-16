@@ -15,16 +15,18 @@ var run: Dictionary
 var status: Label
 var button: Button
 
+var drop_prompt=""
 func setup(data:Dictionary, line:Label, trigger:Button):
 	run=data
 	status=line
 	button=trigger
+	drop_prompt=trigger.text
 	custom_minimum_size=Vector2(300,212)
 	mouse_filter=MOUSE_FILTER_IGNORE
 	refresh()
 
 func refresh():
-	button.text="Lowering…" if run.has("drop") else "Drop load   [Space]"
+	button.text="Lowering…" if run.has("drop") else drop_prompt
 	status.text="%d / 8    •    %d pts    •    %s"%[run.tried,run.points,run.get("result","Aim for the barge")]
 	queue_redraw()
 

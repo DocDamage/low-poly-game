@@ -57,7 +57,7 @@ func run():
 		phone.open("Cast")
 		phone.apps.person(who)
 		phone.apps.speak(who)
-		ui.answer(0)
+		choose(0)
 		s.outside(Book.MAP[Book.PEOPLE[who][5]])
 		phone.apps.favor(who)
 		check(s.bond(who)>=2 and d.favor[who]==2,"favor "+who)
@@ -94,7 +94,7 @@ func run():
 		phone.close()
 		match id:
 			"job":
-				s.interact()
+				investigate()
 				check(phone.page=="Jobs","job gate")
 				s.Life.pay(m,"Retail",60)
 			"service":
@@ -126,7 +126,7 @@ func run():
 					fish.free()
 				check(p.inventory.has("Sealed railway case"),"case recovered")
 			"verify":
-				s.interact()
+				investigate()
 				var field=phone.rows.find_children("*","LineEdit",false,false)[0]
 				field.text=p.get("name","Alex")
 				phone.rows.get_child(-1).pressed.emit()
@@ -136,62 +136,62 @@ func run():
 				check(s.overlapping(),"dawn "+id)
 			"taxi":
 				s.outside(Book.MAP["Cab rank"])
-				s.interact()
+				investigate()
 				check(cam.shift.get("story",false),"passenger")
 				cam.current=Book.MAP["Bell Street"]
 				cam.speed=0.
 				cam.drive_shift()
 				check(d.get("fare",false),"address")
 			"train":
-				s.interact()
+				investigate()
 				for z in [-103.,-176.]:
 					cam.current.z=z
 					s.move_special(.016)
 				check(d.get("rail",false),"railway restored")
 			"lease":
 				if alt:
-					s.interact()
+					investigate()
 					for n in phone.rows.get_children():
 						if n is Button and n.text=="Start tenants’ petition":n.pressed.emit()
 					for key in ["Record shop","Grocer","Exchange"]:
 						check(s.destination()==Book.MAP[key],"petition gps")
 						s.outside(s.destination())
-						s.interact()
+						investigate()
 					s.outside(Book.MAP.Fern)
 				else:phone.apps.buy()
 			"build","future":
 				if id=="build" or d.ballot=="mayor":
-					s.interact()
+					investigate()
 					for i in 3:
 						for n in phone.rows.get_children():
 							if n is Button and n.text.begins_with("Build   /"):
 								n.pressed.emit()
 								break
 			"poll":
-				s.interact()
+				investigate()
 				phone.apps.ballot("green" if preserve else ("vale" if alt else "mayor"))
 			"rescue":
-				s.interact()
+				investigate()
 				cam.current=Book.MAP["Platform 7"]
-		if ui.mode!="talk":s.interact()
+		if ui.mode!="talk":investigate()
 		if b.has("game"):
 			check(ui.mode=="field","opened instrument "+id)
 			if ui.mode!="field":break
 			if games==0:
 				ui.cancel()
 				check(s.beat().id==id and not d.get("solved",{}).has(id),"left puzzle without solving")
-				s.interact()
+				investigate()
 			var kit=ui.overlay.get_child(0)
 			if games<5:await process_frame
 			solve(kit)
 			games+=1
 			check(d.solved.get(id,false),"solved "+id)
-		if s.PUZZLES.has(id):ui.answer(s.PUZZLES[id][2])
+		if s.PUZZLES.has(id):choose(s.PUZZLES[id][2])
 		if ui.mode!="talk":
 			check(false,"no dialogue at "+id+" • "+phone.page)
 			break
 		if id=="belong":check(s.ending_options().size()==4,"hidden option")
-		ui.answer((1 if stay else (0 if preserve else (2 if alt else 3))) if id=="belong" else (1 if id=="vote3" or (alt and b.has("lead") and b.options.size()) else 0))
+		choose((1 if stay else (0 if preserve else (2 if alt else 3))) if id=="belong" else (1 if id=="vote3" or (alt and b.has("lead") and b.options.size()) else 0))
 		check(d.end or s.beat().id!=id,"advanced "+id)
 		if failures>4:break
 		count+=1
@@ -225,6 +225,12 @@ func run():
 	quit(failures)
 
 
+
+func investigate():
+	s.interact()
+
+func choose(index):
+	ui.answer(index)
 
 func solve(kit):
 	match kit.kind:

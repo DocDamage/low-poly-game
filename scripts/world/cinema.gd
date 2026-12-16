@@ -1,4 +1,38 @@
 extends Node3D
+const Heron=preload("res://scripts/leisure/heron.gd")
+var posts
+var venues
+var arcade_pulse
+var wings
+var tether=preload("res://scripts/world/traversal_line.gd").new()
+
+func fleet_tick(dt):
+	var session=main.hud.phone.tale.ui.session
+	var rental=is_instance_valid(session) and session.get("rental")==true
+	var key=session.rental_model if rental else fleet_ride
+	if not Heron.military(key):
+		if arcade_pulse and arcade_pulse.active_model!="":arcade_pulse.end_round()
+		return
+	if paused or main.hud.phone.visible or (rental and (session.paused or session.done or not session.scene)):
+		if arcade_pulse:arcade_pulse.hud.hide()
+		return
+	if not arcade_pulse:
+		arcade_pulse=preload("res://scripts/world/arcade_pulse.gd").new()
+		arcade_pulse.cam=self
+		add_child(arcade_pulse)
+	var fly=key in Heron.AIR
+	var source=vehicle
+	if rental:source=session.scene.body if fly else session.scene.sport.hull
+	if not source:return
+	var firing=Input.is_physical_key_pressed(KEY_J) or pad.held.has(JOY_BUTTON_LEFT_SHOULDER)
+	var devices=[pad.device] if pad.modern and pad.device>=0 else Input.get_connected_joypads()
+	for device in devices:firing=firing or Input.is_joy_button_pressed(device,JOY_BUTTON_LEFT_SHOULDER)
+	arcade_pulse.tick(minf(dt,.05),key,source,0. if fly else 1.33,fly,firing)
+
+var fleet_ride:=""
+func next_post_ride():
+	return posts.nearest(current) if is_instance_valid(posts) and mode=="Walk" and not room else ""
+const Motor=preload("res://scripts/world/avalon_motor.gd")
 ## Cinematic camera and lighting. Presentation controls never move placed objects.
 const PRESETS := ["Daylight", "Golden hour", "Sunset", "Night", "Overcast"]
 const SEASONS := ["Spring", "Summer", "Autumn", "Winter"]
@@ -80,7 +114,7 @@ var night := false
 var vehicle: Node3D
 var last_weather := -1.0
 var initialized := false
-var atmosphere := ProceduralSkyMaterial.new()
+var atmosphere := ShaderMaterial.new()
 
 
 func setup(owner_main) -> void:
@@ -91,13 +125,11 @@ func setup(owner_main) -> void:
 	ed = main.editor
 	ed.add_child(self)
 	var sky := Sky.new()
-	sky.sky_material = atmosphere
-	ed.env.environment.sky = sky
-	atmosphere.sun_angle_max = 8.0
-	atmosphere.sky_curve = 0.24
-	atmosphere.sky_horizon_color = Color("cedfe6")
-	atmosphere.ground_horizon_color = Color("cedfe6")
-	atmosphere.ground_bottom_color = Color("476053")
+	atmosphere.shader=preload("res://scripts/world/avalon_sky.gdshader")
+	sky.sky_material=atmosphere
+	sky.radiance_size=Sky.RADIANCE_SIZE_256
+	sky.process_mode=Sky.PROCESS_MODE_REALTIME
+	ed.env.environment.sky=sky
 	ed.env.environment.background_mode = Environment.BG_SKY
 	post.mesh = QuadMesh.new()
 	post.mesh.size = Vector2(2, 2)
@@ -161,15 +193,24 @@ func lighting() -> void:
 	ed.sun.shadow_bias=0.04
 	env.ambient_light_color = Color("829bec").lerp(Color("e6f3ff"), day).lerp(Color("ffcaac"), warm * 0.6)
 	env.ambient_light_energy = 0.22 + day * 0.43
-	env.tonemap_exposure = lerpf(1.02, 0.91, day)
+	env.tonemap_exposure = lerpf(1.02, 0.81, day)
 	env.background_color = Color("101a39").lerp(Color("98d7fc"), day).lerp(Color("ffa179"), warm).lerp(
 		Color("919eac"), overcast * day
 	)
 	var horizon := env.background_color.lerp(Color("e9eff5"), day * 0.44 * (1.0 - warm))
-	atmosphere.sky_top_color = Color("080e24").lerp(Color("387dc4"), day).lerp(Color("8996a8"), overcast * day)
-	atmosphere.sky_horizon_color = horizon
-	atmosphere.ground_horizon_color = horizon
-	atmosphere.ground_bottom_color = horizon
+	var top=Color("080e24").lerp(Color("387dc4"), day).lerp(Color("8996a8"), overcast * day)
+	atmosphere.set_shader_parameter("zenith",top)
+	atmosphere.set_shader_parameter("horizon",horizon)
+	atmosphere.set_shader_parameter("daylight",day)
+	atmosphere.set_shader_parameter("sunset",warm)
+	atmosphere.set_shader_parameter("coverage",clampf(overcast,0.,1.))
+	atmosphere.set_shader_parameter("wind",Vector2(.012,.004)*clock+Vector2(.42,.21)*hour)
+	env.adjustment_enabled=true
+	env.adjustment_contrast=1.055
+	env.adjustment_brightness=1.0
+	env.adjustment_saturation=1.065-.12*overcast+.06*warm
+	env.fog_sun_scatter=.26+.16*warm
+	env.fog_aerial_perspective=.38
 	for mat in ed.world.grid_view.coast.materials:
 		mat.set_shader_parameter("horizon",horizon)
 		mat.set_shader_parameter("snow",.82 if season==3 else 0.)
@@ -279,17 +320,10 @@ func guest_list() -> void:
 			body.rotation.y=0
 			guests[seat]={"body":body,"index":index}
 			continue
-		var label:=Label3D.new()
-		label.text=a.title
-		label.pixel_size=0.005
-		label.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		label.position.y=2.05
-		body.add_child(label)
 		var meal:=Node3D.new()
 		body.add_child(meal)
 		meal.position=Vector3(0,0.87,-0.58)
-		main.life._box(meal,Vector3(0.22,0.09,0.24),Vector3.ZERO,Color("fff2cb"))
-		main.life._box(meal,Vector3(0.25,0.05,0.26),Vector3.UP*0.065,Color("f77959"))
+		preload("res://scripts/world/city_details.gd").place(meal,"Lunch",Vector3.ZERO)
 		guests[seat]={"body":body,"index":index,"meal":meal}
 	if school:
 		return
@@ -316,7 +350,16 @@ func counter()->Dictionary:
 	if room and room.has_node("Shops"):return room.get_node("Shops").nearby(room.to_local(current))
 	return {}
 
+func at_comics():
+	if room_kind!="Bookshop" or not room.has_node("Comics"):return false
+	var p=room.to_local(current)-room.get_node("Comics").position
+	return absf(p.x)<1.72 and absf(p.y)<1.8 and p.z>.3 and p.z<2.65
+
 func room_prompt() -> String:
+	if at_comics():return "Browse comics and Sunday collections"
+	if wings:
+		var special=wings.interact()
+		if special!="":return special
 	var shop:=counter()
 	if shop:return room.get_node("Shops").prompt(shop)
 	if room_kind=="Landmark":return "X "+preload("res://scripts/world/attraction_list.gd").LIST[fitout.key][1]+"  •  "+Landmarks.prompt(self)+" • 1–3 views"
@@ -329,7 +372,7 @@ func room_prompt() -> String:
 			if local.z>-.6 or absf(local.x)>3.82:return "Browse 1–3 • Walk to the rear counter to buy"
 			return "%s $%d • 1–3 select • %d in stock • Wallet $%d"%[Venues.Street.items(room_kind,room_name)[choice],trade.price(room_uid,choice),trade.book(room_uid).goods,trade.player().cash]
 		var greeting="Welcome back! • " if trade.book(room_uid).get("visits",0)>=3 else ""
-		return greeting+"%s $%d • 1–3 select • Wallet $%d"%[Venues.Street.items(room_kind,room_name)[choice],trade.price(room_uid,choice),trade.player().cash]
+		return greeting+"%s $%d • 1–3 select • Wallet $%d • Phone / Shop here"%[Venues.Street.items(room_kind,room_name)[choice],trade.price(room_uid,choice),trade.player().cash]
 	
 	if room.has_node("Harvest"):return room.get_node("Harvest").prompt(self)
 	if room_kind=="Warehouse":return "check stock"
@@ -338,7 +381,11 @@ func room_prompt() -> String:
 	return "check in"
 
 func use_room() -> void:
-	if room_kind=="Arcade" and main.hud.phone.tale.active():
+	if at_comics():
+		preload("res://scripts/quad/outing.gd").start(main.hud.phone,"comics",0,0)
+		return
+	if wings and wings.interact(true)!="":return
+	if room_kind=="Arcade" and main.hud.phone.tale.active() and (not wings or wings.interact()==""):
 		main.hud.phone.tale.activities.enter_arcade(preload("res://scripts/arcade/floor.gd").nearest(room.to_local(current)))
 		return
 	gesture=1.
@@ -367,7 +414,7 @@ func use_room() -> void:
 		room_action=Venues.SERVICES[room_kind][1]
 		if choice>0:room_action=Venues.Street.items(room_kind,room_name)[choice]
 		if room_kind=="Salon":
-			player.style=(avatar.style+1)%8
+			player.style=(avatar.style+1)%avatar.STYLES.size()
 			var fresh:Node3D=main.life._person(37,false,player)
 			fresh.transform=avatar.transform
 			fresh.visible=avatar.visible
@@ -412,16 +459,18 @@ var room_name := ""
 var chase := Vector3.ZERO
 
 func describe() -> String:
-	if expedition and expedition.cave:return "Underground   •   G / LB face route   •   P / View survey"
+	if expedition and expedition.cave:return pad.words("Underground   •   LB face route   ↑ survey   Y use   B surface") if pad.modern and pad.active else "Underground   •   G / LB face route   •   P / View survey"
 	if swim.active:return swim.hint
 	if mode=="Walk" and parkour.state=="climb":
-		return ("Hold X" if pad.active else "Hold Space")+"   •   Forward climb   •   Sideways shimmy   •   Center hang   •   Away kick   •   Release drop"
+		return (pad.words("Hold A" if pad.modern else "Hold X") if pad.active else "Hold Space")+"   •   Forward climb   •   Sideways shimmy   •   Center hang   •   Away kick   •   Release drop"
 	if angling and not (trail and trail.album):
 		var fishing:String=angling.hint(self)
 		if fishing!="":return ("Boat • " if angling.afloat else "Shore • ")+fishing+("  •  R3 view" if pad.active else "  •  V view")
 	return pad.hint(self,describe_keys())
 
 func describe_keys() -> String:
+	if tether.attached:return "Swing • "+("A / X climb • RT lower • LT + RB release" if pad.active else "Space climb • Shift lower • X release")
+	if tether.ttl>0:return tether.label
 	if mode=="Follow":
 		var o := ed.world.get_object(following.get("destination",""))
 		var home := ed.world.get_object(following.get("home",""))
@@ -442,7 +491,7 @@ func describe_keys() -> String:
 		return "%s   •   %s   %s   %s" % [following.get("title","Harbor ferry"),following.get("job","Passenger • V changes view"),home.display_name if home else "",following.get("activity","Cruising")+"  "+(main.management.title(o) if o else "")]
 	if room and landmark_view>0:return room_name+"   •   "+["","Entrance","Aerial view","Panorama"][landmark_view]+"   •   Mouse to rotate   •   E resume"
 	if room:
-		if room_kind=="Arcade" and main.hud.phone.tale.active():
+		if room_kind=="Arcade" and main.hud.phone.tale.active() and (not wings or wings.interact()==""):
 			var cabinet=preload("res://scripts/arcade/floor.gd").nearest(room.to_local(current))
 			return room_name+"  •  E  "+("Choose a game" if cabinet=="" else "Play "+main.hud.phone.tale.activities.List.title(cabinet))
 		if room_kind=="Landmark":
@@ -451,12 +500,15 @@ func describe_keys() -> String:
 		var cinema_keys:="   •   M Play / Pause    , . Browse    Shift ±10" if room.has_node("MovieScreen") else ""
 		return room_name+"   •   E "+room_prompt()+cinema_keys+"   "+room_action
 	if mode=="Walk":
+		var vessel=next_post_ride()
+		if vessel!="":return (pad.words("Y") if pad.active else "F")+"   /   Board "+vessel
 		var platform=main.ops.platform(current)
 		if platform:return platform.title+("  •  E board   •   $3" if platform.ready_to_board() else "  •  "+platform.state)
 		var door:=ed.world.get_object(door_uid)
+		if door_uid=="avalon_Quad":return "D-pad right   Fail University   •   R3   Reading room" if pad.active else "E   Fail University   •   V   Reading room"
 		if door:return "E enter  •  "+main.management.title(door)
 		if trail and trail.gear:return trail.hint()
-		return ed.world.city.get("player",{}).get("name","Alex")+"   •   WASD   •   Hold Space to climb or vault   •   V view"+("   •   "+trail.hint() if trail else "")
+		return ed.world.city.get("player",{}).get("name","Alex")+"   •   WASD   •   Hold Space to climb   •   V view   •   X grapple / N rope / O tie"+("   •   "+trail.hint() if trail else "")
 	if mode=="Drive" and shift.get("story",false):
 		return "Mrs Bell   •   7 Bell Street, Old Town   •   Stop at the gold marker"
 	if mode=="Drive" and not shift.is_empty():
@@ -502,8 +554,13 @@ func interact(p:Vector2) -> bool:
 		return true
 	return false
 
+func watercraft(o:PlacedObject) -> bool:
+	var title=(o.display_name+" "+o.asset_id).to_lower()
+	return "boat" in title or "jet ski" in title or "yacht" in title
+
 func drive_car(o:PlacedObject,duty:="") -> bool:
-	if AssetCache.load_now(o.asset_id):
+	if watercraft(o):return false
+	if Motor.matches(o) or AssetCache.load_now(o.asset_id):
 		enter("Drive")
 		parked=o
 		main.batching.invalidate()
@@ -512,20 +569,24 @@ func drive_car(o:PlacedObject,duty:="") -> bool:
 			vehicle.queue_free()
 		vehicle=Node3D.new()
 		add_child(vehicle)
+		var player:Dictionary=ed.world.city.get("player",{})
+		var offset:=0.
 		var model:Node3D
 		if duty in ["Delivery","City bus"]:
 			model=main.life._model("bus" if duty=="City bus" else "van",8.5 if duty=="City bus" else 5.8)
-		else:model=AssetCache.instantiate(o.asset_id)
+		else:
+			offset=PI if o.size.z>o.size.x else PI/2
+			if Motor.matches(o):
+				model=Motor.new().for_lot(o,player)
+			else:
+				model=AssetCache.instantiate(o.asset_id)
+				model.scale=o.scale
+				model.rotation.y=offset
+				if o.uid==player.get("vehicle") and player.has("paint"):paint_model(model,Color(player.paint))
 		vehicle.add_child(model)
-		var player:Dictionary=ed.world.city.get("player",{})
-		if duty not in ["Delivery","City bus"] and o.uid==player.get("vehicle") and player.has("paint"):
-			paint_model(model,Color(player.paint))
-		if duty not in ["Delivery","City bus"]:
-			model.scale=o.scale
-			model.rotation.y=PI if o.size.z>o.size.x else PI/2
 		current=o.position
 		main.soundscape.play("Streets_Door_Open",current)
-		heading=o.rotation.y-model.rotation.y
+		heading=o.rotation.y-offset
 		return true
 	return false
 
@@ -572,6 +633,10 @@ func interior(o:PlacedObject) -> void:
 	locals.name="Locals"
 	room.add_child(locals)
 	locals.populate(fitout,main.life,room_kind,o.uid.hash(),false)
+	wings=preload("res://scripts/world/after_dark.gd").new()
+	room.add_child(wings)
+	wings.setup(self)
+	preload("res://scripts/quad/community/board.gd").host(self)
 	if kind in ["Restaurant","School"]:
 		guest_list()
 	current=room.position+Vector3(0,0,4.85)
@@ -603,6 +668,7 @@ func track(dt:float) -> void:
 		ed.rig._cur_target=aim
 		return
 	var offset:=n.global_basis.z.normalized()*(6.0 if ride else 8.0)+Vector3.UP*(3.8 if ride else 4.6)
+	if following.get("recovery",false):offset=n.global_basis*Vector3(3.2,6.,15.)
 	if following.has("site"):offset=n.global_basis*Vector3(15,9,19)
 	chase=aim+offset if chase==Vector3.ZERO else chase.lerp(aim+offset,1-exp(-dt*5))
 	cam.global_position=chase
@@ -621,6 +687,7 @@ func enter(kind: String) -> void:
 	mode = kind
 	velocity=Vector3.ZERO
 	steering=0.
+	handling.reset()
 	car_yaw=0.
 	car_pitch=0. if cockpit else -.24
 	recenter=0.
@@ -661,17 +728,9 @@ func enter(kind: String) -> void:
 	saved_fov=ed.rig.camera.fov
 	if kind == "Drive":
 		Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
-		ed.district.build_pools()
-		if not ed.district.pools.car.is_empty():
-			var car: Dictionary = ed.district.pools.car.front()
-			if AssetCache.load_now(car.id):
-				vehicle = Node3D.new()
-				add_child(vehicle)
-				var model := AssetCache.instantiate(car.id)
-				vehicle.add_child(model)
-				var dim := WBUtil.arr_to_vec3(car.size)
-				model.scale = Vector3.ONE * 4.4 / maxf(dim.x, dim.z)
-				model.rotation.y = PI if dim.z > dim.x else PI / 2
+		vehicle=Node3D.new()
+		add_child(vehicle)
+		vehicle.add_child(Motor.new().build("Sprint",Color("c84432"),4.34))
 	elif kind=="Walk":
 		var player:Dictionary=ed.world.city.get("player",{})
 		avatar=main.life._person(37,false,player)
@@ -684,6 +743,9 @@ func enter(kind: String) -> void:
 
 
 func leave() -> void:
+	tether.clear_room(self)
+	if arcade_pulse and arcade_pulse.active_model!="":arcade_pulse.end_round()
+	fleet_ride=""
 	if expedition:expedition.release()
 	swim.reset(self)
 	parkour.reset()
@@ -720,6 +782,7 @@ func leave() -> void:
 		avatar=null
 	if room:
 		guests.clear()
+		wings=null
 		if room_kind=="Landmark":fitout.restore()
 		fitout=null
 		room_uid=""
@@ -745,6 +808,7 @@ var cockpit:=false
 var car_yaw:=0.
 var car_pitch:=-.24
 var steering:=0.
+var handling=preload("res://scripts/world/road_handling.gd").new()
 var recenter:=0.
 var saved_fov:=50.
 
@@ -752,15 +816,72 @@ func nearby_vehicle()->PlacedObject:
 	var nearest:PlacedObject
 	var distance:=4.8
 	for car in ed.world.query_aabb(AABB(current-Vector3(5,2,5),Vector3(10,5,10))):
-		if car.layer!="vehicle" or not car.visible:continue
+		if car.layer!="vehicle" or not car.visible or watercraft(car):continue
 		var d:float=car.position.distance_to(current)
 		if d<distance:
 			nearest=car
 			distance=d
 	return nearest
 
+func test_drive(style:String)->bool:
+	if mode!="Walk" or room or not shift.is_empty() or not Motor.SPECS.has(style):return false
+	if not ed.world.city.get("avalon",false) or main.hud.phone.tale.zone!="":return false
+	var spec=Motor.SPECS[style]
+	var margin:=2.05 if spec[2]>.8 else 1.4
+	var best=INF
+	var start:=Vector3.ZERO
+	var angle:=0.
+	for route in ed.avenues.routes:
+		var line=route.line
+		for i in range(1,line.size()):
+			var a:Vector3=line[i-1]
+			var b:Vector3=line[i]
+			var pos=Geometry3D.get_closest_point_to_segment(current,a,b)
+			var dist=pos.distance_squared_to(current)
+			if dist>=best or a.distance_squared_to(b)<.01:continue
+			var yaw=atan2(a.x-b.x,a.z-b.z)
+			var basis=Basis(Vector3.UP,yaw)
+			var clear=true
+			var checks=ceili(spec[0]/2.)
+			for step in checks+1:
+				var point=pos+basis.z*(spec[0]-1.)*(float(step)/checks-.5)
+				if ed.avenues.height_at(Vector2(point.x,point.z))==null:clear=false
+				if not main.ops.walkable(point):clear=false
+				if not clear:break
+				for o in ed.world.query_aabb(AABB(point-Vector3(margin,1,margin),Vector3(2.*margin,5,2.*margin))):
+					if o.visible and o.layer in ["vehicle","structure"]:clear=false
+			if clear:
+				best=dist
+				start=pos
+				angle=yaw
+	if posts and posts.parked.has(style) and next_post_ride()==style:
+		start=posts.parked[style].global_position
+		angle=PI
+	elif best==INF:return false
+	enter("Drive")
+	fleet_ride=style
+	for child in vehicle.get_children():
+		vehicle.remove_child(child)
+		child.queue_free()
+	var ride=Motor.new().build(style,Color(spec[6]),spec[0])
+	vehicle.add_child(ride)
+	if spec[1]==0:ride.mount(main.life._person(37,false,ed.world.city.player))
+	current=start
+	var deck=ed.avenues.height_at(Vector2(start.x,start.z))
+	current.y=deck if deck!=null else start.y
+	heading=angle
+	vehicle.transform=Transform3D(Basis(Vector3.UP,heading),current)
+	return true
+
 func vehicle_action():
 	if mode=="Walk" and not room:
+		var key=next_post_ride()
+		if key in Heron.ROAD:
+			test_drive(key)
+			return
+		if key!="":
+			main.hud.phone.rent("fly" if key in Heron.AIR else "launch",key)
+			return
 		var car:=nearby_vehicle()
 		if car:drive_car(car)
 		else:ed.message.emit("Move closer to a parked vehicle.","info")
@@ -874,6 +995,7 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 	var focus:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 	cam.fov=lerpf(cam.fov,saved_fov-10.*focus,1.-exp(-dt*10.))
 	var view:=basis.rotated(basis.x,pitch)
+	if pad.modern and pad.held.has(JOY_BUTTON_RIGHT_STICK):view=view.rotated(Vector3.UP,PI)
 	var eye:=current+Vector3.UP*(1.72+visual_lift-duck*.43)
 	var boom:=lerpf(3.18,1.65,focus) if third_person else 0.
 	if third_person:
@@ -888,7 +1010,7 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 				if room_kind=="Landmark":
 					hit=hit or not fitout.clear(probe) or probe.y>current.y+fitout.plan.height-.24
 				else:
-					hit=hit or not fitout.clear(probe,true) or probe.y>room.position.y+3.68
+					hit=hit or not fitout.clear(probe,true) or probe.y>room.position.y+fitout.floor_offset+3.68
 			elif not hit:
 				hit=probe.y<ed.world.terrain.height_at(Vector2(probe.x,probe.z))+.19
 				if not hit:
@@ -915,6 +1037,9 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 
 
 func _input(e:InputEvent):
+	if main and main.hud.phone.trip:return
+	if wings and wings.game:return
+	if main and main.hud.atlas.is_inside_tree() and main.hud.atlas.shortcut(e) and main.hud.atlas.available():return
 	if main and (main.hud.phone.visible or main.hud.phone.movie):
 		# Releases while the phone owns input must still end a hold.
 		if e is InputEventJoypadButton and not e.pressed and e.device==pad.device:
@@ -937,7 +1062,24 @@ func _input(e:InputEvent):
 var gesture:=0.
 var motion:="reach"
 func play_input(e:InputEvent):
+	if venues and mode=="Walk" and not room and ed.world.city.get("avalon",false) and e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and not main._typing() and parkour.grounded():
+		if e.keycode==KEY_PERIOD:
+			load("res://scripts/quad/outing.gd").start(main.hud.phone,"skate",-1,0)
+			get_viewport().set_input_as_handled()
+			return
+		if e.keycode==KEY_E and venues.use(self):
+			get_viewport().set_input_as_handled()
+			return
+	if e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and not main._typing() and tether.key(self,e.keycode):
+		get_viewport().set_input_as_handled()
+		return
 	if expedition and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_E and expedition.interact():
+		get_viewport().set_input_as_handled()
+		return
+	if mode in ["Walk","Drive"] and not room and e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and e.keycode in [KEY_Z,KEY_G] and main.hud.atlas.available() and not main._typing():
+		var atlas=main.hud.atlas
+		if e.keycode==KEY_Z:atlas.mini.expanded=not atlas.mini.expanded
+		else:atlas.gps.clear()
 		get_viewport().set_input_as_handled()
 		return
 	if main and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_T and main.encounters.interact():
@@ -1033,6 +1175,9 @@ func play_input(e:InputEvent):
 			landmark_view=0
 			fitout.cutaway(true)
 			room.show()
+		elif not room and door_uid=="avalon_Quad" and parkour.grounded():
+			if e.keycode==KEY_V:interior(ed.world.get_object(door_uid))
+			else:load("res://scripts/quad/outing.gd").start(main.hud.phone,"campus",0,0)
 		elif e.keycode==KEY_V:
 			third_person=not third_person
 			if third_person:avatar.rotation.y=heading
@@ -1040,8 +1185,9 @@ func play_input(e:InputEvent):
 		elif room:
 			use_room()
 		elif main.ops.platform(current):main.ops.platform(current).board_local()
-		elif ed.world.get_object(door_uid):
-			interior(ed.world.get_object(door_uid))
+		else:
+			doorway()
+			if ed.world.get_object(door_uid):interior(ed.world.get_object(door_uid))
 		get_viewport().set_input_as_handled()
 	elif mode=="Follow" and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_E:
 		if following.has("train_head"):
@@ -1065,6 +1211,7 @@ func play_input(e:InputEvent):
 
 
 func _move(dt: float) -> void:
+	if wings and wings.game:return
 	if main.hud.phone.visible or main.hud.phone.movie:return
 	if expedition and expedition.cave:
 		expedition.step(dt)
@@ -1097,21 +1244,22 @@ func _move(dt: float) -> void:
 	var drive:=mode=="Drive"
 	var next:=current
 	var previous_step:=current
-	var running:=not crouch and (Input.is_key_pressed(KEY_SHIFT) or pad.held.has(JOY_BUTTON_A))
+	var running:=not crouch and (Input.is_key_pressed(KEY_SHIFT) or pad.sprint())
 	x=clampf(x+stick.x,-1.,1.)
+	var model=vehicle.get_node_or_null("AvalonMotor") if drive and vehicle else null
+	var fuel_free:bool=model!=null and model.fuel_free
 	if drive:
 		var gas:=pad.trigger(JOY_AXIS_TRIGGER_RIGHT)
 		var brake:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 		z=clampf(z+gas-brake,-1.,1.)
-		if ed.world.city.get("citizen",false) and ed.world.city.player.get("fuel",100.)<=0:z=0.
-		var handbrake:=pad.held.has(JOY_BUTTON_RIGHT_SHOULDER) or Input.is_key_pressed(KEY_SPACE)
-		if z<0 and speed>14 and main.soundscape.available("backfire",2300):main.soundscape.play("Motors_Exhaust_Pop",current)
-		var rate:=26. if handbrake else (18. if z*speed<0. else (10. if z!=0. else 5.))
-		speed=move_toward(speed,0. if handbrake else z*(18. if z>0. else 7.),dt*rate)
-		steering=move_toward(steering,x,dt*5.6)
-		heading-=steering*clampf(speed/4.,-1.,1.)*dt*(2.28 if handbrake else 1.55)
+		if not fuel_free and ed.world.city.get("citizen",false) and ed.world.city.player.get("fuel",100.)<=0:z=0.
+		var handbrake:bool=(pad.modern and main.story_pad.stopping) or pad.handbrake() or Input.is_key_pressed(KEY_SPACE)
+		if not fuel_free and z<0 and speed>14 and main.soundscape.available("backfire",2300):main.soundscape.play("Motors_Exhaust_Pop",current)
+		var grip:=.72 if season==3 else lerpf(1.,.83,float(ed.world.water.setting("rain")))
+		var heavy:bool=shift.get("duty","") in ["Delivery","City bus"]
+		if model and model.length_m>5.6:heavy=true
+		next+=handling.step(self,dt,x,z,handbrake,grip,heavy,model.spec[4] if model and shift.is_empty() else 0.,model.spec[3][0]-model.spec[3][-1] if model and model.rider else 0.)
 		basis=Basis(Vector3.UP,heading)
-		next-=basis.z*speed*dt
 	else:
 		z=clampf(z-stick.y,-1.,1.)
 		var target:=(basis.x*x-basis.z*z).limit_length()*(1.66 if crouch else (8.4 if running else 3.8))
@@ -1122,8 +1270,9 @@ func _move(dt: float) -> void:
 			velocity=velocity.move_toward(target,(36. if target.is_zero_approx() else 26.)*dt)
 			next+=velocity*dt
 		else:
-			var held:=Input.is_key_pressed(KEY_SPACE) or pad.held.has(JOY_BUTTON_X)
-			if not swim.move(self,dt,target,held,running):parkour.move(self,dt,target,held,running)
+			var held:=Input.is_key_pressed(KEY_SPACE) or pad.jump()
+			if tether.attached:tether.step(self,dt,target,held)
+			elif not swim.move(self,dt,target,held,running):parkour.move(self,dt,target,held,running)
 	var road:=false
 	if drive:
 		var area:Rect2=ed.world.world_rect().grow(-.12)
@@ -1139,6 +1288,19 @@ func _move(dt: float) -> void:
 			next.z=safe.y
 		var p := Vector2(next.x, next.z)
 		var clear := ed.world.world_rect().has_point(p)
+		var truck=model
+		if truck and (truck.length_m>5.6 or truck.spec[2]>.8):
+			var half_width:=2.02 if truck.spec[2]>.8 else 1.14
+			var checks=ceili(truck.length_m/2.)
+			for step in checks+1:
+				var sample_point=next+basis.z*(truck.length_m-1.)*(float(step)/checks-.5)
+				var center_point=Vector2(sample_point.x,sample_point.z)
+				if not area.has_point(center_point):clear=false
+				if expedition and expedition.enabled() and not expedition.lots.road_clear(sample_point):clear=false
+				if main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(center_point):clear=false
+				for lot in ed.world.query_aabb(AABB(sample_point-Vector3(half_width,1,half_width),Vector3(2.*half_width,5,2.*half_width))):
+					if lot.visible and lot.layer=="structure":clear=false
+				if not clear:break
 		if expedition and expedition.enabled() and not expedition.lots.road_clear(next):clear=false
 		if main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(p):clear=false
 		next.y = ed.world.terrain.height_at(p)
@@ -1152,12 +1314,16 @@ func _move(dt: float) -> void:
 		if deck != null:
 			next.y = deck
 			road = true
-		if clear and (road or not ed.world.water.has_water_cell(p)) and main.ops.walkable(next) and not main.ops.crossing_stop(next,(next-current).normalized()):
-			if ed.world.city.get("citizen",false):
+		if posts and (p.distance_squared_to(Heron.PORT)<4900 or p.distance_squared_to(Heron.BASE)<42000):
+			for building in get_tree().get_nodes_in_group("breakable_sites"):
+				if building.is_visible_in_tree() and building.world_aabb().grow(.87).has_point(next):clear=false
+		if clear and tether.drive_clear(self,next) and (road or not ed.world.water.has_water_cell(p)) and main.ops.walkable(next) and not main.ops.crossing_stop(next,(next-current).normalized()):
+			if not fuel_free and ed.world.city.get("citizen",false):
 				var motor=ed.world.city.player
 				motor.fuel=maxf(0.,motor.get("fuel",100.)-current.distance_to(next)/200.)
 			current = next
 		else:
+			if absf(speed)>9. and arcade_pulse and arcade_pulse.active_model!="":arcade_pulse.hurt()
 			if absf(speed)>3.:pad.pulse(.65,.2)
 			speed=0.
 			velocity=Vector3.ZERO
@@ -1171,15 +1337,29 @@ func _move(dt: float) -> void:
 	if drive:
 		if not shift.is_empty():drive_shift()
 		if vehicle:
-			vehicle.transform=Transform3D(basis,current)
+			vehicle.transform=Transform3D(basis*Basis(Vector3.RIGHT,handling.pitch)*Basis(Vector3.BACK,handling.roll),current)
 			vehicle.visible=not cockpit
+			var motor=vehicle.get_node_or_null("AvalonMotor")
+			if motor:
+				var braking=Input.is_key_pressed(KEY_SPACE) or Input.is_physical_key_pressed(KEY_S) or pad.trigger(JOY_AXIS_TRIGGER_LEFT)>.05 or pad.handbrake()
+				motor.animate(speed*dt,steering,braking,main.story_pad.lights_on() if pad.modern else night,speed,dt)
 		recenter-=dt
 		if recenter<0. and absf(speed)>.5:
 			car_yaw=lerp_angle(car_yaw,0.,1.-exp(-dt*3.8))
 			car_pitch=lerpf(car_pitch,0. if cockpit else -.24,1.-exp(-dt*3.8))
-		var orbit:=Basis(Vector3.UP,heading+car_yaw)
+		var rush:=smoothstep(7.,32.,absf(speed))
+		cam.fov=lerpf(cam.fov,saved_fov+9.*rush,1.-exp(-dt*4.))
+		var lag:float=0. if cockpit else handling.yaw_rate*.11*rush
+		var orbit:=Basis(Vector3.UP,heading+car_yaw-lag+(PI if pad.modern and pad.held.has(JOY_BUTTON_RIGHT_STICK) else 0.))
 		var view:=orbit.rotated(orbit.x,car_pitch)
-		var eye:=current+Vector3.UP*1.36-basis.x*.33 if cockpit else current+Vector3.UP*1.58+view.z*8.
+		var extra:float=maxf(0.,model.length_m-4.6) if model else 0.
+		var roof:float=model.spec[5]*model.scale.x if model else 1.44
+		var exposed:bool=model!=null and model.rider!=null
+		var focus:=1.32 if exposed else maxf(1.58,roof*.76)
+		var distance:float=(5.15 if exposed else 8.)+extra*.89+rush*1.4
+		var eye:=current+Vector3.UP*focus+view.z*distance
+		if cockpit:
+			eye=current+Vector3.UP*(roof-.14)-basis.x*(0. if exposed else .33)-basis.z*(extra*.5)
 		eye.y=maxf(eye.y,ed.world.terrain.height_at(Vector2(eye.x,eye.z))+.38)
 		cam.global_transform=Transform3D(view,eye)
 	else:
@@ -1189,17 +1369,7 @@ func _move(dt: float) -> void:
 	ed.rig.target = current
 
 
-func _process(dt: float) -> void:
-	if not ed:
-		return
-	if room:
-		if room.has_node("Harvest"):room.get_node("Harvest").tick(self,dt)
-		guest_list()
-	elif mode=="Walk":
-		door_timer-=dt
-		if door_timer<=0:
-			door_timer=0.2
-			doorway()
+func advance_clock(dt:float) -> void:
 	if cycle and not paused and not main.hud.phone.movie:
 		if ed.world.city.has("life_version"):
 			if main.life.running:preload("res://scripts/world/citizen_life.gd").advance(main,dt*main.management.speed/75.)
@@ -1215,10 +1385,53 @@ func _process(dt: float) -> void:
 			ed.world.water.settings.wind = 0.18 + 0.78 * cloud
 			ed.world.water_view.settings_changed()
 			lighting()
+
+func _process(dt: float) -> void:
+	if not ed:
+		return
+	if room:
+		if room.has_node("GiltBoard"):
+			for actor in room.get_node("GiltBoard").get_children():
+				var t=Time.get_ticks_msec()*.001+actor.get_meta("exec")*1.61
+				actor.pose(t,0.)
+				actor.perform("wave" if int(actor.get_meta("exec"))%2 else "reach",fmod(t*.53,1.),0.)
+		if room.has_node("Harvest"):room.get_node("Harvest").tick(self,dt)
+		guest_list()
+	elif mode=="Walk":
+		door_timer-=dt
+		if door_timer<=0:
+			door_timer=0.2
+			doorway()
+	if not venues and mode in ["Walk","Drive"] and ed.world.city.get("avalon",false):
+		venues=preload("res://scripts/quad/districts.gd").new()
+		add_child(venues)
+	if venues:venues.sync(self,dt)
+	advance_clock(dt)
 	if touring:
 		_fly(dt)
+	if mode in ["Walk","Drive"] and ed.world.city.get("avalon",false):
+		if posts and posts.source_world!=ed.world:
+			posts.queue_free()
+			posts=null
+		if not posts:
+			posts=preload("res://scripts/world/fleet_posts.gd").new()
+			add_child(posts)
+		var session=main.hud.phone.tale.ui.session
+		var rented=is_instance_valid(session) and session.get("rental")!=null and session.rental
+		posts.show()
+		posts.update_posts(self,ed.rig.camera.global_position if rented else current,session.rental_model if rented else fleet_ride)
+		fleet_tick(dt)
+	elif posts:
+		if arcade_pulse:arcade_pulse.end_round()
+		if arcade_pulse and arcade_pulse.keeps_loaded(posts):
+			posts.hide()
+		else:
+			posts.queue_free()
+			posts=null
 	if mode != "" and get_window().has_focus():
 		_move(minf(dt, 0.05))
+	if wings and not paused:wings.tick(dt)
+	tether.tick(self,dt)
 
 
 func open_panel() -> void:

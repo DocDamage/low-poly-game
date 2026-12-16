@@ -18,7 +18,7 @@ var played:=""
 var duck:=0.
 
 func clip(key:String) -> AudioStream:
-	for ext in [".wav",".ogg",".mp3"]:
+	for ext in [".ogg",".wav",".mp3"]:
 		var path=FOLDER+key+ext
 		if ResourceLoader.exists(path,"AudioStream"):
 			return load(path) as AudioStream

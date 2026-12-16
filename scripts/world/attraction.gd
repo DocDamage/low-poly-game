@@ -681,9 +681,13 @@ func _draw():
 	box(-offset.x/canvas_scale,505,size.x/canvas_scale,145+offset.y/canvas_scale,NIGHT)
 	words(cam.room_name.to_upper(),560,38,16,TEAL)
 	words(title,560,81,30)
-	words("X   CLOSE",1023,46,16,DIM)
-	words("R   RESTART",104,46,16,DIM)
+	var controller=cam.pad.active and cam.pad.modern
+	if controller:
+		help=cam.pad.words(help.replace("Space","A").replace("Mouse","RS").replace("mouse","RS").replace("Wheel","LB / RB").replace("Tab","Y").replace("1–3","← →").replace("L Library","LT + RB Library"))
+		if mode=="music":help=cam.pad.words("← ↑ → ↓ A play notes 1–5    Y replay")
+	words(cam.pad.words("B CLOSE") if controller else "X   CLOSE",1023,46,16,DIM)
+	words(cam.pad.words("X RESTART") if controller else "R   RESTART",104,46,16,DIM)
 	words(caption,560,542,21,GOLD)
 	words(help,560,585,18)
-	words(("✓  Activity recorded   •   X return" if solved else feedback),560,621,17,TEAL)
+	words(((cam.pad.words("✓  Activity recorded   •   B return") if controller else "✓  Activity recorded   •   X return") if solved else feedback),560,621,17,TEAL)
 

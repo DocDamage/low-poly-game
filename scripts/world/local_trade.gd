@@ -100,6 +100,12 @@ func register(o:PlacedObject) -> void:
 	elif kind=="Warehouse" or "warehouse" in label or o.extra.get("district")=="Industrial":
 		depots.append(o.uid)
 	elif life.is_food(o):
+		if o.uid.begins_with("high_"):
+			var opening:=book(o.uid)
+			if not opening.get("opened",false):
+				opening.opened=true
+				if opening.sales==0 and opening.received==0 and opening.produce+opening.fish==0:
+					opening.produce=12
 		if life.waterfront(o):
 			coast.append(o.uid)
 	elif life.venue(o) in preload("res://scripts/world/venues.gd").RETAIL:
@@ -212,7 +218,15 @@ func unload(a:Dictionary) -> bool:
 	log_event("Van delivered %d %s to %s" % [parcel.amount,parcel.item,life.title(life.w.get_object(a.destination))],a.destination)
 	return true
 
-func sale(uid:String,customer:String,passenger:=false,choice:=0,profile:Dictionary={}) -> bool:
+func receipt(uid,product,amount):
+	var records=ledger.get_or_add("receipts",[])
+	ledger.receipt_number=int(ledger.get("receipt_number",0))+1
+	var time=life.get_tree().current_scene.cinema.hour
+	var stamp="Day %d  %02d:%02d"%[life.w.city.get("day",0)+1,int(time),int(fmod(time,1.)*60)]
+	records.push_front({"store":life.title(life.w.get_object(uid)),"item":product,"price":amount,"uid":uid,"time":stamp,"number":ledger.receipt_number})
+	if records.size()>48:records.pop_back()
+
+func sale(uid:String,customer:String,passenger:=false,choice:=0,profile:Dictionary={},title:="") -> bool:
 	var b:=book(uid)
 	if b.get("closed",false):return false
 	var amount:=price(uid,choice)
@@ -242,11 +256,13 @@ func sale(uid:String,customer:String,passenger:=false,choice:=0,profile:Dictiona
 		if b.visits==3:log_event(life.title(o)+" welcomes you as a regular",uid)
 	elif not wallet.is_empty():wallet.cash-=amount
 	if customer.is_empty() and not service:
-		var product:String=Street.items(life.venue(o),life.title(o))[choice]
+		var product:String=title if title else Street.items(life.venue(o),life.title(o))[choice]
 		var bag:Dictionary=wallet.get_or_add("inventory",{})
 		bag[product]=int(bag.get(product,0))+1
 	if not service:b[item]-=1
 	b.sales+=1
+	if kind in Street.FOOD or kind in Street.GOODS:
+		receipt(uid,title if title else Street.items(kind,life.title(o))[choice],amount)
 	var game=life.get_tree().current_scene
 	if uid=="pier_sushi" and customer!="" and game.cinema.room_uid==uid and player().get("on_duty",false):
 		var worker=player()

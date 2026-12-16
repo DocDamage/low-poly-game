@@ -32,11 +32,11 @@ func begin(audio) -> void:
 	for event in lib.events:
 		for take in lib.events[event]:
 			var wav=lib.stream(take)
-			if not wav or wav.format!=AudioStreamWAV.FORMAT_16_BITS or absf(wav.get_length()-float(take.seconds))>0.05 or bool(wav.loop_mode)!=take.loop or (take.loop and wav.loop_end!=roundi(wav.get_length()*wav.mix_rate)):
+			if not wav is AudioStreamOggVorbis or absf(wav.get_length()-float(take.seconds))>.05 or wav.loop!=take.loop or wav.loop_offset!=0:
 				valid=false
 				print("Bad stream ",take.id)
 			count+=1
-	check(valid and count==1200 and lib.events.size()==295,"PCM, duration, loop settings and event groups • "+str(count))
+	check(valid and count==1200 and lib.events.size()==295,"Vorbis, duration, loop settings and event groups • "+str(count))
 	var rotations:={"Actions_Place_House":6,"Actions_Lay_Road":9,"Streets_Car_Pass":12}
 	for event in rotations:
 		var good:=true

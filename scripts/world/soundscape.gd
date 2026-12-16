@@ -298,7 +298,12 @@ func traffic() -> void:
 	var in_range:={}
 	if not cam.room and zoom<85:
 		if cam.mode=="Drive" and is_instance_valid(cam.vehicle) and cam.vehicle.is_inside_tree():
-			near.append([0.0,cam.vehicle,"Motors_Small_Car" if absf(cam.speed)>0.4 else "Motors_Car_Idle"])
+			var ride=cam.vehicle.get_node_or_null("AvalonMotor")
+			if not ride or not ride.fuel_free:
+				var engine="Motors_Small_Car" if absf(cam.speed)>0.4 else "Motors_Car_Idle"
+				if ride and ride.spec[2]>.8:engine="Motors_V8"
+				elif ride and ride.length_m>6.:engine="Motors_Diesel_Van"
+				near.append([0.0,cam.vehicle,engine])
 		if life.running:
 			for a in life.cars:
 				var node:Node3D=a.node

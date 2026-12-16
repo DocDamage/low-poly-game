@@ -26,8 +26,6 @@ var time := 0.
 var idle := 0.
 var message := ""
 var message_time := 0.
-var rock := SphereMesh.new()
-var paints := {}
 var marker := Node3D.new()
 var line
 var harness
@@ -37,8 +35,6 @@ var zone
 
 func setup(event):
 	v = event
-	rock.radial_segments = 8
-	rock.rings = 4
 	_build()
 	_select(false)
 
@@ -51,26 +47,13 @@ func _select(hard:bool):
 
 func _build():
 	var summit:float = HEIGHTS.back()
-	v.box(Vector3(8.7,summit,1.6),Vector3(0,summit*.5,-.84),v.INK)
-	v.box(Vector3(9.,.24,5.),Vector3(0,0,1.1),"254762")
-	for side in [-1.,1.]:
-		v.box(Vector3(.21,summit+.42,.32), Vector3(side*4.19,summit*.5,-.04),"d77b3d")
-		v.beam(Vector3(side*4.19,0.,-4.6),Vector3(side*4.19,summit,-.35),.24,v.INK)
-		v.box(Vector3(.13,2.,.13),Vector3(side*3.65,summit+1.,-.7),v.GOLD,true)
-		v.box(Vector3(.83,.58,.08),Vector3(side*3.65+.4,summit+1.7,-.7),v.MINT)
+	preload("res://scripts/story/location_art.gd").place(v,"Showclimb")
 	for j in HEIGHTS.size()-1:
 		var start:float = HEIGHTS[j]
 		var span:float = HEIGHTS[j+1]-start
-		var edge := .12 if j==0 else start
-		var h:float = HEIGHTS[j+1]-edge
 		var paths := []
 		for side in [-1.,1.]:
-			v.box(Vector3(4.04,h-.035,.075),Vector3(2.04*side,edge+h*.5,-.037),["355b70","3e6976"][(j+int(side>0))%2])
-			v.box(Vector3(.59,h-.04,.05),Vector3(side*3.73,edge+h*.5,.02),v.INK)
 			v.label("%02d" % (j+1),Vector3(side*3.73,start+1.08,.055),.35)
-			for tick in 4:
-				v.box(Vector3(.27,.025,.03),Vector3(side*3.73,HEIGHTS[j+1]-.36-tick*.235,.054),v.WHITE)
-		_grips(Vector2(0,start),v.WHITE)
 		for hard in [false,true]:
 			var route := []
 			var sign_x := (1. if j%2==0 else -1.) * (1. if hard else -1.)
@@ -79,24 +62,15 @@ func _build():
 				var x:float = point[0]*sign_x*(1.+.06*j)
 				var coord := Vector2(x,start+point[1]*span)
 				route.append(coord)
-				if point[1]<1.: _grips(coord,tint)
 			paths.append(route)
 			v.label("LEAP" if hard else "REACH",Vector3(sign_x*2.94,start+.32,.055),.22,tint)
 		routes.append(paths)
-	v.box(Vector3(8.66,.12,1.63),Vector3(0,summit-.04,-.8),v.WHITE)
-	_grips(Vector2(0,summit),v.WHITE)
 	v.label("E A S T    R I D G E", Vector3(0,summit-.74,.04),.28)
 	# The belay travels with the harness. The illuminated corners mark the next grip.
 	belay = Vector3(1.05,summit+.72,.68)
-	v.box(Vector3(.12,.78,.12),Vector3(belay.x,summit+.39,-.53),v.INK)
-	v.beam(Vector3(belay.x,belay.y,-.53),belay,.12,v.INK)
-	_stone(belay,Vector3(.21,.21,.15),v.GOLD,0.)
-	harness = v.box(Vector3(.43,.09,.33),Vector3(0,.04,0),v.INK)
-	harness.reparent(v.body.hips,false)
-	var pouch = v.box(Vector3(.13,.17,.1),Vector3(-.12,-.01,.18),v.GOLD)
-	pouch.reparent(v.body.hips,false)
-	var rim = v.box(Vector3(.15,.034,.12),Vector3(-.12,.08,.18),v.WHITE)
-	rim.reparent(v.body.hips,false)
+	harness=preload("res://scripts/story/location_art.gd").place(v.body.hips,"Chalk")
+	harness.position.y=.04
+	harness.scale=Vector3.ONE
 	line = v.box(Vector3(.026,1.,.026),Vector3.ZERO,"e98547")
 	v.add_child(marker)
 	for x in [-1.,1.]:
@@ -108,33 +82,9 @@ func _build():
 	gauge = v.box(Vector3(.01,.054,.02),Vector3.ZERO,v.WHITE,true)
 	zone = v.box(Vector3(.51,.088,.018),Vector3.ZERO,v.MINT,true)
 
-func _grips(anchor:Vector2, tint:String):
-	for side in [-1.,1.]:
-		var hand := _contact(anchor,side,true)
-		var toe := _contact(anchor,side,false)
-		_stone(hand-Vector3(0,.062,.048),Vector3(.38,.19,.25),tint,side*.14)
-		_stone(toe-Vector3(0,.048,.1),Vector3(.21,.13,.19),"a0b5af",side*-.18)
-
 func _contact(anchor:Vector2, side:float, hand:bool) -> Vector3:
 	if hand: return Vector3(anchor.x+.26*side,anchor.y,.17)
 	return Vector3(anchor.x+.36*side,anchor.y-1.35+.072*side,.23)
-
-func _stone(at:Vector3, size:Vector3, color:String, angle:float):
-	if not paints.has(color):
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = Color(color)
-		mat.roughness = .88
-		mat.emission_enabled = true
-		mat.emission = Color(color)
-		mat.emission_energy_multiplier = .34
-		paints[color] = mat
-	var mesh := MeshInstance3D.new()
-	mesh.mesh = rock
-	mesh.material_override = paints[color]
-	mesh.position = at
-	mesh.scale = size
-	mesh.rotation.z = angle
-	v.add_child(mesh)
 
 func step(dt:float, axis:Vector2, pressed:bool, held:bool, secondary:bool):
 	time += dt
@@ -277,7 +227,7 @@ func _pose(dt:float):
 			actor.shins[i].rotation = Vector3(-1.65*pulse,0,0)
 		else:
 			v.plant(actor.thighs[i],actor.shins[i],_contact(foot_anchor,side,false),Vector3(side,-.1,-.8),.394)
-	var waist:Vector3 = v.to_local(harness.to_global(Vector3(.47,0,.47)))
+	var waist:Vector3 = v.to_local(harness.to_global(Vector3(.2021,0,.1551)))
 	line.scale.y = waist.distance_to(belay)
 	line.position = (waist+belay)*.5
 	line.quaternion = Quaternion(Vector3.UP,(belay-waist).normalized())

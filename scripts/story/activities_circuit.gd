@@ -45,9 +45,7 @@ func start(s, data:Dictionary):
 	var line=s.stage.signpost(gate,"",Vector3.UP*5.,.021)
 	line.name="Lap"
 	line.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-	for side in [-1,1]:
-		for i in 5:
-			s.stage.block(gate,Vector3(.26,.72,.26),Vector3(side*6.,.36+.72*i,0),"7bffce" if i%2==0 else "213949",true)
+	preload("res://scripts/story/location_art.gd").place(gate,"Raceposts")
 	move_gate()
 	s.notify("Go! Take four right turns. Drive through each gate and cross the line.")
 
@@ -62,7 +60,7 @@ func move_gate():
 
 func tick(s, delta:float, best:Array) -> bool:
 	var cam=s.cam
-	if cam.mode!="Drive" or not is_instance_valid(vehicle) or cam.vehicle!=vehicle or not cam.shift.is_empty() or cam.current.distance_to(last_position)>18.*delta+2.:
+	if cam.mode!="Drive" or not is_instance_valid(vehicle) or cam.vehicle!=vehicle or not cam.shift.is_empty() or cam.current.distance_to(last_position)>32.*delta+2.:
 		clear()
 		s.notify("Lap reset   •   Press Q at the cab rank to try again.")
 		return false

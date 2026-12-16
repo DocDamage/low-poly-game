@@ -19,6 +19,8 @@ func initialize() -> void:
 			continue
 		for take in rows:
 			take.path=base+take.file
+			var ogg=take.path.get_basename()+".ogg"
+			if ResourceLoader.exists(ogg):take.path=ogg
 			take.get_or_add("slot",take.id)
 			take.get_or_add("pack","A")
 			if not ResourceLoader.exists(take.path):
@@ -55,20 +57,22 @@ func pick(event:String) -> Dictionary:
 	previous[event]=bag.pop_at(best)
 	return previous[event]
 
-func stream(take:Dictionary) -> AudioStreamWAV:
+func stream(take:Dictionary) -> AudioStream:
 	if hot.has(take.id):return hot[take.id]
-	var wav:AudioStreamWAV=cache.get(take.id)
-	if wav:
+	var clip:AudioStream=cache.get(take.id)
+	if clip:
 		cache.erase(take.id)
 	else:
-		wav=load(take.path) as AudioStreamWAV
-		if not wav:
+		clip=load(take.path)
+		if clip is AudioStreamOggVorbis:
+			clip.loop=take.loop
+			clip.loop_offset=0
+		elif clip is AudioStreamWAV:
+			clip.loop_mode=AudioStreamWAV.LOOP_FORWARD if take.loop else AudioStreamWAV.LOOP_DISABLED
+			if take.loop:clip.loop_end=roundi(clip.get_length()*clip.mix_rate)
+		else:
 			push_error("Could not decode "+take.path)
 			return null
-		wav.loop_mode=AudioStreamWAV.LOOP_FORWARD if take.loop else AudioStreamWAV.LOOP_DISABLED
-		if take.loop:
-			wav.loop_begin=0
-			wav.loop_end=roundi(wav.get_length()*wav.mix_rate)
-	cache[take.id]=wav
+	cache[take.id]=clip
 	if cache.size()>36:cache.erase(cache.keys()[0])
-	return wav
+	return clip

@@ -2,6 +2,8 @@ extends RefCounted
 ## Everything uses local metres, with the entrance at +Z. Furniture footprints
 ## come from the same model bounds as the builder's placement preview.
 const Street=preload("res://scripts/world/high_street.gd")
+var room_kind:=""
+var room_title:=""
 var site_id:=""
 var room:Node3D
 var life
@@ -9,7 +11,8 @@ var obstacles:Array[Rect2]=[]
 # Preserve the existing floor plan for NPCs and placement. Only objects
 # whose heights are known can support a player or be vaulted.
 var tops:Dictionary={}
-const LIMIT:=5.48
+var floor_offset:=0.
+var LIMIT:=5.48
 const PADDING:=.23
 const CEILING:=4.
 var floor_mesh:MeshInstance3D
@@ -31,13 +34,23 @@ func clear(p:Vector3, camera:=false) -> bool:
 	if maxf(absf(p.x),absf(p.z))>LIMIT:
 		return false
 	for area in obstacles:
-		if camera and p.y>room.position.y+tops.get(area,CEILING)+.15:continue
+		if camera and p.y>room.global_position.y+tops.get(area,CEILING)+.15:continue
 		if area.has_point(Vector2(p.x,p.z)):
 			return false
 	return true
 
 func box(x,y,z,w,h,d,col:Color,lit:=false) -> MeshInstance3D:
 	return life._box(room,Vector3(w,h,d),Vector3(x,y,z),col,lit)
+
+func garage_car(style,x,z,length):
+	var Motor=preload("res://scripts/world/avalon_motor.gd")
+	var car=Motor.new().build(style,Color(Motor.SPECS[style][6]),length)
+	room.add_child(car)
+	car.position=Vector3(x,0,z)
+	car.rotation.y=PI
+	var dim=car.body.mesh.get_aabb().size*car.scale
+	block(x,z,dim.x,dim.z)
+	models+=1
 
 func prop(key,x,y,z,yaw:=0.0,scale:=1.0,solid:=false) -> float:
 	var id:String="Zone_ (1)::Vung1_Item_%03d"%key if key is int else key
@@ -83,7 +96,18 @@ func lamp(x,y,z,tint:Color,power:float,radius:float) -> void:
 	l.omni_attenuation=0.68
 	room.add_child(l)
 
+const Art=preload("res://scripts/story/location_art.gd")
+
+func painted(key:String,tint:Color)->MeshInstance3D:
+	var piece=Art.place(room,key)
+	var mat=StandardMaterial3D.new()
+	mat.albedo_color=tint
+	piece.material_override=mat
+	return piece
+
 func build(target:Node3D,sim,kind:String,title:String,theme:String,plan:=0) -> void:
+	room_kind=kind
+	room_title=title.to_lower()
 	room=target
 	life=sim
 	var clinic:=kind=="Hospital"
@@ -105,40 +129,19 @@ func build(target:Node3D,sim,kind:String,title:String,theme:String,plan:=0) -> v
 		accent=swatch(kind)
 		base_color=[Color("ac805b"),Color("aaa39b"),Color("875b44"),Color("dcc19e")][kind.hash()%4]
 		wall=accent.lerp(cream,0.87)
-	floor_mesh=box(0,-0.1,0,12,0.2,12,base_color)
-	for i in range(-11,12):
-		var line:=base_color.darkened(0.19)
-		box(i*0.5,0.002,0,0.012,0.004,12,line)
-		if clinic:
-			box(0,0.002,i*0.5,12,0.004,0.012,line)
-		else:
-			for j in range(-2,2):
-				box(i*0.5+0.25,0.003,j*3+(i%3)*0.65,0.49,0.004,0.012,line)
-	box(0,4.1,0,12,0.2,12,wall)
+	floor_mesh=painted("Subfloor",base_color)
+	painted("Tile" if clinic else "Plank",base_color.darkened(.19))
+	painted("Plaster",wall)
+	painted("Wainscot",accent)
+	Art.place(room,"Casement")
 	for side in [-1,1]:
-		box(0,2,side*6,12,4,0.18,wall)
-		box(0,0.5,side*5.88,12,1,0.1,accent)
-		box(0,1.03,side*5.81,12,0.08,0.14,white if clinic else wood)
-		box(0,0.1,side*5.8,12,0.2,0.1,ink)
-		box(side*5.92,0.55,0,0.2,1.1,12,accent)
-		box(side*5.92,3.62,0,0.2,0.76,12,wall)
-		for z in [-4.9,0,4.9]:
-			box(side*5.92,2.16,z,0.2,2.18,2.04,wall)
 		for z in [-2.46,2.46]:
-			var x:float=side*5.81
-			box(x,1.1,z,0.46,0.12,3.18,cream)
-			box(x,3.23,z,0.3,0.14,3.18,ink)
-			for offset in [-1.49,0,1.49]:
-				box(x,2.17,z+offset,0.13,2.16,0.08,ink)
-			box(x,2.74,z,0.13,0.06,3,ink)
-			prop(102,x-side*0.05,1.17,z+0.86,0,1.6)
+			prop(102,side*5.76,1.17,z+.86,0,1.6)
 		var vista:=MeshInstance3D.new()
 		vista.mesh=preload("res://scenes/coast/Vista.res")
 		vista.position=Vector3(side*9.5,-.21,0)
 		vista.rotation.y=-side*PI*.5
 		room.add_child(vista)
-		for z in [-5.45,-0.08,5.45]:
-			box(side*5.74,2,z,0.22,4,0.22,accent)
 	# Hang the collection on the entrance wall clear of the door and fascia.
 	var gallery=load("res://scripts/world/exhibit_props.gd").new()
 	gallery.room=room
@@ -185,10 +188,9 @@ func restaurant(title:String,theme:String) -> void:
 	var bakery:=theme in ["Bakery","Coffee","Donuts"]
 	var dish:String={"Burgers":"Zone_ (32)::Vung32_Item_031","Donuts":"bread_pack::_806_1217","Ice cream":"Zone_ (32)::Vung32_Item_039","Coffee":"bread_pack::_2563_3933","Pizza":"Zone_ (32)::Vung32_Item_007","Noodles":"Zone_ (32)::Vung32_Item_043","Bakery":"bread_pack::_2154_3315"}.get(theme,"Food pack 3::cluster:Material2.022#11")
 	var facade:Color={"Burgers":Color("be3327"),"Ice cream":Color("dc7789"),"Coffee":Color("176354"),"Donuts":Color("b64d84"),"Pizza":Color("22604d"),"Noodles":Color("853428")}.get(theme,wood)
-	for i in range(-11,12):
-		box(i*0.5,3.91,0,0.105,0.17,11.8,wood)
-	for i in range(-20,21):
-		box(i*0.26,1.95,-5.74,0.19,3.9,0.13,facade if i%2 else facade.lightened(0.21))
+	Art.place(room,"Dining")
+	painted("Lath0",facade.lightened(.21))
+	painted("Lath1",facade)
 	Street.menu(room,Vector3(0,3.02,-5.38),theme,title)
 	display_goods(theme,title)
 	for side in [-1,1]:
@@ -199,12 +201,7 @@ func restaurant(title:String,theme:String) -> void:
 			var x:float=side*(0.5+i*1.05)
 			var y:=prop(11,x,0,-5.13)
 			prop([90,140,274][i] if side==1 else [280,273,281][i],x,y,-5.08)
-	box(0,0.52,-3.32,8.6,1.04,0.84,ink)
 	block(0,-3.32,8.6,1.05,1.13)
-	for i in range(-22,23):
-		box(i*0.189,0.55,-2.88,0.14,0.88,0.05,wood)
-	box(0,1.06,-3.32,8.92,0.14,1.12,Color("d89c62"))
-	box(0,0.94,-2.82,8.66,0.036,0.03,Color("ffb74d"),true)
 	for x in [-3.7,3.7]:
 		prop(269,x,0,-2.25,0,1,true)
 		prop(75,x,1.14,-3.16,0,1.7)
@@ -250,16 +247,10 @@ func classroom() -> void:
 	for x in [-3,0,3]:
 		for z in [-3,1.6]:
 			preload("res://scripts/world/showroom.gd").fitting(room,Vector3(x,4,z),"School",0,1.)
-	box(0,2.18,-5.7,5.6,2.35,0.22,wood)
-	box(0,2.18,-5.55,5.4,2.16,0.09,Color("174c42"))
-	box(0,1.09,-5.41,5.56,0.08,0.28,wood)
+	Art.place(room,"Schoolboard")
 	text("HARBOR   /   MATHS",0,2.86,-5.47,0.26,cream)
 	text("3 boats  ×  8 fish  =  24 fish",-0.54,2.25,-5.47,0.22,white)
 	text("24  ÷  6 tables  =  ?",-0.79,1.69,-5.47,0.23,Color("ffdf7a"))
-	for i in 3:
-		box(-1.7+i*0.22,1.16,-5.36,0.16,0.05,0.05,white)
-		for j in 4:
-			box(1.37+j*0.23,1.66+i*0.245,-5.45,0.16,0.15,0.02,cream if i%2 else brass)
 	prop(225,0,3.47,-5.7,0,1.35)
 	prop(309,-4.12,1.4,-5.69,0,2.0)
 	prop(91,3.99,0,-4.86,-15,1.1,true)
@@ -302,16 +293,10 @@ func hospital() -> void:
 	for x in [-3,0,3]:
 		for z in [-3,1,4.5]:
 			preload("res://scripts/world/showroom.gd").fitting(room,Vector3(x,4,z),"Hospital",0,1.)
-	box(0,2.68,-5.66,7.46,1.25,0.19,teal)
-	box(-2.87,2.66,-5.53,0.7,0.19,0.05,white)
-	box(-2.87,2.66,-5.53,0.19,0.7,0.05,white)
+	Art.place(room,"Reception")
 	text("HARBOR   CLINIC",0.45,2.75,-5.53,0.4,white)
 	text("RECEPTION     /     01",0.45,2.32,-5.53,0.17,cream)
-	box(0,0.55,-3.44,5.45,1.1,0.86,teal)
-	box(0,1.14,-3.44,5.63,0.1,1,white)
 	block(0,-3.44,5.6,1)
-	for i in 3:
-		box(0,0.24+i*0.11,-2.99,5.45,0.035,0.04,white)
 	prop(48,-1.49,1.2,-3.41,175,1.35)
 	prop(29,1.94,1.2,-3.36)
 	prop(138,0.6,1.2,-3.33,0,1.4)
@@ -566,6 +551,9 @@ func retail(kind:String) -> void:
 					prop(SHOP+"Shelf_Wall",s*5.16,0,z,-90*s,1,true)
 
 func animal_rug(pos:Vector3,factor:float):
+	var executive=room_kind=="Office" and ("ceo" in room_title.split(" ") or "boardroom" in room_title or "board room" in room_title)
+	if not executive and room_kind!="Homes":return
+	if "restaurant" in room_title or "diner" in room_title or "cafe" in room_title:return
 	var id:=posmod(site_id.hash(),4)
 	var rug:=Street.part(room,["BearRug","CowRug","DeerRug3","FoxRug"][id],pos,PI*.5 if id%2 else 0.)
 	rug.scale=Vector3.ONE*factor
@@ -681,9 +669,9 @@ func workfloor(kind:String) -> void:
 				prop(AUTO+"Tool_Chest",s*4.88,0,0,-90*s,1.2,true)
 				prop(AUTO+"Floor_Jack",s*3,0,-2.53,0,1,true)
 				if kind=="Fire station" and s<0:
-					prop("HanX Traffic::Truck_Fire",-3.44,0,1.37,0,0.67,true)
+					garage_car("Engine",-3.44,1.37,5.1)
 				else:
-					prop(AUTO+"Car_Coupe",s*3.27,0,1.43,0,0.87,true)
+					garage_car("Sprint" if s<0 else "Harrier",s*3.27,1.43,3.92)
 				prop(SITE+"Tool_Box",s*3.72,0,4.31,0,1,true)
 			_:
 				prop(SITE+"Sign_Safety_Board",s*4.37,0,-4.95,0,0.94,true)
@@ -735,7 +723,17 @@ func specialty(kind:String) -> void:
 				for i in 4:
 					prop(129,x+(i-1.5)*0.79,0,-5.18,0,1.22,true)
 				for i in 3:prop(152,side*4.98,0,-2.7+i*0.76,mirror,1.23,true)
-				stand_goods(x,-0.35,[265,"Fab/Books_1","Fab/Books_3",265],2.52)
+				if left:
+					stand_goods(x,-0.35,[265,"Fab/Books_1","Fab/Books_3",265],2.52)
+				else:
+					var stand=preload("res://scripts/quad/campus/comics.gd").new()
+					room.add_child(stand)
+					stand.mount(room,false,true)
+					if stand.rack:
+						stand.rack.name="Comics"
+						stand.rack.position=Vector3(x,0,-.35)
+						block(x,-.35,3.1,.8)
+					else:stand_goods(x,-0.35,[265,"Fab/Books_1","Fab/Books_3",265],2.52)
 				prop("Fab/Carpet_2B",x,0.01,2.45)
 				prop(213,x,0.06,2.45,mirror+side*32,1,true)
 				prop(20,x+side,0,2.96,0,1,true)

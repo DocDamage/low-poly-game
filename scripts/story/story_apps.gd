@@ -58,7 +58,7 @@ func show(tab):
 			note("Search the morning edition for your profile name, "+p.get("name","Alex")+".")
 			var field=LineEdit.new()
 			phone.rows.add_child(field)
-			field.placeholder_text="Name in print"
+			field.placeholder_text=cam.pad.words("X use profile name") if cam.pad.active and cam.pad.modern else "Name in print"
 			button("Search microfilm",func():
 				if not s.near("Stacks") or s.beat().id!="verify":return phone.change("Visit the library.")
 				if field.text.strip_edges().to_lower()!=p.get("name","Alex").strip_edges().to_lower():return phone.change("No match in this edition.")
@@ -105,7 +105,7 @@ func objectives():
 	var minutes=int(d.get("play_seconds",0.)/60.)
 	note("Story time   %dh %02dm   •   %d cases closed"%[minutes/60,minutes%60,d.get("reports",[]).size()])
 	if s.side!="" or s.activities.target_place()!="":
-		button("Track main story",func():s.side="";s.contact="";s.activities.cancel();phone.target="";phone.close())
+		button("Track main story",func():s.side="";s.contact="";s.activities.cancel();phone.clear_navigation();phone.close())
 	if b.has("title"):
 		note("%s  /  %s   •   %d of %d"%[b.lead,b.title,b.step,b.steps],true)
 		if b.options.size() and b.title==Book.Cases.last_title(b.lead):note("First option earns an endorsement. Second pays $150.")
@@ -164,7 +164,7 @@ func walk():
 	if cam.mode=="" or cam.room:
 		if home:s.outside(Book.MAP.get(Book.ROOMS.find_key(home.uid),home.position+Vector3(0,0,10)))
 		else:cam.enter("Walk")
-	phone.target=""
+	phone.clear_navigation()
 	phone.close()
 
 func track(location,person_name=""):

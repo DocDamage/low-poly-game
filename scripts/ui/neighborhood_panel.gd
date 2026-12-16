@@ -117,6 +117,7 @@ func show_page(index:int) -> void:
 			wallet(player)
 			note("Your character   /   V switches walking view",true)
 			avatar_editor(player)
+			hud.button(rows,"Character Creator",hud.creator.open,true)
 			var field:=LineEdit.new()
 			field.text=player.get("name","Alex")
 			field.max_length=20
@@ -501,7 +502,13 @@ func wallet(p:Dictionary) -> void:
 		var color:=ColorPickerButton.new()
 		color.text="Vehicle paint"
 		color.color=Color(p.get("paint","ea975e"))
-		color.color_changed.connect(func(c):p.paint=c.to_html(); hud.ed.history.mark_dirty())
+		color.color_changed.connect(func(c):
+			p.paint=c.to_html()
+			var lot=life.w.get_object(p.get("vehicle",""))
+			if lot and lot._model:
+				var shell=lot._model.get_node_or_null("AvalonMotor")
+				if shell:shell.enamel.albedo_color=c
+			hud.ed.history.mark_dirty())
 		rows.add_child(color)
 		if life.w.city.has("life_version"):return
 		for duty in ["Delivery","Taxi","City bus"]:
@@ -542,6 +549,7 @@ func start_shift(duty:String) -> void:
 				car=obj
 				break
 	if car and cam.drive_car(car,duty):
+		hud.atlas.gps.clear()
 		cam.shift={"duty":duty,"stops":stops,"cargo":cargo,"index":0}
 		if duty=="Taxi":
 			for resident in life.residents:

@@ -20,9 +20,15 @@ var display
 var result_panel
 var done=false
 var closing=false
+var stunt_course:=false
+var rental_model:=""
+var rental=false
+var rudder=0.
+var throttle=0.
 var old_projection
 var old_near
 var old_far
+var acro_down=false
 var action_down=false
 var alt_down=false
 var grace=0.
@@ -33,6 +39,7 @@ var last_hint=""
 
 func open(s,id:String):
 	story=s
+	rental=List.RENTALS.has(id)
 	add_child(fx)
 	cam=s.hud.ed.rig.camera
 	old_projection=cam.projection
@@ -54,12 +61,13 @@ func open(s,id:String):
 	else:play(id)
 
 func actor(parent):
-	var n=story.stage.actor("",parent)
+	var n=story.main.life._person(37,false,story.player())
+	parent.add_child(n)
 	n.set_process(false)
 	return n
 
 func block(parent,size:Vector3,at:Vector3,tint:String,light=false):
-	return story.stage.block(parent,size,at,tint,light)
+	return story.main.life._box(parent,size,at,Color(tint),light)
 
 func clear_round():
 	fx.stop()
@@ -91,7 +99,7 @@ func banner(top:bool):
 		box.anchor_right=1.
 		box.offset_bottom=54
 	else:
-		box.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+		box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 		box.offset_top=-49
 		box.offset_bottom=0
 	return box
@@ -102,10 +110,10 @@ func play(id:String):
 	done=false
 	grace=.32
 	current_id=id
-	board_high=int(story.activities.record(id).get("best",0))
+	board_high=0 if rental else int(story.activities.record(id).get("best",0))
 	Input.mouse_mode=Input.MOUSE_MODE_HIDDEN
 	var cabinet=List.GAMES.has(id)
-	fx.start(id,cabinet)
+	fx.start(("plane" if id=="fly" else "ski") if rental else id,cabinet)
 	if cabinet:
 		selection=List.GAMES.keys().find(id)
 		bezel=story.ui.rectangle(hud,"090e1e")
@@ -118,17 +126,21 @@ func play(id:String):
 		display.add_child(scene)
 		scene.size=display.size
 	else:
-		scene=List.SPORTS[id].new()
+		scene=(List.AIR if id=="fly" else List.WATER).new() if rental else List.SPORTS[id].new()
 		add_child(scene)
+	if rental:scene.rental_model=rental_model
+	if rental and id!="fly":scene.stunt_course=stunt_course
 	header=banner(true)
 	var row=HBoxContainer.new()
 	header.add_child(row)
-	story.ui.label(row,"  "+List.title(id).to_upper()+"     ",18,"70f1d2")
+	story.ui.label(row,"  "+(rental_model if rental and rental_model!="" else List.title(id)).to_upper()+"     ",18,"70f1d2")
 	status=story.ui.label(row,"",17,"fff1ce")
 	status.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	status.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
-	story.ui.label(row,"  HI %06d     P  Pause     Esc  Back  "%board_high,14,"adc4df")
+	var legend="P  Pause     Esc  Return  " if rental else "  HI %06d     P  Pause     Esc  Back  "%board_high
+	if story.cam.pad.active and story.cam.pad.modern:legend=story.cam.pad.words("Menu pause    Y exit" if rental or id=="plane" else "Menu pause    B back")
+	story.ui.label(row,legend,14,"adc4df")
 	footer=banner(false)
 	controls=story.ui.label(footer,"",16,"eefaff")
 	controls.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
@@ -148,6 +160,13 @@ func layout():
 
 func text(hint:String,stats:String):
 	if done or closing:return
+	if story.cam.pad.active and story.cam.pad.modern:
+		if current_id in ["launch","cruise"] and hint.begins_with("W/S"):hint="LS steer   RT gas   LT reverse   A boost"+("   X + LS ramp tricks" if stunt_course else "")
+		elif current_id=="fly" and hint.begins_with("Aerobatics"):hint="LS roll / loop   X / B yaw   RT throttle   LS click level out"
+		elif current_id=="fly" and hint.begins_with("W/S"):hint="LS move / turn   RT climb   LT descend   A boost   RB precision"
+		elif current_id in ["plane","fly"] and hint.begins_with("A/D"):hint="LS pitch / roll   RT throttle   LT slow   X / B yaw   RB precision   LS click aerobatics"
+		else:hint=hint.replace("Space / A","A").replace("Space/A","A").replace("Shift / X","X").replace("Shift/X","X").replace("WASD","LS")
+		hint=story.cam.pad.words(hint)
 	controls.text=hint
 	status.text=stats
 	last_hint=hint
@@ -158,7 +177,7 @@ func back():
 		return
 	if List.GAMES.has(current_id):menu()
 	else:
-		story.activities.cancel()
+		if not rental:story.activities.cancel()
 		story.ui.close_scene()
 
 func shutdown():
@@ -174,6 +193,9 @@ func result(score:int,summary:String,won:bool):
 	if done or closing:return
 	done=true
 	fx.stop()
+	if rental:
+		result_panel=modal("RETURN TO BASE",summary,"",false)
+		return
 	var best=score>board_high
 	var payout=story.activities.post_score(current_id,maxi(0,score),won)
 	var heading="PERSONAL BEST" if best else ("COURSE CLEAR" if won else "RUN COMPLETE")
@@ -230,14 +252,36 @@ func _process(dt):
 	var axis=Vector2(
 		float(Input.is_physical_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT))-float(Input.is_physical_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT)),
 		float(Input.is_physical_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN))-float(Input.is_physical_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP)))
+	var acro=Input.is_physical_key_pressed(KEY_C)
 	var act=Input.is_key_pressed(KEY_SPACE)
 	var alt=Input.is_key_pressed(KEY_SHIFT)
-	for device in Input.get_connected_joypads():
+	rudder=0.
+	throttle=0.
+	var devices=Input.get_connected_joypads()
+	if story.cam.pad.modern and story.cam.pad.device>=0:devices=[story.cam.pad.device]
+	for device in devices:
 		var stick=Vector2(Input.get_joy_axis(device,JOY_AXIS_LEFT_X),Input.get_joy_axis(device,JOY_AXIS_LEFT_Y))
 		if stick.length()>.22:axis+=stick
 		axis+=Vector2(float(Input.is_joy_button_pressed(device,JOY_BUTTON_DPAD_RIGHT))-float(Input.is_joy_button_pressed(device,JOY_BUTTON_DPAD_LEFT)),float(Input.is_joy_button_pressed(device,JOY_BUTTON_DPAD_DOWN))-float(Input.is_joy_button_pressed(device,JOY_BUTTON_DPAD_UP)))
 		act=act or Input.is_joy_button_pressed(device,JOY_BUTTON_A)
+		acro=acro or Input.is_joy_button_pressed(device,JOY_BUTTON_LEFT_STICK)
+		if story.cam.pad.modern:
+			var right=Input.get_joy_axis(device,JOY_AXIS_TRIGGER_RIGHT)
+			var left=Input.get_joy_axis(device,JOY_AXIS_TRIGGER_LEFT)
+			throttle=right-left
+			if current_id in ["launch","cruise","ski"] and maxf(right,left)>.06 and not Input.is_joy_button_pressed(device,JOY_BUTTON_X):axis.y=-throttle
+			if current_id in ["plane","fly"]:
+				rudder=float(Input.is_joy_button_pressed(device,JOY_BUTTON_B))-float(Input.is_joy_button_pressed(device,JOY_BUTTON_X))
+				alt=alt or Input.is_joy_button_pressed(device,JOY_BUTTON_RIGHT_SHOULDER)
+				continue
+			if current_id=="dive" and scene.deployed:
+				axis.x+=throttle
+				act=act or minf(left,right)>.25
 		alt=alt or Input.is_joy_button_pressed(device,JOY_BUTTON_X)
+	if current_id=="fly":
+		if acro and not acro_down:scene.toggle_acro=true
+		acro_down=acro
+		if not scene.helicopter and rudder==0:rudder=float(Input.is_physical_key_pressed(KEY_E))-float(Input.is_physical_key_pressed(KEY_Q))
 	var pressed=act and not action_down
 	var secondary=alt and not alt_down
 	action_down=act
@@ -248,7 +292,11 @@ func _process(dt):
 	var left=minf(.125,dt)
 	while left>0.00001 and not done and scene:
 		var step=minf(1./60.,left)
-		scene.step(step,axis.limit_length(),pressed,act,secondary)
+		if current_id in ["fly","plane"]:
+			scene.rudder=rudder
+			scene.throttle_axis=throttle
+			if scene.helicopter and absf(throttle)<.06:scene.throttle_axis=float(Input.is_physical_key_pressed(KEY_E))-float(Input.is_physical_key_pressed(KEY_Q))
+		scene.step(step,axis.clamp(Vector2(-1,-1),Vector2.ONE) if current_id in ["launch","cruise","ski"] else axis.limit_length(),pressed,act,secondary)
 		if not done:fx.update(scene,step,pressed,secondary)
 		left-=step
 		pressed=false

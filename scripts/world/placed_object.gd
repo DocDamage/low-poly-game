@@ -1,5 +1,6 @@
 class_name PlacedObject
 extends Node3D
+const Motor=preload("res://scripts/world/avalon_motor.gd")
 ## One placed asset instance. The transform of this node is the object's
 ## transform (origin = bottom-centre of the asset bounds). The model is a child
 ## so a per-asset anchor correction can shift it without changing placement.
@@ -128,7 +129,7 @@ func _refresh_entry() -> void:
 ## Rebuild the visual from the catalog (after asset changes or relinking).
 func _rebuild() -> void:
 	if _model:
-		AssetCache.unpin(_model.get_meta("asset_id", ""))
+		if _model.has_meta("asset_id"):AssetCache.unpin(_model.get_meta("asset_id", ""))
 		_model.queue_free()
 		_model = null
 	if _body:
@@ -137,6 +138,10 @@ func _rebuild() -> void:
 	loaded = false
 	bent = false
 	_refresh_entry()
+	if Motor.matches(self) and get_parent().get_parent() is BuilderWorld:
+		missing=false
+		_on_asset_ready(asset_id,true)
+		return
 	_show_placeholder(true)
 	if missing:
 		return
@@ -155,19 +160,27 @@ func _on_asset_ready(id: String, ok: bool) -> void:
 		missing = true
 		_show_placeholder(true)
 		return
-	var inst := AssetCache.instantiate(asset_id)
+	var inst:Node3D
+	var world=get_parent().get_parent()
+	if Motor.matches(self) and world is BuilderWorld:
+		var motor=Motor.new().for_lot(self,world.city.get("player",{}))
+		var correction=PI if size.z>size.x else PI*.5
+		motor.transform=Transform3D(Basis.from_scale(Vector3.ONE/scale)*Basis(Vector3.UP,-correction)*motor.basis,-anchor_offset)
+		inst=motor
+	else:inst=AssetCache.instantiate(asset_id)
 	if inst == null:
 		return
 	_model = Node3D.new()
 	_model.name = "Model"
-	_model.set_meta("asset_id", asset_id)
+	if inst is not Motor:
+		_model.set_meta("asset_id", asset_id)
+		AssetCache.pin(asset_id)
 	_model.position = anchor_offset
 	if asset_id=="@site/Fence" and scale.z>scale.x:inst.get_child(0).mesh=preload("res://scenes/street/LotFence1.res")
 	_model.add_child(inst)
 	add_child(_model)
 	for gi in _model.find_children("*", "GeometryInstance3D", true, false):
 		(gi as GeometryInstance3D).layers |= 1 << 1     # layer 2: seen by the water's reflection (WaterView.REFLECT_LAYER)
-	AssetCache.pin(asset_id)
 	loaded = true
 	_show_placeholder(false)
 	_build_pick_body()
@@ -177,7 +190,7 @@ func _on_asset_ready(id: String, ok: bool) -> void:
 
 func _exit_tree() -> void:
 	if _model and loaded:
-		AssetCache.unpin(asset_id)
+		if _model.has_meta("asset_id"):AssetCache.unpin(_model.get_meta("asset_id"))
 		loaded = false
 		bent = false
 		_model.queue_free()

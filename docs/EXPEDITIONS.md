@@ -1,16 +1,18 @@
 # New Avalon Expeditions
 
-Start in **Story** or **Citizen** on the expanded New Avalon map. Open **P → Expeditions** or use the controller View button. You can enter a cave directly or swim from shore at any time in outdoor Walk. The original Ironworks Roof Run and East Ridge Ascent still have their own controls.
+Start in **Story** or **Citizen** on the expanded New Avalon map. Open **P → Expeditions** or use D-pad Up in Story and View in Citizen. You can enter a cave directly or swim from shore at any time in outdoor Walk. The original Ironworks Roof Run and East Ridge Ascent still have their own controls.
 
 ## Your first trip
 
 1. Choose **Travel to New Haven Green**. Look for the wet postbag outside the bandstand. Press **E** or **D-pad right** to open it.
 2. Open **Expeditions** again. Follow **Dead Letters** to keep its waypoints or use its travel button to reach the next shore or entrance. Keeping the mission pinned leaves your current campaign lead intact.
-3. At Lake Wintergreen, swim to the buoy. Hold **C** or **L3** to follow the cable down. The amber ring marks a salvage target. Use **E** or **D-pad right** within 3.6 metres of it, then rise with **Space** or **X**. Refill your oxygen at the surface.
+3. At Lake Wintergreen, swim to the buoy. Hold **C**, **RB / R1** in Story or **L3** in Citizen to follow the cable down. The amber ring marks a salvage target. Use **E** or **D-pad right** within 3.6 metres of it, then rise with **Space**, **A / Cross** in Story or **X / Square** in Citizen. Refill your oxygen at the surface.
 4. Travel to West Rock. Walk into the mouth of the cave and interact. Use **G** or **LB** to face the next leg toward Bell Pit. In a chamber, approach its central survey mark or evidence prop to investigate.
 5. Any time you lose the trail, reopen **Expeditions**. The field record keeps what you found. The Cave survey can point you to a specific chamber or the nearest exit.
 
 ### Controls in the field
+
+For Story, see the [Story controller layout](NEW_AVALON.md#story-controller). The following controller column covers Citizen.
 
 | Action | Keyboard and mouse | Xbox layout |
 | --- | --- | --- |

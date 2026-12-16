@@ -1,5 +1,8 @@
 extends RefCounted
 ## Standard Godot controller layout. Only one device owns play input at a time.
+var modern=false
+var run=false
+var ps=false
 var device:=-1
 var active:=false
 var axes:=PackedFloat32Array([0.,0.,0.,0.,0.,0.])
@@ -16,7 +19,26 @@ func configure():
 	rumble=Settings.get_value("pad_rumble",true)
 	deadzone=clampf(float(Settings.get_value("pad_deadzone",.16)),.06,.38)
 
+func words(line:String)->String:
+	if not ps:return line
+	var codes={"A":"Cross","B":"Circle","X":"Square","Y":"Triangle","Menu":"Options","View":"Touchpad","LB":"L1","RB":"R1","LT":"L2","RT":"R2"}
+	var parts=line.split(" ")
+	for i in parts.size():
+		if codes.has(parts[i]):parts[i]=codes[parts[i]]
+	return " ".join(parts)
+
+func prompt(line:String)->String:
+	if not modern or not active:return line
+	var keys={"Esc or Start":"B","Esc ":"B ","E / D-pad right":"Y","E or D-pad right":"Y","Hold Space / X":"Hold A","P →":"↑ →","P / View":"↑","G or LB":"LB","[Space]":"[A]","press Q.":"press X.","press F ":"press Y ","Q ":"X ","W power   •   S reverse   •   Space brake":"RT power   •   LT reverse   •   A brake"}
+	for key in keys:line=line.replace(key,keys[key])
+	if line.ends_with("Esc"):line=line.trim_suffix("Esc")+"B"
+	return words(line.replace("[A]","[Cross]" if ps else "[A]").replace(" X."," Square." if ps else " X."))
+
+func sprint()->bool:return run if modern else held.has(JOY_BUTTON_A)
+func jump()->bool:return held.has(JOY_BUTTON_A if modern else JOY_BUTTON_X)
+func handbrake()->bool:return held.has(JOY_BUTTON_A if modern else JOY_BUTTON_RIGHT_SHOULDER)
 func reset():
+	run=false
 	axes.fill(0.)
 	held.clear()
 
@@ -76,7 +98,13 @@ func receive(cam,event:InputEvent)->bool:
 		cam.play_input(press)
 	return true
 
+func traversal(cam,button):
+	if cam.mode!="Walk" or cam.activity or trigger(JOY_AXIS_TRIGGER_LEFT)<.5 or cam.swim.active or (cam.room and cam.room_kind=="Landmark"):return KEY_NONE
+	return {JOY_BUTTON_RIGHT_SHOULDER:KEY_X,JOY_BUTTON_LEFT_SHOULDER:KEY_N,JOY_BUTTON_DPAD_RIGHT:KEY_O}.get(button,KEY_NONE)
+
 func binding(cam,button:int)->int:
+	var line=traversal(cam,button)
+	if line!=KEY_NONE:return line
 	if cam.activity:
 		return {JOY_BUTTON_A:KEY_ENTER,JOY_BUTTON_B:KEY_ESCAPE,JOY_BUTTON_START:KEY_ESCAPE,JOY_BUTTON_X:KEY_R,JOY_BUTTON_Y:KEY_TAB,JOY_BUTTON_LEFT_SHOULDER:KEY_MINUS,JOY_BUTTON_RIGHT_SHOULDER:KEY_EQUAL,JOY_BUTTON_DPAD_LEFT:KEY_LEFT,JOY_BUTTON_DPAD_RIGHT:KEY_RIGHT,JOY_BUTTON_DPAD_UP:KEY_UP,JOY_BUTTON_DPAD_DOWN:KEY_DOWN}.get(button,KEY_NONE)
 	if button==JOY_BUTTON_START:return KEY_ESCAPE
@@ -120,6 +148,24 @@ func binding(cam,button:int)->int:
 
 func hint(cam,original:String)->String:
 	if not active:return original
+	if cam.tether.attached or cam.tether.ttl>0:return words(original)
+	if cam.wings and cam.wings.interact()!="":return words(("Y" if modern else "→")+"  "+cam.wings.interact()+"   "+cam.room_action)
+	if modern:
+		if cam.mode=="Drive":
+			if not cam.shift.is_empty():return original
+			return words("RT gas   LT reverse   A handbrake   Y exit   B lights   L3 horn   ← hold radio")
+		if cam.mode=="Follow":return words("Y use   R3 camera   B leave")
+		if cam.room:
+			var line=cam.room_name+"   •   Y use   B leave   ← talk   "
+			if cam.room.has_node("MovieScreen"):line+="LT + LB play   LB / RB browse"
+			elif cam.counter():line+="LB / RB choose"
+			elif cam.room_kind=="Landmark":line+="LT + RB activity   LB / RB floors"
+			else:line+="LB / RB choose   LT + RB grapple"
+			return words(line+"   "+cam.room_action)
+		if cam.trail and cam.trail.gear:return words("LB / RB gear   Y use   ← album   LT + Y dog   LT + RB trick   LT + LB return")
+		if cam.door_uid!="":return words(original.replace("E enter","Y enter"))
+		if "E board" in original:return words(original.replace("E board","Y board"))
+		return words("L3 run   A jump / climb   B crouch   Y interact   X investigate   ↑ phone   View map")
 	if cam.mode=="Drive":
 		if not cam.shift.is_empty():return original
 		return "RT gas  LT brake/reverse  RB handbrake  Y exit  R3 camera  •  "+cam.main.soundscape.radio.station.get("name","Radio off")+"  D-pad ← → tune  ↑ skip"

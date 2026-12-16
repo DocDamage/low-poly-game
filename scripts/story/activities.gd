@@ -76,7 +76,7 @@ func start(id:String):
 	if s.driving:return phone.change("Finish the train run first.")
 	s.side=""
 	s.contact=""
-	phone.target=""
+	phone.clear_navigation()
 	var data={"id":id}
 	match id:
 		"camera":data.merge({"roll":int(record(id).get("plays",0))%Finder.ROLLS.size(),"step":0,"points":0})

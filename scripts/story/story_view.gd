@@ -133,9 +133,16 @@ func tick(dt):
 		goal.text="W / S   Power     Space   Brake"
 		nav="%+.1f m/s   •   Stop at %s   %+.1f m"%[story.speed,["Sump","Platform 7"][story.stop],cam.current.z-at.z]
 	if story.overlapping():nav+="   /   Until 07:45"
+	if cam.pad.active and cam.pad.modern:
+		if story.driving:goal.text=cam.pad.words("RT / LT power    A brake")
+		else:
+			goal.text=cam.pad.prompt(goal.text)
+			nav=cam.pad.words(nav.replace("Q ","X ").replace("Y  •  Journal","LB + ↓ Journal"))
 	tracker.text=nav
 	toast.visible=story.duration>0 or d.has("ring")
 	toast.text=story.popup if story.duration>0 else ("Call from "+d.get("ring","")+"  •  P → Messages")
+
+	if cam.pad.active and cam.pad.modern:toast.text=cam.pad.prompt(toast.text)
 
 func start_scene(kind):
 	phone.hide()
@@ -252,10 +259,7 @@ func render_actor(parent,who,plate=false):
 		subject.set_process(false)
 		camera.position=Vector3(.17,1.29,-3.38)
 		camera.look_at(Vector3(0,1,0))
-		stage.block(scenery,Vector3(16,.2,8),Vector3(0,-.1,0),"896148")
-		for x in range(-4,5):stage.block(scenery,Vector3(.11,1.25,.11),Vector3(x,.54,1),"734d35")
-		stage.block(scenery,Vector3(14,.12,.15),Vector3(0,1.04,1),"b2875f")
-		for i in 10:stage.block(scenery,Vector3(1.61,1+i%3,1.5),Vector3(-9+i*2,0,9),"877767")
+		preload("res://scripts/story/location_art.gd").place(scenery,"Wharf")
 		var m=ShaderMaterial.new()
 		m.shader=Shader.new()
 		m.shader.code="""shader_type canvas_item;
@@ -316,7 +320,7 @@ func dialogue(who,words,choices,fn):
 		var b=hud.button(buttons,choices[i],answer.bind(i),i==0)
 		b.focus_mode=Control.FOCUS_ALL
 		if i==0:b.grab_focus()
-	label(content,"Esc   /   Come back later",12,"9eb8bf")
+	label(content,cam.pad.prompt("Esc   /   Come back later"),12,"9eb8bf")
 
 func answer(index):
 	if mode!="talk":return

@@ -8,6 +8,8 @@ var aim:=Vector3.INF
 var search_delay:=0.
 var notice:=0.
 var result:=""
+var sport=false
+var tackle=preload("res://scripts/quad/sports/tackle.gd").new()
 
 static func on_boat(cam)->bool:
 	if cam.mode!="Follow" or not cam.onboard:return false
@@ -20,7 +22,13 @@ func prepare(cam):
 	rod=Street.part(self,"AnglerRod",Vector3.ZERO)
 	bobber=Street.part(self,"AnglerFloat",Vector3.ZERO)
 	line=cam.main.life._box(self,Vector3(.009,1.,.009),Vector3.ZERO,Color("ffefd1"))
-	for key in FISH:school.append(Street.part(self,"Angler"+key,Vector3.ZERO))
+	sport=cam.ed.world.city.get("avalon",false)
+	if sport:
+		var fish=load("res://data/locations/Shoal.glb").instantiate()
+		add_child(fish)
+		for row in tackle.FISH:school.append(fish.get_node(row[0]))
+	else:
+		for key in FISH:school.append(Street.part(self,"Angler"+key,Vector3.ZERO))
 	for node in school:node.hide()
 	hide()
 
@@ -37,7 +45,8 @@ func find_water(cam)->Vector3:
 	var direction:=Vector2(view.x,view.z).normalized()
 	var best:=INF
 	var cell:=Vector2.INF
-	var limit:=14. if afloat else 9.
+	var reach:int=int(tackle.settings(cam.main.life.trade.player()).reach) if sport else 0
+	var limit:=(14. if afloat else 9.)+reach*6.
 	var step:=clampf(water.cell_size()*.49,.14,.65)
 	for angle in [0.,-.14,.14,-.34,.34,-.61,.61]:
 		var dir:Vector2=direction.rotated(angle)
@@ -45,7 +54,7 @@ func find_water(cam)->Vector3:
 		while d<=limit:
 			var at:=p+dir*d
 			if water.has_water_cell(at) and cam.ed.world.world_rect().has_point(at):
-				var score:=absf(d-(8. if afloat else 5.6))+absf(angle)*4.
+				var score:=absf(d-(8. if afloat else 5.6)-reach*6.)+absf(angle)*4.
 				if score<best:
 					cell=at
 					best=score
@@ -57,8 +66,8 @@ func location(_cam)->int:
 	return 0 if target.is_finite() else -1
 
 func hint(cam)->String:
-	var key:="→ " if cam.pad.active else "R "
-	if active():return key+prompt(cam)
+	var key:String=(cam.pad.words("RB ") if cam.pad.modern else "→ ") if cam.pad.active else "R "
+	if active():return key+(tackle.hint() if sport else prompt(cam))
 	if notice>0:return result
 	return key+"cast line" if aim.is_finite() else ""
 
@@ -70,7 +79,10 @@ func interact(cam)->bool:
 		departure=origin(cam)
 		notice=0.
 		show()
-	use(cam)
+	if sport and bite==0.:tackle.reel(cam)
+	else:
+		use(cam)
+		if sport and bite>0:tackle.cast(self,cam)
 	if not active():finish(cam)
 	return true
 
@@ -136,6 +148,7 @@ func tick(cam,dt:float):
 			finish(cam)
 			return
 	else:
+		if sport:tackle.step(dt)
 		advance_bite(cam,dt)
 		if bite<0:
 			finish(cam)
@@ -169,5 +182,6 @@ func tick(cam,dt:float):
 		fish.rotation.z=.52*sin(elapsed*19.)
 		fish.scale=Vector3.ONE*smoothstep(0.,.2,landing)
 		bobber.position=fish.position+Vector3.UP*.12
+	if sport:fish.scale*=clampf(.32+sqrt(tackle.kg)*.17,.35,1.3)
 	update_line()
 

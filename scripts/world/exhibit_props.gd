@@ -204,12 +204,8 @@ func sculpture(fit,x:float,z:float,seed_id:int):
 	life._box(base,Vector3(.9,.055,.9),Vector3.UP*.75,Color("e6b764"))
 	for i in 7:
 		var ring:=MeshInstance3D.new()
-		var shape:=TorusMesh.new()
-		shape.outer_radius=.32+.08*sin(i*.8+seed_id%5)
-		shape.inner_radius=shape.outer_radius-.083
-		shape.rings=12
-		shape.ring_segments=6
-		ring.mesh=shape
+		ring.mesh=preload("res://scripts/story/location_art.gd").mesh("Ring2")
+		ring.scale=Vector3.ONE*(1.+.25*sin(i*.8+seed_id%5))
 		var mat:=StandardMaterial3D.new()
 		mat.albedo_color=tone.lerp(Color("ffd787"),i/7.)
 		mat.metallic=.42

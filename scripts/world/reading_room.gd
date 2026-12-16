@@ -20,6 +20,7 @@ var marks:=ConfigFile.new()
 var key:=""
 var cache:={}
 var turns:=0
+var turn=preload("res://scripts/quad/campus/page_turn.gd").new()
 const MARKS="user://reading-room.cfg"
 func setup(space:bool):
 	sky=space
@@ -142,6 +143,7 @@ func handle(a,e:InputEvent):
 		if not sky and page>=0 and k in [KEY_ESCAPE,KEY_TAB]:
 			photo=null
 			page=-1
+			turn.leaf=null
 		elif sky and k in [KEY_ESCAPE,KEY_TAB]:
 			a.sky_field.show()
 			a.archive=null
@@ -165,6 +167,7 @@ func handle(a,e:InputEvent):
 		elif k==KEY_END:index=data.books.size()-1
 		elif step:index=posmod(index+step*(8 if k in [KEY_LEFT,KEY_RIGHT,KEY_PAGEUP,KEY_PAGEDOWN] else 1),data.books.size())
 	else:
+		var previous_page=page
 		if k==KEY_HOME:go(0)
 		elif k==KEY_END:go(pages.size()-1)
 		elif k==KEY_I:
@@ -182,12 +185,16 @@ func handle(a,e:InputEvent):
 			if before!=page:turns+=1
 			if turns>=3 and a.mode=="library":a.finish()
 
+		turn.start(a,previous_page,page)
+
 func bound():
 	var span:Vector2=(photo.get_size()*fit()*factor*.5-Vector2(200,115)).max(Vector2.ZERO)
 	offset=offset.clamp(-span,span)
 	if factor==1.:offset=Vector2.ZERO
 
 func draw(a):
+	var controls=a.cam.pad
+	var pad=controls.modern and controls.active
 	a.draw_rect(Rect2(-a.offset/a.canvas_scale,a.size/a.canvas_scale),INK)
 	if data.is_empty():
 		a.words("Collections/Reading.zip is missing. Press X to leave.",560,325,23)
@@ -205,7 +212,7 @@ func draw(a):
 			a.words(book.group,972,y,16,ICE,176)
 		var active:Dictionary=data.books[index]
 		a.words("%s    •    %d images    •    Resume at page %d"%[active.author,active.images,1+int(marks.get_value("page",active.key,0))],560,565,18,GOLD,1020)
-		a.words("↑ ↓ Select     ← → Shelf     Enter Open     X Leave",560,614,18)
+		a.words(controls.words("↑ ↓ Select     ← → Shelf     A Open     B Leave") if pad else "↑ ↓ Select     ← → Shelf     Enter Open     X Leave",560,614,18)
 		return
 	if photo:
 		var dims:=photo.get_size()*fit()*factor
@@ -216,6 +223,7 @@ func draw(a):
 		for line in pages[page]:
 			a.draw_string(ThemeDB.fallback_font,Vector2(129,y),line,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,INK)
 			y+=font_size+7
+	if not sky and page>=0:turn.draw(a,Rect2(86,77,948,494),a.offset,a.canvas_scale)
 	a.box(-a.offset.x/a.canvas_scale,-a.offset.y/a.canvas_scale,a.size.x/a.canvas_scale,76+a.offset.y/a.canvas_scale,INK)
 	a.box(-a.offset.x/a.canvas_scale,574,a.size.x/a.canvas_scale,76+a.offset.y/a.canvas_scale,INK)
 	if sky:
@@ -224,8 +232,8 @@ func draw(a):
 		a.words("Hubble Ultra Deep Field" if index==0 else item.title,548,45,23,PAGE,662)
 		a.words(("Field %02d   "%[point+1] if point>=0 else "")+"%.1f×"%factor,972,45,19,GOLD)
 		a.words(item.credit,560,595,14,ICE,1020)
-		a.words("← → Images    ↑ ↓ Deep Field galaxies    Wheel Zoom    Mouse Pan    R Fit    Tab Telescope    X Leave",560,628,17)
+		a.words(controls.words("← → Images   ↑ ↓ Galaxies   LB / RB zoom   RS pan   X fit   Y telescope   B back") if pad else "← → Images    ↑ ↓ Deep Field galaxies    Wheel Zoom    Mouse Pan    R Fit    Tab Telescope    X Leave",560,628,17)
 	else:
 		a.words(data.books[index].title.split(" / ")[0].left(80),454,45,22,PAGE,780)
 		a.words("%d / %d"%[page+1,pages.size()],971,45,18,GOLD)
-		a.words("← → Turn page    PgUp/Dn Skip 10    I Next illustration    +/− Size    Tab Shelves    X Leave",560,614,18)
+		a.words(controls.words("← → Page    L3 Illustration    LB / RB size    Y Shelves    B Back") if pad else "← → Turn page    PgUp/Dn Skip 10    I Next illustration    +/− Size    Tab Shelves    X Leave",560,614,18)

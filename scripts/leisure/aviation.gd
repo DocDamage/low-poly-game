@@ -19,12 +19,21 @@ var world
 var cam:Camera3D
 var bounds := Rect2(-2000,-2000,4000,4000)
 var body:Node3D
+var rudder:=0.
+var throttle_axis:=0.
+var touring := false
 var flying := false
 var elapsed := 0.
 var done := false
 var altitude := 0.
 var points := 0
 
+var toggle_acro:=false
+var aerobatics:=false
+var rental_model:=""
+var cruise_speed:=42.
+var helicopter:=false
+var lift_rate:=0.
 var rotor:Node3D
 var gate:Node3D
 var preview:Node3D
@@ -58,23 +67,30 @@ func setup(controller, mode:String) -> void:
 		if area is Object and area.has_method("query_aabb"):
 			world = area
 			bounds = world.world_rect()
-	flying = mode == "plane"
+	touring = mode == "fly"
+	flying = touring or mode == "plane"
 	body = Art.part(self,START if flying else DROP)
 	if flying:
-		rotor = Art.plane(body,host)
-		gate = Art.gate(self,RADIUS,true)
-		preview = Art.gate(self,RADIUS,false)
-		_set_gate()
+		var model:=rental_model if touring and rental_model!="" else "Plane"
+		var data=preload("res://scripts/leisure/rental_fleet.gd").MODELS[model]
+		cruise_speed=data[2]
+		helicopter=data[3]
+		speed=0. if helicopter else cruise_speed
+		rotor = Art.plane(body,host,model)
+		if not touring:
+			gate = Art.gate(self,RADIUS,true)
+			preview = Art.gate(self,RADIUS,false)
+			_set_gate()
+		if model in preload("res://scripts/leisure/heron.gd").AIR:
+			body.position=Vector3(0,127,-2570)
+			heading=PI
 		body.rotation.y = heading
 	else:
 		carrier = Art.part(self,DROP + Vector3(3.2,1.8,-1.2))
 		rotor = Art.plane(carrier,host)
 		jumper = host.actor(body)
 		jumper.set_process(false)
-		host.block(jumper.chest,Vector3(.37,.49,.24),Vector3(0,.25,.22),Art.INK)
-		host.block(jumper.chest,Vector3(.32,.33,.055),Vector3(0,.26,.35),Art.GOLD)
-		for side in [-1,1]:
-			host.block(jumper.chest,Vector3(.05,.5,.38),Vector3(side*.13,.25,.018),Art.INK)
+		preload("res://scripts/story/location_art.gd").place(jumper.chest,"Harness")
 		canopy = Art.canopy(body)
 		Art.landing_pad(self,Vector3(ZONE.x,_ground(ZONE),ZONE.y),PAD_RADIUS)
 		shadow = Art.part(self)
@@ -92,6 +108,13 @@ func _ground(p:Vector2) -> float:
 func step(dt:float, axis:Vector2, pressed:bool, held:bool, secondary:bool) -> void:
 	if done or dt <= 0.: return
 	if flying:
+		if toggle_acro and touring and not helicopter:
+			toggle_acro=false
+			aerobatics=not aerobatics
+			if not aerobatics:
+				heading=atan2(body.basis.z.x,body.basis.z.z)
+				pitch=asin(clampf(-body.basis.z.y,-1.,1.))
+				bank=0.
 		if secondary: precision = not precision
 		boosting = held
 	elif not deployed:
@@ -125,11 +148,18 @@ func _contact(previous:Vector3) -> bool:
 		var hull := AABB(-size*.5,size)
 		if not flying: hull.position.y = 0.
 		var area := body.transform * hull
-		if flying:
+		if helicopter:
+			area=area.merge(body.transform*AABB(Vector3(-4.7,1.56,-4.5),Vector3(9.4,.26,9.4)))
+			area=area.merge(body.transform*AABB(Vector3(-.35,0,3.),Vector3(.7,1.92,3.)))
+		elif flying:
 			area = area.merge(body.transform * AABB(Vector3(-5.,-.25,-1.),Vector3(10.,.5,1.5)))
 		elif opening > .8:
 			area = area.expand(body.position + Vector3.UP*5.)
 		area = area.merge(AABB(area.position+previous-body.position,area.size))
+		for building in get_tree().get_nodes_in_group("breakable_sites"):
+			if building.is_visible_in_tree() and area.intersects(building.world_aabb()):
+				_finish("Clipped a building. Stay above the roofline.")
+				return true
 		for o in world.query_aabb(area):
 			if o.visible and o.layer in ["structure","nature","prefab","prop"]:
 				_finish("Clipped an obstacle. Stay clear of the skyline." if flying else "Off course. Guide the canopy into the open field.")
@@ -147,16 +177,37 @@ func _set_gate() -> void:
 
 func _flight(dt:float, axis:Vector2) -> void:
 	var previous := body.position
-	var throttle := 61. if boosting else (27. if precision else 42.)
-	# Coordinated turn with a softer response at speed. Releasing the stick
-	# levels the wings and holds altitude so new pilots can line up a gate.
-	bank = lerpf(bank,-axis.x*.98,1.-exp(-dt*5.8))
-	pitch = lerpf(pitch,-axis.y*.49,1.-exp(-dt*5.6))
-	speed = move_toward(speed,throttle-9.*sin(pitch)-2.*absf(bank),dt*9.)
-	heading += dt * sin(bank) * 27. / speed
-	body.rotation = Vector3(pitch,heading,bank)
-	body.position -= body.basis.z * speed * dt
-	rotor.rotation.z += dt*(16.+speed)
+	if helicopter:
+		bank=lerpf(bank,-axis.x*.32,1.-exp(-dt*4.))
+		pitch=lerpf(pitch,axis.y*.27,1.-exp(-dt*4.))
+		heading+=dt*(bank*3.7-rudder*.83)
+		var power:=1.29 if boosting else (.38 if precision else 1.)
+		speed=move_toward(speed,-axis.y*cruise_speed*power,dt*14.)
+		lift_rate=move_toward(lift_rate,throttle_axis*13.*power,dt*18.)
+		body.rotation=Vector3(pitch,heading,bank)
+		body.position+=dt*(Vector3.UP*lift_rate-Basis(Vector3.UP,heading).z*speed)
+		rotor.rotation.y+=dt*28.
+		body.get_node("TailRotor").rotation.x+=dt*47.
+	else:
+		var throttle := 61. if boosting else (27. if precision else 42.)
+		if absf(throttle_axis)>.06:throttle=42.+throttle_axis*19.
+		throttle*=cruise_speed/42.
+		if aerobatics:
+			var rate:=.53 if precision else 1.
+			var rotation_step:=Vector3(-axis.y*1.93,-rudder*.92,-axis.x*3.61)*dt*rate
+			body.basis=(body.basis*Basis.from_euler(rotation_step)).orthonormalized()
+			heading=atan2(body.basis.z.x,body.basis.z.z)
+			pitch=asin(clampf(-body.basis.z.y,-1.,1.))
+			speed=move_toward(speed,throttle-12.*sin(pitch),dt*16.)
+		else:
+			heading-=dt*rudder*.48
+			bank=lerpf(bank,-axis.x*.98,1.-exp(-dt*5.8))
+			pitch=lerpf(pitch,-axis.y*.49,1.-exp(-dt*5.6))
+			speed=move_toward(speed,throttle-9.*sin(pitch)-2.*absf(bank),dt*9.)
+			heading+=dt*sin(bank)*27./speed
+			body.rotation=Vector3(pitch,heading,bank)
+		body.position -= body.basis.z * speed * dt
+		if rotor:rotor.rotation.z += dt*(16.+speed)
 	if _contact(previous): return
 	if altitude < 1.42:
 		_finish("Flight ended at ground level. Pull up earlier.")
@@ -164,6 +215,7 @@ func _flight(dt:float, axis:Vector2) -> void:
 	if altitude > CEILING:
 		_finish("Above the flight ceiling of %d m." % CEILING)
 		return
+	if touring:return
 	# Score only a crossing of the active ring's disc, in either direction.
 	# A near miss can be retried by banking back around.
 	var a := gate.to_local(previous)
@@ -236,11 +288,13 @@ func _draw() -> void:
 
 func _chase() -> void:
 	var follow := Basis.from_euler(Vector3(.64*pitch,heading,0.))
-	cam.fov = 54.+speed*.14
+	cam.fov = 54.+absf(speed)*.14
 	# Pull back in turns so the low wing stays above the control strip.
 	cam.global_position = body.global_position+follow*Vector3(bank*1.4,4.2,12.+1.4*bank*bank)
 	cam.look_at(body.global_position+follow*Vector3(0,.35-bank*bank,-14.))
-	var local := Basis(Vector3.UP,-heading)*(gate.position-body.position)
+	if aerobatics:
+		cam.global_transform=Transform3D(body.global_basis,body.global_position+body.global_basis*Vector3(0,2.49,13.))
+	var local := Vector3.FORWARD if touring else Basis(Vector3.UP,-heading)*(gate.position-body.position)
 	var angle := rad_to_deg(atan2(local.x,-local.z))
 	var bearing := "Ahead"
 	if absf(angle)>3.:
@@ -248,12 +302,18 @@ func _chase() -> void:
 	if absf(local.y)>8.:
 		bearing += "  %s %d m" % ["up" if local.y>0. else "down",roundi(absf(local.y))]
 	var hint := "A/D bank   W/S climb/dive   Space/A boost   Shift/X precision"
+	if touring:hint="A/D roll   W/S pitch   Space boost   C aerobatics   Q/E yaw"
+	if aerobatics:hint="Aerobatics   A/D roll   W/S loop   Q/E yaw   C level out"
+	if helicopter:hint="W/S move   A/D turn   E/Q climb/descend   Space boost   Shift precision"
 	if elapsed < until: hint = notice
 	if not bounds.grow(-215.).has_point(_xz()): hint = "Map edge ahead. Turn back."
 	if altitude > CEILING-60.: hint = "Flight ceiling at %d m. Descend." % CEILING
-	if altitude < 40.: hint = "Low altitude. Climb with W or stick up."
-	var mode := "Boost" if boosting else ("Precision" if precision else "Cruise")
-	host.text(hint,"Gate %d/9   %s   •   Alt %d m   •   %s %d km/h   •   %.1f s" % [index+1,bearing,roundi(altitude),mode,roundi(speed*3.6),elapsed])
+	if altitude < 40. and not helicopter: hint = "Low altitude. Climb with W or stick up."
+	var mode := "Hover" if helicopter and absf(speed)<.1 and absf(lift_rate)<.1 else "Boost" if boosting else ("Precision" if precision else "Cruise")
+	if touring:
+		host.text(hint,"Alt %d m    •    %s   %d km/h    •    %03d°"%[roundi(altitude),mode,roundi(absf(speed)*3.6),posmod(roundi(-rad_to_deg(heading)),360)])
+		return
+	host.text(hint,"Gate %d/9   %s   •   Alt %d m   •   %s %d km/h   •   %.1f s" % [index+1,bearing,roundi(altitude),mode,roundi(absf(speed)*3.6),elapsed])
 
 func _jump_view() -> void:
 	var open := smoothstep(0.,1.,opening)

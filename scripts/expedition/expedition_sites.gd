@@ -55,25 +55,11 @@ func art(id:String, at:Vector3, angle:=0.) -> Node3D:
 		piece.layers |= 2
 	return n
 
-func shape(mesh:Mesh, at:Vector3, color:String, lit:=false) -> MeshInstance3D:
-	var m:=MeshInstance3D.new()
-	var mat:=StandardMaterial3D.new()
-	mat.albedo_color=Color(color)
-	if lit:
-		mat.emission_enabled=true
-		mat.emission=Color(color)
-		mat.emission_energy_multiplier=2.
-	m.material_override=mat
-	m.mesh=mesh
-	m.position=at
-	m.visibility_range_end=165.
-	add_child(m)
-	return m
-
-func box(at:Vector3, size:Vector3, color:String) -> MeshInstance3D:
-	var mesh:=BoxMesh.new()
-	mesh.size=size
-	return shape(mesh,at,color)
+func model(key:String,at:Vector3)->MeshInstance3D:
+	var part=preload("res://scripts/story/location_art.gd").place(self,key)
+	part.position=at
+	part.visibility_range_end=230.
+	return part
 
 func tag(words:String, at:Vector3, distance:=50.) -> Label3D:
 	var label:=Label3D.new()
@@ -107,15 +93,7 @@ func road_clear(pos:Vector3) -> bool:
 func plaza(key:String, center:Vector3, index:int):
 	var civic := key in ["New Haven Green","Westville","Dixwell","Long Wharf"]
 	var kind := "pavilion" if civic else ("apizza" if key in ["Wooster Square","Grand Avenue","The Hill"] else "memorial")
-	var paving:=CylinderMesh.new()
-	paving.top_radius=11.5
-	paving.bottom_radius=11.5
-	paving.height=.065
-	paving.radial_segments=12
-	shape(paving,center+Vector3.UP*.027,COLORS[index%4])
-	for i in 2:
-		var path:=box(center+Vector3.UP*(.052+i*.003),Vector3(3.1,.04,56.),"c5b195")
-		path.rotation.y=i*PI*.5
+	model("Plaza"+str(index%4),center)
 	art(kind,center)
 	if kind=="pavilion":
 		for i in 8:
@@ -134,8 +112,7 @@ func plaza(key:String, center:Vector3, index:int):
 			art("cherry", at, i+index*.25)
 			solid(at,Vector3(.48,2.35,.48))
 		var seat:=center+Vector3(side*7.,.06,row*5.)
-		box(seat+Vector3.UP*.46,Vector3(2.3,.13,.52),"784332")
-		for x in [-.9,.9]:box(seat+Vector3(x,.22,0),Vector3(.14,.44,.44),"374e50")
+		model("Bench",seat)
 		solid(seat,Vector3(2.3,.52,.52),true)
 	tag(key.to_upper(),center+Vector3(0,3.8,6.),76.)
 
@@ -160,24 +137,13 @@ func build(letters, secrets):
 			art("wreck",bottom-Vector3.UP*.32)
 			solid(bottom-Vector3.UP*.32,Vector3(10.8,4.,3.5))
 		else:
-			box(bottom+Vector3.UP*.43,Vector3(2.8,.94,1.3),"8d513a")
-			for offset in [-1.,1.]:
-				box(bottom+Vector3(offset,1.,0),Vector3(.08,2.2,.1),"ba9662")
-		var cable:=CylinderMesh.new()
-		cable.top_radius=.045
-		cable.bottom_radius=.045
-		cable.height=at.y-bottom.y
-		shape(cable,(bottom+at)*.5,"ecd999")
+			model("Cache",bottom)
+		model("Line",(bottom+at)*.5).scale.y=at.y-bottom.y
 		var row:=[]
 		for p in letters.points[i]:
-			var ring:=TorusMesh.new()
-			ring.inner_radius=.49
-			ring.outer_radius=.62
-			var halo:=shape(ring,p,"ffab39",true)
-			halo.rotation.x=PI*.5
-			row.append(halo)
+			row.append(model("Hoop",p))
 		lights.append(row)
-	postbag=box(letters.place("New Haven Green",7.)+Vector3.UP*.42,Vector3(.94,.76,.55),"713e28")
+	postbag=model("Postbag",letters.place("New Haven Green",7.)+Vector3.UP*.42)
 	outcome=tag("",letters.place("Wooster Square",4.5)+Vector3.UP*2.7,31.)
 	active_marker=tag("◆",Vector3.ZERO,105.)
 	active_marker.modulate=Color("6bffdf")

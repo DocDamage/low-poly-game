@@ -41,15 +41,19 @@ func setup(owner_cam):
 		var p:=Vector3(135,0,-379+i*10)
 		while p.x<185 and not cam.ed.world.water.has_water_cell(Vector2(p.x,p.z)):p.x+=.5
 		if p.x<185:banks.append(ground(p-Vector3.RIGHT*1.26))
-	for i in 88:
-		var p:=ground(ORIGIN+Vector3(rng.randf_range(-43,25),0,rng.randf_range(-42,40)))
-		if absf(p.x-113)<5 and absf(p.z+343)<14:continue
-		if i%3==0:
-			cover.append(p)
-			Street.part(self,"FieldBriar",p).scale=Vector3.ONE*rng.randf_range(1.1,1.8)
-		else:
-			Street.part(self,"FieldFir",p).scale=Vector3.ONE*rng.randf_range(.61,1.85)
-			foods.append(p+Vector3.RIGHT*1.45)
+	# Authored tree and shelter positions, shared by the Pier and New Avalon.
+	for point in [Vector2(77,-375),Vector2(82,-380),Vector2(76,-359),Vector2(90,-365),Vector2(102,-381),Vector2(123,-371),Vector2(128,-368),Vector2(134,-350),Vector2(127,-326),Vector2(108,-304),Vector2(77,-307),Vector2(66,-341),Vector2(72,-334),Vector2(83,-348)]:
+		var p=ground(Vector3(point.x,0,point.y))
+		if cam.ed.world.water.has_water_cell(point):continue
+		Street.part(self,"FieldFir",p)
+		foods.append(p+Vector3.RIGHT*1.45)
+	for point in [Vector2(84,-377),Vector2(75,-363),Vector2(97,-371),Vector2(128,-360),Vector2(131,-338),Vector2(121,-312),Vector2(74,-344),Vector2(78,-338),Vector2(96,-352),Vector2(101,-333)]:
+		var p=ground(Vector3(point.x,0,point.y))
+		if cam.ed.world.water.has_water_cell(point):continue
+		Street.part(self,"FieldBriar",p)
+		cover.append(p)
+	if cover.is_empty():cover.append(ground(ORIGIN))
+	if foods.is_empty():foods.append(ground(ORIGIN))
 	for i in NAMES.size():
 		var species:="Deer" if i<6 else ("Squirrel" if i<11 else "Wolf")
 		if i>=13:species=NEWCOMERS[i-13]
@@ -336,10 +340,7 @@ func use():
 	cam.main.life.trade.log_event(message)
 	cam.ed.history.mark_dirty()
 	var ring:=MeshInstance3D.new()
-	var fx:=SphereMesh.new()
-	fx.radius=.48
-	fx.height=.96
-	ring.mesh=fx
+	ring.mesh=preload("res://scripts/story/location_art.gd").mesh("Flash")
 	var glow:=StandardMaterial3D.new()
 	glow.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
 	glow.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -439,48 +440,13 @@ func handle(e:InputEvent)->bool:
 
 
 func meadow():
-	# Follow the painted terrain and leave the lake cells open.
-	var turf:=SurfaceTool.new()
-	turf.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var noise:=FastNoiseLite.new()
-	noise.frequency=.083
-	noise.seed=491
-	var grass:=MultiMesh.new()
-	grass.transform_format=MultiMesh.TRANSFORM_3D
-	grass.mesh=load("res://scenes/street/FieldRush.res")
-	grass.instance_count=3000
-	var n:=0
-	for x in range(52,182,2):
-		for z in range(-404,-282,2):
-			var at:=Vector2(x,z)
-			var dist:=at.distance_to(Vector2(110,-343))
-			if dist>53.+4.*noise.get_noise_2dv(at):continue
-			if cam.ed.world.water.has_water_cell(at):continue
-			if absf(x-113+3.*sin(z*.11))>1.85 and n<grass.instance_count and rng.randf()<.76:
-				var pt:=ground(Vector3(x+rng.randf_range(-1.,1.),0,z+rng.randf_range(-1.,1.)))
-				grass.set_instance_transform(n,Transform3D(Basis(Vector3.UP,rng.randf()*TAU).scaled(Vector3.ONE*rng.randf_range(.56,1.6)),pt))
-				n+=1
-			for corner in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,-1),Vector2(1,1),Vector2(-1,1)]:
-				var q:Vector2=at+corner
-				var pos:=ground(Vector3(q.x,0.,q.y))
-				if cam.ed.world.water.has_water_cell(q):pos.y-=.66
-				var shade:=Color("487539").lerp(Color("94ad54"),.46+noise.get_noise_2dv(q))
-				var trail_edge:=absf(q.x-113.+3.*sin(q.y*.11))
-				turf.set_color(shade.lerp(Color("bc9962"),1.-smoothstep(.62,2.6,trail_edge)))
-				turf.add_vertex(pos+Vector3.UP*.036)
-	grass.visible_instance_count=n
-	var tufts:=MultiMeshInstance3D.new()
-	tufts.multimesh=grass
-	add_child(tufts)
-	turf.generate_normals()
-	var lawn:=MeshInstance3D.new()
-	lawn.mesh=turf.commit()
-	var mat:=StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo=true
-	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
-	lawn.material_override=mat
-	add_child(lawn)
-	for p in banks:Street.part(self,"FieldStone",ground(p+Vector3(0,0,2.)),rng.randf()*TAU)
+	# Respect sculpted levels and keep the model out of newly painted water.
+	if cam.ed.world.terrain.flat:
+		var clear=true
+		for p in [Vector2(80,-368),Vector2(113,-343),Vector2(127,-328),Vector2(98,-318)]:
+			if cam.ed.world.water.has_water_cell(p):clear=false
+		if clear:preload("res://scripts/story/location_art.gd").place(self,"Meadow")
+	for p in banks:Street.part(self,"FieldStone",ground(p+Vector3(0,0,2.)),.48)
 
 func visit_pasture():
 	if away.is_empty():travel()

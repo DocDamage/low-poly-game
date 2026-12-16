@@ -18,7 +18,7 @@ func register(r,end:int):
 	node.arms.append({"dir":dir,"angle":atan2(dir.z,dir.x),"half":r.width*.5,"bike":1.5 if r.options.bike else 0.,"median":r.options.median,"walk":1.8 if r.options.walks else 0.})
 	node.cut=maxf(node.cut,r.width*.5+2.4)
 
-func build(avenues):
+func build(avenues,draw_surface:=true):
 	street=avenues
 	for r in street.routes:
 		if r.options.kind==3:
@@ -60,6 +60,7 @@ func build(avenues):
 			if r.wet.has(i) and approach>1.:wet[i]=true
 		r.line=line
 		r.wet=wet
+		if not draw_surface:continue
 		var start=1
 		var finish=line.size()-2
 		while start<finish and line[start].distance_to(line[0])<=a.cut:start+=1
@@ -80,6 +81,7 @@ func build(avenues):
 		if node.tile:continue
 		node.arms.sort_custom(func(a,b):return a.angle<b.angle)
 		street.junctions.append(node.at)
+		if not draw_surface:continue
 		if node.arms.size()==2:bend(node,node.arms[0],node.arms[1])
 		for i in node.arms.size():
 			var arm=node.arms[i]

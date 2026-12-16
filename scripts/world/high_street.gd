@@ -39,6 +39,7 @@ static func shop(title:String)->Array:
 	return SHOPS.get(title.get_slice(" #",0),SHOPS["Fern & Fog"])
 
 static func items(kind:String,title:String) -> Array:
+	if title.begins_with("McDoodles") and kind=="Burgers":return ["Grin & Fry It","Double Doodle","Doodle fries"]
 	if kind=="Dispensary":return shop(title)[1]
 	if not FOOD.has(kind):
 		var stock:=Array(String(GOODS.get(kind,DIRECTORY.get(kind,kind))).split("|"))

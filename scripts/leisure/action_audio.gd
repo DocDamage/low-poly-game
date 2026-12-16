@@ -20,7 +20,7 @@ func _ready():
 		clips["click"]=noise(.041,.57)
 	bed.stream=clips.air
 
-func noise(seconds:float,cutoff:float,repeat:=false) -> AudioStreamWAV:
+static func noise(seconds:float,cutoff:float,repeat:=false) -> AudioStreamWAV:
 	var stream=AudioStreamWAV.new()
 	stream.format=AudioStreamWAV.FORMAT_16_BITS
 	stream.mix_rate=RATE

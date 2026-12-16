@@ -37,6 +37,12 @@ static func advance(main,hours:float):
 	begin(city,p)
 	var previous=main.cinema.hour
 	var end=previous+hours
+	if city.get("avalon",false) and floori(previous*4)!=floori(end*4):
+		var trip=main.hud.phone.trip
+		if not trip or not trip.on_campus:
+			var start=int(city.day)*1440.+previous*60.
+			var term=load("res://scripts/quad/campus/term.gd").new()
+			term.settle(p.get_or_add("campus_passport",{}),start,start+hours*60.)
 	main.cinema.hour=fposmod(end,24.)
 	city.hour=main.cinema.hour
 	for key in p.needs:

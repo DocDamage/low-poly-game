@@ -93,7 +93,7 @@ func open(s,b):
 	var footer=HBoxContainer.new()
 	col.add_child(footer)
 	footer.alignment=BoxContainer.ALIGNMENT_CENTER
-	action(footer,"Leave   /   Esc",s.ui.cancel)
+	action(footer,s.cam.pad.prompt("Leave   /   Esc"),s.ui.cancel)
 	action(footer,"Hint",hint)
 	if kind in ["tune","print","trace"]:
 		action(footer,"Check alignment" if kind!="trace" else "Check route",attempt)

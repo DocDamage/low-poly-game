@@ -85,37 +85,21 @@ func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable, short
 		actor.set_process(false)
 	stage.clothe(ruth)
 	camera_box=stage.group(ruth.chest)
-	stage.block(camera_box,Vector3(.35,.23,.16),Vector3.ZERO,"422e29")
-	for side in [-1,1]:
-		stage.block(camera_box,Vector3(.025,.24,.17),Vector3(side*.15,0,0),"b98748")
-	for i in 3:
-		var ring=stage.cylinder(camera_box,[.094,.08,.055][i],.041,Vector3(0,0,-.09-.038*i),["291d20","d69d55","173342"][i])
-		ring.rotation.x=PI*.5
-	stage.block(camera_box,Vector3(.08,.045,.05),Vector3(-.09,.137,0),"ebc181")
+	var art=preload("res://scripts/story/location_art.gd")
+	art.place(camera_box,"Brownie")
 	taxi=stage.motor(self,true)
-	for side in [-1,1]:
-		for i in 12:
-			stage.block(taxi,Vector3(.025,.12,.135),Vector3(side*.89,.66,.135*i-.77),"29232d" if i%2 else "ffe4a8")
-		stage.block(taxi,Vector3(.22,.18,.08),Vector3(side*.63,.74,2.05),"f44334",true)
-		for z in [-1.32,1.35]:
-			var hub=stage.group(taxi,Vector3(side*1.022,.48,z))
-			hubs.append(hub)
-			for i in 3:
-				stage.block(hub,Vector3(.016,.045,.45),Vector3.ZERO,"58433c").rotation.x=i*PI/3.
-			stage.cylinder(hub,.085,.042,Vector3.ZERO,"f4b536",true)
+	for part in taxi.get_children():
+		if String(part.name).begins_with("Wirewheel"):hubs.append(part)
 	goat=stage.goat.duplicate()
 	add_child(goat)
 	var walk=goat.find_child("AnimationPlayer",true,false)
 	if walk and walk.has_animation("Walk"):walk.play("Walk")
 	paper=stage.group(self)
-	stage.block(paper,Vector3(.22,.153,.006),Vector3.ZERO,"ffebbf")
-	stage.block(paper,Vector3(.19,.12,.002),Vector3(0,.004,.004),"c9a377")
+	art.place(paper,"Print")
 	stage.signpost(paper,"7",Vector3(0,.006,.007),.0018).outline_size=0
 	# A campaign placard on the vacant Green foreshadows the player's ballot.
 	protest=stage.group(self,Book.MAP.Green)
-	for side in [-1,1]:
-		stage.block(protest,Vector3(.09,2,.1),Vector3(side*.95,1,0),"774328")
-	stage.block(protest,Vector3(2.7,1.19,.11),Vector3(0,1.63,0),"143f43")
+	art.place(protest,"Banner")
 	stage.signpost(protest,"SAVE THE\nGREEN",Vector3(0,1.63,.064),.009)
 	petitioner=stage.actor("Wren",protest,Vector3(-1.76,0,.3))
 	petitioner.rotation.y=PI

@@ -1,11 +1,19 @@
 extends PanelContainer
 
 const Life=preload("res://scripts/world/citizen_life.gd")
+const FleetSpecs=preload("res://scripts/world/fleet_specs.gd")
+const Heron=preload("res://scripts/leisure/heron.gd")
+const Rentals=preload("res://scripts/leisure/rental_fleet.gd")
+const Fleet=FleetSpecs.DATA
 var hud
+var trip
 var main
 var cam
+var retail=preload("res://scripts/ui/retail.gd").new()
+var social=preload("res://scripts/ui/current_feed.gd").new()
 var rows=VBoxContainer.new()
 var scroll=ScrollContainer.new()
+var dispatch=preload("res://scripts/navigation/dispatch.gd").new()
 var page="Home"
 var target=""
 var pet
@@ -31,7 +39,7 @@ func setup(parent):
 	offset_right=-24
 	offset_top=-248
 	offset_bottom=248
-	add_theme_stylebox_override("panel",UITheme.box(Color("102532"),Color("63daba"),22,15))
+	add_theme_stylebox_override("panel",UITheme.box(Color("0b1521"),Color("36556b"),22,15))
 	add_child(scroll)
 	scroll.horizontal_scroll_mode=ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.add_child(rows)
@@ -40,16 +48,17 @@ func setup(parent):
 	tale.setup(self)
 	apps.setup(tale)
 	expeditions.setup(self)
+	dispatch.setup(self)
 
 func note(s,accent=false):
 	var l=Label.new()
-	l.text=s
+	l.text=cam.pad.prompt(s)
 	l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	l.add_theme_color_override("font_color",Color("85f1ce") if accent else Color("e0edf0"))
+	l.add_theme_color_override("font_color",Color("38d6c5") if accent else Color("f4efe6"))
 	rows.add_child(l)
 
 func action(s,fn,parent=rows):
-	var b=hud.button(parent,s,fn)
+	var b=hud.button(parent,cam.pad.prompt(s),fn)
 	b.focus_mode=FOCUS_ALL
 	b.size_flags_horizontal=SIZE_EXPAND_FILL
 	b.clip_text=true
@@ -81,6 +90,12 @@ func open(tab="Home"):
 	expeditions.sync()
 	if expeditions.cave and tab not in ["Expeditions","Cave survey","Dive log","B-Sides"]:tab="Expeditions"
 	if tab!="Expeditions":expeditions.field_choice={}
+	if tab=="Creator":
+		hud.creator.open()
+		return
+	if tab=="GPS":
+		hud.atlas.open()
+		return
 	var t=main.life.trade
 	var p=t.player()
 	Life.begin(city,p)
@@ -96,9 +111,9 @@ func open(tab="Home"):
 	scroll.scroll_vertical=0
 	var head=HBoxContainer.new()
 	rows.add_child(head)
-	var back:="Expeditions" if tab in ["Cave survey","Dive log","B-Sides","Neighborhoods"] else "Home"
-	action("‹ Trips" if back=="Expeditions" else ("‹ Apps" if tab!="Home" else "Avalon"),open.bind(back),head).grab_focus()
-	action("Close  [P]",close,head)
+	var back:="Garage" if tab=="Fleet" else "Expeditions" if tab in ["Cave survey","Dive log","B-Sides","Neighborhoods"] else "Home"
+	action("‹ Garage" if back=="Garage" else "‹ Trips" if back=="Expeditions" else ("‹ Apps" if tab!="Home" else "AVALON   OS"),open.bind(back),head).grab_focus()
+	action(cam.pad.words("Y Close") if cam.pad.modern and cam.pad.active else "Close  [P]",close,head)
 	note("%s   /   Day %d    %02d:%02d    $%d"%[tab,city.day+1,cam.hour,fmod(cam.hour,1.)*60,p.cash],true)
 	if last_status!="":
 		note(last_status)
@@ -118,19 +133,79 @@ func open(tab="Home"):
 			apps.show(tab)
 			if tab=="Election" and not tale.state().end:return
 	match tab:
+		"Golden Receipt":preload("res://scripts/quad/community/board.gd").page(self)
+		"Tackle":preload("res://scripts/quad/sports/tackle.gd").page(self)
+		"Field trips":preload("res://scripts/quad/outing.gd").page(self)
+		"Nightlife":preload("res://scripts/world/after_dark.gd").directory(self)
+		"Contractors":preload("res://scripts/world/trades.gd").directory(self)
+		"Current":social.screen(self)
+		"Stores":retail.show(self)
 		"Home":
+			if cam.room and retail.Fashion.business(cam.room_kind):
+				action("Shop here    /    "+cam.room_name,func():
+					retail.selected=cam.room_uid
+					retail.saved_only=false
+					retail.section=""
+					open("Stores"))
 			var grid=GridContainer.new()
-			grid.columns=2
+			grid.columns=3
+			grid.add_theme_constant_override("h_separation",6)
+			grid.add_theme_constant_override("v_separation",6)
+			var gps=hud.atlas.gps
+			var stop=gps.marker()
+			if not stop.is_empty():action("GPS    /    %d m    •    %s"%[gps.remaining,stop.title],open.bind("GPS"))
+			if city.get("avalon",false):action("Military fleet   /   Fort Heron & Westwatch",open.bind("Military fleet"))
+			if city.get("avalon",false):action("Rentals    /    Boats, jet skis & aircraft",open.bind("Rentals"))
+			action("Tackle box    /    Fishing journal",open.bind("Tackle"))
+			action("Comics    /    "+("Buy here" if cam.room and cam.room_kind in ["Bookshop","Record shop","Game store"] else "My collection"),preload("res://scripts/quad/outing.gd").start.bind(self,"comics",0,0))
+			if cam.ed.world.city.get("avalon",false):action("Skate from here    /    .",preload("res://scripts/quad/outing.gd").start.bind(self,"skate",-1,0))
+			action("Field trips    /    Parks, resort, campus & sports",open.bind("Field trips"))
+			if tale.active():action("The Golden Receipt   /   Optional case",open.bind("Golden Receipt"))
+			if tale.active():action("Radio",open.bind("Radio"))
 			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)
-			for name in ["Messages","Banking","GPS","Jobs","Inventory","Apartment","Pets","Newspaper","Story","Election","Garage","Decorate"]:
+			for name in ["Current","Stores","Nightlife","Contractors","Messages","Banking","GPS","Rides","Tow","Creator","Jobs","Inventory","Apartment","Pets","Newspaper","Story","Election","Garage","Decorate"]:
 				action(name,open.bind(name),grid)
 			for pair in [["Neighbors",0],["Businesses",1],["Profile & cars",2],["Places",4]]:
 				action(pair[0],panel.bind(pair[1]),grid)
 			if tale.active():
 				for name in ["Journal","Cast","Mysteries","Activities"]:action(name,open.bind(name),grid)
+			for tile in grid.get_children():preload("res://scripts/ui/phone_tiles.gd").style(tile)
 			note("Energy %d   •   Fullness %d   •   Social %d"%[p.needs.Energy,p.needs.Hunger,p.needs.Social])
 			if p.has("lease"):note("Rent $175 due on day %d"%[p.rent_due+1],true)
+		"Radio":
+			var radio=main.soundscape.radio
+			action("Off",func():radio.select("off"))
+			action("Automatic",func():radio.select("auto"))
+			action("Skip track",radio.skip_clip)
+			for station in radio.pack.stations:
+				if not station.opt_in_recommended:action(station.name,radio.select.bind(station.id))
+		"Military fleet":
+			note("WESTWATCH    /    NAVAL POST",true)
+			for key in Heron.BOATS:
+				action("%s   /   %s"%[key,Rentals.MODELS[key][1]],rent.bind("launch",key))
+			note("FORT HERON    /    FLIGHT LINE",true)
+			for key in Heron.AIR:
+				action("%s   /   %s"%[key,Rentals.MODELS[key][1]],rent.bind("fly",key))
+			note("FORT HERON    /    MOTOR POOL",true)
+			for key in Heron.ROAD:
+				action("%s   /   %s"%[key,FleetSpecs.TYPES[key]],borrow.bind(key))
+		"Stunt park":
+			note("BREAKWATER    /    FREESTYLE",true)
+			note("Launch inside the buoy line. Follow the chevrons south. Coast past the last gate to turn back.")
+			for key in Rentals.MODELS:
+				var spec=Rentals.MODELS[key]
+				if spec[0]!="fly":action("%s   /   %s"%[key,spec[1]],rent.bind(spec[0],key,true))
+		"Rentals":
+			action("Breakwater stunt park   /   Boats & jet skis",open.bind("Stunt park"))
+			note(cam.pad.words("Y to return. No rental fee.") if cam.pad.active and cam.pad.modern else "Esc to return. No rental fee.")
+			for id in preload("res://scripts/leisure/catalog.gd").RENTALS:
+				action(preload("res://scripts/leisure/catalog.gd").title(id),rent.bind(id))
+			for model in Rentals.MODELS:
+				if model in ["Plane","Jet","Launch"] or Heron.military(model):continue
+				var data=Rentals.MODELS[model]
+				action("%s   /   %s"%[model,data[1]],rent.bind(data[0],model))
+		"Rides","Tow":dispatch.page()
 		"Messages","Newspaper":
 			if tab=="Newspaper":
 				if edition<0:edition=int(city.day)
@@ -222,7 +297,12 @@ func open(tab="Home"):
 					Life.post(city,p,40,"Furniture return")
 					close()
 					cam.interior(hud.ed.world.get_object(p.Homes)))
+		"Fleet":
+			note("Choose a temporary ride on the nearest road. Exit to return it.")
+			for model in Fleet:
+				action("%s   /   %s"%[model,FleetSpecs.TYPES[model]],borrow.bind(model))
 		"Garage":
+			if city.get("avalon",false):action("Test drive   /   %d vehicles"%Fleet.size(),open.bind("Fleet"))
 			note("Fuel %d%%"%p.get("fuel",100.))
 			action("Paint or buy car",panel.bind(2))
 			action("Rear mirror • "+("On" if p.get("mirror",true) else "Off"),func():p.mirror=not p.get("mirror",true);open(page))
@@ -263,11 +343,6 @@ func open(tab="Home"):
 					p.pet.bond+=1
 					p.needs.Social=100
 					change(p.pet.name+" trusts you."))
-		"GPS":
-			action("Clear route",func():target="";close())
-			for id in [p.get("Homes",""),"pier_sushi","pier_fishing"]+main.life.locations.keys():
-				var o=hud.ed.world.get_object(id)
-				if o:action(main.management.title(o)+" • "+t.district(id),navigate.bind(id))
 		"Story":
 			if city.get("avalon",false):action("Begin Story",hud.choose_story)
 			else:note("Choose Story from Modes to start in New Avalon.")
@@ -295,7 +370,11 @@ func celebrate(profile):
 	main.life.trade.player().needs.Social=100
 	change("Spent two hours celebrating with "+profile.title+".")
 
+func clear_navigation():
+	hud.atlas.gps.clear()
+
 func navigate(id):
+	clear_navigation()
 	target=id
 	close()
 	if cam.mode!="Walk" and cam.mode!="Drive" or cam.room:
@@ -354,63 +433,6 @@ func work(job):
 	hud.neighborhood.start_shift(job)
 	if cam.shift.is_empty():open("Jobs")
 
-func route():
-	if expeditions.cave:return
-	if cam.room or cam.mode not in ["Walk","Drive"] or movie or tale.zone!="":return
-	var graph=main.life.graph
-	if graph.get_point_count()==0:return
-	var here=graph.get_closest_point(cam.current)
-	var id=target if cam.shift.is_empty() else cam.shift.stops[cam.shift.index]
-	var o=hud.ed.world.get_object(id)
-	var lead=tale.destination() if tale.active() and (id=="" or cam.shift.get("story",false)) else Vector3.INF
-	if expeditions.enabled() and id=="" and cam.shift.is_empty():
-		var trip=expeditions.lead()
-		if not trip.is_empty():lead=trip.pos
-	var bounds=Rect2(22,hud.size.y-211,222,184)
-	var center=bounds.get_center()
-	hud.draw_rect(bounds,Color("0f2536ed"))
-	var line=PackedVector3Array()
-	var zoom=.9
-	if lead.is_finite():
-		line=graph.get_point_path(here,graph.get_closest_point(lead))
-		line.append(lead)
-		for point in line:zoom=minf(zoom,76./maxf(1,point.distance_to(cam.current)))
-	elif o:
-		line=graph.get_point_path(here,main.life.locations.get(id,graph.get_closest_point(o.position)))
-		for point in line:zoom=minf(zoom,76./maxf(1,point.distance_to(cam.current)))
-	var turn=""
-	var points=PackedVector2Array()
-	var length=0.
-	for i in line.size():
-		var v=line[i]-cam.current
-		points.append(center+Vector2(v.x,v.z)*zoom)
-		if i>0:length+=line[i].distance_to(line[i-1])
-		if i>0 and i+1<line.size() and turn=="":
-			var before=line[i]-line[i-1]
-			var after=line[i+1]-line[i]
-			var angle=Vector2(before.x,before.z).angle_to(Vector2(after.x,after.z))
-			if absf(angle)>.55:
-				turn=("Right" if angle>0 else "Left")+" in %dm"%length
-	var visited={}
-	visited[here]=true
-	var queue=[here]
-	while not queue.is_empty() and visited.size()<400:
-		var a=queue.pop_back()
-		var va=graph.get_point_position(a)-cam.current
-		for b in graph.get_point_connections(a):
-			var vb=graph.get_point_position(b)-cam.current
-			if vb.length()*zoom>84:continue
-			hud.draw_line(center+Vector2(va.x,va.z)*zoom,center+Vector2(vb.x,vb.z)*zoom,Color("476371"),2.)
-			if not visited.has(b):
-				visited[b]=true
-				queue.append(b)
-	if turn!="":hud.draw_string(hud.get_theme_default_font(),bounds.position+Vector2(8,174),turn,HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("ffc067"))
-	if points.size()>1:hud.draw_polyline(points,Color("65e6ca"),4.,true)
-	if points.size()>0:hud.draw_circle(points[-1],5,Color("ffc067"))
-	hud.draw_circle(center,5,Color.WHITE)
-	hud.draw_line(center,center+Vector2.UP.rotated(-cam.heading)*13,Color.WHITE,3.)
-	hud.draw_string(hud.get_theme_default_font(),bounds.position+Vector2(8,18),"N   •   "+(("%dm"%length if points.size() else "No route") if o or lead.is_finite() else "Avalon"),HORIZONTAL_ALIGNMENT_LEFT,-1,14)
-
 func _process(dt):
 	if not hud:return
 	var city=hud.ed.world.city
@@ -421,6 +443,7 @@ func _process(dt):
 		if is_instance_valid(pet):pet.queue_free()
 		pet=null
 	var p=city.get("player",{})
+	dispatch.tick(dt)
 	update_mirror(city,p)
 	if is_instance_valid(pet):pet.hide()
 	if not city.get("citizen",false) or not p.has("pet") or cam.mode!="Walk":return
@@ -471,7 +494,9 @@ func update_mirror(city,p):
 	mirror_screen.visible=not visible
 	mirror_screen.position=Vector2(hud.size.x-310,14)
 	mirror.render_target_update_mode=SubViewport.UPDATE_ALWAYS
-	rear.global_position=cam.current+Vector3.UP*1.6+Basis(Vector3.UP,cam.heading).z*3.
+	var motor=cam.vehicle.get_node_or_null("AvalonMotor") if cam.vehicle else null
+	var offset=maxf(3.,motor.length_m*.5+.42) if motor else 3.
+	rear.global_position=cam.current+Vector3.UP*1.6+Basis(Vector3.UP,cam.heading).z*offset
 	rear.rotation.y=cam.heading+PI
 
 
@@ -565,3 +590,18 @@ func cancel_order():
 	target=""
 	change("Order closed.")
 
+
+func rent(id,model:="",stunts:=false):
+	if movie or not hud.ed.world.city.get("avalon",false):return
+	if cam.mode!="Walk" or cam.room or cam.activity or dispatch.active() or expeditions.cave or tale.zone!="" or not cam.shift.is_empty():
+		change("Step outside on foot and finish your trip or shift first.")
+		return
+	var session=preload("res://scripts/leisure/session.gd").new()
+	hud.ed.add_child(session)
+	session.stunt_course=stunts
+	session.rental_model=model
+	session.open(tale,id)
+
+func borrow(model):
+	if cam.test_drive(model):close()
+	else:change("Walk outside near a clear road and finish any driving shift first.")

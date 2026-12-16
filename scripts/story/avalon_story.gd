@@ -76,9 +76,7 @@ func begin():
 		p.Homes=Book.HOME
 		p.lease=p.Homes
 	city().story={"chapter":0,"index":0,"era":0,"evidence":[],"notes":"","bonds":{},"choices":{},"favor":{},"mysteries":[],"bays":[],"buildings":[],"future":"","belong":"","end":false,"votes":0,"messages":[],"photos":[],"calls":[],"intro":false}
-	city().story.appearance=p.duplicate(false)
-	for key in city().story.appearance.keys():
-		if key not in ["Skin","Coat","Hair","style","outfit","glasses","beard"]:city().story.appearance.erase(key)
+	city().story.appearance=preload("res://scripts/world/resident.gd").appearance(p)
 	cam.hour=7.
 	city().hour=7.
 	cam.lighting()
@@ -91,6 +89,7 @@ func bind_world():
 	unbind()
 	bound_city=city()
 	var d=state()
+	if d.get("appearance",{}).is_empty():d.appearance=preload("res://scripts/world/resident.gd").appearance(player())
 	d.chapter=int(d.chapter)
 	d.index=int(d.index)
 	d.era=int(d.era)
@@ -360,7 +359,8 @@ func move_special(dt):
 	var camera=hud.ed.rig.camera
 	if driving:
 		var axis=float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S))
-		var brake=Input.is_key_pressed(KEY_SPACE)
+		axis=clampf(axis+cam.pad.trigger(JOY_AXIS_TRIGGER_RIGHT)-cam.pad.trigger(JOY_AXIS_TRIGGER_LEFT),-1.,1.)
+		var brake=Input.is_key_pressed(KEY_SPACE) or cam.pad.handbrake()
 		speed=move_toward(speed,0. if brake else 12.*axis,dt*(10. if brake else 4.))
 		cam.current.z=clampf(cam.current.z-speed*dt,-201,0)
 		stage.train.position.z=cam.current.z+4.5
@@ -378,10 +378,13 @@ func move_special(dt):
 				exit_zone()
 				interact()
 		return true
+	cam.tick_look(dt)
 	var old=cam.current
 	var basis=Basis(Vector3.UP,cam.heading)
 	var axis=Vector3(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),0,float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
-	cam.current+=basis*axis.limit_length()*dt*(6. if Input.is_key_pressed(KEY_SHIFT) else 3.8)
+	var stick=cam.pad.stick(JOY_AXIS_LEFT_X)
+	axis+=Vector3(stick.x,0,stick.y)
+	cam.current+=basis*axis.limit_length()*dt*(6. if Input.is_key_pressed(KEY_SHIFT) or cam.pad.sprint() else 3.8)
 	cam.current.x=clampf(cam.current.x,-3.6,3.6)
 	cam.current.z=clampf(cam.current.z,-2. if zone=="hotel" else -179.,4.)
 	cam.foot_camera(dt,basis,old,false,false)

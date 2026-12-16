@@ -96,6 +96,7 @@ void fragment() {
 const GROUND_SHADER := """
 shader_type spatial;
 """ + WaterShaders.FIELD + """
+uniform vec2 skate_center = vec2(99999.0);
 uniform sampler2D road_cuts : filter_nearest, repeat_disable, hint_default_black;
 uniform sampler2D cover : source_color, filter_linear, repeat_disable;
 uniform float cover_span = 0.0;
@@ -128,6 +129,7 @@ void vertex() {
 }
 
 void fragment() {
+	if (all(lessThan(abs(wpos.xz-skate_center),vec2(89.95)))) { discard; }
 	if (any(greaterThan(abs(wpos.xz), half_size))) {
 		discard;                                     // the chunks reach past a world that is not square
 	}

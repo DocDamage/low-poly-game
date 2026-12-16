@@ -353,7 +353,7 @@ func interact() -> bool:
 	return true
 
 func _show_caption() -> void:
-	var button := "[←] " if cam.pad.active else "[T] "
+	var button := ("[→] " if cam.pad.get("modern") else "[←] ") if cam.pad.active else "[T] "
 	var text := ""
 	if chatting:
 		text = chatting.title + "   •   " + reply

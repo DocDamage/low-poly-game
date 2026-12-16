@@ -2,13 +2,47 @@
 
 Run **Launch New Avalon.cmd** for Citizen or **Launch Story.cmd** to start or resume the story. Both launch the Godot project. The separate Windows export does not automatically pick up project edits.
 
-New Avalon now spans 5.68 × 5.68 km. Use **P → Expeditions** to visit [the new neighborhoods, cave network, dive sites and B-Sides](EXPEDITIONS.md). Its harbor comes from Pier District. The other districts combine the project's city kits with landmarks from World Exhibition. Use Save to keep your own copy. For a different starting appearance, use Phone → Profile & cars, then choose Story from Modes. Story and Citizen share the current world.
+New Avalon now spans 5.68 × 5.68 km. Use **P → Expeditions** to visit [the new neighborhoods, cave network, dive sites and B-Sides](EXPEDITIONS.md). Its harbor comes from Pier District. The other districts combine the project's city kits with landmarks from World Exhibition. Use Save to keep your own copy. For a different starting appearance, use **P → Creator**, then choose Story from Modes. Story and Citizen share the current world.
+
+## Story controller
+
+Launch **Launch Story.cmd** with a controller connected, or press a gamepad button after connecting. Press **Menu / Options** during the opening to skip. During play, the same button pauses the game and offers Resume, Map, Phone, Journal, Save story and Controller settings. Choose automatic, Xbox or PlayStation prompts in settings. Adjust the dead zone, look sensitivity, vertical inversion and vibration there.
+
+| Action | Xbox | PlayStation |
+| --- | --- | --- |
+| Move and look | Left and right sticks | Left and right sticks |
+| Toggle run or fast swim | Left stick click | L3 |
+| Jump, hold to climb, rise in water | A | Cross |
+| Dive underwater | RB | R1 |
+| Crouch, hold near a bench to rest, leave interior | B | Circle |
+| Use a door, shop, vehicle, train or cave anchor | Y | Triangle |
+| Talk or help | LT + Y or D-pad right | L2 + Triangle or D-pad right |
+| Investigate, continue a lead, take a postcard photo | X | Square |
+| Phone, journal | ↑, LB + ↓ | ↑, L1 + ↓ |
+| Map | View | Touchpad click |
+| Expand radar, hold for navigation | ↓ | ↓ |
+| Tap to change camera, hold to look back | Right stick click | R3 |
+| Fish | RB | R1 |
+| Gas and brake or reverse, including the train | RT and LT | R2 and L2 |
+| Handbrake or train brake | A | Cross |
+| Hold to stop and exit car | Y | Triangle |
+| Lights and horn | B and left stick click | Circle and L3 |
+| Indicators, hold left for radio | ← and → | ← and → |
+| Skip a radio clip | RB | R1 |
+
+**Menus and evidence.** Move with the D-pad or left stick. Choose with A / Cross and go back with B / Circle. The bumpers cycle through buttons, including offscreen choices. Scroll long phone pages with the right stick. Y / Triangle closes the phone. Select a text box to open the character grid. X / Square deletes, Y / Triangle changes case, RB / R1 inserts a space, and Menu / Options accepts. The archive also accepts X / Square on its page to fill in your profile name. In Creator, use the bumpers for categories, right stick to rotate, and Menu / Options to confirm.
+
+**Navigation.** The left stick pans and the bumpers zoom. The left trigger fits the map and the right trigger centers the player. Flick the right stick vertically to toggle icons. Cycle filters with left and right, browse destinations with up and down, and click the right stick to type a search. A / Cross sets a stop, X / Square appends one, and Y / Triangle clears. Click the left stick to switch between places and stops. Select a stop with up or down and use X / Square to remove it. Menu / Options follows the route.
+
+**Indoor activities.** Use the bumpers to change selections, floors or films. Hold LT / L2 and press RB / R1 for the library or landmark activity. Hold LT / L2 and press LB / L1 to play or pause a film. Use D-pad directions and A / Cross for the five music notes, Y / Triangle to replay. The River Trail, pasture and album are available from pause when outdoors near the trail system.
+
+**Sports and trips.** Steer a boat or jet ski with the left stick and use the triggers for power and braking. A / Cross boosts. In a plane the left stick controls pitch and roll, triggers adjust throttle, X and B / Square and Circle control yaw, and RB / R1 toggles precision. Use Y / Triangle to leave a rental or plane. Open a parachute with A / Cross. Use the triggers for side braking and hold both near landing to flare. In caves, LB / L1 faces the route and B / Circle returns to the entrance.
 
 ## First morning
 
 You start at 07:00 with $1,800. Rent is $175 every seven days. The first payment is due on day 8. A normal day lasts 30 minutes and a year lasts 84 days. The clock runs while you browse your phone. Pause from the top bar when you need time.
 
-- Press **P** or the controller View button to use the phone. Press Esc to close it.
+- Press **P**, D-pad Up in Story, or View in Citizen to use the phone. Press Esc to close it.
 - Choose **Apartment → Step outside** to start walking. Use WASD and V to switch camera. Press B near a bench to rest for half an hour.
 - Open **Jobs**. Apply, accept an offer, then start work between 07:00 and 21:00. Completing three shifts raises the next shift's pay. Some jobs need you to travel to a site and reopen Jobs.
 - For a delivery, stop at the marked road access point to pick up cargo. Drive to the second marker and stop to unload it. Esc cancels the route and returns undelivered cargo.
@@ -21,6 +55,170 @@ You start at 07:00 with $1,800. Rent is $175 every seven days. The first payment
 - **Story** shows the current lead. Choose **Replay opening** to see the [full or short film](OPENING.md) again. Esc skips it and keeps the photograph.
 - On foot, press **T** or **D-pad left** when you see a [street prompt](STREET_LIFE.md#meeting-neighbors-in-new-avalon). Help a stranded driver, talk to someone passing by or listen while two residents sort out a disagreement. Walking away keeps your lead intact.
 - In winter, snow builds up in wet weather and melts as the roads dry. Yellow avenue markings show through the slush. Traffic and the player leave paired tire marks near the camera. They fade over 24 seconds or disappear when you leave the area. The tire mask covers a 72 m square and checks surface height on bridges. Roads with markings baked into a single texture receive the general slush transparency.
+
+## Driving the fleet
+
+Walk outside in New Avalon, open the phone with D-pad Up or **P**, and choose **Garage → Test drive**. Use the D-pad or bumpers to browse all 66 road vehicles. Choose with A / Cross. The vehicle starts on a nearby clear road. Stop and use Y / Triangle to return it. You keep your owned car. Bicycles, e-scooters and the Ion run without gasoline. Other test drives use city fuel. A driving shift must finish before a test drive.
+
+| Group | Models |
+| --- | --- |
+| Everyday | Saloon, Touring, Pip, Estate, Belmont, Shuttle, Surf, Regent |
+| Performance | Sprint, Harrier, Solstice, Vertex, Comet, Rally, Flare, Ion |
+| Utility | Mesa, Ridgeline, Ranch, Summit, Canyon |
+| City services | Patrol, Taxi, Recovery, Medic, Engine, Metro, Foundry |
+| Freight | Courier, Parcel, Frost, Hauler, Interstate, Cascade, Granite, Atlas, Grove |
+| Additional police vehicles | Interceptor, Marshal, Ranger, Kestrel, Badge |
+| Monster trucks | Quake, Mayhem, Ruckus |
+| Bicycles | Belle, Peak, Velour, Kicker |
+| Motorcycles | Vector, Nomad, Talon |
+| E-scooters | Zip, Volt |
+
+Comet reaches 63 m/s on a dry straight. Interstate is 14.26 m long with five axles. The tractor and trailer share a rigid chassis. Taxi and Recovery serve phone dispatches. The emergency vehicles are drivable models without new emergency missions.
+
+## Map and GPS
+
+The stock overview fits 32.26 km² into the map window. Look for **14 new districts** and **1,304 buildings**. Select a mint district name, or click the left stick with no manual stops to browse the expansion. Use up and down, then A / Cross to zoom in and list local destinations. Select a destination to route there. An older edited save can retain its original footprint. Open the bundled `build/Examples/NewAvalon.world.json` separately to compare without overwriting a custom world.
+
+[Blender source files and level updates](AVALON_ART.md)
+
+Open **Map** with **Tab** or **P → GPS** in Story or Citizen. The map pauses the world while you plan. **Tab** or **Esc** closes it and keeps your route. In the advanced editor, Tab still toggles the asset drawer.
+
+| Action | Controls |
+| --- | --- |
+| Find a place | Press **/** and type a name, venue type or district. Click a result or press **Enter** for the first match. |
+| Set a destination | Click the map, a place icon or a search result. At street zoom you can click a building directly. |
+| Add a stop | **Shift-click** in travel order, up to eight stops. Use the **Places** tab to add another search result. |
+| Change the route | Click **×** beside a stop to remove it. **Right-click** or **Backspace** undoes the last stop. **Delete** clears the route. |
+| Look around | Drag to pan. Use the wheel or **+ / −** to zoom, **F** to find yourself, **Home** to fit the map and **H** to toggle place icons. |
+| Start moving | Press **Enter** or choose **Follow GPS**. On the street, follow the purple line and the next turn on the lower-left minimap. |
+
+In Story, use the [Story controls](#story-controller). In Citizen, hold **LB** and press **View** to open the map. Pan with the left stick, zoom with **LB / RB**, set a pin with **A**, add one with **X**, clear with **Y**, follow with **Start** and close with **B**.
+
+Filter destinations by Story, Transit, Shops, Leisure or Living. Zoom in to see names beside the map icons. Travel times use a walking pace of 90 metres per minute or an average driving speed of 43 km/h. Press **Z** outdoors to expand the minimap and **G** to clear manual navigation. The minimap points north. The mint arrow shows your heading. Solid lines follow connected roads. Dashes show the gap between a road and a stop, so check the terrain and entrances for the last stretch. If the roads are disconnected, the map reports the missing connection. GPS recalculates as you walk or drive and advances at each stop. Custom pins take priority over a job or Story lead. When the last pin clears, active guidance resumes.
+
+### Rides and towing
+
+Set a map pin, then open **P → Rides** on foot near a road. Check the fare and confirm. Stay near the pickup until the car arrives. The driver follows the streets to your pin's nearest road access. **V** switches the passenger camera. Reopen the app to end a trip early.
+
+Use **P → Tow** while stopped in a car or standing next to one. The truck carries the car on its flatbed and drops you beside it. Choose a gas station if you need fuel, then use **Garage** to refuel. Rides cost $5 plus $12 per kilometre. Recovery costs $45 plus $40 per kilometre. Each fare rounds up to the next dollar. Cancelling before pickup is free. Both services require at least 25 metres of connected roads.
+
+Cars steer more gently at speed. Rain and snow reduce grip. Press **Space** or **RB** to use the handbrake. Trucks and buses accelerate more slowly and have a lower top speed.
+
+### Character and street life
+
+The **Looks** tab holds five complete appearances. Select **Save look**, then confirm the character to keep the slots. Select **Wear** to try one again. Locks preserve individual choices during randomization. Undo steps through edits. Changing hair takes off a covering hat.
+
+Choose **P → Creator** to turn and zoom the preview, change your build, pick hair and facial features, and change outfit colors. Confirm to apply your look in the current world. Cancel keeps your previous look. **Profile & cars** also provides access to the editor and vehicle paint.
+
+Pedestrians walk, jog, shop and meet in pairs. Their numbers change at night, and rain brings umbrellas. The car dashboard shows speed in km/h, direction of travel, lights and fuel. Sedans and hatchbacks use three original bodies with steering, wheel rotation and brake lights.
+
+### Outfits and shop merchandise
+
+**Phone → Creator → Outfit** has Sets, Tops, Coats, Legs and Shoes. Pick a full outfit first, then change each piece and dye. Cape options are under Coats and Gear. Covering hats tuck hair away. Pick hair again to take off the hat.
+
+**Phone → Stores** lists nearby shops by type. Choose a branch for directions, then enter and use **Phone → Shop here**. Clothing purchases go to **My wardrobe** and **Creator → Looks → Purchases**. Wearing an owned item again is free. The creator still lets you design unbranded outfits freely. Brand prints come from purchases.
+
+| Shop | Specialties |
+| --- | --- |
+| Boutique and vintage | Full outfits, shirts, coats, pants, capes, shoes and accessories |
+| Sports, yoga and gyms | Sports and beach sets, eyewear, hats and footwear |
+| Design studios and galleries | Formalwear, capes and jewelry |
+| Salons and spas | Haircuts, glasses and accessories |
+| Restaurants and shops | House tees, caps and socks in the business colors |
+
+Food uses each branch's supply and prices. McDoodles serves Grin & Fry It, Double Doodles and Doodle fries. Clothes are made to order. Both purchase types update cash, sales, revenue and the store's receipt history.
+
+### Current
+
+**Phone → Current** shows a snapshot of actual residents, branches and sales. Tap Refresh to resample. Select a name to see that account, Follow to add it to Following, and Save for a timestamped copy. **Live** follows a visible resident outdoors or reports their current activity. **Route** marks the posted destination. **Store** opens the seller's catalog. To post a check-in, enter the building and open Current. Posts and reactions stay inside the saved game.
+
+### After dark
+
+Open **Phone → Nightlife**. Follow directions to the listed host, go inside and use the signed door beside the entrance. Doors open at 19:00 and close at 04:00. **E** or **Y / Triangle** in Story uses the nearest attraction. Citizen uses D-pad right.
+
+| Venue | Host | Activities |
+| --- | --- | --- |
+| The Undertow | High Street lounge | Central dance floor, DJ, three levels, two balconies |
+| Frequency | Radio studio | DJ requests and dancing |
+| Side B | Record shop | DJ requests and dancing |
+| The Brass Key | Hotel | Pool, darts, dancing and music |
+| Last Credit | Arcade | Pool, darts, dancing and music |
+| Slice of Night | Pizzeria | Pool, darts, dancing and music |
+
+The lift at the southeast corner of The Undertow cycles through all three levels. Each level has a drinks counter in the northwest, a booth, and restrooms in the northeast. Use the DJ booth to skip tracks. **Pool** is local two-player first to eight. Set aim left/right and power up/down. **Darts** is 301 with three throws per turn, doubles, triples and a bull. Use arrows or left stick to aim. Play with Space or the bottom face button. Leave with Q or the right face button.
+
+Put MP3, Ogg Vorbis or WAV tracks in `WorldBuilder/Nightlife/Bars` and `WorldBuilder/Nightlife/Clubs` for development. Exported games read the same two subfolders under `user://Nightlife`. Re-enter the venue to rescan. Without tracks, the DJ plays the original Brass or Tide loop. User music is local only.
+
+### Larger shops and facilities
+
+Use the signed Departments door by the entrance at furniture, electronics, boutique, book and grocery stores. The lift leads through two additional floors with related displays. Shops share the host's checkout. Fast food, fuel, home and apartment interiors, hotel and office locations have signed bathroom access. Fort Heron's restroom block is east of the tower at the airfield. Conversation is still available with **T** nearby.
+
+### Contractors and reconstruction
+
+**Phone → Contractors** lists twelve independent tenants, their High Street addresses, hours, trade specialties and contract history. Enter the signed office beside the host entrance. Office staff work from 07:00 to 17:00. Field crews can take emergency calls any time. **Current** shows ads, travel and active contracts. Multiple buildings can be in repair at once.
+
+Leave the damaged footprint by more than 110 m for 30 consecutive seconds of active play. A crew van travels the city's road graph where connected. Isolated sites receive a local crew. You can return and watch six 16-second stages. Clearance, concrete, steel, carpentry, plumbing, electrical, HVAC, roofing, drywall, plaster, painting and trim are billed separately. The site has a loading hoist, skips, barricades, scaffolds and work benches. Entering the footprint pauses reconstruction. Completed job totals are saved with the city. Active demolition and repair scenes are temporary across a world reload.
+
+### Traversal
+
+Aim the camera at a solid surface while walking. The grapple reels in automatically. The rope holds length and supports swings. Move to steer, climb or lower, then detach to carry momentum. Tie two nearby points to tether objects. A tied parked car can only move within its slack. Target either knot again to untie. Bindings last for the current world session or room visit.
+
+| Action | Keyboard | Controller |
+| --- | --- | --- |
+| Grapple or release | X | LT + RB / L2 + R1 |
+| Rope or release | N | LT + LB / L2 + L1 |
+| Tie or untie | O | LT / L2 + D-pad right |
+| Climb | Space | Jump button |
+| Lower | Shift | RT / R2 |
+
+Grapple reach is 82 m, rope reach is 24 m and ties span up to 30 m. Anchors use level collision bounds, terrain and standard room walls, ceilings and furniture. Dedicated landmark tours, caves, swimming and vehicles have their own controls.
+
+### Military fleet in both modes
+
+Open **Phone → Military fleet** on foot. Search the map for Westwatch Naval Post on the southeast shore. Each boat starts in its own numbered slip. Fort Heron houses the flight line and motor pool. Walk beside a parked model and press **F** or **Y / Triangle** to board. Aircraft start airborne above the base. The phone can deliver a ground vehicle to a clear road near you.
+
+| Fleet | Models |
+| --- | --- |
+| Naval post | Skua, Petrel, Fulmar, Gannet, Albatross, Kittiwake, Cormorant, Needle |
+| Jets | Shrike, Falconet, Eclipse, Arrowhead |
+| Prop planes | Puffin, Condor |
+| Helicopters | Sentry, Pelican, Tempest, Kite |
+| Ground | Marten, Dingo, Oryx, Bison, Beacon, Cedar, Badger, Mammoth, Torrent, Viaduct, Pioneer, SummitLink |
+
+The military fleet shares an arcade challenge with floating energy orbs, a shield and points. **J** or **LB / L1** triggers a pulse. Depleted shields recharge after three seconds. City structures and parked vehicles come apart into falling sections. Fort Heron, Westwatch, race buildings and farm buildings have separate pieces. Buildings remain damaged when you leave the vehicle. The collapse preserves facade materials and exposes the floor structure. Repairs run in the current play session. Level files retain the original buildings.
+
+### Rentals in both modes
+
+Outside on foot in New Avalon, finish your current trip or shift and open **P → Rentals**. Choose from six boats, four jet skis, five airplanes and three helicopters. The first three entries start the original free flight, jet ski and powerboat. Rentals are untimed and free. **P** pauses and **Esc** returns to your street location. They leave your Story activity and scores intact.
+
+- On the water, use **W** to accelerate, **S** to brake or reverse, **A/D** to turn and **Space** to boost. Release boost to recharge. The boat takes longer to turn and stop than the jet ski.
+- In a helicopter, use the left stick to move forward, reverse and turn. RT / R2 climbs and LT / L2 descends. Release the controls to settle into a hover. A / Cross boosts and RB / R1 toggles precision. On keyboard use **W/S** to move, **A/D** to turn, **E/Q** for altitude, **Space** to boost and **Shift** for precision.
+- In an airplane, use **W/S** to climb or dive and **A/D** to bank. Hold **Space** for boost. Toggle precision flight with **Shift**. Watch your altitude and the airspace boundary.
+
+### Stunts
+
+- Choose **Rentals → Breakwater stunt park**. Follow the buoy lane south from the central beach. Free rentals and Westwatch departures have clear water. The separate Harbor Blast event keeps its own gates. Go faster than 8 m/s. Tap **Shift** or **X / Square** just before the lip or in the air. With the stick centered you spin, left or right rolls, and forward or back flips. A short landing costs speed. Both boats and jet skis can jump.
+- In free flight, **C** or **L3** toggles aerobatics. Use the left stick for continuous pitch and roll. Combine them with yaw for climbing turns and inverted flight. **Q/E** controls yaw on keyboard. Toggle off to return to assisted flight. The camera follows the plane through the rotation.
+
+### Northern Story destinations
+
+On the expanded Story map, search **race track**, **farm** or **military base**. Follow the road north from the last public avenue. The three circuits have gold outlines on the map. Cross the checkered line heading east, then follow the numbered markers in order. Each circuit saves your fastest lap in the world. Leave the track area or get out of the car to reset the current lap.
+
+Northbank Oval, Winding Pines Circuit and East Fork Raceway are timed courses. Juneberry Farm, Suncrest Farm and Fort Heron Military Airfield are scenery with outdoor grounds to explore. These six locations stream near the player as Story scenery on the expanded map. A new road or building occupying a site takes priority. Clearing the site brings the scenery back.
+
+### Updating a level
+
+Both modes read the loaded world. New roads, moved or removed buildings, facility sites, trees, terrain and water update the map automatically. New or changed roads also rebuild the GPS network. A building selected from the directory follows its ID when you move it. Deleting the building removes its stop. A free pin stays at its coordinates. Save the world to keep your stops with that layout. Separate save files keep independent edits. Loading a modified level reads its layout again.
+
+Blender supplies the default coast and terrain texture. Godot draws streets and buildings from live level data. After a shoreline or height edit, it draws the ground from the current water mask and terrain heights. Ordinary level edits need no Blender render.
+
+To rebuild the editable starter model and terrain artwork, run this from the project folder with Blender 5.3 on PATH. Back up any hand edits to the generated model first.
+
+```powershell
+blender --background --factory-startup --python-exit-code 1 --python tools/blender/avalon_atlas.py
+```
+
+The [generator](../tools/blender/avalon_atlas.py) reads `build/Examples/NewAvalon.world.json`. It writes a local `tools/blender/AtlasSource/NewAvalon.blend`, a layered preview in `build/Atlas-preview.png` and the runtime artwork and water fingerprint in `data/atlas/`. In Blender, one unit is one metre and north is +Y. The game's X/Z plane corresponds to Blender X/−Y.
 
 ## Somewhere Between Here and Tomorrow
 
@@ -77,7 +275,7 @@ Choose **P → Activities**. Each game supplies its own destination and instruct
 
 ### Free parkour
 
-In Story, Citizen or an outdoor Walk on another map, move toward a surface and hold **Space** or controller **X**. A short obstacle triggers a vault if there is room on the far side. Hold toward a wall to climb and pull yourself onto the roof. The controls also work on furniture with known heights in standard rooms.
+In Story, Citizen or an outdoor Walk on another map, move toward a surface and hold **Space** or hold **A / Cross** in Story and **X / Square** elsewhere. A short obstacle triggers a vault if there is room on the far side. Hold toward a wall to climb and pull yourself onto the roof. The controls also work on furniture with known heights in standard rooms.
 
 | Move | Keyboard | Xbox layout |
 | --- | --- | --- |
@@ -99,7 +297,7 @@ The controller uses rotated placement bounds for walls, plus downward mesh probe
 
 From **P → Activities**, pick a sport and choose **Travel and play** to start there immediately. For the drive, choose **Follow GPS** and press **Q** at the marker. Finish your shift or train assignment first. These are dedicated courses. The game returns you to the venue after each session, with your current investigation intact.
 
-Move with WASD, arrow keys, left stick or D-pad. **Space** maps to controller **A**, and **Shift** to **X**. Press **P** or **Start** for pause and retry controls. Esc resumes a pause or leaves an active round. Every course has a separate personal best. A win pays once per city day.
+Move with WASD, arrow keys, left stick or D-pad. Most activities use **A / Cross** for the primary action and **X / Square** for the secondary action. See the [Story layout](#story-controller) for vehicles. Press **P** or **Start** for pause and retry controls. Esc resumes a pause or leaves an active round. Every course has a separate personal best. A win pays once per city day.
 
 | Activity | What to do | Prize |
 | --- | --- | --- |
@@ -139,7 +337,24 @@ With local packs installed, use the Godot 4.7.2 console executable with `--path 
 
 | Script | What it exercises |
 | --- | --- |
+| `tests/test_pad_chapters.gd` | Controller investigations, puzzle choices and dialogue across all chapters, using the campaign test's travel and economy fixtures |
+| `tests/test_story_pad.gd` | Synthetic controller input through the opening, phone, keyboard, map, pause, investigations, train, driving, caves, rentals and arcade |
+| `tests/test_county.gd` | Northern approaches, racing lines, lap timing, map listings and custom road conflicts |
+| `tests/test_rentals.gd` | Watercraft handling, shore stops, free flight, pausing and camera restoration. Add `-- --story-test` for Story. |
+| `tests/test_motor_world.gd` | Parked and borrowed vehicles, body paint, facing, wheel motion, lighting and parking |
+| `tests/test_pavement.gd` | Street crowds, rain and night conditions |
+| `tests/test_creator.gd` | Character editor, save and reload. Add `-- --story-test` for Story. |
+| `tests/test_dispatch.gd` | Passenger and recovery trips, cancellation, payment, unloading. Add `-- --story-test` for Story or `-- --sky` for daytime, evening and night captures. |
+| `tests/test_expanded_doors.gd` | Door detection and interior entry at all expansion buildings |
+| `tests/test_road_handling.gd` | Dry and winter braking, cornering, heavy vehicles, handbrake, reverse and frame rates |
+| `tests/test_atlas.gd` | Citizen map, search, pins, walking, driving, rerouting and live level edits across a reload |
+| `tests/test_atlas.gd -- --story-test` | Story guidance, 1928 places, waypoint progression and live level edits across a reload |
 | `tests/test_avalon.gd` | Citizen economy, navigation, jobs and reload |
+| `tests/test_night.gd` | Nightlife, office shifts, stores, restrooms, rope and grapple. Run with `-- --story-test` for Story. |
+| `tests/test_crew.gd` | Sample each worker's rig and measure hand placement over sixteen seconds |
+| `tests/test_post.gd` | Verify site dispatch, all six work stages, billed trades and restored buildings |
+| `tests/test_avalon_style.gd` | Rendered store purchases, opening stock, resident trips, social posts and wardrobe persistence. Run again with `-- --story-test` for Story. |
+| `tests/test_avalon_collapse.gd` | Rendered tower collapse, five timed screenshots, impacts and settling |
 | `tests/test_avalon_roads.gd -- --shots` | Connectivity, grade, joined endpoints and rendered junctions |
 | `tests/test_avalon_story.gd` | All chapters, service, fishing, ownership, mayoral construction, hidden ending and Continue |
 | `tests/test_avalon_story.gd -- --alternate` | Fish sales, freight, petition, modernization and 1928 |
@@ -152,4 +367,160 @@ With local packs installed, use the Godot 4.7.2 console executable with `--path 
 | `tests/test_avalon_layout.gd -- "path/to/legacy.world.json"` | Original starter layout upgrade and custom edit protection |
 
 The rendered checks require a graphical renderer. See [Opening and actor recording](OPENING.md) for the human dialogue workflow and score credits.
+
+
+## Field trips and the Golden Receipt
+
+Use **Map → Leisure** to route to a city entrance and interact on foot. **Phone → Field trips** and map entries marked **Quick travel** are shortcuts. All six locations advance city time. Esc or Menu ends the activity locally. Golf loads each hole separately and returns you to the clubhouse. Button names below use the Xbox layout.
+
+- **Fail University** has 24 entrances and 56 floor interiors including administration. Move with WASD or the left stick and look with the mouse or right stick. Outside, R or Y opens the shuttle directory. Browse with arrows or D-pad and confirm with E or X. Inside, R or Y changes floors and F or B exits.
+- **Sterling Silver Memorial Library** is the first shuttle stop. Q or LB opens the catalog. Up and down move one title, left and right move ten. Confirm to go to the spine, then press E or X to pull the book. Only numbered spines are interactive. After the cover opens, use left and right to turn pages, up and down to skip ten, and F or B to reshelve. Bookmarks share the reading room save. Keep Collections/Reading.zip under build in the editor or beside the executable in Collections for export. The local collection has 75 titles with text and one scanned picture book.
+- **Harbor Park** offers 1v1, 2v2 and 3v3 against computer players to 11 or 21, plus HORSE. Hold Space or X (Square on PlayStation) and release in the green zone. See the court controls below.
+- **Nine Bells** offers nine or eighteen holes. Use the right stick or the three-click method below. Press H, View or the touchpad for the shot guide.
+- **Phone → Tackle box** sets up bait, line and range for Avalon fishing and shows the catch journal. Watch tension and pause between pulls.
+- Residents place home service calls as fixtures wear. The matching company dispatches a van, works at the address, bills the resident on completion and heads back. Paid venue visits also use resident budgets.
+- **Story → Phone → The Golden Receipt** opens the optional Gilt International investigation. Follow each location lead and return to the case at the venue. Later chapters unlock further evidence. Characters, claims and dialogue are fictional satire. Local reference portraits use data/locations/ParodyBoard.png and ParodyChair.png. The dossier can run without photos.
+
+The campus draws on [Yale architecture](https://visitorcenter.yale.edu/tours/architecture-of-yale) and [exteriors](https://locations.yale.edu/location-gallery/exteriors). The original coastal course takes inspiration from [Pebble Beach Golf Links](https://www.pebblebeach.com/insidepebblebeach/a-beginners-guide-to-pebble-beach-golf-links/). Layouts and interiors are adapted for play.
+
+Blender sources are tools/blender/quad.py and tools/blender/shoal.py. Reimport meshes in Godot after rebuilding. Run tests/test_quad.gd and tests/test_calls.gd with a graphical renderer and a separate test profile. Run each again with -- --story-test to cover Story.
+
+
+## Sunday Comics
+
+In either mode, visit the rack straight ahead in a university library. Use E or X to browse. Reading is free there. For personal copies, look for the physical stand in the three bookshops or open **Phone → Comics** inside a bookshop, game store or record shop. R or Y buys the selected edition with in-game currency. Each purchase uses the shop's stock and price for its first retail item. The phone opens your owned shelf when away from a shop.
+
+- Use arrows or D-pad to browse and Q/Shift or LB/RB to change collections. Left and right skip ten entries in lists.
+- Use E, X or A to open. Left and right turn pages. Up and down zoom. Pan with WASD or the left stick. R or Y opens the dated contents. B or F goes back. Esc or Menu ends the outing.
+- The library and personal copies share a per-character bookmark. Sunday and weekday runs are separate. Years represent the surviving selections in this pack and may have gaps. Some historical material contains dated stereotypes.
+
+The local archive contains 1,667 pages across 67 editions. Preserve index.json inside the ZIP for the per-page sources, licenses, author information and hashes. No DC or Marvel issues are included.
+
+| Series | Editions | Pages | Source |
+| --- | ---: | ---: | --- |
+| Little Nemo in Slumberland | 14 | 546 | Winsor McCay, [first run](https://archive.org/details/LittleNemo1905-1914ByWinsorMccay) and [return](https://archive.org/details/LITTLENEMO19241927WinsorMcCay) |
+| Felix the Cat | 3 | 95 | [Pittsburgh Press Sundays](https://archive.org/details/FelixSunday) |
+| Krazy Kat | 5 | 473 | George Herriman, [Comic Strip Library](https://comicstriplibrary.org/) |
+| Dream of the Rarebit Fiend | 2 | 107 | Winsor McCay, [Comic Strip Library](https://comicstriplibrary.org/) |
+| MiniFantasyTheater | 4 | 83 | [© David Revoy 2026](https://www.peppercarrot.com/en/webcomics/miniFantasyTheater.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| Pepper & Carrot | 39 | 363 | [© David Revoy 2026 and contributors](https://www.peppercarrot.com/en/webcomics/peppercarrot.html), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+The historical selection uses U.S. newspaper strips published from 1904 through 1927 under the [U.S. public domain date rule](https://www.copyright.gov/what-is-copyright/). Check intended release territories and edition-specific rights before distribution. [Creator license notes](https://www.peppercarrot.com/en/about/index.html) apply to the two modern series. Keep all credits and license links. The game scales previews for the rack and includes losslessly decoded frames for three GIFs. The compressed edition stores selected PNGs as lossless WebP with the source hashes retained. The CC works retain their licenses independently of the game. Keep them accessible without DRM.
+
+Run tools/comic_archive.py with Python 3.13, requests, beautifulsoup4, Pillow and 7-Zip installed to rebuild. Each feed can be fetched separately with pepper, mini, felix or strips, then combined with pack. The output is build/Collections/Comics.zip. For a portable game, copy the Collections folder next to the executable. Run tests/test_comic_pages.gd headlessly to decode the pack, then tests/test_comics.gd graphically with a disposable profile in Citizen and again with -- --story-test.
+
+
+## Harbor Park controls
+
+Based on the [NBA 2K situation map](https://www.nba2klab.com/nba2k-controls) and [move reference](https://www.nba2klab.com/nba-2k26/nba2k-controls). The yellow ring marks your player. Use LS to move, RT/R2 to sprint, LT/L2 to post up or guard closely, Menu/Options to pause and View/Create to leave.
+
+| Xbox / PlayStation | With ball | Teammate has ball | Defense |
+| --- | --- | --- | --- |
+| A / Cross | Pass toward LS | Request pass | Switch to nearest other defender |
+| B / Circle | Bounce pass | Screen | Hold to take charge |
+| X / Square | Shoot or tap to fake | Request shot | Steal |
+| Y / Triangle | Lob | Request alley-oop near rim | Block or rebound |
+| LB / L1 | Call play | Screen | Double team |
+| RB / R1 | Hold for pass icons | — | Hold for switch icons |
+
+D-pad up, right, down and left select spread, cut, screen and double. Flick RS toward the opposite hand to cross, toward the ball hand to hesitate, up for in-and-out, diagonally up between the legs, diagonally down behind the back or down to step back. Rotate quickly for a spin. Hold RS for a shot and release in the green zone. Hold down close for a floater, diagonally down for a Euro step or add turbo for a hop step. Close to the rim with turbo, hold up for two hands, sideways for one or down for power. Hold LT for a hook inside or fade away outside. On defense, raise RS to contest. HORSE uses the shooting controls and matches the recorded shot type.
+
+Keyboard controls use WASD, Shift, Ctrl, E, C, Space, R, Q, Tab and 1–4 for move, sprint, post, pass, bounce, shoot, lob, play, icons and tactics. Arrow keys trigger dribble moves. Z spins, V goes between the legs and B goes behind the back. P pauses. Esc exits.
+
+## Media packaging
+
+The library reads the original or compact ZIPs. After rebuilding the collections, run tools/pack_readers.py from WorldBuilder with Python 3 and Pillow on a fresh install. It preserves source archives in %LOCALAPPDATA%/New Avalon/Original collections and refuses to overwrite backups. The packer verifies RGBA pixels before accepting lossless WebP, and checks ZIP integrity before replacement.
+
+tools/pack_sound.py uses FFmpeg and ffprobe to encode the three local sound banks, story reports and nightlife tracks with Vorbis quality 5. The script preserves WAVs, importer settings and original catalogs in %LOCALAPPDATA%/New Avalon/PCM masters. Existing OGG music and radio are already compressed. Reimport with Godot and run tests/test_vorbis.gd after conversion. Keep paid packs and backups local.
+
+
+## Campus life and navigation
+
+Choose **Leisure → Fail University · Campus gate** on the city map for GPS directions to the Quad. Walk up and press **E or D-pad right** to enter campus. Use **V or R3** for the reading room. The direct **Fail University** travel option and **Phone → Field trips** are still available on foot. The main campus is west of downtown. Campus interiors load when you enter a building. Esc or Menu leaves you on the campus grounds.
+
+- On campus, R or Y opens the directory map. Select a numbered building with up/down, plot a walking route with Q or LB, or take the shuttle with E or X. Purple follows the pedestrian network, mint marks occupied buildings, and gold dots mark club booths. The corner map switches to the floor plan when you enter a building.
+- Tab, View, touchpad or L3 opens the student and staff timetable. Choose a person with up/down, jump seven rows with left/right, then track their scheduled destination with E or X. R or Y advances directly to the next period. Walking between rooms is simulated during normal time. Skipping time places the scheduled occupants at their destinations.
+- Campus follows the city calendar, sky and daylight. Waiting for a period advances city time and player needs. While you are away, the game updates attendance and office paperwork every 15 game minutes. Applications and course credits carry over to the next day. Daily reports reset at midnight.
+- Six groups of six students meet their professors at lectures and practicals. The timetable includes prep, office hours, meals, studio work, evening clubs and sleep. The 45-person academic directory tracks those groups and three administrators. Another 142 campus regulars follow staggered schedules around the fair, benches and public rooms. Visiting townspeople travel to the Quad and return to their city routines afterward. Completing a visiting resident’s favor builds trust.
+- At **Faculty Uncommons** (23), use E or X downstairs to audit a course. The registrar, bursar and adviser process the application while at their desks. Select your application to follow the professor. Complete a practical or pass a seminar quiz in the scheduled class to earn credit.
+- Q or LB outside opens the club passport. Look for the relay, debate, print studio, volume challenge, lunch orders, dorm match game and bell choir. The timed relay starts at the east tent just inside South Gate. Visit Debate, Art, Games and Science in order. The shuttle is disabled during the relay.
+
+## Nine Bells controller reference
+
+The layout follows the controller overview on page 2 of the [PS5 manual](https://cdn.2kgames.com/manuals/pga2k23/ps5/PGA+Tour+2K23+Online+Manual+%28English%29_PS5+%28For+SG.HK%29.pdf). Shot physics, timing windows, courses and character motion are original to New Avalon.
+
+| Action | PlayStation / Xbox | Keyboard |
+| --- | --- | --- |
+| Aim and adjust power | Left stick | A/D and W/S |
+| Club and shot type | D-pad up/down and left/right | Q/E and Z/C |
+| Analog swing | Pull right stick down, then push through center toward the top | Use three-click |
+| Three-click | Hold Cross / A, release for power, tap twice in green for path and contact | Space |
+| Draw or fade, loft and attack | L1 / LB plus left and right sticks | Shift + A/D for curve |
+| Scout, zoom | Triangle / Y then triggers | Y |
+| Course map | Circle / B | F |
+| Camera and practice | L3 and R3 | V and T |
+| Flag, putt preview | Tap or hold Square / X with putter | X |
+| Reset shot | R1 / RB | R |
+| Fast forward during flight | Hold Triangle / Y or press Cross / A | Y or Space |
+| Pause, leave | Options / Menu then Circle / B | P, Esc |
+
+Run tests/test_term.gd with a disposable profile in Citizen and again with -- --story-test. tests/test_quad.gd covers 18 holes and the existing field trips.
+
+
+## Four Surcharges at Billa Billa
+
+Start on foot in Story or Citizen. Choose **Phone → Field trips → Four Surcharges** or **Map → Leisure → Four Surcharges**. You can also reach the resort along the south coast. It shares city time, sun, wallet and needs. Exit with Esc or Menu.
+
+- Move with WASD or the left stick. Shift or RB runs. Q or LB shows the island from above. Enter the lagoon to swim.
+- R or Y opens the island guide. Up and down select a stop, left and right skip ten entries, E or X travels. Buoys require a swim or kayak.
+- Beach houses 1–10 and overwater suites 11–70 cost $45 to claim for the current game day. Use E or X inside a suite to pay, then again to rest for two hours. Changing rooms costs another $45.
+- Visit The Non-Inclusive, Baggage Claim Bar or Spa La Debt to restore needs. The chapel advances time to sunset. The pool and Sunset Club improve mood and social needs.
+- At Paddle & Pay, use E or X to launch. Approach the three orange flags and use E or X to log each reef. F or B returns the kayak. Collect $65 once at Pearl Lab.
+
+### Art files
+
+Open the local files in `tools/blender/Locations/`. Billa.blend contains the assembled island, CityDetails.blend contains street props, and Quad.blend contains the campus and the six discipline-specific boards. To rebuild with Blender 4.5, run the following from WorldBuilder.
+
+```text
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/billa.py
+blender -b --factory-startup --python-exit-code 1 -P tools/blender/quad.py
+```
+
+The scripts overwrite the local Blender sources and game exports. Preserve hand edits before running them. Keep Billa.glb and Billa.json together. The JSON records floor boundaries, obstacles, staff positions, suites and destinations. Manual layout edits need matching plan changes. Academic board lettering and diagrams are part of the exported Blender meshes. Live instructions appear in the HUD.
+
+## Kickturn Skatepark
+
+Press **period (.)** or choose **Phone → Skate from here** on dry ground outside to start in place. Ride through the south gate to the city. Esc / Menu dismounts at your current position. Grind rails and coping are concentrated in the skatepark.
+
+Double-tap flip in midair for a tre flip (down-left), laser flip (down-right), double impossible (up), 360 hardflip (up-left) or 360 inward heel (up-right).
+
+On foot in Story or Citizen, select **Phone → Field trips → Kickturn** or **Map → Leisure → Kickturn Skatepark**. Use Tab or View to select any of ten starts, including Deck Lab. Enter the shop directly by skating to its counter and pressing E or X. Change the deck shape, underside artwork, paint, print ink, grip, trucks and wheels. All options are included. Q or LB shows the grip. Equip with Space or A. Cancel with F or B. The board and best combo are stored with your player.
+
+| Action | Keyboard | Xbox | PlayStation |
+| --- | --- | --- | --- |
+| Push, brake, steer | WASD | Left stick or D-pad | Left stick or D-pad |
+| Hold to crouch, release to ollie | Space | A | Cross |
+| Flip in the air | E | X | Square |
+| Grab in the air | F | B | Circle |
+| Lock onto a rail or coping | R | Y | Triangle |
+| Air spin | Q or Shift | LB or RB | L1 or R1 |
+| Transfer over the lip | Ctrl | LT | L2 |
+| Switch stance or revert on landing | V | RT | R2 |
+| Trip guide | Tab | View | Touchpad / Back |
+| Trick book | C | R3 | R3 |
+| Return to last start | T | L3 | L3 |
+
+Combine directions with the flip, grab or grind button. See the trick book for combinations. Tap up then down for a manual or down then up for a nose manual. Correct the balance marker with left/right on rails or forward/back on manuals. Release an ollie to leave the rail. A clean landing preserves your line for 1.35 seconds. An unfinished flip, under-rotation or loss of balance drops it.
+
+The input layout was informed by [Shacknews’ controls guide](https://www.shacknews.com/article/145021/all-controls-tricks-thps-3-4). The park uses a custom skating simulation. The editable files are Kickturn.blend and KickturnBoard.blend under tools/blender/Locations. The second file has the assembled board, hidden alternative decks and graphics, and 11 editable flip animations. Select Deck pivot and use the timeline markers to inspect each take. The game reads the exported animation curves from KickturnMoves.json and poses the rider in response to the terrain and input. The Blender 4.5 build script tools/blender/kickturn.py uses deck_actions.py to write both sources and export Kickturn.glb, KickturnMoves.json and Kickturn.json. The JSON contains the ride mesh vertex heights and rail paths. Update both exports together after layout changes.
+
+## Dizzy World
+
+Walk to the entrance east of downtown or choose the park in Field trips or Leisure. R or Y opens the guide. Select a destination with the D-pad or arrows, then travel with A or Space. E or X interacts with the nearest ride, vendor, restroom, mascot or show. Q or LB switches between the seat and chase cameras. F or B exits early. Finish a ride for its passport stamp. Visit the palace to check progress. All 16 rides are included. Vendors charge the prices shown.
+
+The Iron Ledger coaster follows about 1.89 km of track with nine inversions. Its first lift rises 90 metres. The Blender source is Dizzy.blend. Rebuild with tools/blender/dizzy.py, which also reads midway.py. The scene and ride frames ship together as Dizzy.glb and Dizzy.json.
+
+## Billa Billa wellness and racing
+
+Visit Cedar Sauna, Lagoon Massage, Cold Plunge or Sun Salutation through the island guide. Follow the four timed prompts with X or E for a larger benefit. F or B cancels without a fee. Finishing a session advances the city clock. Select Lagoon Sprint for a timed kayak run through seven markers. Your fastest finish is saved. Paddle & Pay still provides free paddling and the reef survey.
 

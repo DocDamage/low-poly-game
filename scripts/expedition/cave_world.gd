@@ -42,8 +42,6 @@ func setup(entry: int, saved: Dictionary = {}):
 	camera.environment = air
 	add_child(camera)
 	stone = Stone.new(self)
-	for id in Chart.ROOMS: stone.chamber(id,chart)
-	for route in chart.paths: stone.passage(route)
 	room = Chart.GATES[entry_index]
 	feet = Chart.center(room)
 	var toward := Chart.direction(room,chart.exits[room].keys()[0])

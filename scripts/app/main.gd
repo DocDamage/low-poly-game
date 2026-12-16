@@ -37,6 +37,8 @@ var _file_mode := ""
 var _after_save: Callable = Callable()
 
 
+var story_pad=preload("res://scripts/ui/story_controller.gd").new()
+
 func _ready() -> void:
 	theme = UITheme.build()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -207,6 +209,7 @@ func _startup() -> void:
 	encounters.setup(self)
 	soundscape.setup(self)
 	ops.setup(self)
+	story_pad.setup(self)
 	if args.has("--railway"):ops.open_railway.call_deferred()
 	if args.has("--avalon"):
 		if args.has("--story") and FileAccess.file_exists(hud.phone.tale.AUTO):
@@ -425,6 +428,15 @@ func _typing() -> bool:
 
 
 func _input(event: InputEvent) -> void:
+	if hud and hud.phone.trip:return
+	if cinema and cinema.wings and cinema.wings.game:return
+	if story_pad.is_inside_tree() and story_pad.route(event):
+		get_viewport().set_input_as_handled()
+		return
+	if hud.atlas.is_inside_tree() and hud.atlas.shortcut(event) and not _typing() and hud.atlas.available():
+		hud.atlas.open(event is InputEventJoypadButton)
+		get_viewport().set_input_as_handled()
+		return
 	if hud and hud.phone and hud.phone.is_inside_tree() and editor.world.city.get("citizen",false):
 		if hud.phone.movie:
 			if event.is_action_pressed("ui_cancel"):

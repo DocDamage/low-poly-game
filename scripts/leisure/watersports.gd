@@ -8,6 +8,8 @@ const MINT = "4affcf"
 const FIRE = "ff552f"
 const GOLD = "ffca41"
 
+var stunt_course:=false
+var rental_model:=""
 var host
 var sport
 var water
@@ -25,7 +27,10 @@ func setup(controller, mode: String) -> void:
 		var world = host.story.hud.ed.world
 		water = world.get("water")
 		surface = world.get("water_view")
-	sport = Slalom.new() if mode == "ski" else Drop.new()
+	sport = Drop.new() if mode=="bungee" else Slalom.new()
+	if mode in ["cruise","launch"]:
+		sport.touring=true
+		sport.boat=mode=="launch"
 	sport.setup(self)
 	sport.draw(0.0)
 
@@ -78,15 +83,6 @@ func color_mesh(parent: Node3D, mesh: Mesh, at: Vector3, tint: String, light := 
 	node.position = at
 	return node
 
-func drum(parent: Node3D, at: Vector3, low: float, high: float, height: float, tint: String, light := false) -> MeshInstance3D:
-	var mesh := CylinderMesh.new()
-	mesh.bottom_radius = low
-	mesh.top_radius = high
-	mesh.height = height
-	mesh.radial_segments = 12
-	mesh.rings = 0
-	return color_mesh(parent, mesh, at, tint, light)
-
 func beam(parent: Node3D, a: Vector3, b: Vector3, width: float, tint: String, light := false) -> MeshInstance3D:
 	var node := box(parent, Vector3(width, width, 1.0), Vector3.ZERO, tint, light)
 	span(node, a, b)
@@ -113,12 +109,6 @@ func rider(parent: Node3D, life_jacket: bool):
 	var actor = host.actor(parent)
 	actor.set_process(false)
 	# Straps follow the player's chest and hips, including when rolling upside down.
-	var tint := FIRE if life_jacket else GOLD
-	box(actor.hips, Vector3(0.36, 0.09, 0.28), Vector3(0, 0.05, 0), INK)
-	for s in [-1, 1]:
-		box(actor.chest, Vector3(0.08, 0.40, 0.286), Vector3(s * 0.112, 0.28, 0), tint)
-	if life_jacket:
-		box(actor.chest, Vector3(0.345, 0.32, 0.31), Vector3(0, 0.25, 0), FIRE)
-		for y in [0.16, 0.29]:
-			box(actor.chest, Vector3(0.354, 0.046, 0.325), Vector3(0, y, 0), MILK, true)
+	preload("res://scripts/story/location_art.gd").place(actor.hips,"Belt")
+	preload("res://scripts/story/location_art.gd").place(actor.chest,"Vest" if life_jacket else "Straps")
 	return actor

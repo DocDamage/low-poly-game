@@ -16,6 +16,12 @@ const LIMIT = 95.0
 const SPIN_TIME = 0.78
 const WAKE_SIZE = 26
 
+const Heron=preload("res://scripts/leisure/heron.gd")
+var jump_points:Array[Vector2]=[]
+var trick_axis:=Vector3.UP
+var trick_name:="360"
+var touring=false
+var boat=false
 var stage
 var hull: Node3D
 var rider
@@ -49,16 +55,23 @@ var score := 0
 var chase := Vector2.ZERO
 var pitch := 0.0
 
+var cruise_limit:=22.
+var bow_length:=1.6
+
 func build_rider(owner_stage) -> void:
 	stage = owner_stage
 	direction = leg(0)
 	chase = direction.rotated(0.54)
 	hull = stage.group(stage)
-	_build_ski()
+	var model:="Launch" if boat else "Jet"
+	if touring and stage.rental_model!="":model=stage.rental_model
+	cruise_limit=preload("res://scripts/leisure/rental_fleet.gd").MODELS[model][2]
+	var art=preload("res://scripts/story/location_art.gd").place(hull,model)
+	bow_length=-art.get_aabb().position.z
 	_build_wake()
 	rider = stage.rider(hull, true)
 	rider.sit()
-	rider.position = Vector3(0, 0.20, 0.19)
+	rider.position = Vector3(0, .38, .48) if boat else Vector3(0, 0.20, 0.19)
 	for i in 2:
 		var s := 2 * i - 1
 		rider.thighs[i].rotation.z = s * 0.43
@@ -69,6 +82,15 @@ func build_rider(owner_stage) -> void:
 
 func setup(owner_stage) -> void:
 	build_rider(owner_stage)
+	if touring:
+		at=Vector2(0,1050)
+		if stage.rental_model in Heron.BOATS and Heron.enabled(stage.host.story.hud.ed.world):
+			at=Heron.berth(Heron.BOATS.find(stage.rental_model))
+		if stage.stunt_course:setup_park()
+		direction=Vector2.DOWN
+		chase=direction
+		started=true
+		return
 	active = _gate(true)
 	ahead = _gate(false)
 	passed = _gate(false)
@@ -76,6 +98,36 @@ func setup(owner_stage) -> void:
 	for i in RAMPS:
 		ramps[i] = _ramp(i)
 	_mark()
+
+# Fixed Breakwater basin off the central beach. Omit the course if edits
+# cut off either the approach or the landing channel.
+const PARK_START=Vector2(0,574)
+const LIPS=[Vector2(0,639),Vector2(-14,736),Vector2(13,834)]
+func setup_park():
+	var world=stage.host.story.hud.ed.world
+	for z in range(568,965,4):
+		for x in range(-32,33,4):
+			var p=Vector2(x,z)
+			if not world.world_rect().has_point(p) or stage.water.water_depth(p)<1.:
+				stage.flash("Course closed after shoreline changes",6.)
+				return
+	for obj in world.query_aabb(AABB(Vector3(-32,-2,568),Vector3(64,22,397))):
+		if obj.visible and obj.layer in ["structure","road","vehicle","prop","prefab"]:
+			stage.flash("Course obstructed    /    Switched to free ride",6.)
+			return
+	at=PARK_START
+	for p in LIPS:
+		jump_points.append(p)
+		var jump=stage.group(stage,_position(p))
+		jump.rotation.y=PI
+		preload("res://scripts/story/location_art.gd").place(jump,"Ramp")
+		var gate_node=_gate(false)
+		gate_node.position=_position(p)
+		var board=stage.marker(jump,Vector3(0,5.6,0),1.3,stage.MINT)
+		board.text="BREAKWATER   /   0"+str(jump_points.size())
+	for z in range(583,946,30):
+		for x in [-31,31]:
+			preload("res://scripts/story/location_art.gd").place(stage,"Buoy1").position=_position(Vector2(x,z))
 
 func leg(i: int) -> Vector2:
 	var origin: Vector2 = COURSE[i - 1] if i > 0 else START
@@ -101,32 +153,23 @@ func _gate(current: bool) -> Node3D:
 	var tint: String = stage.MINT if current else stage.GOLD
 	for s in [-1, 1]:
 		var buoy: Node3D = stage.group(node, Vector3(s * HALF_GATE, 0, 0))
-		stage.drum(buoy, Vector3(0, 0.2, 0), 0.98, 0.75, 0.75, stage.INK)
-		stage.drum(buoy, Vector3(0, 0.95, 0), 0.72, 0.48, 0.8, tint, true)
-		stage.drum(buoy, Vector3(0, 1.50, 0), 0.48, 0.4, 0.3, stage.MILK)
-		stage.drum(buoy, Vector3(0, 2.12, 0), 0.41, 0.16, 1.0, stage.FIRE)
-		stage.box(buoy, Vector3(0.1, 3, 0.1), Vector3(0, 3.50, 0), stage.INK)
-		stage.box(buoy, Vector3(1.8, 1.1, 0.1), Vector3(-s * 0.90, 4.42, 0), tint, true)
+		var shell=preload("res://scripts/story/location_art.gd").place(buoy,"Buoy"+str(int(current)))
+		if s>0:shell.rotation.y=PI
 	if current:
-		for s in [-1, 1]:
-			stage.beam(node, Vector3(s * 1.2, 3.8, 0), Vector3(0, 2.9, 0), 0.33, tint, true)
+		preload("res://scripts/story/location_art.gd").place(node,"Arrow")
 		sign = stage.marker(node, Vector3(0, 5.1, 0), 1.8, tint)
 	return node
 
 func _ramp(index: int) -> Node3D:
 	var node: Node3D = stage.group(stage, _position(COURSE[index]))
 	node.rotation.y = -atan2(leg(index).x, -leg(index).y)
-	var deck: Node3D = stage.group(node, Vector3(0, RAMP_HEIGHT * 0.5, 4))
-	deck.rotation.x = atan(RAMP_HEIGHT / 8.0)
-	stage.box(deck, Vector3(9, 0.24, 8.16), Vector3(0, -0.12, 0), stage.INK)
-	stage.box(node, Vector3(9, 1.45, 0.32), Vector3(0, 0.66, 0.23), stage.FIRE)
-	for s in [-1, 1]:
-		stage.box(deck, Vector3(0.5, 0.12, 8.16), Vector3(s * 4.22, 0, 0), stage.FIRE)
-		for j in [-2, 0, 2]:
-			stage.beam(deck, Vector3(2.45 * s, 0.03, j + 0.7), Vector3(0, 0.03, j - 0.6), 0.20, stage.GOLD, true)
+	preload("res://scripts/story/location_art.gd").place(node,"Ramp")
 	return node
 
 func tick(dt: float, axis: Vector2, _pressed: bool, held: bool, trick: bool) -> void:
+	if touring:
+		_cruise(dt,axis,held,trick)
+		return
 	if not started:
 		if axis.y >= -0.05 and not held: return
 		started = true
@@ -203,7 +246,7 @@ func _land() -> void:
 		tricks += int(spinning)
 		score += 200 if spinning else 50
 		charge = minf(1.0, charge + 0.25)
-		stage.flash("Landed 360   +200" if spinning else "Clean jump   +50")
+		stage.flash(("Landed "+(trick_name if touring else "360")+"   +200") if spinning else "Clean jump   +50")
 	spin = 0.0
 	spinning = false
 
@@ -215,12 +258,12 @@ func _on_ramp() -> float:
 	return RAMP_HEIGHT * (1.0 - depth / 8.0)
 
 func draw(dt: float) -> void:
-	if passed.visible and at.distance_squared_to(COURSE[gate - 1]) > 625.0:
+	if not touring and passed.visible and at.distance_squared_to(COURSE[gate - 1]) > 625.0:
 		passed.hide()
 		if ramps.has(gate - 1): ramps[gate - 1].hide()
 	var crest := Vector3.ZERO
 	if stage.water and stage.surface: crest = stage.water.wave_at(at, stage.surface._time)
-	var ramp := _on_ramp()
+	var ramp := _free_ramp() if touring else _on_ramp()
 	var lift := maxf(air, ramp)
 	var bank := steer * minf(speed / 18.0, 1.0)
 	var tilt := 0.06 + clampf(crest.y * direction.x + crest.z * direction.y, -0.12, 0.12)
@@ -228,50 +271,51 @@ func draw(dt: float) -> void:
 	if air > 0.0: tilt = clampf(rise * 0.042, -0.25, 0.35)
 	pitch = lerpf(pitch, tilt, 1 - exp(-12 * dt))
 	hull.position = _position(at) + Vector3.UP * (lift + crest.x * 0.58)
-	hull.rotation = Vector3(pitch, -atan2(direction.x, -direction.y) - TAU * smoothstep(0, 1, spin), -0.44 * bank)
+	hull.rotation = Vector3(pitch, -atan2(direction.x, -direction.y) - TAU * smoothstep(0, 1, spin), (-.19 if boat else -.44) * bank)
+	if touring and spinning:
+		hull.basis=Basis.from_euler(Vector3(pitch,-atan2(direction.x,-direction.y),-.18*bank))*Basis(trick_axis,TAU*smoothstep(0,1,spin))
 	rider.chest.rotation = Vector3(-0.25 - 0.12 * speed / 31.0, 0, -0.26 * bank)
 	rider.head.rotation.x = 0.17 - pitch
 	rider.head.rotation.y = -0.4 * steer
 	rider.hips.position.y = 0.58 + 0.11 * minf(air, 1.0)
 	_wash(lift)
-	var offset: Vector2 = COURSE[gate] - at
-	var bearing := direction.angle_to(offset)
-	var nav := "Ahead"
-	if absf(bearing) > 0.08: nav = "Left" if bearing < 0 else "Right"
-	if absf(bearing) > 2.2: nav = "Turn back " + nav.to_lower()
-	var title := "FINISH" if gate + 1 == COURSE.size() else ("RAMP" if gate in RAMPS else "GATE %02d" % (gate + 1))
-	sign.text = title
-	sign.pixel_size = clampf(offset.length() * 0.00067, 0.012, 0.090)
-	var prompt := "↑ Throttle   ↓ Brake   ← → Steer   •   Hold Space / A to boost"
-	if gate in RAMPS: prompt = "Aim for the striped ramp   •   Shift / X at takeoff to spin"
-	if air > 0.0 and not spinning: prompt = "Shift / X   •   Spin before landing"
-	var stats := "%d/%d   •   %.1f s   •   %s %d m   •   %d km/h   •   Boost %d%%   •   %d pts" % [
-		gate, COURSE.size(), LIMIT - elapsed, nav, roundi(offset.length()), roundi(speed * 3.6), roundi(charge * 100), score]
-	stage.host.text(stage.hint(prompt), stats)
+	if touring:
+		stage.host.text(stage.hint("W/S throttle   A/D steer   Space boost"+("   Shift + direction on ramp for tricks" if not jump_points.is_empty() else "")),"%d km/h    •    Boost %d%%    •    %03d°"%[roundi(speed*3.6),roundi(charge*100),posmod(roundi(rad_to_deg(Vector2.UP.angle_to(direction))),360)])
+	else:
+		var offset: Vector2 = COURSE[gate] - at
+		var bearing := direction.angle_to(offset)
+		var nav := "Ahead"
+		if absf(bearing) > 0.08: nav = "Left" if bearing < 0 else "Right"
+		if absf(bearing) > 2.2: nav = "Turn back " + nav.to_lower()
+		var title := "FINISH" if gate + 1 == COURSE.size() else ("RAMP" if gate in RAMPS else "GATE %02d" % (gate + 1))
+		sign.text = title
+		sign.pixel_size = clampf(offset.length() * 0.00067, 0.012, 0.090)
+		var prompt := "↑ Throttle   ↓ Brake   ← → Steer   •   Hold Space / A to boost"
+		if gate in RAMPS: prompt = "Aim for the striped ramp   •   Shift / X at takeoff to spin"
+		if air > 0.0 and not spinning: prompt = "Shift / X   •   Spin before landing"
+		var stats := "%d/%d   •   %.1f s   •   %s %d m   •   %d km/h   •   Boost %d%%   •   %d pts" % [
+			gate, COURSE.size(), LIMIT - elapsed, nav, roundi(offset.length()), roundi(speed * 3.6), roundi(charge * 100), score]
+		stage.host.text(stage.hint(prompt), stats)
 	if started:
 		chase = chase.rotated(chase.angle_to(direction) * (1 - exp(-8.0 * dt)))
 	var f := Vector3(chase.x, 0, chase.y)
 	var cam: Camera3D = stage.host.cam
 	cam.fov = lerpf(56, 68, speed / 31.0)
-	cam.global_position = hull.position - f * (5.4 + speed * 0.046) + Vector3.UP * (2.6 + speed * 0.025)
+	cam.global_position = hull.position - f * ((8.8 if boat else 5.4) + speed * 0.046) + Vector3.UP * (2.6 + speed * 0.025)
 	var look_ahead := lerpf(1.1, 4.0, smoothstep(0, 0.62, elapsed))
 	cam.look_at(hull.position + f * look_ahead + Vector3.UP * (0.65 - 0.2 * lift), Vector3.UP)
 
 func _build_wake() -> void:
-	var foam := SphereMesh.new()
-	foam.radius = 1.0
-	foam.height = 2.0
-	foam.radial_segments = 6
-	foam.rings = 2
+	var foam=preload("res://scripts/story/location_art.gd").mesh("Foam")
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color("b4f3fa")
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	foam.material = mat
 	wake.transform_format = MultiMesh.TRANSFORM_3D
 	wake.mesh = foam
 	wake.instance_count = WAKE_SIZE * 4
 	var wash := MultiMeshInstance3D.new()
 	wash.multimesh = wake
+	wash.material_override=mat
 	wash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	stage.add_child(wash)
 	for i in WAKE_SIZE: trail.append({})
@@ -303,43 +347,82 @@ func _wash(lift: float) -> void:
 			wake.set_instance_transform(i * 4 + j, Transform3D(basis.scaled_local(size), p))
 		if age >= 1.22: mark.clear()
 
-func _build_ski() -> void:
-	# Cross sections from the jet nozzle to the prow, (Z, half beam, keel, chine).
-	_shell([Vector4(1.49, 0.48, -0.14, 0.19), Vector4(0.6, 0.60, -0.23, 0.20),
-		Vector4(-0.66, 0.60, -0.19, 0.25), Vector4(-1.23, 0.41, 0.02, 0.37),
-		Vector4(-1.60, 0.09, 0.24, 0.42)], stage.INK)
-	_shell([Vector4(1.44, 0.47, 0.13, 0.26), Vector4(-0.50, 0.565, 0.14, 0.31),
-		Vector4(-1.19, 0.42, 0.28, 0.45), Vector4(-1.61, 0.09, 0.35, 0.47)], stage.FIRE)
-	_shell([Vector4(-0.31, 0.42, 0.18, 0.73), Vector4(-0.63, 0.47, 0.20, 0.86),
-		Vector4(-1.34, 0.26, 0.38, 0.52), Vector4(-1.59, 0.08, 0.42, 0.49)], stage.MILK)
-	_shell([Vector4(1.17, 0.29, 0.2, 0.67), Vector4(0.78, 0.30, 0.21, 0.79),
-		Vector4(-0.32, 0.19, 0.20, 0.68)], "26394e")
-	for side in [-1, 1]:
-		stage.box(hull, Vector3(0.20, 0.06, 1.42), Vector3(0.4 * side, 0.31, 0.42), stage.INK)
-		stage.beam(hull, Vector3(0.34 * side, 0.57, 0.94), Vector3(0.34 * side, 0.31, 0.1), 0.084, stage.GOLD)
-		stage.box(hull, Vector3(0.21, 0.06, 0.05), Vector3(0.28 * side, 0.23, 1.48), stage.FIRE, true)
-		stage.box(hull, Vector3(0.18, 0.07, 0.07), Vector3(0.30 * side, 0.98, -0.43), stage.INK)
-	stage.beam(hull, Vector3(0, 0.71, -0.60), Vector3(0, 0.98, -0.43), 0.14, stage.INK)
-	stage.box(hull, Vector3(0.60, 0.05, 0.05), Vector3(0, 0.98, -0.43), stage.GOLD)
-	stage.box(hull, Vector3(0.44, 0.19, 0.06), Vector3(0, 0.87, -0.70), "214c64").rotation.x = 0.45
-	stage.drum(hull, Vector3(0, 0.06, 1.47), 0.13, 0.11, 0.20, "576676").rotation.x = PI / 2
-	stage.drum(hull, Vector3(0, 0.06, 1.57), 0.08, 0.08, 0.02, stage.INK).rotation.x = PI / 2
+func _cruise(dt:float,axis:Vector2,held:bool,trick:=false):
+	if trick:
+		queued_spin=.32
+		trick_axis=Vector3.UP
+		trick_name="360"
+		if absf(axis.x)>.35:
+			trick_axis=Vector3.BACK*signf(-axis.x)
+			trick_name="Barrel roll"
+		elif absf(axis.y)>.35:
+			trick_axis=Vector3.RIGHT*signf(axis.y)
+			trick_name="Backflip" if axis.y>0 else "Front flip"
+	else:queued_spin=maxf(0.,queued_spin-dt)
+	if air>0:
+		elapsed+=dt
+		at+=slide*dt
+		if queued_spin>0 and not spinning:
+			spinning=true
+			queued_spin=0.
+			stage.flash(trick_name,.52)
+		if spinning:spin=minf(1.,spin+dt/(1.04 if boat else .76))
+		rise-=13.*dt
+		air+=rise*dt
+		if air<=0:
+			_land()
+			if not stage.water.has_water_cell(at):
+				at=last_launch
+				speed=0.
+				slide=Vector2.ZERO
+		return
+	elapsed+=dt
+	steer=lerpf(steer,axis.x,1.-exp(-dt*(4. if boat else 10.)))
+	boosting=held and charge>0. and axis.y<=0.
+	charge=clampf(charge+dt*(-.23 if boosting else (0. if held else .09)),0.,1.)
+	var limit:=cruise_limit
+	var target:=limit*1.43 if boosting else -axis.y*(limit if axis.y<0 else 4.)
+	var accel:=7. if boat else 14.
+	if target*speed<0:accel*=1.8
+	elif is_zero_approx(target):accel*=.32
+	speed=move_toward(speed,target,accel*dt)
+	var turn:=lerpf(1.23 if boat else 2.26,.76 if boat else 1.2,minf(1.,absf(speed)/37.))
+	direction=direction.rotated(dt*turn*steer*(-1. if speed<-.25 else 1.)).normalized()
+	slide=slide.lerp(direction*speed,1.-exp(-dt*(3.2 if boat else 7.)))
+	var next:=at+slide*dt
+	var world=stage.host.story.hud.ed.world
+	var extent:=bow_length
+	var bow:=next+slide.normalized()*extent
+	if bow.distance_squared_to(Heron.PORT)<3600 and Heron.enabled(world) and not Heron.launch_clear(bow):
+		speed=0.
+		slide=Vector2.ZERO
+		return
+	if not world.world_rect().has_point(bow) or not stage.water.has_water_cell(bow) or not stage.water.has_water_cell(next):
+		speed=0.
+		slide=Vector2.ZERO
+		stage.flash("Shallow water    •    Reverse or turn away")
+		return
+	var area=AABB(_position(bow)-Vector3(1,.25,1),Vector3(2,2,2))
+	for obj in world.query_aabb(area):
+		if obj.visible and obj.layer in ["structure","vehicle","prop","nature"]:
+			speed=0.
+			slide=Vector2.ZERO
+			stage.flash("Obstruction    •    Reverse or steer around")
+			return
+	for lip in jump_points:
+		if at.y<lip.y and next.y>=lip.y and absf(next.x-lip.x)<4.42 and slide.y>8.:
+			last_launch=at
+			air=RAMP_HEIGHT
+			rise=clampf(slide.y*.39,5.,12.5)
+			spin=0.
+			spinning=false
+			break
+	at=next
 
-func _shell(sections: Array, tint: String) -> void:
-	var mesh := SurfaceTool.new()
-	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
-	mesh.set_smooth_group(-1)
-	var last := []
-	for v: Vector4 in sections:
-		var rim := [Vector3(-v.y, v.w, v.x), Vector3(v.y, v.w, v.x),
-			Vector3(v.y * 0.67, v.z, v.x), Vector3(-v.y * 0.67, v.z, v.x)]
-		if last.is_empty():
-			for k in [0,1,2,0,2,3]: mesh.add_vertex(rim[k])
-		else:
-			for k in 4:
-				var n := (k + 1) % 4
-				for point in [last[n], last[k], rim[k], last[n], rim[k], rim[n]]: mesh.add_vertex(point)
-		last = rim
-	for k in [0,2,1,0,3,2]: mesh.add_vertex(last[k])
-	mesh.generate_normals()
-	stage.color_mesh(hull, mesh.commit(), Vector3.ZERO, tint)
+var last_launch:=Vector2.ZERO
+func _free_ramp()->float:
+	for lip in jump_points:
+		var depth=lip.y-at.y
+		if depth>=0. and depth<=8. and absf(at.x-lip.x)<4.5:
+			return RAMP_HEIGHT*(1.-depth/8.)
+	return 0.

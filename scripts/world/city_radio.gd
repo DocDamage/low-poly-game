@@ -184,7 +184,7 @@ func refresh():
 
 func story_report(key:String):
 	if preference=="off" or muted_for_movie:return
-	voice.stream=load("res://data/story/"+key+".wav")
+	voice.stream=load("res://data/story/"+key+".ogg")
 	voice.volume_db=-3
 	voice.play()
 	sync(muted_for_movie)

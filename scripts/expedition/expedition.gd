@@ -293,7 +293,8 @@ func cave_input(e:InputEvent)->bool:
 		cam.pad.active=true
 		cam.pad.held[e.button_index]=true
 		match e.button_index:
-			JOY_BUTTON_DPAD_RIGHT:
+			JOY_BUTTON_LEFT_STICK:cam.pad.run=not cam.pad.run
+			JOY_BUTTON_Y,JOY_BUTTON_DPAD_RIGHT:
 				if not interact():use_rope=true
 			JOY_BUTTON_START,JOY_BUTTON_B:surface()
 			JOY_BUTTON_BACK:phone.open("Expeditions")
@@ -310,8 +311,8 @@ func cave_input(e:InputEvent)->bool:
 func step(dt:float):
 	var axis:=Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
 	axis+=cam.pad.stick(JOY_AXIS_LEFT_X)
-	var jump:bool=Input.is_key_pressed(KEY_SPACE) or cam.pad.held.has(JOY_BUTTON_X)
-	var sprint:bool=Input.is_key_pressed(KEY_SHIFT) or cam.pad.held.has(JOY_BUTTON_A)
+	var jump:bool=Input.is_key_pressed(KEY_SPACE) or cam.pad.jump()
+	var sprint:bool=Input.is_key_pressed(KEY_SHIFT) or cam.pad.sprint()
 	look+=cam.pad.stick(JOY_AXIS_RIGHT_X)*Vector2(3.32,-2.48 if cam.pad.invert else 2.48)*cam.pad.sensitivity*dt
 	cave.step(dt,axis.limit_length(),jump,sprint,use_rope,look)
 	use_rope=false
@@ -358,6 +359,7 @@ func _process(dt:float):
 	if ttl>0.:lines.append(note)
 	if lines.is_empty():return
 	card.text="\n".join(lines)
+	if cam.pad.active and cam.pad.get("modern"):card.text=cam.pad.prompt(card.text.replace("E   /   D-pad →","Y"))
 	var width:=clampf(phone.hud.size.x*.32,275.,454.)
 	card.size=Vector2(width,0.)
 	card.position=Vector2(phone.hud.size.x-width-22.,111.)

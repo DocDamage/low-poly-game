@@ -11,6 +11,7 @@ class Phone extends Control:
 	var movie
 	var target="prior"
 	var games
+	func clear_navigation():target=""
 	func _ready():add_child(rows)
 	func action(label,callback):
 		var b=Button.new()

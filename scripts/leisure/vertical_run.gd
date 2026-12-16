@@ -40,53 +40,19 @@ var snap := true
 
 func setup(event):
 	v = event
-	for i in ROOFS.size(): _build_roof(i)
-	for side in [-1.,1.]:
-		v.box(Vector3(.15,3.6,.16), Vector3(2.1+2.32*side,13.8,-GOAL), v.MINT, true)
-	v.box(Vector3(4.88,.76,.19), Vector3(2.1,15.35,-GOAL), v.INK)
+	preload("res://scripts/story/location_art.gd").place(v,"Showparkour")
+	for i in ROOFS.size():
+		var roof=ROOFS[i]
+		var x:float=roof[0]
+		var h:float=roof[1]
+		var near:float=roof[2]
+		if i>0 and h-ROOFS[i-1][1]>1.6:v.label("HOLD   •   PULL UP",Vector3(x,h-.62,-near+.12),.28)
+		elif i in CHECKS:v.label("CHECKPOINT",Vector3(x,h-.64,-near+.12),.28)
+		if i in CHECKS:
+			for side in [-1.,1.]:
+				v.label("%02d"%(CHECKS.find(i)+1),Vector3(x+side*(roof[4]+.06),h+1.16,-near-.19),.24)
 	v.label("F I N I S H", Vector3(2.1,15.35,-GOAL+.105), .45)
 	shadow = v.box(Vector3(.49,.012,.37), Vector3.ZERO, "22333d")
-
-func _build_roof(i:int):
-	var r:Array = ROOFS[i]
-	var x:float = r[0]
-	var h:float = r[1]
-	var near:float = r[2]
-	var far:float = r[3]
-	var w:float = 2.*r[4]
-	var middle := -(near+far)*.5
-	var high:bool = i>0 and h-ROOFS[i-1][1] > 1.6
-	var accent:String = v.MINT if i in CHECKS else v.GOLD
-	v.box(Vector3(w,h-.25,far-near), Vector3(x,(h-.25)*.5,middle), ["ad5842","476576","99634b"][i%3])
-	v.box(Vector3(w+.06,.29,far-near+.02), Vector3(x,h-.145,middle), "364955")
-	# Clerestory glass and flashing make the height of the next landing readable.
-	v.box(Vector3(w-.35,.8,.06), Vector3(x,h-1.46,-near+.03), v.INK)
-	for n in 5:
-		v.box(Vector3((w-.52)/5.-.07,.59,.07), Vector3(x+(n-2)*(w-.52)/5.,h-1.46,-near+.055), "78a4ae")
-	v.box(Vector3(w+.08,.13,.23), Vector3(x,h-.047,-near+.04), accent, true)
-	if high: v.label("HOLD   •   PULL UP", Vector3(x,h-.62,-near+.12), .28)
-	elif i in CHECKS: v.label("CHECKPOINT", Vector3(x,h-.64,-near+.12), .28)
-	for side in [-1.,1.]:
-		var edge:float = x+side*(w*.5-.12)
-		v.box(Vector3(.095,.018,far-near-.25), Vector3(edge,h+.012,middle), accent)
-		v.box(Vector3(.14,h-.3,.16), Vector3(edge,(h-.3)*.5,-near+.05), v.INK)
-		if i in CHECKS:
-			v.box(Vector3(.12,1.5,.12),Vector3(edge,h+.75,-near-.25),v.INK)
-			v.box(Vector3(.42,.72,.09),Vector3(edge+.18*side,h+1.14,-near-.25),v.MINT)
-			v.label("%02d" % (CHECKS.find(i)+1),Vector3(edge+.18*side,h+1.16,-near-.19),.24)
-		if RAILS.has(i):
-			v.box(Vector3(.11,1.1,.12), Vector3(edge,h+.55,-RAILS[i]), "e36238")
-	if RAILS.has(i):
-		v.box(Vector3(w, .15,.14), Vector3(x,1.02+h,-RAILS[i]), "f66c38")
-		for n in range(-2,3):
-			v.box(Vector3(.31,.16,.15), Vector3(x+n*.71,h+1.02,-RAILS[i]), v.WHITE, true)
-	if i+1 == ROOFS.size(): return
-	# Painted chevrons point into the next roof. Jump from the yellow stripe.
-	var dx:float = clampf((ROOFS[i+1][0]-x)*.35, -.83,.83)
-	var tip := Vector3(x+dx,h+.039,-far+1.48)
-	for side in [-1.,1.]:
-		v.beam(tip,tip+Vector3(.56*side-dx*.68,0,.7+dx*side*.38),.077,v.WHITE)
-	v.box(Vector3(w-.29,.022,.27), Vector3(x,h+.012,-far+.84), v.GOLD, true)
 
 func _rail_ahead() -> bool:
 	return RAILS.has(floor_id) and p.z+RAILS[floor_id] > 0. and p.z+RAILS[floor_id] < 2.5

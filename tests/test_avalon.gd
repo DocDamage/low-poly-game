@@ -36,6 +36,8 @@ func run():
 	for tab in ["Home","Jobs","Banking","Newspaper","Messages","Story","Election","Inventory","Garage","Decorate","Apartment","Pets","GPS"]:
 		h.phone.open(tab)
 		await process_frame
+	verify(h.atlas.visible,"GPS opens map")
+	h.atlas.close()
 	h.phone.close()
 	var b=t.book("pier_sushi")
 	b.fish=0

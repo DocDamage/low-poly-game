@@ -23,6 +23,10 @@ def run():
         files = [ROOT / "scripts/ui/ui_theme.gd", ROOT / "data/story/opening/bwv847.ogg"]
         files.append(ROOT / "build/Examples/NewAvalon.world.json")
         files.append(ROOT / "scripts/core/wb_util.gd")
+        files.append(ROOT / "scripts/quad/sites.gd")
+        files.extend(ROOT / "data/locations" / name for name in ("Dizzy.json", "Kickturn.json", "Billa.json"))
+        files.extend(ROOT / "data/locations" / name for name in ("AvalonLocations.glb","FilmSets.glb","Survey.glb"))
+        files.append(ROOT / "data/cast/HarborCast.glb")
         files.extend((ROOT / "assets/expedition").glob("*.glb"))
         files.extend(ROOT / "tests" / f"test_{name}.gd" for name in TESTS)
         files.extend(ROOT / "scripts/world" / name for name in WORLD)

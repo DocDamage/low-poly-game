@@ -138,7 +138,7 @@ func _run():
 	reload_book()
 	at("finale")
 	check(cases.targets.is_empty() and cases.lead().is_empty() and cases.interact().is_empty(), "all done")
-	check(cases.scene.items.finale.get_child_count() > 30, "permanent mural after reload")
+	check(cases.scene.items.finale.has_node("Showmural") and cases.scene.items.finale.get_node("Showmural").mesh.get_aabb().size.x >= 6.3, "permanent mural after reload")
 	check(cases.book.done.size() == 26 and money == 795, "economy total %d" % money)
 	cases.setup({}, sites)
 	take("tape")

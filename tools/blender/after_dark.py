@@ -1,0 +1,267 @@
+"""Editable interiors and props. Dimensions use Godot X, height, south."""
+from pathlib import Path
+collection_name="locations"
+exec(Path(__file__).with_name("model_tools.py").read_text())
+parts=[]
+def done(key):parts.append(finish(key))
+def b(x,h,z,w,t,d,m):box(x,-z,h,w,d,t,m,min(.012,min(w,t,d)/4))
+def disc(x,h,z,r,t,m):rod((x,-z,h-t/2),(x,-z,h+t/2),r,m,24)
+def neon(name,c):
+    m=material(name,c)
+    a=mats[m].node_tree.nodes.get("Principled BSDF").inputs
+    a['Emission Color'].default_value=mats[m].diffuse_color
+    a['Emission Strength'].default_value=2.3
+    return m
+aqua=neon('Laser','30e2ff')
+pink=neon('Guava','fc488c')
+gold=material('Champagne','c19258',.6)
+wood=material('Walnut','7c4638')
+tile=material('Ceramic','eceddf')
+indigo=material('Velour','34294e')
+wine=material('Sofa','a64052')
+felt=material('Baize','127561')
+hazard=material('Safety','ff9427')
+b(0,0,0,1,1,1,tile)
+done("Panel")
+for color,key in [(pink,"Blush"),(aqua,"Ice")]:
+    b(0,0,0,1,1,1,color)
+    done(key)
+for x in [-1,1]:
+    for z in [-.51,.51]:
+        b(x,.38,z,.19,.76,.19,wood)
+        b(x,.11,z,.22,.09,.22,gold)
+b(0,.71,0,2.86,.29,1.57,wood)
+b(0,.85,0,2.61,.065,1.31,felt)
+for s in [-1,1]:
+    b(s*1.37,.894,0,.14,.095,1.49,wood)
+    for x in [-.68,.68]:
+        b(x,.894,s*.72,1.24,.095,.14,wood)
+        for j in [-.31,0,.31]:disc(x+j,.943,s*.72,.013,.004,tile)
+    for x in [-1.31,0,1.31]:disc(x,.944,s*.656,.084,.008,seal)
+done("Billiards")
+for i in range(20):
+    for r,R,m in [(.055,.24,tile if i%2 else seal),(.24,.26,felt if i%2 else wine),(.26,.39,tile if i%2 else seal),(.39,.415,felt if i%2 else wine)]:
+        aa=(i-.5)*pi/10
+        ab=(i+.5)*pi/10
+        panel([(s*sin(a),-.04,s*cos(a)) for s,a in [(r,aa),(R,aa),(R,ab),(r,ab)]],m)
+rod((0,0,0),(0,-.03,0),.5,seal,48)
+rod((0,-.03,0),(0,-.05,0),.056,felt,24)
+rod((0,-.05,0),(0,-.06,0),.024,wine,16)
+done('Board')
+for i in range(15):
+    b((i-7)*.38,.52,0,.34,1.04,.74,wood)
+b(0,1.08,0,5.9,.12,1.01,black)
+b(0,.91,.39,5.65,.044,.04,aqua)
+for i in range(5):
+    x=(i-2)*1.12
+    disc(x,.045,1,.26,.09,black)
+    disc(x,.4,1,.061,.8,gold)
+    disc(x,.8,1,.27,.12,wine)
+    disc(x,1.17,.1,.086,.075,tile)
+done("Counter")
+for j in range(3):
+    b(0,.82+j*.58,0,5.9,.08,.45,gold)
+    for i in range(21):
+        x=(i-10)*.265
+        h=.19+.046*((i+j)%4)
+        m=[felt,paint,wood,glass,tile][(i+j)%5]
+        disc(x,.86+j*.58+h/2,0,.075,h,m)
+        disc(x,.91+j*.58+h,0,.034,.12,m)
+        disc(x,.96+j*.58,0,.078,.07,tile)
+done('Backbar')
+b(0,.56,0,3.2,1.12,1,black)
+for s in [-1,1]:
+    for i in range(3):b(0,.31+i*.22,.506,3,.045,.04,pink)
+    disc(s*.98,1.14,0,.39,.06,rim)
+    disc(s*.98,1.18,0,.36,.04,seal)
+    disc(s*.98,1.205,0,.1,.02,pink)
+    for j in range(4):b(s*(.06+j*.105),1.15,.1,.05,.08,.35,glass)
+    b(s*2.41,1.,0,.86,2.,.83,seal)
+    for h,r in [(.54,.34),(1.45,.24)]:
+        for k,m in enumerate([rim,black,seal]):rod((s*2.41,-.4,h),(s*2.41,-.44-k*.02,h),r*(1-k*.24),m,20)
+done('Decks')
+for i in range(11):
+    for j in range(11):
+        b(i-5,.009,j-5,.975,.018,.975,indigo if (i+j)%2 else glass)
+        if i in (0,10) or j in (0,10):b(i-5,.021,j-5,.2,.01,.2,aqua)
+done('Disco')
+for x in [-1.5,-.75,0,.75,1.5]:
+    b(x,.45,0,.735,.29,1,wine)
+    b(x,.91,-.38,.73,.72,.28,wine)
+b(0,.21,0,3.8,.24,.94,wood)
+for x in [-1.91,1.91]:b(x,.53,0,.18,.79,.99,wood)
+done('Booth')
+for s in [-1,1]:
+    b(s*.93,1.45,0,.12,2.9,.19,gold)
+    b(s*.44,1.38,0,.87,2.76,.08,glass)
+    b(s*.71,1.4,.08,.04,2.7,.035,aqua)
+b(0,2.85,0,1.98,.13,.18,black)
+done('Lift')
+# Ceramic fixtures, inset basins, individual privacy screens.
+for x in [-1,1]:
+    b(x,.6,-.32,.65,1.08,.31,tile)
+    disc(x,.235,.08,.232,.45,tile)
+    disc(x,.465,.08,.331,.16,tile)
+    disc(x,.548,.08,.24,.017,glass)
+    b(x,1.15,-.32,.12,.024,.08,rim)
+    for i in [-1,1]:b(x+i*.975,1.12,.3,.046,2.12,1.65,paint)
+    b(x-.31,1.12,1.12,1.22,2.12,.05,paint)
+done('Stalls')
+b(0,.49,0,2.7,.98,.56,wood)
+b(0,.98,0,2.85,.08,.64,tile)
+b(0,1.88,-.26,2.63,1.27,.07,glass)
+for x in [-.69,.69]:
+    disc(x,1.076,.035,.25,.14,tile)
+    disc(x,1.15,.035,.195,.015,glass)
+    disc(x,1.19,-.205,.038,.34,rim)
+    b(x,1.35,-.1,.074,.06,.24,rim)
+    b(x,2.56,-.2,.96,.05,.12,aqua)
+done('Vanity')
+for s in [-1,1]:
+    for z in [-.44,.44]:b(s*1.9,2,z,.065,4,.065,rim)
+    rod((-1.9,s*.44,0),(1.9,s*.44,3.8),.038,gold)
+    rod((1.9,s*.44,0),(-1.9,s*.44,3.8),.038,gold)
+for h in [.12,2,3.92]:
+    b(0,h,0,4,.12,1,wood)
+    b(0,h,.52,4,.11,.06,hazard)
+done('Scaffold')
+for x in [-1.55,1.55]:b(x,.54,0,.12,1.08,.42,seal)
+for i in range(16):b((i-7.5)*.21,.8,0,.21,.33,.12,hazard if i%2 else tile)
+done('Barrier')
+# A stylized traversal tool with side reel and hand grip.
+b(0,0,0,.125,.14,.31,hazard)
+b(0,-.105,.065,.096,.19,.09,black)
+for side in [-1,1]:
+    rod((0,0,0),(.086*side,0,0),.087,seal,20)
+    rod((0,0,0),(.089*side,0,0),.062,aqua,20)
+done('Reel')
+rod((0,0,-.5),(0,0,.5),.018,gold,10)
+done('Line')
+# Crew kit. Hammer origin at the palm, striking face on negative local Z.
+disc(0,.399,0,.269,.044,hazard)
+loft([[(r*cos(i*pi/12),r*sin(i*pi/12),h) for i in range(24)] for h,r in [(.393,.235),(.478,.225),(.55,.17),(.584,.09)]],hazard)
+b(0,.567,0,.054,.043,.24,hazard)
+done("Hardhat")
+for x in [-.116,.116]:b(x,.293,-.159,.042,.34,.02,tile)
+b(0,.193,-.16,.34,.046,.021,tile)
+done("Reflectors")
+b(0,.103,0,.039,.413,.044,wood)
+b(0,0,0,.043,.157,.048,seal)
+b(0,.28,0,.068,.079,.171,rim)
+rod((0,.08,.28),(0,.124,.28),.037,rim,12)
+for x in [-.017,.017]:rod((x,-.077,.283),(x,-.153,.232),.014,rim)
+done("Hammer")
+disc(0,-.053,0,.008,.106,rim)
+disc(0,0,0,.019,.01,rim)
+done("Nail")
+b(0,.53,0,1.8,.129,.39,wood)
+for x in [-.69,.69]:
+    for s in [-1,1]:b(x,.25,s*.14,.097,.5,.08,wood)
+b(0,.64,0,1.66,.09,.25,gold)
+done("Bench")
+for x in [-.12,.12]:b(x,0,0,.235,.15,.27,tile)
+for x in [-.15,.15]:b(x,0,0,.031,.162,.285,hazard)
+done("Pack")
+for x in [-.122,.11]:
+    b(x,0,0,.23,.14,.26,black)
+b(0,.096,.01,.32,.071,.21,rim)
+done("Salvage")
+for x in [-.38,0,.38]:b(x,.093,0,.12,.18,.82,wood)
+for z in [-.3,-.1,.1,.3]:b(0,.198,z,.98,.06,.176,wood)
+done("Pallet")
+for x in [-.56,.56]:b(x,.28,0,.06,.56,.82,paint)
+for z in [-.39,.39]:b(0,.28,z,1.12,.56,.063,paint)
+b(0,.04,0,1.1,.08,.78,black)
+done("Skip")
+for s in [-1,1]:
+    b(.53*s,.52,0,.058,1.04,.063,hazard)
+    rod((.53*s,0,1),(0,0,1.42),.033,seal)
+b(0,0,0,1.12,.09,.86,hazard)
+done("Hoist")
+# Local workpiece plane at Z=-.53. Tools face -Z.
+b(0,.19,-.248,.425,.405,.09,seal)
+b(0,.222,-.301,.33,.142,.036,glass)
+for x in [-.216,.216]:b(x,.22,-.135,.052,.21,.24,seal)
+done("Shield")
+for x in [-.25,.25]:b(x,.213,0,.074,.193,.164,hazard)
+done("Muffs")
+b(0,0,0,.063,.209,.08,seal)
+b(0,.087,-.04,.102,.119,.215,hazard)
+b(0,-.112,0,.098,.071,.15,black)
+rod((0,.087,.135),(0,.087,.186),.036,seal,12)
+done("Driver")
+rod((0,0,0),(0,.0,.095),.011,rim,8)
+for j in range(6):b(.008*(-1)**j,0,-.015*j,.011,.023,.009,seal)
+done("Bit")
+b(0,0,0,.062,.217,.059,black)
+b(0,.064,-.018,.068,.096,.098,paint)
+rod((0,.084,.052),(0,.066,.166),.021,gold,10)
+rod((0,.066,.166),(0,.026,.203),.016,rim,10)
+done("Welder")
+rod((0,0,-.086),(0,0,.076),.036,gold,14)
+for x in [-.022,.022]:rod((x,0,.056),(x,0,.153),.011,rim,10)
+rod((0,0,.15),(0,0,.208),.026,wood,10)
+disc(0,.055,0,.026,.04,wine)
+done("Torch")
+rod((0,0,0),(0,0,.081),.018,aqua,10)
+rod((0,0,.06),(0,0,.104),.009,pink,10)
+done("Flame")
+for x in [-.46,.46]:b(x,.62,-.62,.065,1.24,.094,black)
+b(0,1.02,-.584,1.08,.44,.101,rim)
+b(0,.92,-.58,1.08,.056,.129,black)
+done("Plate")
+for x in [-.46,.46]:b(x,.62,-.62,.065,1.24,.094,black)
+for h in [.83,1.025]:
+    rod((-.52,.584,h),(.52,.584,h),.056,gold,16)
+    for x in [-.32,.32]:rod((x-.036,.584,h),(x+.036,.584,h),.062,rim,12)
+done("Pipe")
+for x in [-.46,.46]:b(x,.62,-.62,.065,1.24,.094,wood)
+b(0,1,-.57,1.1,.99,.081,tile)
+done("Sheet")
+b(0,1.02,-.56,.8,.66,.12,black)
+for x in [-.19,0,.19]:
+    for h in [.89,1.09]:b(x,h,-.49,.141,.09,.055,tile)
+    rod((x,.48,1.12),(x+.04,.51,1.28),.016,hazard)
+done("Switchboard")
+b(0,0,0,.046,.19,.045,wood)
+rod((0,.077,0),(0,.077,.174),.015,rim)
+rod((-.118,.077,.176),(.118,.077,.176),.041,paint,16)
+done("Roller")
+b(0,0,0,.047,.193,.049,black)
+b(0,.062,-.085,.21,.124,.014,rim)
+done("Trowel")
+rod((0,0,-.078),(0,0,.068),.031,hazard,12)
+rod((0,0,.068),(0,0,.208),.009,rim,10)
+done("Screwdriver")
+b(0,.53,0,4.84,1.06,.85,wood)
+b(0,1.09,0,5.05,.096,1.03,tile)
+b(0,.22,.438,4.84,.072,.03,gold)
+for x in [-2.28,2.28]:b(x,.57,.44,.087,.97,.05,gold)
+b(-1.22,1.35,0,.082,.42,.1,black)
+b(-1.22,1.615,0,.85,.52,.065,seal)
+b(-1.22,1.615,-.04,.79,.45,.023,glass)
+b(-1.22,1.162,-.327,.71,.043,.2,black)
+b(.51,1.153,.085,1.21,.036,.71,paint)
+for x in [.12,.56,.89]:
+    b(x,1.175,.1,.014,.012,.55,tile)
+for z in [-.17,.38]:b(.51,1.175,z,1.03,.01,.014,tile)
+for x in [1.42,1.62,1.82]:
+    rod((x,-.26,1.216),(x,.33,1.216),.075,tile,16)
+done("Reception")
+for h in [.14,.9,1.66,2.42]:
+    b(0,h,0,2.92,.073,.55,wood)
+    if h<2:
+        for i in range(12):
+            b((i-5.5)*.226,h+.324,0,.186,.57,.42,[paint,glass,black,wood][i%4])
+            b((i-5.5)*.226,h+.36,.215,.13,.16,.014,tile)
+for x in [-1.42,1.42]:b(x,1.25,0,.067,2.5,.55,black)
+done("Records")
+for x in [-.43,.43]:
+    for z in [-.435,.435]:b(x,.25,z,.068,.50,.07,black)
+for z in [-.46,.46]:b(0,.418,z,1,.122,.071,hazard)
+for n in range(8):b(0,.47,(n-3.5)/8,.997,.06,.119,wood)
+done("DeckBay")
+bpy.ops.export_scene.gltf(filepath=str(folder/'AfterDark.glb'),export_format='GLB')
+for i,o in enumerate(parts):o.location=((i%5)*12,(i//5)*13,0)
+bpy.context.preferences.filepaths.save_version=0
+bpy.ops.wm.save_as_mainfile(filepath=str(source/'AfterDark.blend'),compress=True)

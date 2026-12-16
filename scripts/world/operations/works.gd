@@ -19,7 +19,7 @@ func construct() -> void:
 		model(KIT+"Site_Office",Vector3(-17,0,-12),8)
 		model(KIT+"Tower_Crane",Vector3(13,0,-9),24)
 		machine=model(z(10,126),Vector3(-10,0,8),7)
-		truck=model(KIT+"Concrete_Mixer_Truck",Vector3(0,0,13),7,-90)
+		truck=road_vehicle("Atlas",Vector3(0,0,13),7,-90)
 		for i in 7:
 			model(KIT+["Lumber_Stack","Pipe_Stack","Rebar_Bundle","Tool_Box","Steel_Beam_Stack","Pallet_Bricks","Cable_Reel"][i],Vector3(-17+i*5,0,-16),3.5)
 		for i in 9:model(KIT+"Barrier_Plastic_"+("Red" if i%2 else "White"),Vector3(i*4-16,0,17),3)
@@ -47,10 +47,10 @@ func construct() -> void:
 	else:
 		model(z(6,291),Vector3(-11,.08,-9),18)
 		model(z(6,294),Vector3(11,.08,-9),16)
-		model(z(10,133),Vector3(-9,.08,1),7.5)
-		model(z(10,145),Vector3(12,.08,1),5)
-		model(z(10,134),Vector3(0,.08,1),6)
-		truck=model("Mini City Islands::Prop_032",Vector3.ZERO,6)
+		road_vehicle("Engine",Vector3(-9,.08,1),7.5)
+		road_vehicle("Patrol",Vector3(12,.08,1),5)
+		road_vehicle("Medic",Vector3(0,.08,1),6)
+		truck=road_vehicle("Foundry",Vector3.ZERO,6)
 		moving(truck,"Sanitation","Interiors_Truck",Vector3(0,2.8,-3.1))
 		lid=box(Vector3(7,1.4,11),Vector3(3,.19,2),INK)
 		box(Vector3(7,.66,11),Vector3(2.95,1.35,1.9),TEAL)

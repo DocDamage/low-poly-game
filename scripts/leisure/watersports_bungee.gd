@@ -197,23 +197,7 @@ func _draw_cord() -> void:
 
 func _build_tower() -> void:
 	var tower: Node3D = stage.group(stage, anchor)
-	var pier := Vector3(0, -51, -14)
-	stage.box(tower, Vector3(6.8, 0.48, 7.6), pier + Vector3.UP * 0.36, stage.INK)
-	for s in [-1, 1]:
-		for z in [-16, -12]:
-			stage.box(tower, Vector3(0.46, 56, 0.46), Vector3(s * 2.5, -31, z), stage.INK)
-			for j in 6:
-				var y := -51.0 + j * 8
-				stage.beam(tower, Vector3(s * 2.5, y, z), Vector3(-s * 2.5, y + 8, z), 0.28, "25808c")
-		stage.beam(tower, Vector3(s * 1.62, -16, -12), Vector3(s * 1.62, -3.1, -0.5), 0.43, stage.GOLD)
-		stage.box(tower, Vector3(0.14, 3.3, 0.14), Vector3(1.6 * s, -1.5, -0.4), stage.FIRE)
-		for z in [-10, -7, -4, -1]:
-			stage.box(tower, Vector3(0.12, 1.0, 0.12), Vector3(s * 1.62, -2.3, z), stage.INK)
-		stage.box(tower, Vector3(0.14, 0.12, 11.6), Vector3(s * 1.62, -1.8, -6.2), stage.GOLD, true)
-	stage.box(tower, Vector3(6.1, 0.52, 5.6), Vector3(0, -3.06, -14), stage.FIRE)
-	stage.box(tower, Vector3(3.6, 0.44, 12.8), Vector3(0, -3.02, -6), stage.INK)
-	stage.box(tower, Vector3(3.6, 0.06, 0.48), Vector3(0, -2.8, 0.16), stage.GOLD, true)
-	for i in 5:
-		stage.box(tower, Vector3(0.42, 0.05, 0.22), Vector3(0, -2.78, -i * 2 - 1), stage.MILK)
-	stage.box(tower, Vector3(3.45, 0.22, 0.22), Vector3(0, 0, -0.4), stage.FIRE)
-	stage.drum(tower, Vector3(0, 0, -0.16), 0.26, 0.26, 0.64, stage.GOLD).rotation.x = PI / 2
+	preload("res://scripts/story/location_art.gd").place(tower,"Tower")
+	var spool=preload("res://scripts/story/location_art.gd").place(tower,"Spool")
+	spool.position.z=-.16
+	spool.rotation.x=PI/2

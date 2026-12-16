@@ -23,7 +23,9 @@ const GAMES={
 const AIR=preload("res://scripts/leisure/aviation.gd")
 const WATER=preload("res://scripts/leisure/watersports.gd")
 const HEIGHTS=preload("res://scripts/leisure/vertical.gd")
+const RENTALS={"fly":"Free flight","cruise":"Jet ski","launch":"Powerboat"}
 const SPORTS={"plane":AIR,"dive":AIR,"ski":WATER,"bungee":WATER,"parkour":HEIGHTS,"climb":HEIGHTS}
 
 static func title(id:String) -> String:
+	if RENTALS.has(id):return RENTALS[id]
 	return GAMES[id].TITLE if GAMES.has(id) else SITES[id][0]

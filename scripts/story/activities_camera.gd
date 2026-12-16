@@ -10,6 +10,7 @@ const ROLLS=[
 const FOCUS_TIME=.5
 const SITES={"Quad":"avalon_Quad","Council":"avalon_Capitol","Lyric":"avalon_Lyric"}
 var camera: Camera3D
+var shutter="Q"
 var focus=0.
 var angle=180.
 var point=Vector2.ZERO
@@ -28,6 +29,7 @@ func reset():
 	hide()
 
 func aim(story, place:String, delta:float):
+	if story is Node:shutter=story.cam.pad.prompt("Q ").strip_edges()
 	if place!=location:
 		focus=0.
 		location=place
@@ -51,7 +53,7 @@ func aim(story, place:String, delta:float):
 func hint() -> String:
 	if angle>8.:return "%s   •   %d° off center"%[direction,roundi(angle)]
 	if focus<FOCUS_TIME:return "Hold the dot in the ring"
-	return "Q   •   Take photo   /   %d pts"%score()
+	return shutter+"   •   Take photo   /   %d pts"%score()
 
 func score() -> int:
 	return roundi(100.-angle*6.)

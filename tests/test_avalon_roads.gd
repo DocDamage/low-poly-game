@@ -19,6 +19,7 @@ func run():
 	for i in 12:await process_frame
 	var ed=m.editor
 	var routes=ed.avenues.routes
+	verify(ed.avenues.stock_mesh!=null and ed.avenues.surface.mesh==ed.avenues.stock_mesh,"Blender road network "+ed.avenues.survey_key())
 	var net=m.life.graph
 	var anchor=net.get_closest_point(Vector3.ZERO)
 	var ends={}

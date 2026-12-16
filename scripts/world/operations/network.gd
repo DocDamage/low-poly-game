@@ -407,13 +407,14 @@ func dispatch() -> void:
 	ed.history.mark_dirty()
 
 func deploy() -> void:
-	engine=Node3D.new()
+	var Motor=preload("res://scripts/world/avalon_motor.gd")
+	var style="Engine" if "fire" in incident.type else ("Medic" if outage("Tremor") or outage("Flash flood") else "Patrol")
+	engine=Motor.new().build(style,Color(Motor.SPECS[style][6]),Motor.SPECS[style][0])
 	add_child(engine)
 	engine.position=WBUtil.arr_to_vec3(incident.start)
-	var id:=133 if "fire" in incident.type else (134 if outage("Tremor") or outage("Flash flood") else 145)
-	game.life.decorate(engine,"Zone_ (10)::Vung10_Item_%03d"%id,Vector3.ZERO,6.1)
+	var roof=engine.body.mesh.get_aabb().end.y
 	for i in 2:
-		sirens.append(game.life._box(engine,Vector3(.44,.23,.34),Vector3(i-.5,2.46,0),Color("ec3728") if i==0 else Color("2a6bff"),true))
+		sirens.append(game.life._box(engine,Vector3(.44,.23,.34),Vector3(i-.5,roof,0),Color("ec3728") if i==0 else Color("2a6bff"),true))
 	var path:=PackedVector3Array([engine.position])
 	var graph:AStar3D=game.life.graph
 	if graph.get_point_count()>0:
@@ -479,8 +480,9 @@ func update_incident(dt:float) -> void:
 	var length:=route.get_baked_length()
 	var new_point:=route.sample_baked(f*length)
 	var delta:=new_point-engine.position
-	if delta.length_squared()>.0001:engine.rotation.y=atan2(delta.x,delta.z)
+	if delta.length_squared()>.0001:engine.rotation.y=atan2(-delta.x,-delta.z)
 	engine.position=new_point
+	engine.advance(true)
 	for i in 2:sirens[i].visible=int(incident.travel*6)%2==i
 	if f<1:
 		var siren:="Services_Fire_Engine_Loop" if "fire" in incident.type else "Services_Police_Loop"

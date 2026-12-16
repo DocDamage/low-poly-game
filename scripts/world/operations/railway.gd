@@ -72,7 +72,7 @@ func construct() -> void:
 		part("CrossingPost",Vector3(31-3.25*s,0,3.5+7.4*s),0 if s==1 else 180)
 	gate=part("GateArm",Vector3(27.75,1.13,10.9))
 	gate2=part("GateArm",Vector3(34.25,1.13,-3.9),180)
-	truck=model(z(10,137),Vector3(31,0.36,14),5.4,180)
+	truck=road_vehicle("Parcel",Vector3(31,0.36,14),5.4)
 	box(Vector3(31,.2,0),Vector3(6.66,.16,32),ROAD)
 	for i in 7:box(Vector3(31,.31,13+i*.36),Vector3(5.8,.04,.19),CREAM)
 	# The diverging road leads through a two-ended maintenance shed.

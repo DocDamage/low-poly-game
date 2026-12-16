@@ -1,4 +1,5 @@
 extends Node3D
+const Motor=preload("res://scripts/world/avalon_motor.gd")
 ## Nodes at tile centers and sampled avenue points share a graph. An agent
 ## tracks progress along an edge, keeping its lane and obeying the approach light.
 var ed: WorldEditor
@@ -30,11 +31,13 @@ var windows: Array = []
 var phase := 0.0
 var elapsed := 0.0
 var started := false
+var calls
 var running := false
 var dirty := true
 var night := false
 var rng := RandomNumberGenerator.new()
 var detail := Node3D.new()
+var pavement=preload("res://scripts/world/pavement_life.gd").new()
 var blocked := 0
 var average_queue := 0.0
 var journeys := 0
@@ -72,6 +75,8 @@ func setup(editor: WorldEditor) -> void:
 	w = ed.world
 	ed.add_child(self)
 	add_child(detail)
+	pavement.life=self
+	add_child(pavement)
 	night_mat.shader = Shader.new()
 	night_mat.shader.code = LIT
 	for event in [w.objects_changed, w.terrain_changed, w.water_changed, ed.avenues.network_changed]:
@@ -253,12 +258,15 @@ func decorate(parent:Node3D,id:String,at:Vector3,length:float) -> void:
 	parent.add_child(prop)
 
 func _model(role: String, length: float) -> Node3D:
+	if role!="boat":
+		if role in ["bus","garbage"]:
+			var service="Metro" if role=="bus" else "Foundry"
+			return Motor.new().build(service,Color(Motor.SPECS[service][6]),length)
+		var choices=["Courier","Parcel","Frost"] if role=="van" else ["Ranch","Summit","Hauler","Canyon","Granite","Cascade"] if role=="truck" else ["Saloon","Touring","Sprint","Pip","Estate","Harrier","Solstice","Belmont","Vertex","Comet","Rally","Mesa","Ridgeline","Shuttle","Flare","Ion","Surf","Marshal","Interceptor","Patrol","Taxi"]
+		var style=choices[rng.randi()%choices.size()]
+		var tint=Motor.SPECS[style][6] if role=="van" or style in ["Patrol","Taxi","Marshal","Interceptor"] else Motor.PAINTS.values()[rng.randi()%Motor.PAINTS.size()]
+		return Motor.new().build(style,Color(tint),length)
 	var node := Node3D.new()
-	var local_id:String={"van":"@local/HanX Traffic::Van_Delivery","bus":"@local/HanX Traffic::Bus_City"}.get(role,"")
-	if local_id!="" and Catalog.has_asset(local_id) and AssetCache.load_now(local_id):
-		decorate(node,local_id,Vector3.ZERO,length)
-		node.get_child(0).rotation.y=PI
-		return node
 	var pool: Array = ed.district.pools[role]
 	if not pool.is_empty():
 		var e: Dictionary = pool[rng.randi() % mini(pool.size(), 6)]
@@ -269,7 +277,8 @@ func _model(role: String, length: float) -> Node3D:
 			model.scale = Vector3.ONE * length / maxf(size.x, size.z)
 			model.rotation.y = PI if size.z > size.x else PI * 0.5
 	if node.get_child_count() == 0:
-		_box(node, Vector3(1.9, 1.2, length), Vector3.UP * 0.65, Color("dc6850"))
+		var boat=preload("res://scripts/story/location_art.gd").place(node,"Launch")
+		boat.scale=Vector3.ONE*length/6.
 	return node
 
 
@@ -558,7 +567,19 @@ func capacity(o: PlacedObject, divisor: int) -> int:
 	var size := o.size*o.scale
 	return clampi(roundi(size.x*size.z*maxi(1,roundi(size.y/3.2))*(1+0.5*(int(o.extra.get("level",1))-1))/divisor),2,500 if divisor==45 else 700)
 
+# Local residents visit through the Quad and resume their usual itinerary afterwards.
+func campus_visit(a,hour):
+	if a.child or not locations.has("avalon_Quad") or a.work=="avalon_Quad":return false
+	var group=posmod(a.index+int(w.city.get("day",0)),12)
+	if group>=3:return false
+	var start=[7.,11.,16.][group]
+	return hour>=start and hour<start+4.
+
 func _destination(a: Dictionary, hour: float) -> String:
+	if campus_visit(a,hour):return "avalon_Quad"
+	if calls and a.has("profile"):
+		var service=calls.appointment(a,hour)
+		if service!="":return service
 	var list := []
 	if w.city.get("avalon",false) and hour>=20 and hour<23.5 and not a.child and a.index%4==0:
 		var venues=attractions.filter(func(id):return trade.district(id)=="Neon Mile" or id=="avalon_Lyric")
@@ -598,6 +619,9 @@ func _destination(a: Dictionary, hour: float) -> String:
 	return dest
 
 func _activity(a: Dictionary) -> String:
+	if a.destination=="avalon_Quad" and campus_visit(a,day_hour):
+		a.campus_trip=true
+		return "Going to Fail University"
 	if a.destination==a.home:
 		return "Going home"
 	if a.destination==a.work:
@@ -647,17 +671,28 @@ func _arrive(a: Dictionary) -> void:
 				return
 			get_tree().current_scene.soundscape.play("Services_Garbage_Pickup" if a.vehicle=="garbage" else "Interiors_Parcel",a.node.global_position)
 			service_rounds["collected" if a.vehicle=="garbage" else "delivered"]+=1
-			var cargo := _box(detail,Vector3(0.68,0.72,0.68),a.node.position+a.node.basis.z*3.4+Vector3.UP,Color("bf8549") if a.vehicle=="van" else Color("387458"))
+			var cargo:MeshInstance3D
 			if a.vehicle=="van":
+				cargo=MeshInstance3D.new()
 				cargo.mesh=preload("res://scenes/street/Parcel.res")
-				cargo.scale=Vector3.ONE
-				cargo.material_override=null
+				detail.add_child(cargo)
+			else:
+				cargo=preload("res://scripts/world/city_details.gd").place(detail,"Wheelie",Vector3.ZERO)
+			cargo.position=a.node.position+a.node.basis.z*3.4+Vector3.UP
 			a.cargo=cargo
 		return
 	a.node.visible=false
+	if a.destination=="avalon_Quad" and (a.get("campus_trip",false) or campus_visit(a,day_hour)):
+		a.erase("campus_trip")
+		a.dwell=45.
+		a.activity="Visiting Fail University"
+		trade.remember(a.profile,a.activity)
+		a.profile.campus_day=int(w.city.get("day",0))
+		return
 	a.activity="At home" if a.destination==a.home else ("At school" if a.child else "Working")
 	if a.destination==a.home or a.destination==a.work:
 		return
+	if calls and a.has("profile") and calls.visit(a,o):return
 	if a.destination in attractions:
 		var paid:=Landmarks.ticket(self,a.destination,a.profile)
 		if paid:
@@ -842,9 +877,6 @@ func _spawn(id: int, ped: bool, route := PackedInt64Array(), vehicle := "car",in
 	agents.append(agent)
 	if not ped:
 		cars.append(agent)
-		for side in [-0.67, 0.67]:
-			lamps.append(_box(node, Vector3(0.31, 0.14, 0.16), Vector3(side, 0.59, -length * 0.5 - 0.01), Color("fff0c2"), true))
-			lamps.append(_box(node, Vector3(0.28, 0.12, 0.12), Vector3(side, 0.62, length * 0.5 + 0.01), Color("cf3020"), true))
 	_position(agent, net.get_point_position(id), net.get_point_position(dest), 0)
 
 
@@ -877,6 +909,7 @@ func _position(agent: Dictionary, a: Vector3, b: Vector3, dt: float) -> void:
 		node.position = node.position.lerp(target, 1.0 - exp(-dt * 12))
 		node.rotation.y = lerp_angle(node.rotation.y, atan2(-dir.x, -dir.z), 1.0 - exp(-dt * 8))
 	node.rotation.x = asin(clampf(dir.y, -0.6, 0.6))
+	if node is Motor:node.advance(night)
 	if agent.ped:
 		var contact:=floori(agent.stride/PI+0.5)
 		agent.stride += agent.speed * dt * 5.7
@@ -1084,6 +1117,7 @@ func lighting(on: bool) -> void:
 func rebuild() -> void:
 	snow_tracks.clear(weather_mat)
 	if not is_same(w.city,active_world):
+		if calls:calls.reset()
 		service_rounds={"collected":0,"delivered":0}
 		active_world=w.city
 		average_queue=0.0
@@ -1172,8 +1206,7 @@ func rebuild() -> void:
 			decorate(garden,"@local/HanX Park::Bush_Flowering",Vector3(-2.45,0,3.35),1.98)
 			for edge in [-1,1]:
 				decorate(garden,"@local/HanX Park::Flower_Bed",Vector3(edge*2.65,0,-2),2.55)
-			_box(garden,Vector3(9,0.07,8),Vector3.ZERO,Color("83af60"))
-			_box(garden,Vector3(1.6,0.09,8),Vector3.ZERO,Color("e7cfab"))
+			preload("res://scripts/world/city_details.gd").place(garden,"GardenWalk",Vector3.ZERO)
 		for side in [-1,1]:
 			var planter:=Street.part(garden,"Planter",Vector3(side*3.65,0,front+1.15))
 			var area:=trade.district(uid)
@@ -1237,6 +1270,13 @@ func _process(dt: float) -> void:
 		snow_tracks.update(dt, ed.rig.target, camera, cars, weather_mat)
 	if dark != night:
 		lighting(dark)
+	if running and w.city.get("avalon",false):
+		if not calls:
+			calls=preload("res://scripts/quad/community/house_calls.gd").new()
+			calls.start(self,camera)
+		calls.tick(dt)
+	if running:pavement.tick(dt,camera,wet)
+	else:pavement.hide()
 	if not running:
 		return
 	day_hour = get_tree().current_scene.cinema.hour
@@ -1270,18 +1310,13 @@ func _process(dt: float) -> void:
 			if wet and not canopy:
 				canopy=MeshInstance3D.new()
 				canopy.name="Umbrella"
-				var shell=CylinderMesh.new()
-				shell.top_radius=.08
-				shell.bottom_radius=.59
-				shell.height=.27
-				shell.radial_segments=8
-				canopy.mesh=shell
+				canopy.mesh=preload("res://scripts/story/location_art.gd").mesh("Umbrella")
 				var cloth=StandardMaterial3D.new()
 				cloth.albedo_color=Color.from_hsv(float(agent.get("index",0)%11)/11.,.68,.87)
 				canopy.material_override=cloth
 				agent.node.add_child(canopy)
 				canopy.position=Vector3(0,1.98,0)
-				_box(canopy,Vector3(.024,.75,.024),Vector3(.22,-.41,0),Color("333844"))
+				preload("res://scripts/world/city_details.gd").place(canopy,"Handle",Vector3(.22,-.41,0))
 			if canopy:canopy.visible=wet
 		for i in steps:
 			_advance(agent,dt/steps)

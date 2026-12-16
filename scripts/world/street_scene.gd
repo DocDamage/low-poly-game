@@ -126,7 +126,9 @@ func setup(life, topic:String, neighbors:Array, site:Dictionary) -> void:
 		add_child(van)
 		shoulder = to_local(site.shoulder)
 		for side in [-1.,1.]:
-			var rut := _disc(self,.5,.045,shoulder + Vector3(.78 * side,.025,1.25),"604131")
+			var rut := Art.place(self,"Mud")
+			rut.position=shoulder+Vector3(.78*side,.025,1.25)
+			rut.scale.y=.045
 			rut.scale.z = 1.85
 		bodies[0].position = shoulder + Vector3(.52 * signf(shoulder.x),0,2.74)
 		bodies[1].position.z = 5.
@@ -246,54 +248,16 @@ func tick(dt:float, player:Vector3) -> void:
 	if phase == Phase.REPLY:marker.text = "•••"
 	marker.visible = phase < Phase.LEAVE
 
-func _mesh(parent:Node3D, shape:Mesh, at:Vector3, tint:String) -> MeshInstance3D:
-	var n := MeshInstance3D.new()
-	n.mesh = shape
-	n.position = at
-	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(tint)
-	n.material_override = material
-	parent.add_child(n)
-	return n
-
-func _box(size:Vector3, at:Vector3, tint:String) -> void:
-	var box := BoxMesh.new()
-	box.size = size
-	_mesh(cart,box,at,tint)
-
-func _disc(parent:Node3D, radius:float, depth:float, at:Vector3, tint:String) -> MeshInstance3D:
-	var disc := CylinderMesh.new()
-	disc.radial_segments = 10
-	disc.top_radius = radius
-	disc.bottom_radius = radius
-	disc.height = depth
-	return _mesh(parent,disc,at,tint)
-
+const Art=preload("res://scripts/story/location_art.gd")
 func _flower_cart() -> void:
-	# The muddy ruts stay behind as the freed cart rolls away.
 	for i in 3:
-		var mud := _disc(self,.52,.035,Vector3((i - 1) * .18,.018,(i - 1) * .37),"664333")
-		mud.scale.z = .76
-	cart = Node3D.new()
+		var mud=Art.place(self,"Mud")
+		mud.position=Vector3((i-1)*.18,.018,(i-1)*.37)
+		mud.scale=Vector3(1.04,.035,.79)
+	cart=Node3D.new()
 	add_child(cart)
-	_box(Vector3(.72,.12,.86),Vector3(0,.37,0),"307467")
-	for side in [-1.,1.]:
-		_box(Vector3(.055,.34,.86),Vector3(side * .34,.52,0),"4fa891")
-		_box(Vector3(.64,.3,.04),Vector3(0,.51,side * .41),"e2a357")
-		_box(Vector3(.05,.05,1.1),Vector3(side * .28,.66,.21),"305350")
-		var wheel := _disc(cart,.2,.088,Vector3(side * .39,.2,0),"293743")
-		wheel.rotation.z = PI * .5
+	Art.place(cart,"Flowercart")
+	for side in [-1,1]:
+		var wheel=Art.place(cart,"Cartwheel")
+		wheel.position=Vector3(side*.39,.2,0)
 		wheels.append(wheel)
-		_disc(wheel,.10,.091,Vector3.ZERO,"dcac71")
-		_disc(wheel,.026,.095,Vector3(.056,0,0),"765936")
-	for i in 4:
-		var x := -.15 if i % 2 == 0 else .15
-		var z := -.18 if i < 2 else .18
-		var y := .91 + .055 * (i % 3)
-		_disc(cart,.128,.28,Vector3(x,.57,z),"c97346")
-		_box(Vector3(.028,.35,.028),Vector3(x,y - .18,z),"4e8249")
-		_box(Vector3(.18,.04,.075),Vector3(x,y - .13,z),"94bc5d")
-		var flower := SphereMesh.new()
-		flower.radial_segments = 7
-		flower.rings = 3
-		_mesh(cart,flower,Vector3(x,y,z),["ed6362","ffd86c","fbe6bc","c1699e"][i]).scale = Vector3.ONE * .21

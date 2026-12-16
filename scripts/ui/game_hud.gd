@@ -37,6 +37,8 @@ var alert:=Button.new()
 var services:Button
 var phone=preload("res://scripts/ui/citizen_phone.gd").new()
 var phone_button:Button
+var creator=preload("res://scripts/ui/character_creator.gd").new()
+var atlas=preload("res://scripts/navigation/atlas.gd").new()
 var badges:=[]
 
 func button(parent: Control, title: String, action: Callable, accent := false) -> Button:
@@ -47,8 +49,8 @@ func button(parent: Control, title: String, action: Callable, accent := false) -
 		b.icon=load("res://scenes/hud/"+icon_key+".svg")
 		b.tooltip_text=title
 	b.focus_mode=Control.FOCUS_NONE
-	b.add_theme_stylebox_override("normal",UITheme.box(Color("f9ba65") if accent else Color("203a48"),Color("345464"),12,11))
-	b.add_theme_color_override("font_color",Color("192c39") if accent else Color("e9f5ef"))
+	b.add_theme_stylebox_override("normal",UITheme.box(Color("ebc477") if accent else Color("182b3d"),Color("294052"),12,11))
+	b.add_theme_color_override("font_color",Color("192c39") if accent else Color("f4efe6"))
 	b.pressed.connect(action)
 	parent.add_child(b)
 	return b
@@ -62,7 +64,7 @@ func setup(main) -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter=MOUSE_FILTER_IGNORE
 	var top:=PanelContainer.new()
-	top.add_theme_stylebox_override("panel",UITheme.box(Color("102730ef"),Color("315161"),16,7))
+	top.add_theme_stylebox_override("panel",UITheme.box(Color("0b1521ee"),Color("36556b"),16,7))
 	add_child(top)
 	top.position=Vector2(14,12)
 	top.add_child(bar)
@@ -70,7 +72,7 @@ func setup(main) -> void:
 		mode.add_item(title)
 	bar.add_child(mode)
 	mode.item_selected.connect(change_mode)
-	summary.add_theme_color_override("font_color",Color("8df2ce"))
+	summary.add_theme_color_override("font_color",Color("38d6c5"))
 	bar.add_child(summary)
 	play=button(bar,"Play",m.toggle_play,true)
 	for rate in [1,2,4]:
@@ -92,8 +94,8 @@ func setup(main) -> void:
 		else:m.ops.ui.page())
 	add_child(notice)
 	notice.position=Vector2(16,73)
-	notice.add_theme_stylebox_override("normal",UITheme.box(Color("122833e8"),Color.TRANSPARENT,10,10))
-	notice.add_theme_color_override("font_color",Color("ffe2ac"))
+	notice.add_theme_stylebox_override("normal",UITheme.box(Color("0b1521eb"),Color.TRANSPARENT,10,10))
+	notice.add_theme_color_override("font_color",Color("f4efe6"))
 	notice.mouse_filter=MOUSE_FILTER_IGNORE
 	add_child(controls)
 	controls.set_anchors_and_offsets_preset(PRESET_CENTER_BOTTOM)
@@ -149,8 +151,12 @@ func setup(main) -> void:
 		if t not in ["stamp","select","avenue","district"] and not advanced:
 			toggle_editor())
 	neighborhood.setup(self)
+	preload("res://scripts/ui/road_cluster.gd").new().setup(self)
 	phone.setup(self)
 	phone_button=button(bar,"Phone [P]",phone.toggle,true)
+	button(bar,"Map [Tab]",atlas.open)
+	atlas.setup(self)
+	creator.setup(self)
 	add_child(alert)
 	alert.position=Vector2(16,119)
 	alert.pressed.connect(city.locate_problem)
@@ -361,7 +367,7 @@ func update_info() -> void:
 	if mode.selected==2 and ed.tool=="select" and not s.get("won",false):
 		text+="   •   %d/5 meals"%mini(5,s.get("meals",0))
 	if m.cinema.mode!="":
-		text=m.cinema.describe()+("   •   Start return" if m.cinema.pad.active else "   •   Esc to return")
+		text=m.cinema.describe()+((m.cinema.pad.words("   •   Menu pause") if m.cinema.pad.modern else "   •   Start return") if m.cinema.pad.active else "   •   Esc to return")
 	if m.life.trade.storm:
 		text+="   •   Storm"
 	elif m.life.trade.visitors>0:
@@ -369,6 +375,11 @@ func update_info() -> void:
 	if m.life.trade.incident>=0:
 		text+="   •   Traffic incident"
 	var personal=ed.world.city.get("citizen",false)
+	var gamepad=m.cinema.pad
+	var using_pad=gamepad.active and gamepad.modern
+	phone_button.text="↑ Phone" if using_pad else "Phone [P]"
+	for item in bar.get_children():
+		if item is Button and item.text.begins_with("Map "):item.text=gamepad.words("Map  View") if using_pad else "Map [Tab]"
 	phone_button.visible=personal
 	services.visible=not personal
 	mode.visible=not personal
@@ -378,8 +389,8 @@ func update_info() -> void:
 	if personal:
 		var p=m.life.trade.player()
 		summary.text="  Day %d    %02d:%02d   •   $%d   "%[ed.world.city.get("day",0)+1,hour,fmod(hour,1.)*60,p.cash]
-		if m.cinema.mode=="Drive":summary.text+="   Fuel %d%%"%p.get("fuel",100.)
-		if m.cinema.mode=="" and messages.is_empty():text="P   Phone    •    Jobs, GPS, home and messages"
+		for rate in speed_buttons:rate.visible=size.x>=980 and m.cinema.mode==""
+		if m.cinema.mode=="" and messages.is_empty():text=gamepad.words("A Walk    ↑ Phone    View Map    Menu Pause") if using_pad else "P   Phone    •    Jobs, GPS, home and messages"
 	notice.text=text
 	alert.visible=not personal and active and city.constraint!="" and m.cinema.mode=="" and not neighborhood.visible and ed.tool=="select"
 	alert.text=city.advice.text+"  › Budget"
@@ -443,7 +454,6 @@ func click_problem(p:Vector2) -> bool:
 
 func _draw() -> void:
 	if ed.world.city.get("citizen",false):
-		phone.route()
 		return
 	badges.clear()
 	if m.cinema.mode!="":
@@ -538,7 +548,7 @@ func welcome() -> void:
 	start_screen=PanelContainer.new()
 	add_child(start_screen)
 	start_screen.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	start_screen.add_theme_stylebox_override("panel",UITheme.box(Color("081d27"),Color.TRANSPARENT))
+	start_screen.add_theme_stylebox_override("panel",UITheme.box(Color("0b1521"),Color.TRANSPARENT))
 	var split:=HBoxContainer.new()
 	split.add_theme_constant_override("separation",0)
 	start_screen.add_child(split)
@@ -554,11 +564,11 @@ func welcome() -> void:
 	var stack:=VBoxContainer.new()
 	center.add_child(stack)
 	stack.add_theme_constant_override("separation",16)
-	for caption in ["LOW POLY    /    CITY LIFE","World Builder"]:
+	for caption in ["LOW POLY     /     WORLD BUILDER","New Avalon"]:
 		var title:=Label.new()
 		title.text=caption
 		title.add_theme_font_size_override("font_size",16 if caption.begins_with("LOW") else 44)
-		title.add_theme_color_override("font_color",Color("89e6c1") if caption.begins_with("LOW") else Color("fff3d9"))
+		title.add_theme_color_override("font_color",Color("38d6c5") if caption.begins_with("LOW") else Color("f4efe6"))
 		stack.add_child(title)
 	var grid:=GridContainer.new()
 	grid.columns=1

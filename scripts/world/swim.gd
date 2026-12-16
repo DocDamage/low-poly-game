@@ -105,7 +105,7 @@ func move(cam, dt: float, target: Vector3, held: bool, running: bool) -> bool:
 			_start(cam, column, true)
 		return true
 	space.scan(cam, cam.current)
-	var down: bool = Input.is_physical_key_pressed(KEY_C) or cam.pad.held.has(JOY_BUTTON_LEFT_STICK)
+	var down: bool = Input.is_physical_key_pressed(KEY_C) or cam.pad.held.has(JOY_BUTTON_RIGHT_SHOULDER if cam.pad.get("modern") else JOY_BUTTON_LEFT_STICK)
 	var count := maxi(1, ceili(dt * 30.))
 	for i in count:
 		_step(cam, dt / count, target, held, down, running)
@@ -173,9 +173,10 @@ func _step(cam, dt: float, target: Vector3, up: bool, down: bool, running: bool)
 func _prompt(cam):
 	var pad: bool = cam.pad.active
 	var controls := "L3 dive   X rise   A fast   R3 view" if pad else "C dive   Space rise   Shift fast   V view"
+	if pad and cam.pad.get("modern"):controls=cam.pad.words("RB dive   A rise   L3 fast   R3 view")
 	var label := "Dive" if depth > .22 else "Swim"
 	if recovering: controls = "Returning to air" if depth > .22 else "Catching breath"
-	elif oxygen <= LOW_AIR: controls = "Low air   " + ("Hold X to rise" if pad else "Hold Space to rise")
+	elif oxygen <= LOW_AIR: controls = "Low air   " + ((cam.pad.words("Hold A to rise") if cam.pad.get("modern") else "Hold X to rise") if pad else "Hold Space to rise")
 	hint = "%s   %.1f / %.1f m   O₂ %d%%   %s" % [label, depth, capacity, roundi(oxygen), controls]
 
 func camera(cam, dt: float, basis: Basis):
@@ -268,16 +269,12 @@ func _effects(cam, lens: Camera3D, amount: float, pos: Vector3):
 		_bubbles.initial_velocity_max = .86
 		_bubbles.gravity = Vector3.UP * .55
 		_bubbles.scale_amount_min = .25
-		var bubble := SphereMesh.new()
-		bubble.radius = .028
-		bubble.height = .056
-		bubble.radial_segments = 8
-		bubble.rings = 4
+		var bubble:Mesh=preload("res://scripts/story/location_art.gd").mesh("Bubble").duplicate()
 		var pearl := StandardMaterial3D.new()
 		pearl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		pearl.albedo_color = Color(.63, .94, 1., .44)
 		pearl.roughness = .12
-		bubble.material = pearl
+		bubble.surface_set_material(0,pearl)
 		_bubbles.mesh = bubble
 		_bubbles.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		lens.add_child(_bubbles)

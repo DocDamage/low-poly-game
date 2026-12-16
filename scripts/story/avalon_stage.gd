@@ -19,6 +19,7 @@ var clock=0.
 var stamp=""
 var occupied=[]
 const ROOF_HEIGHT = 7.98
+var historic_sites={}
 var scan=0.
 var vintage=false
 var partner
@@ -27,6 +28,7 @@ var mark
 var token
 var visitor
 var goat
+var county=preload("res://scripts/story/north_county.gd").new()
 var parked=[]
 var wardrobe=[]
 
@@ -73,40 +75,16 @@ func actor(who,parent,at=Vector3.ZERO):
 	n.position=at
 	return n
 
-func cylinder(parent,r,h,at,tint,side=false):
-	var m=MeshInstance3D.new()
-	var shape=CylinderMesh.new()
-	shape.radial_segments=12
-	shape.top_radius=r
-	shape.bottom_radius=r
-	shape.height=h
-	m.mesh=shape
-	var paint=StandardMaterial3D.new()
-	paint.albedo_color=Color(tint)
-	m.material_override=paint
-	parent.add_child(m)
-	m.position=at
-	if side:m.rotation.z=PI/2.
-	return m
+const Art=preload("res://scripts/story/location_art.gd")
 
 func motor(parent,taxi=false):
 	var n=group(parent)
-	var paint="f4b536" if taxi else "345459"
-	block(n,Vector3(1.76,.45,4.1),Vector3(0,.63,0),paint)
-	block(n,Vector3(1.34,.44,3.91),Vector3(0,.94,0),paint)
-	block(n,Vector3(1.47,.82,2.44),Vector3(0,1.44,.43),"20313c")
-	block(n,Vector3(1.65,.14,2.59),Vector3(0,1.9,.43),"19242a")
+	Art.place(n,"Hack" if taxi else "Vintage")
 	for side in [-1,1]:
 		for z in [-1.32,1.35]:
-			cylinder(n,.46,.26,Vector3(side*.87,.48,z),"1d222b",true)
-			cylinder(n,.27,.27,Vector3(side*.88,.48,z),"dbc18c",true)
-		for z in [-.69,.4,1.59]:block(n,Vector3(.065,.81,.08),Vector3(.75*side,1.44,z),paint)
-		block(n,Vector3(.29,.3,.14),Vector3(side*.61,.94,-2.02),"ffedaf",true)
-		block(n,Vector3(.22,.12,3.69),Vector3(.92*side,.42,0),"222429")
-	for x in range(-3,4):block(n,Vector3(.059,.58,.06),Vector3(.102*x,.83,-2.06),"c4baa7")
+			Art.place(n,"Wirewheel").position=Vector3(side*.887,.48,z)
 	if taxi:
-		block(n,Vector3(.78,.27,.25),Vector3(0,2.1,.2),"ffdf79",true)
-		var l=signpost(n,"TAXI",Vector3(0,2.11,.06),.005)
+		var l=signpost(n,"TAXI",Vector3(0,2.14,.088),.005)
 		l.rotation.y=PI
 		l.modulate=Color("2b2324")
 		l.outline_size=0
@@ -114,15 +92,13 @@ func motor(parent,taxi=false):
 
 func clothe(n):
 	var hat=group(n.head,Vector3(0,.284,0))
-	cylinder(hat,.253,.034,Vector3.ZERO,"583c33")
-	cylinder(hat,.181,.147,Vector3.UP*.071,"88654e")
-	cylinder(hat,.186,.035,Vector3.UP*.038,"351f22")
-	block(hat,Vector3(.48,.48,.299),Vector3(0,-.83,0),"574537")
+	Art.place(hat,"Fedora")
 	return hat
 
 func setup(owner_story):
 	story=owner_story
 	life=story.main.life
+	county.setup(self)
 	period=group(self)
 	period.hide()
 	for o in story.hud.ed.world.objects.values():
@@ -141,9 +117,6 @@ func setup(owner_story):
 	mark.modulate=Color("ffd077")
 	for who in Book.PEOPLE:
 		var n=actor(who,self)
-		var title=signpost(n,who,Vector3.UP*2.23,.0065)
-		title.billboard=BaseMaterial3D.BILLBOARD_ENABLED
-		title.visibility_range_end=20.
 		cast[who]=n
 		var outfit=clothe(n)
 		outfit.hide()
@@ -154,30 +127,23 @@ func setup(owner_story):
 		var front=facade(period,site,row[1],row[2])
 		if row[0] in ["Depot","Union"]:front.rotation.y=PI
 		occupied.append(Rect2(site.x-4,site.z-2.5,8,5))
+		historic_sites["Bell Hotel" if row[0]=="Bell Street" else row[1].capitalize()]=occupied.back()
 		for i in 2:
 			var walker=actor("Ruth" if i else "Otis",period)
 			clothe(walker)
 			walkers.append([walker,Book.MAP[row[0]]+Vector3(0,0,2*i),i*3.])
 	bell=group(period,Vector3(0,720,0))
-	block(bell,Vector3(11,.2,12),Vector3(0,-.1,0),"7a4732")
-	for s in [-1,1]:
-		block(bell,Vector3(.2,5,12),Vector3(5*s,2.4,0),"693832")
-		block(bell,Vector3(10,5,.2),Vector3(0,2.4,5*s),"864932")
-		for z in range(-4,5,2):block(bell,Vector3(.12,4,.14),Vector3(4.88*s,2,z),"d5a353")
-	block(bell,Vector3(6,1.1,1.25),Vector3(0,.55,-2.85),"4f302b")
+	Art.place(bell,"Lobby")
 	signpost(bell,"BELL   •   7",Vector3(0,2.8,-4.88),.024)
-	for x in 7:
-		for y in 3:block(bell,Vector3(.51,.34,.25),Vector3(-1.9+x*.64,1.25+y*.45,-4.79),"d6a664" if x==6 else "422622")
 	glow(bell,Vector3(0,3,0),8)
 	railway=group(self,Book.MAP.Concourse)
 	build_tube()
 	arm=group(self,Book.MAP.Crossing+Vector3(2.5,.95,0))
-	block(arm,Vector3(.26,2,.26),Vector3.ZERO,"303637")
-	crossing_light=block(arm,Vector3(.44,.44,.44),Vector3.UP,"fc533e",true)
+	Art.place(arm,"Post")
+	crossing_light=Art.place(arm,"Beacon")
 	gate=group(arm)
-	for i in 10:block(gate,Vector3(.67,.19,.16),Vector3(-i*.67,0,0),"f4ecd3" if i%2 else "b13430")
-	for x in [-.85,.85]:block(self,Vector3(.13,.19,66),Book.MAP.Crossing+Vector3(x+4,.085,0),"514946")
-	for i in 25:block(self,Vector3(2.8,.15,.3),Book.MAP.Crossing+Vector3(4,.065,i*2.65-33),"5a4333")
+	Art.place(gate,"Barrier")
+	Art.place(self,"Rails").position=Book.MAP.Crossing+Vector3(4,0,0)
 	tram=group(self,Book.MAP.Crossing)
 	build_carriage(tram)
 	partner=actor("Lena",railway)
@@ -196,52 +162,23 @@ func glow(parent,at,radius):
 
 func facade(parent,at,label,tint):
 	var n=group(parent,at)
-	block(n,Vector3(8,7.75,5),Vector3.UP*3.87,tint)
-	for x in [-2.8,0,2.8]:
-		for y in [1.52,5.75]:
-			block(n,Vector3(1.99,2.47,.22),Vector3(x,y,2.57),"e3c184")
-			block(n,Vector3(1.75,2.24,.23),Vector3(x,y,2.61),"38545c")
-			block(n,Vector3(.09,2.23,.07),Vector3(x,y,2.74),"d1b981")
-			block(n,Vector3(1.77,.09,.07),Vector3(x,y,2.74),"d1b981")
-	block(n,Vector3(8.25,.36,5.38),Vector3.UP*(ROOF_HEIGHT-.18),"372e32")
-	block(n,Vector3(8.1,.96,.33),Vector3(0,3.95,2.54),"1a3d3f")
+	Art.place(n,"Front"+tint)
 	signpost(n,label,Vector3(0,3.93,2.73),.013)
-	for i in 16:
-		block(n,Vector3(.5,.12,1.23),Vector3(i*.5-3.75,3.16,3.02),"b3573e" if i%2 else "efcc95").rotation.x=.27
 	return n
 
 func build_carriage(n):
-	block(n,Vector3(2.65,.84,8.75),Vector3.UP*.76,"944334")
-	block(n,Vector3(2.4,1.65,8.5),Vector3.UP*1.92,"233c42")
-	block(n,Vector3(2.78,.34,9.),Vector3.UP*2.9,"43373a")
-	for side in [-1,1]:
-		for i in 7:block(n,Vector3(.13,1.35,.105),Vector3(side*1.22,1.93,-3.9+i*1.3),"d8ad62")
-		block(n,Vector3(.55,.3,.12),Vector3(side*.83,1.,-4.41),"fff2ae",true)
-	signpost(n,"07",Vector3(0,2.37,4.27))
+	Art.place(n,"Carriage")
 
 func build_tube():
-	block(railway,Vector3(9,.3,245),Vector3(0,-.15,-110),"3c4244")
-	block(railway,Vector3(9,.45,245),Vector3(0,5.4,-110),"272d34")
-	for s in [-1,1]:
-		block(railway,Vector3(.38,6,245),Vector3(4.45*s,2.5,-110),"494345")
-		block(railway,Vector3(.13,.13,245),Vector3(s*.85,.11,-110),"929593")
-		block(railway,Vector3(.2,.2,245),Vector3(4.19*s,1.27,-110),"b18355")
-	for i in range(0,224,2):
-		block(railway,Vector3(2.53,.08,.24),Vector3(0,.05,-i),"976645")
-		if i%8:continue
-		for s in [-1,1]:
-			block(railway,Vector3(.32,5.3,.42),Vector3(s*4,2.58,-i),"252e38")
-			block(railway,Vector3(3,.4,.44),Vector3(s*3,4.46,-i),"252e38").rotation.z=-s*.6
-		block(railway,Vector3(1.3,.14,.28),Vector3(0,5,-i),"ffce8d",true)
+	Art.place(railway,"Tunnel")
+	for i in range(0,224,8):
 		lamps.append(glow(railway,Vector3(0,3.67,-i),7))
 	for stop in ["Relay","Sump","Platform 7"]:
 		var at=Book.MAP[stop]-railway.position
-		block(railway,Vector3(8,.04,.52),Vector3(0,.2,at.z),"f5cf7a")
+		Art.place(railway,"Relay").position.z=at.z
 		signpost(railway,stop.to_upper(),Vector3(0,3.8,at.z),.018)
-		block(railway,Vector3(.8,1.4,.68),Vector3(-3,1,at.z),"95714c")
-		for i in 3:block(railway,Vector3(.13,.16,.15),Vector3(-3.2+.2*i,1.28,at.z+.36),"ffb553",true)
 	token=group(railway,Vector3(0,0,-180))
-	for i in range(-8,9):block(token,Vector3(.13,5,.13),Vector3(i*.5,2.5,0),"5f5551")
+	Art.place(token,"Grate")
 	train=group(railway)
 	build_carriage(train)
 	train.hide()
@@ -255,7 +192,7 @@ func update_works():
 	works=group(self)
 	if d.get("saved_shop",false):signpost(works,"FERN   /   TENANT TRUST",Book.MAP.Fern+Vector3(0,3,-2),.012)
 	if d.get("rail",false):
-		for x in [-1.,1.]:block(works,Vector3(.12,.16,32),Book.MAP.Depot+Vector3(x,.08,0),"797778")
+		Art.place(works,"Spur").position=Book.MAP.Depot
 		signpost(works,"07   •   OPEN",Book.MAP.Union+Vector3(0,3,-2))
 	if d.future=="":return
 	var label={"green":"THE COMMON   •   EST. 1928","vale":"VALE HOMES","mayor":"CIVIC QUARTER"}[d.future]
@@ -263,6 +200,10 @@ func update_works():
 	board.rotation.y=PI*.5
 
 func street_clear(point):
+	for group_solids in county.solids.values():
+		for item in group_solids:
+			if item.size()>2 and not item[2].visible:continue
+			if item[0].grow(.45).has_point(point):return false
 	if vintage:
 		for rect in occupied:
 			if rect.grow(.25).has_point(point):return false
@@ -300,6 +241,7 @@ func cars():
 		if not is_instance_valid(car):swapped.erase(car)
 
 func tick(dt):
+	county.tick(dt)
 	var d=story.state()
 	var cam=story.cam
 	clock+=dt

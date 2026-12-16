@@ -460,6 +460,31 @@ func _junction(point: Vector3, radius: float) -> void:
 			builder.add_vertex(v)
 
 
+const Survey=preload("res://scripts/world/avenue_signature.gd")
+const STOCK="res://data/locations/Avenues.glb"
+var stock_mesh:Mesh
+
+func stock_surface()->Mesh:
+	if not w.city.get("avalon",false) or w.water.has_base or OS.get_cmdline_user_args().has("--survey-roads"):return null
+	if survey_key()!=Survey.KEY or not ResourceLoader.exists(STOCK):return null
+	if not stock_mesh:
+		var scene=load(STOCK).instantiate()
+		var part=scene.find_child("Avenues",true,false)
+		if part is MeshInstance3D:stock_mesh=part.mesh
+		scene.free()
+	return stock_mesh
+
+func survey_key()->String:
+	var tiles=PackedStringArray()
+	for o in w.objects.values():
+		if o.layer=="road":tiles.append(str(_snap_tile(o)))
+	tiles.sort()
+	var hash_state=HashingContext.new()
+	hash_state.start(HashingContext.HASH_SHA256)
+	hash_state.update(JSON.stringify([paths(),tiles,w.water.level(),w.terrain.span], "",true,true).to_utf8_buffer())
+	hash_state.update(w.water.mask.get_data())
+	return hash_state.finish().hex_encode()
+
 func rebuild() -> void:
 	dirty = false
 	version += 1
@@ -468,18 +493,21 @@ func rebuild() -> void:
 	bridge_count = 0
 	tunnel_count = 0
 	cutting.fill(Color.BLACK)
-	_start_mesh()
 	for opts in paths():
 		var r := sample(opts)
 		if r.line.size() < 2:
 			continue
 		routes.append(r)
-	if w.city.get("grid_junctions",false) and w.terrain.flat and not routes.is_empty():
-		preload("res://scripts/world/street_junctions.gd").new().build(self)
+	var grid=w.city.get("grid_junctions",false) and w.terrain.flat and not routes.is_empty()
+	var fixed=stock_surface() if grid else null
+	if not fixed:_start_mesh()
+	if grid:
+		preload("res://scripts/world/street_junctions.gd").new().build(self,fixed==null)
+		if fixed:bridge_count=Survey.BRIDGES
 	else:
 		_build_freeform()
 	deck_index.rebuild(routes)
-	surface.mesh = _mesh() if not routes.is_empty() else null
+	surface.mesh = fixed if fixed else (_mesh() if not routes.is_empty() else null)
 	if not cut_texture:
 		cut_texture = ImageTexture.create_from_image(cutting)
 	else:

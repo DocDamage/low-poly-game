@@ -46,95 +46,34 @@ func setup(director):
 	make_signs()
 
 func make_road():
-	var dome=MeshInstance3D.new()
-	var globe=SphereMesh.new()
-	globe.radius=590
-	globe.height=1180
-	dome.mesh=globe
+	var dome=preload("res://scripts/story/location_art.gd").place(self,"Horizon")
 	sky.shader=SKY
 	dome.material_override=sky
 	dome.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(dome)
-	var road=Props.new()
-	road.panel(Vector3(0,-.29,0),Vector3(17.,.56,530.),"273143")
-	for side in [-1,1]:
-		road.panel(Vector3(7.83*side,.15,0),Vector3(.34,.3,530),"6e6170")
-		road.panel(Vector3(7.83*side,.85,0),Vector3(.13,.16,530),"b9b4a5")
-		road.panel(Vector3(7.3*side,.002,0),Vector3(.12,.01,530),"e0dece")
-		road.panel(Vector3(.13*side,.002,0),Vector3(.13,.01,530),"ffba27")
-	road.bake(self)
+	Props.mount(self,"roadroad0")
 	for i in 12:
 		var seg=stage.group(self)
 		spans.append(seg)
-		var strip=Props.new()
-		for side in [-1,1]:
-			for j in 4:
-				strip.panel(Vector3(side*3.65,0,j*7),Vector3(.114,.02,3.5),"f6ddd7")
-				strip.panel(Vector3(side*7.83,.56,j*7),Vector3(.16,.68,.15),"624858")
-				strip.panel(Vector3(side*7.65,.31,j*7),Vector3(.08,.14,.14),"ffc164")
-			strip.beam(Vector3(7.6*side,.2,0),Vector3(7.6*side,8,0),.155,"212437")
-			strip.beam(Vector3(7.6*side,8,0),Vector3(5.32*side,8.82,0),.125,"25273a")
-			strip.panel(Vector3(5.2*side,8.74,0),Vector3(.91,.14,.41),"ffbf76")
-		strip.bake(seg)
+		Props.mount(seg,"roadstrip0")
 		var palm=stage.group(seg)
 		palm.position=Vector3(-10 if i%2 else 10,0,6)
 		palm.rotation.y=i*.93
 		trees.append(palm)
-		var leaves=Props.new()
-		var crown=Vector3(.56,6.5+i%4,0)
-		leaves.beam(Vector3.DOWN*2,crown,.34,"523d43")
-		for j in 10:
-			var direction=Vector3.RIGHT.rotated(Vector3.UP,j*TAU/10.)
-			var mid=crown+direction*2.+Vector3.UP*(.67+j%3*.23)
-			var tip=crown+direction*3.58+Vector3.DOWN*(.18+j%3*.46)
-			var w=direction.cross(Vector3.UP)*.52
-			var c=Color("185663" if j%2 else "286969")
-			for points in [[crown,mid-w,tip,mid+w],[crown,mid+w,tip,mid-w]]:
-				leaves.face(points[0],points[1],points[2],points[3],c)
-		leaves.bake(palm)
+		Props.mount(palm,"roadleaves"+str(i%4))
 	skyline=stage.group(self)
-	var city=Props.new()
-	var windows=Props.new()
-	var rng=RandomNumberGenerator.new()
-	rng.seed=309
-	for i in 82:
-		var side=1 if i%2 else -1
-		var pos=Vector3(side*rng.randf_range(40,165),-6.,(i%41)*13.-265.)
-		var h=rng.randf_range(12.,78.)
-		city.panel(pos+Vector3.UP*h*.5,Vector3(13,h,13),["243658","292c52","3a3567"][i%3],.86)
-		city.panel(pos+Vector3.UP*(h+1.),Vector3(7,2,6),"222743")
-		for j in range(9,int(h)-2,4):
-			windows.panel(pos+Vector3(-6.53*side,j,0),Vector3(.08,.55,9),["fc9476","6bcbde","b778c6"][i%3])
-	city.bake(skyline,false)
-	windows.bake(skyline,false)
+	Props.mount(skyline,"roadcity0",false)
+	Props.mount(skyline,"roadwindows0",false)
 
 func make_map():
 	chart=stage.group(car)
-	var page=Props.new()
-	page.panel(Vector3.ZERO,Vector3(.46,.005,.295),"ffebbc")
-	for j in 10:
-		page.panel(Vector3(j*.042-.191,.004,.0),Vector3(.004,.002,.265),"bcb497")
-	for j in 6:
-		page.panel(Vector3(.0,.004,j*.046-.114),Vector3(.425,.002,.004),"d6b986")
-	for i in range(24):
-		for radius in [.047,.054]:
-			var a=i*TAU/24
-			var b=(i+1)*TAU/24
-			var mark=Vector3(-.124,.008,.01)
-			page.beam(mark+Vector3(sin(a),0,cos(a))*radius,mark+Vector3(sin(b),0,cos(b))*radius,.004,"c63530")
-	page.panel(Vector3(.067,.006,-.035),Vector3(.22,.004,.066),"ffe9ba")
-	page.panel(Vector3(.013,.008,.096),Vector3(.37,.004,.05),"f7ddb1")
-	page.bake(chart,false)
+	Props.mount(chart,"roadpage0",false)
 	address=stage.signpost(chart,"PARADISE  •  309",Vector3(.067,.012,-.035),.00051)
 	warning=stage.signpost(chart,"BRING RUTH HOME",Vector3(.013,.014,.096),.00063)
 	for label in [address,warning]:
 		label.rotation.x=-PI/2.
 		label.modulate=Color("8f1b37")
 		label.outline_size=0
-	var key=Props.new()
-	key.drum(Vector3(.144,-.04,.076),.022,.006,"f2ba59",Basis(Vector3.RIGHT,PI/2.))
-	key.beam(Vector3(.144,-.04,.076),Vector3(.16,-.127,.063),.011,"f2ba59")
-	key.bake(car.ignition)
+	Props.mount(car.ignition,"roadkey0")
 
 func make_signs():
 	for kind in ["county","hotel"]:
@@ -142,11 +81,7 @@ func make_signs():
 		var lodge=kind=="hotel"
 		if lodge:hotel=sign
 		else:county=sign
-		var frame=Props.new()
-		for x in [-2,2]:frame.panel(Vector3(x,2.8,0),Vector3(.14,5.6,.14),"38485a")
-		frame.panel(Vector3.UP*5.,Vector3(7.6,2.74,.25),"ff6d84" if lodge else "f5ecae",.06)
-		frame.panel(Vector3.UP*5.,Vector3(7.4,2.54,.27),"251543" if lodge else "08515b")
-		frame.bake(sign,false)
+		Props.mount(sign,"roadframe"+str(int(lodge)),false)
 		var label=stage.signpost(sign,"P A R A D I S E" if lodge else "AVALON COUNTY",Vector3(0,5.34,.155),.019)
 		label.modulate=Color("ff83bd" if lodge else "ecdcb2")
 		stage.signpost(sign,"H O T E L    •    VACANCY" if lodge else "CITY LIMIT   /   ROUTE SIX",Vector3(0,4.48,.16),.010)

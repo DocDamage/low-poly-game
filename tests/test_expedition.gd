@@ -57,6 +57,8 @@ class Shell extends Control:
 	func foot_camera(_dt,_basis,_p,_road,_sprint):pass
 	func outside(p):current=p
 	func stick(_axis):return Vector2.ZERO
+	func jump():return held.has(JOY_BUTTON_A)
+	func sprint():return held.has(JOY_BUTTON_LEFT_STICK)
 	func trade():return self
 	func book(_id):return kitchen
 	func past():return false
