@@ -27,8 +27,10 @@ var rear
 var mirror_screen
 var last_status=""
 var edition=-1
+var meridian_city_page=preload("res://scripts/meridian/city_page.gd").new()
 
 func setup(parent):
+	meridian_city_page.setup(self)
 	hud=parent
 	main=hud.m
 	cam=main.cinema
@@ -122,6 +124,9 @@ func open(tab="Home"):
 		expeditions.app.show(tab)
 		return
 	if tale.active():
+		if tab=="Meridian" or (tale.meridian.foreground() and tab in ["Story","Journal","Cast","Mysteries","Archive","Build","Person","Casebook"]):
+			tale.meridian.show()
+			return
 		if tab=="Activities":
 			tale.activities.show_page()
 			return
@@ -132,6 +137,9 @@ func open(tab="Home"):
 			if tab=="Newspaper" and edition<0:edition=int(city.day)
 			apps.show(tab)
 			if tab=="Election" and not tale.state().end:return
+	if city.get("avalon",false) and tab in ["City pulse","Resident directory","Recovery","Football","Destination calendar","Career contacts"]:
+		meridian_city_page.open_page(tab)
+		return
 	match tab:
 		"Golden Receipt":preload("res://scripts/quad/community/board.gd").page(self)
 		"Tackle":preload("res://scripts/quad/sports/tackle.gd").page(self)
@@ -162,6 +170,8 @@ func open(tab="Home"):
 			action("Field trips    /    Parks, resort, campus & sports",open.bind("Field trips"))
 			if tale.active():action("The Golden Receipt   /   Optional case",open.bind("Golden Receipt"))
 			if tale.active():action("Radio",open.bind("Radio"))
+			if tale.active():action("Meridian • New story chapter",open.bind("Meridian"))
+			if city.get("avalon",false):action("City pulse • League, residents and recovery",open.bind("City pulse"))
 			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)
 			for name in ["Current","Stores","Nightlife","Contractors","Messages","Banking","GPS","Rides","Tow","Creator","Jobs","Inventory","Apartment","Pets","Newspaper","Story","Election","Garage","Decorate"]:

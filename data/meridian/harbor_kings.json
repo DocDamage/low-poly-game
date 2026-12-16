@@ -1,0 +1,320 @@
+[
+  {
+    "number": 99,
+    "name": "Damon Bell",
+    "position": "QB",
+    "rating": 79
+  },
+  {
+    "number": 42,
+    "name": "Micah Quinn",
+    "position": "QB",
+    "rating": 89
+  },
+  {
+    "number": 21,
+    "name": "Ellis Banks",
+    "position": "QB",
+    "rating": 86
+  },
+  {
+    "number": 25,
+    "name": "Malik Sorrell",
+    "position": "RB",
+    "rating": 65
+  },
+  {
+    "number": 14,
+    "name": "Theo Crane",
+    "position": "RB",
+    "rating": 90
+  },
+  {
+    "number": 56,
+    "name": "Isaiah Wynn",
+    "position": "RB",
+    "rating": 71
+  },
+  {
+    "number": 51,
+    "name": "Hector Frost",
+    "position": "FB",
+    "rating": 82
+  },
+  {
+    "number": 36,
+    "name": "Jordan Vance",
+    "position": "WR",
+    "rating": 83
+  },
+  {
+    "number": 81,
+    "name": "Andre Holt",
+    "position": "WR",
+    "rating": 68
+  },
+  {
+    "number": 13,
+    "name": "Camden Knox",
+    "position": "WR",
+    "rating": 65
+  },
+  {
+    "number": 91,
+    "name": "Reed Baxter",
+    "position": "WR",
+    "rating": 85
+  },
+  {
+    "number": 64,
+    "name": "Luis Mercer",
+    "position": "WR",
+    "rating": 73
+  },
+  {
+    "number": 1,
+    "name": "Jonah Pike",
+    "position": "WR",
+    "rating": 81
+  },
+  {
+    "number": 38,
+    "name": "Caleb March",
+    "position": "TE",
+    "rating": 89
+  },
+  {
+    "number": 84,
+    "name": "Samir Boyd",
+    "position": "TE",
+    "rating": 71
+  },
+  {
+    "number": 73,
+    "name": "Orion West",
+    "position": "TE",
+    "rating": 75
+  },
+  {
+    "number": 80,
+    "name": "Cole Abrams",
+    "position": "OL",
+    "rating": 68
+  },
+  {
+    "number": 30,
+    "name": "Noah Brant",
+    "position": "OL",
+    "rating": 79
+  },
+  {
+    "number": 52,
+    "name": "Keon Blake",
+    "position": "OL",
+    "rating": 78
+  },
+  {
+    "number": 65,
+    "name": "Tyler Stone",
+    "position": "OL",
+    "rating": 65
+  },
+  {
+    "number": 27,
+    "name": "Isaac Draper",
+    "position": "OL",
+    "rating": 72
+  },
+  {
+    "number": 18,
+    "name": "Marcel Grant",
+    "position": "OL",
+    "rating": 77
+  },
+  {
+    "number": 6,
+    "name": "Evan Brooks",
+    "position": "OL",
+    "rating": 86
+  },
+  {
+    "number": 90,
+    "name": "Emil Shaw",
+    "position": "OL",
+    "rating": 82
+  },
+  {
+    "number": 97,
+    "name": "Trent Frost",
+    "position": "OL",
+    "rating": 74
+  },
+  {
+    "number": 28,
+    "name": "Devon Marsh",
+    "position": "DL",
+    "rating": 74
+  },
+  {
+    "number": 50,
+    "name": "Bruno Hayes",
+    "position": "DL",
+    "rating": 73
+  },
+  {
+    "number": 48,
+    "name": "Grant Parks",
+    "position": "DL",
+    "rating": 81
+  },
+  {
+    "number": 55,
+    "name": "Tyrell Bishop",
+    "position": "DL",
+    "rating": 75
+  },
+  {
+    "number": 43,
+    "name": "Oscar Finch",
+    "position": "DL",
+    "rating": 79
+  },
+  {
+    "number": 41,
+    "name": "Kai Daniels",
+    "position": "DL",
+    "rating": 87
+  },
+  {
+    "number": 60,
+    "name": "Mason Boone",
+    "position": "DL",
+    "rating": 74
+  },
+  {
+    "number": 75,
+    "name": "Amir Shaw",
+    "position": "DL",
+    "rating": 80
+  },
+  {
+    "number": 66,
+    "name": "Darius Bell",
+    "position": "LB",
+    "rating": 81
+  },
+  {
+    "number": 33,
+    "name": "Andre Stone",
+    "position": "LB",
+    "rating": 67
+  },
+  {
+    "number": 9,
+    "name": "Cyrus Rush",
+    "position": "LB",
+    "rating": 68
+  },
+  {
+    "number": 82,
+    "name": "Jayden Scott",
+    "position": "LB",
+    "rating": 84
+  },
+  {
+    "number": 20,
+    "name": "Corey Flint",
+    "position": "LB",
+    "rating": 77
+  },
+  {
+    "number": 78,
+    "name": "Nico Reeves",
+    "position": "LB",
+    "rating": 90
+  },
+  {
+    "number": 76,
+    "name": "Jalen Brooks",
+    "position": "CB",
+    "rating": 81
+  },
+  {
+    "number": 88,
+    "name": "Cruz Vega",
+    "position": "CB",
+    "rating": 85
+  },
+  {
+    "number": 63,
+    "name": "Calvin Price",
+    "position": "CB",
+    "rating": 70
+  },
+  {
+    "number": 46,
+    "name": "Zion Banks",
+    "position": "CB",
+    "rating": 73
+  },
+  {
+    "number": 23,
+    "name": "Desmond Rowan",
+    "position": "CB",
+    "rating": 85
+  },
+  {
+    "number": 59,
+    "name": "Wes Knox",
+    "position": "S",
+    "rating": 79
+  },
+  {
+    "number": 17,
+    "name": "Leo Grant",
+    "position": "S",
+    "rating": 65
+  },
+  {
+    "number": 79,
+    "name": "Julian Bright",
+    "position": "S",
+    "rating": 79
+  },
+  {
+    "number": 89,
+    "name": "Ray Callow",
+    "position": "S",
+    "rating": 71
+  },
+  {
+    "number": 15,
+    "name": "Oliver James",
+    "position": "K",
+    "rating": 84
+  },
+  {
+    "number": 31,
+    "name": "Hugo Callahan",
+    "position": "P",
+    "rating": 68
+  },
+  {
+    "number": 24,
+    "name": "Milo Barrett",
+    "position": "LS",
+    "rating": 84
+  },
+  {
+    "number": 57,
+    "name": "Tariq Moss",
+    "position": "KR/PR",
+    "rating": 84
+  },
+  {
+    "number": 2,
+    "name": "Rowan Drake",
+    "position": "OL",
+    "rating": 72
+  }
+]

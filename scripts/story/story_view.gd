@@ -108,6 +108,18 @@ func tick(dt):
 			face.perform("reach",fmod(actor_time/3,1.),0.)
 		return
 	if not panel.visible:return
+	if story.meridian.foreground():
+		var objective=story.meridian.current()
+		heading.text="MERIDIAN  /  CHAPTER ONE"
+		goal.text="Chapter one complete — open Meridian in your phone." if objective.is_empty() else objective.task
+		var work=story.meridian.work_goal()
+		if work!="":goal.text=work
+		var at:Vector3=story.meridian.target()
+		tracker.text=cam.pad.prompt("Q  •  Investigate   P  •  Phone")
+		if at.is_finite():tracker.text=story.meridian.place()+"  •  %d m  /  "%cam.current.distance_to(at)+tracker.text
+		toast.visible=story.duration>0
+		toast.text=story.popup
+		return
 	var b=story.beat()
 	heading.text=("%02d   /   "%[d.chapter+1] if not d.end else "AFTERWORD   /   ")+Book.TITLES[d.chapter]
 	if story.past():heading.text+="   ·   1928"
@@ -292,7 +304,7 @@ func photograph(parent=hud):
 	photo.rotation=-.045
 	if parent==hud:photo_time=4.
 
-func dialogue(who,words,choices,fn):
+func dialogue(who,words,choices,fn,show_plate=false):
 	start_scene("talk")
 	callback=fn
 	actor_time=0.
@@ -300,7 +312,7 @@ func dialogue(who,words,choices,fn):
 	var center=CenterContainer.new()
 	overlay.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.offset_top=hud.size.y*.33
+	center.offset_top=hud.size.y*(.10 if show_plate else .33)
 	var body=box(center,"0f2430f9","69b4a5",18)
 	var row=HBoxContainer.new()
 	body.add_child(row)
@@ -313,6 +325,7 @@ func dialogue(who,words,choices,fn):
 	var speech=label(content,words,19,"ffeed7")
 	speech.custom_minimum_size.x=clampf(hud.size.x*.47,360,650)
 	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if show_plate:plate_card(content)
 	buttons=HFlowContainer.new()
 	content.add_child(buttons)
 	buttons.custom_minimum_size.x=speech.custom_minimum_size.x

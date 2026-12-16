@@ -1,5 +1,6 @@
 extends RefCounted
 
+const MeridianCity=preload("res://scripts/meridian/city_state.gd")
 const WEEK = 7
 const YEAR = 84
 const RENT = 175
@@ -69,6 +70,12 @@ static func advance(main,hours:float):
 		if city.day%WEEK==0 and main.management.state().get("active",false):
 			main.management.month()
 		main.editor.history.mark_dirty()
+	if city.get("avalon",false):
+		var messages:=MeridianCity.tick(city,int(city.day),main.cinema.hour)
+		var observed:=MeridianCity.observe_weather(MeridianCity.state(city),int(city.day),float(main.editor.world.water.setting("rain")),t.storm)
+		if observed!="":messages.append(observed)
+		for message in messages:t.log_event(message)
+		if not messages.is_empty():main.editor.history.mark_dirty()
 	if city.has("story"):main.hud.phone.tale.crossed_seven(previous,hours)
 	record(city,p,"Local purchase or earnings")
 
@@ -80,6 +87,7 @@ static func pay(main,duty:String,base:int)->int:
 	var wage=base+15*mini(5,count/3)
 	p.rank_by_job[duty]=count+1
 	post(city,p,wage,duty+" shift")
+	if city.get("avalon",false):MeridianCity.job(MeridianCity.state(city),duty,count+1,wage,int(city.day))
 	if (count+1)%3==0 and count<15:main.life.trade.log_event("Promotion • "+duty)
 	main.editor.history.mark_dirty()
 	return wage

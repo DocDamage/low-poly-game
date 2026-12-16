@@ -42,9 +42,11 @@ var popup=""
 var duration=0.
 var last_error=""
 var ready_for_calls=0.
+var meridian=preload("res://scripts/meridian/pilot.gd").new()
 
 func setup(owner_phone):
 	phone=owner_phone
+	meridian.setup(self)
 	hud=phone.hud
 	main=phone.main
 	cam=phone.cam
@@ -280,6 +282,7 @@ func wrong_era():
 func destination():
 	if not active():return Vector3.INF
 	if driving:return Vector3(0,650,-[103,176][stop])
+	if meridian.foreground():return meridian.target()
 	if contact!="":side=Book.address(contact,cam.hour)
 	if side!="":return Book.MAP[side]
 	var activity=activities.target_place()
@@ -306,6 +309,9 @@ func near(place,r=9.):
 
 func event(id):
 	if not active():return
+	if meridian.foreground():
+		meridian.event(id)
+		return
 	var d=state()
 	match id:
 		"catch":
@@ -393,6 +399,9 @@ func move_special(dt):
 
 func interact():
 	if not active() or phone.movie or driving:return
+	if meridian.foreground():
+		meridian.interact()
+		return
 	if side=="" and activities.target_place()!="":
 		activities.interact()
 		return
@@ -672,6 +681,7 @@ func _process(dt):
 		zone=""
 		driving=false
 	if zone=="hotel" and not past():exit_zone()
+	meridian.tick()
 	stage.tick(dt)
 	ui.tick(dt)
 	if state().intro and not state().end and main.life.running and not cam.paused and not is_instance_valid(hud.start_screen) and ui.mode!="intro" and not (ui.session and ui.session.paused):

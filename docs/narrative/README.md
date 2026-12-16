@@ -3,6 +3,10 @@ Revision 2 • December 16, 2026 • Godot 4.7.2 • Design and production speci
 
 Serious cinematic story with adult humor and themes, time travel embedded within a wider civic conspiracy, fully customizable adult protagonist with fixed professional history, criminal/legitimate/independent routes, major consequences, scripted relationships, multiple civic and personal endings, life after the story. No imposed duration cap: 56 mission families in 8 chapters (40 backbone plus 16 expansions), starting planning estimate 31h20m, not a production limit. The world comes before the clock.
 
+## Runtime pilot
+
+[Chapter One implementation pilot and local acceptance checklist](IMPLEMENTATION_PILOT.md).
+
 ## Where to start
 | Area | Source of truth |
 |---|---|

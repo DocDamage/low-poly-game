@@ -1,4 +1,5 @@
 extends Node3D
+const MeridianCity=preload("res://scripts/meridian/city_state.gd")
 const Transport=preload("res://scripts/world/operations/transport.gd")
 const Railway=preload("res://scripts/world/operations/railway.gd")
 const Community=preload("res://scripts/world/operations/community.gd")
@@ -355,12 +356,16 @@ func emergency(key:String) -> void:
 	for o in ed.world.objects.values():
 		if (wanted!="" and game.management.role(o)==wanted) or (wanted=="" and o.layer=="road"):candidates.append(o)
 	var pos:Vector3=ed.rig.target
+	var district: String="Citywide"
 	if candidates.size():
 		var o=candidates[int(records.get("cases",0))%candidates.size()]
+		district=str(o.extra.get("district","Citywide"))
 		pos=o.position+o.basis.z*(o.size.z*.5+1.2)
 	pos.y=ed.world.ground_y(Vector2(pos.x,pos.z))
 	incident.merge({"type":key,"at":WBUtil.vec3_to_arr(pos),"age":0.0,"sent":false,"travel":0.0,"loss":0})
 	records.cases=int(records.get("cases",0))+1
+	if world.get("avalon",false) and world.get("citizen",false):
+		MeridianCity.incident_open(MeridianCity.state(world),int(records.cases),key,incident.at,int(world.get("day",0)),district)
 	news("Emergency • "+key)
 	show_response()
 	if key!="Brush fire":game.soundscape.play(EVENTS[key],pos)
@@ -496,6 +501,10 @@ func update_incident(dt:float) -> void:
 		response.scale=Vector3.ONE*clampf(1-(incident.travel-incident.time)/7,.02,1)
 		if incident.travel>=incident.time+7:
 			news("%s cleared • $%d total"%[incident.type,incident.loss])
+			if world.get("avalon",false) and world.get("citizen",false):
+				if MeridianCity.incident_cleared(MeridianCity.state(world),int(records.get("cases",0)),int(incident.loss),int(world.get("day",0))):
+					news("Recovery assessment scheduled • "+incident.type)
+				ed.history.mark_dirty()
 			incident.clear()
 			clear_response()
 			game.soundscape.play("Interface_Confirm")

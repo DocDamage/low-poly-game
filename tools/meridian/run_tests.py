@@ -1,0 +1,48 @@
+"""Run Meridian's real GDScript in a clean, headless Godot test project.
+
+No missing project resources are replaced. This copies only the actual dependency
+closure used by these two isolated tests, so local art and audio are not needed.
+Full-game checks remain a separate task using the complete Godot project.
+"""
+from pathlib import Path
+import argparse
+import shutil
+import subprocess
+import tempfile
+
+FILES = [
+    "scripts/meridian/campaign.gd", "scripts/meridian/chapter_one.gd",
+    "scripts/meridian/pilot.gd", "scripts/meridian/city_state.gd",
+    "scripts/meridian/football.gd", "scripts/story/avalon_book.gd",
+    "scripts/story/avalon_cases.gd", "scripts/story/cases_west.gd",
+    "scripts/story/cases_east.gd", "scripts/quad/sites.gd",
+    "scripts/quad/wildlife/animal.gd", "data/meridian/chapter_one.json",
+    "data/meridian/residents.json", "data/meridian/harbor_kings.json",
+    "tests/test_meridian.gd", "tests/test_meridian_adapter.gd",
+]
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--godot", default="godot", help="Godot executable path")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory(prefix="avalon_meridian_") as path:
+        harness = Path(path)
+        for file in FILES:
+            target = harness / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(root / file, target)
+        (harness / "project.godot").write_text(
+            'config_version=5\n[application]\nconfig/name="Meridian Tests"\n'
+            '[rendering]\nrenderer/rendering_method="gl_compatibility"\n',
+            encoding="utf-8",
+        )
+        for script in ("test_meridian.gd", "test_meridian_adapter.gd"):
+            subprocess.run(
+                [args.godot, "--headless", "--path", str(harness),
+                 "--script", "res://tests/" + script],
+                check=True,
+            )
+
+if __name__ == "__main__":
+    main()

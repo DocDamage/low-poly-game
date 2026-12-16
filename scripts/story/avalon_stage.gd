@@ -294,12 +294,15 @@ func tick(dt):
 	for who in cast:
 		var n=cast[who]
 		var spot=Book.address(who,hour)
-		var meeting=on_case and lead.who==who and lead.place in Book.MAP
+		var pilot=story.meridian.foreground()
+		var meeting=on_case and lead.who==who and lead.place in Book.MAP and not pilot
+		var pilot_meeting=pilot and story.meridian.subject()==who and story.meridian.target().is_finite()
 		if meeting:spot=lead.place
 		var i=Book.PEOPLE.keys().find(who)
 		var hosting=visit==who and cam.room and cam.room_uid==story.player().Homes
 		var pos=cam.room.position+Vector3(-1,0,2.7) if hosting else Book.MAP[spot]+Vector3((i%3-1)*1.7,0,1.4+(i%2)*.8)
-		if meeting and not hosting:pos=Book.MAP[spot]+Vector3(0,0,1.2)
+		if pilot_meeting and not hosting:pos=story.meridian.target()+Vector3(0,0,1.2)
+		elif meeting and not hosting:pos=Book.MAP[spot]+Vector3(0,0,1.2)
 		elif spot=="Fairhaven" and not hosting:pos.x+=4.
 		n.visible=hosting or (story.ui.mode!="intro" and not cam.room and story.zone=="" and cam.current.distance_to(pos)<110)
 		if not n.visible:continue
@@ -308,8 +311,8 @@ func tick(dt):
 		n.rotation.y=atan2(n.position.x-cam.current.x,n.position.z-cam.current.z)
 		n.pose(clock*4,.22*absf(cos(phase)) if not hosting else 0.)
 		var action={"June":"wave","Ruth":"photo","Wren":"water","Nell":"fish","Ivo":"fish","Lena":"photo","Otis":"wave","Sal":"wave","Cal":"photo","Bea":"wave","Dex":"photo"}.get(who,"reach")
-		if meeting or fmod(clock*.26+i*.15,4.)<1.:n.perform(action,fmod(clock*.26+i*.15,1.),.2)
-	visitor.visible=cam.room_uid=="pier_sushi" and story.beat().id=="service"
+		if meeting or pilot_meeting or fmod(clock*.26+i*.15,4.)<1.:n.perform(action,fmod(clock*.26+i*.15,1.),.2)
+	visitor.visible=cam.room_uid=="pier_sushi" and (story.beat().id=="service" or (story.meridian.foreground() and story.meridian.current().get("id","")=="M05_O01"))
 	if visitor.visible:visitor.position=cam.room.position+Vector3(1.2,0,2.6)
 	update_works()
 
