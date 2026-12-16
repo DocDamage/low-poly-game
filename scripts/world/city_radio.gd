@@ -14,6 +14,7 @@ var car_station:="pop"
 var clip:=""
 var interrupted:=""
 var muted_for_movie:=false
+var opening_mix:=false
 var source:OptionButton
 var now_playing:Label
 var skip:Button
@@ -67,6 +68,7 @@ func skip_clip():
 	advance()
 
 func sync(watching:bool):
+	watching=watching or opening_mix
 	muted_for_movie=watching
 	var cam=audio.cam
 	var wanted:=preference

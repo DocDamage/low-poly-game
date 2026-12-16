@@ -1,4 +1,5 @@
 extends RefCounted
+const Cases=preload("res://scripts/story/avalon_cases.gd")
 ## Stable locations are sidewalk / platform positions, independent of mesh origins.
 const TITLES = ["A Stranger at Home","The Man in the Photograph","The Missing Hour","Beneath Avalon","The Price of Tomorrow","Yesterday’s City","Somewhere Between","The Last Train"]
 const SCORE = [0.,577.,1550.,1370.,244.,957.,1115.,1731.]
@@ -6,6 +7,10 @@ const HOME = "avalon_1708"
 const SHOP = "pier_fern"
 const ROOMS = {"Fairhaven":HOME, "Eddie’s":"pier_sushi", "Stacks":"avalon_Stacks", "Union":"avalon_GrandTerminal", "Exchange":"avalon_Market", "Council":"avalon_Capitol","Fern":SHOP}
 const MAP = {
+ "Regional airport":Vector3(344,0,-292), "Jetty":Vector3(-66,0,107), "Jump tower":Vector3(78,0,109),
+ "Roof course":Vector3(1436,0,705), "Climbing wall":Vector3(1504,0,-995), "High Street arcade":Vector3(382.5,0,-159),
+ "East Turn":Vector3(-1278,0,-10), "East Bend":Vector3(-1278,0,118),
+ "West Bend":Vector3(-1662,0,118), "West Turn":Vector3(-1662,0,-10),
  "Fairhaven":Vector3(-1492,0,-3), "Grocer":Vector3(-1421,0,-2), "Row houses":Vector3(-1519,0,113),
  "Courtyard":Vector3(-1450,0,58), "Cab rank":Vector3(-1476,0,-4), "Wharf":Vector3(-110,0,107),
  "Eddie’s":Vector3(-19,0,102), "Pier":Vector3(-38,0,109), "Ferry":Vector3(40,0,106),
@@ -42,7 +47,15 @@ const PEOPLE = {
  "Wren":["Courtyard","Green","Ferry","gardener","I planted a seed at breakfast and spent lunch in its shade. Now the roots are under the station.","Lake","Find a cutting of the original willow","We can move the tree and keep all its years."],
  "Mae":["Bakery","Florist","Bandstand","florist","I deliver a wreath every Friday to a man who insists he’s still alive.","Council","Correct a very premature death certificate","He sent me flowers for a change."],
  "Ivo":["East Ridge","Ferry","Eddie’s","ferryman","I hear knocks from the dry dock at low tide. They spell my old dog’s name.","Pier","Listen beneath the loose planks","A collar! That old retriever learned to swim right here."],
- "Alma":["Row houses","Grocer","Old Town","night clerk","An account from 1928 pays itself every morning. I want to send a thank-you.","Bell Street","Slip a receipt through the old mail slot","Tomorrow’s balance says ‘you’re welcome’."]
+ "Alma":["Row houses","Grocer","Old Town","night clerk","An account from 1928 pays itself every morning. I want to send a thank-you.","Bell Street","Slip a receipt through the old mail slot","Tomorrow’s balance says ‘you’re welcome’."],
+ "Tess":["Row houses","Cab rank","Record shop","cab dispatcher","My son sleeps through sirens. Without the soft hiss of my dispatch radio he’s up all night.","Water tower","Record thirty seconds of quiet from the relay","He fell asleep before the tape finished. So did I."],
+ "Sal":["Beach","Wharf","Ironworks","harbor inspector","I can tell you the safe load of any pier. I can’t tell my dad I sold his boat.","Ferry","Ask the new owner for a ride on Sunday","Dad’s bringing two sandwiches. He knows. Always did."],
+ "Dex":["Neon Mile","Lyric","Water tower","field recordist","I’m collecting sounds Avalon is about to lose. Nobody lets me near the old lift.","Exchange","Ask the night guard for one last ride","Floor three squeaks like a gull. That lift deserves a credit."],
+ "Anwar":["Old Town","Depot","Bakery","traction electrician","I write down every fault. My girl wants a page of things that worked.","Bandstand","Test the lights for the school concert","Every bulb, first try. She stuck the page on our fridge."],
+ "Nia":["Westbrook","Council","Courtyard","housing advocate","I can recite 63 clauses of the housing code. My own window’s been stuck since May.","Motor Row","Find a sash weight that fits Nia’s window","First good breeze in months. Blew my case notes all over the courtyard."],
+ "Pearl":["Bell Street","Print works","Florist","typesetter","Every time I spell my name in lead I lose the P. Earl gets all my mail.","Stacks","Check the spelling on a library card","They fixed it. Earl wants me to know he liked my aunt’s postcards."],
+ "Cal":["Northfield","Lake","Quad","weather observer","My sister says the rain gauge is a terrible anniversary gift. She hasn’t seen the engraving.","Ironworks","Pick up the engraved brass sleeve","Every storm since our wedding. She remembered the big one too."],
+ "Bea":["East Ridge","Lyric","Green","debate producer","I have thirty seconds of dead air to fill and one very shy poet.","Record shop","Borrow a microphone with a long cable","He read from the hallway. Whole place stood up for him."]
 }
 const ROMANCE = ["Lena","Frankie","Kit","Mira","Gus","Nell","Wren"]
 const SECRETS = {"Lake":"A reflection without a shore • the lake clock reads 06:60.","Print works":"Negative 7 • two exposures share one frame.","Depot":"A return punch • its teeth fit both dates.","Beach":"A glass insulator • it hums when the clocks agree."}
@@ -150,7 +163,7 @@ static func script_for(index:int) -> Array:
 	for row in CHAPTERS[index].split("\n",false):
 		var f=row.split("|")
 		beats.append({"id":f[0],"place":f[1],"task":f[2],"who":f[3],"line":f[4],"options":Array(f.slice(5))})
-	return beats
+	return Cases.expand(beats)
 
 static func address(person:String,hour:float) -> String:
 	var entry=PEOPLE[person]

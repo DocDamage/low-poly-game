@@ -21,6 +21,7 @@ func show(tab):
 		"Story":objectives()
 		"Journal":
 			note("FIELD NOTES   /   "+Book.TITLES[d.chapter],true)
+			app("Casebook")
 			var text=TextEdit.new()
 			text.custom_minimum_size.y=96
 			text.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY
@@ -33,6 +34,13 @@ func show(tab):
 				note(caption,true)
 			for mystery in d.mysteries:note(Book.SECRETS[mystery],true)
 			for clue in d.evidence:note(clue)
+		"Casebook":
+			note("CASEBOOK   /   %d of %d closed"%[d.get("reports",[]).size(),Book.Cases.FILES.size()],true)
+			note("At the end of each three-part investigation, choose a volunteer endorsement or a paid commission.")
+			if b.has("title"):note("OPEN   /   "+b.title+"   •   "+b.task,true)
+			for report in d.get("reports",[]):
+				note(report.title+"   /   "+report.who,true)
+				note(report.choice+"\n"+report.line)
 		"Cast":
 			if d.get("visit","")!="":note(d.visit+" is waiting at your apartment.",true)
 			for who in Book.PEOPLE:
@@ -74,7 +82,8 @@ func show(tab):
 					choice.disabled=key=="mayor" and d.votes<4
 				if d.votes<4:
 					for who in Book.PEOPLE:
-						if s.bond(who)>=2:button("Ask "+who+" to campaign",func():d.votes+=1;s.dirty();phone.open("Election"))
+						if s.bond(who)>=2 and who not in d.get("campaigners",[]):
+							button("Ask "+who+" to campaign",endorse.bind(who))
 			elif not d.end:note("The ballot opens at Council during The Last Train.",true)
 		"Messages":
 			if d.has("ring"):button("Answer   /   "+d.ring,answer_call)
@@ -83,8 +92,22 @@ func show(tab):
 			for row in d.get("press",[]):
 				if row.day==phone.edition:note(row.line,true)
 
+func endorse(who):
+	if s.beat().id!="poll" or who in d.get("campaigners",[]):return
+	d.get_or_add("campaigners",[]).append(who)
+	d.votes+=1
+	s.dirty()
+	phone.open("Election")
+
 func objectives():
 	note("%02d    /    "%[d.chapter+1]+Book.TITLES[d.chapter],true)
+	var minutes=int(d.get("play_seconds",0.)/60.)
+	note("Story time   %dh %02dm   •   %d cases closed"%[minutes/60,minutes%60,d.get("reports",[]).size()])
+	if s.side!="" or s.activities.target_place()!="":
+		button("Track main story",func():s.side="";s.contact="";s.activities.cancel();phone.target="";phone.close())
+	if b.has("title"):
+		note("%s  /  %s   •   %d of %d"%[b.lead,b.title,b.step,b.steps],true)
+		if b.options.size() and b.title==Book.Cases.last_title(b.lead):note("First option earns an endorsement. Second pays $150.")
 	if d.end:
 		note(p.ending)
 		note("Free play   •   "+d.future.capitalize()+"   /   "+d.belong.capitalize(),true)
@@ -92,7 +115,6 @@ func objectives():
 		note(b.task+"   •   "+b.place if b.place!="*" else b.task,true)
 		note("Lead %d of %d    /    %s"%[d.index+1,s.chapter.size(),b.who])
 		if s.zone!="":button("Return to the street",s.exit_zone)
-		if s.side!="":button("Track main story",func():s.side="";s.contact="";phone.close())
 		if s.wrong_era():note("Go to Union and press Q to return to the year of this lead.",true)
 		if cam.mode=="":button("Return to street",walk)
 		button("Investigate here   [Q]",s.interact)
@@ -127,15 +149,14 @@ func objectives():
 	if s.near("Bell Street") and s.past():button("Enter Bell Hotel",s.enter_zone.bind("hotel"))
 	if d.get("rail",false) and s.near("Union"):button("Explore the tunnel",s.enter_zone.bind("tube"))
 	if d.end and d.belong!="bridge" and d.era==1928:note("Your home is now in 1928.")
-	for tab in ["Journal","Cast","Mysteries"]:app(tab)
+	for tab in ["Activities","Casebook","Journal","Cast","Mysteries"]:app(tab)
 	button("Save Story",func():phone.change("Story saved." if s.save_slot() else s.last_error))
 	if FileAccess.file_exists(s.CHECK):button("Restart chapter…",func():
 		note("Replace current progress with this chapter’s checkpoint?",true)
 		button("Confirm restart",s.reload_slot.bind(s.CHECK)))
-	button("Replay opening",func():
-		phone.hide()
-		cam.interior(s.hud.ed.world.get_object(p.Homes))
-		s.ui.opening(true))
+	button("Replay opening",s.ui.opening.bind(true))
+	if ResourceLoader.exists("res://data/story/opening/start_over.ogg"):
+		button("Replay short cut   /   52 sec",s.ui.opening.bind(true,true))
 
 func walk():
 	var home=s.hud.ed.world.get_object(cam.room_uid)
@@ -146,6 +167,7 @@ func walk():
 	phone.close()
 
 func track(location,person_name=""):
+	s.activities.cancel()
 	s.contact=person_name
 	s.side=location
 	walk()

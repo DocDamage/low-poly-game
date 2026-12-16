@@ -334,6 +334,9 @@ func room_prompt() -> String:
 	return "check in"
 
 func use_room() -> void:
+	if room_kind=="Arcade" and main.hud.phone.tale.active():
+		main.hud.phone.tale.activities.enter_arcade(preload("res://scripts/arcade/floor.gd").nearest(room.to_local(current)))
+		return
 	gesture=1.
 	motion="reach"
 	var shop:=counter()
@@ -431,6 +434,9 @@ func describe_keys() -> String:
 		return "%s   •   %s   %s   %s" % [following.get("title","Harbor ferry"),following.get("job","Passenger • V changes view"),home.display_name if home else "",following.get("activity","Cruising")+"  "+(main.management.title(o) if o else "")]
 	if room and landmark_view>0:return room_name+"   •   "+["","Entrance","Aerial view","Panorama"][landmark_view]+"   •   Mouse to rotate   •   E resume"
 	if room:
+		if room_kind=="Arcade" and main.hud.phone.tale.active():
+			var cabinet=preload("res://scripts/arcade/floor.gd").nearest(room.to_local(current))
+			return room_name+"  •  E  "+("Choose a game" if cabinet=="" else "Play "+main.hud.phone.tale.activities.List.title(cabinet))
 		if room_kind=="Landmark":
 			if room_action!="" and not counter():return room_name+"  •  "+room_action+"   •   "+room_prompt()
 			return room_name+"  •  "+room_prompt()+"  "+room_action
@@ -901,6 +907,9 @@ func _input(e:InputEvent):
 var gesture:=0.
 var motion:="reach"
 func play_input(e:InputEvent):
+	if main and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_T and main.encounters.interact():
+		get_viewport().set_input_as_handled()
+		return
 	if mode=="Walk" and not room and ed.world.city.get("citizen",false) and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_B:
 		for obj in ed.world.query_aabb(AABB(current-Vector3.ONE*3.,Vector3.ONE*6.)):
 			if "bench" in obj.display_name.to_lower():

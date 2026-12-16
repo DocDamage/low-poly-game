@@ -1,5 +1,7 @@
 extends Node
 const Book=preload("res://scripts/story/avalon_book.gd")
+const Opening=preload("res://scripts/story/avalon_opening.gd")
+const PanelTheme=preload("res://scripts/ui/ui_theme.gd")
 var story
 var phone
 var hud
@@ -8,20 +10,15 @@ var panel
 var heading
 var goal
 var toast
-var cap
 var tracker
-var scene
-var car
-var hero
-var frank
-var june
+var movie
+var session
 var photo
-var hand
 var title_line
-var subtitle
-var blackout
-var phase=0.
-var shot=-1
+var phase:float:
+	get:return movie.phase if movie else 0.
+var shot:int:
+	get:return movie.shot if movie else -1
 var replay=false
 var saved_fov
 var cut_time=0.
@@ -34,19 +31,7 @@ var saved_camera
 var original=[]
 var buttons
 var photo_time=0.
-const SHOTS=[
- [5.2,"AVALON   /   98.7 FM","Good morning, New Avalon! Traffic’s backed up on the waterfront.","morning"],
- [6.3,"ROUTE SIX","Somebody’s lost a goat on Route Six. For once, the traffic report has a scapegoat.","goat"],
- [3.6,"THE GREEN","And apparently we’re voting on another parking garage.","vote"],
- [3.9,"FAIRHAVEN   /   07:00","June   ·   Your rent is due in seven days. I take cash. And occasionally cake.",""],
- [3.6,"FAIRHAVEN   /   07:00","Where am I? And why do I owe somebody money?",""],
- [4.2,"OUTSIDE   /   FAIRHAVEN","", ""],
- [3.5,"FRANKIE","You left this in my cab last night.",""],
- [2.8,"{you}","I’ve never been in your cab.",""],
- [3.5,"FRANKIE","Yeah, that’s what you said last time.",""],
- [5.4,"PIER SEVEN   /   7 JULY 1928","That’s me. On the pier. In 1928.",""],
- [4.2,"NEW AVALON","Somewhere Between Here and Tomorrow",""]
-]
+
 func label(parent,words,size,tint):
 	var n=Label.new()
 	n.text=words
@@ -58,7 +43,7 @@ func label(parent,words,size,tint):
 
 func box(parent,bg="102532f2",edge="37606a",pad=13):
 	var n=PanelContainer.new()
-	n.add_theme_stylebox_override("panel",UITheme.box(Color(bg),Color(edge),14,pad))
+	n.add_theme_stylebox_override("panel",PanelTheme.box(Color(bg),Color(edge),14,pad))
 	parent.add_child(n)
 	return n
 
@@ -94,11 +79,9 @@ func clear():
 	panel.hide()
 	title_line.hide()
 	cut_time=0.
-	if phone.movie:close_scene()
-	if is_instance_valid(scene):scene.queue_free()
+	if phone.movie or movie:close_scene()
 	if is_instance_valid(photo):photo.queue_free()
 	photo=null
-	shot=-1
 
 func title(words):
 	cut_time=4.
@@ -117,8 +100,7 @@ func tick(dt):
 		if photo_time<=0 and is_instance_valid(photo):photo.queue_free()
 	if phone.movie:
 		if mode=="intro":
-			if not phone.movie.visible:end_opening()
-			else:film(dt)
+			if not phone.movie.visible or movie.advance(dt):end_opening()
 		if mode=="talk" and is_instance_valid(face):
 			actor_time+=dt
 			face.head.rotation.x=sin(actor_time*6)*.075
@@ -132,7 +114,12 @@ func tick(dt):
 	goal.text=b.task if not d.end else {"green":"The Green is protected","vale":"Vale Homes","mayor":"Your civic quarter"}[d.future]
 	var at=story.destination()
 	if story.side!="":goal.text="Follow up   /   "+(story.contact if story.contact!="" else story.side)
+	elif story.activities.target_place()!="":
+		heading.text="ACTIVITIES   /   NEW AVALON"
+		goal.text=story.activities.goal()
 	elif story.wrong_era():goal.text="Return to Union   /   Change year"
+	elif b.has("title"):
+		heading.text+="\n"+b.title+"   ·   %d / %d"%[b.step,b.steps]
 	var nav="Q  •  Investigate     Y  •  Journal"
 	if at.is_finite():
 		var delta=at-cam.current
@@ -140,7 +127,8 @@ func tick(dt):
 		var dir=["↑","↗","→","↘","↓","↙","←","↖"][posmod(roundi(atan2(local.x,-local.z)*4/PI),8)]
 		var name=story.side if story.side!="" else b.place
 		if Book.MAP.get(name)!=at:name=Book.MAP.find_key(at)
-		nav=("%s   %s   %d m"%[dir,name if name else "Stop",delta.length()] if not cam.room else "Exit to street  /  "+str(name))+"    •    Q   Investigate"
+		nav="%s   %s   %d m"%[dir,name if name else "Stop",delta.length()] if not cam.room else "Exit to street  /  "+str(name)
+		if story.activities.target_place()=="":nav+="    •    Q   Investigate"
 	if story.driving:
 		goal.text="W / S   Power     Space   Brake"
 		nav="%+.1f m/s   •   Stop at %s   %+.1f m"%[story.speed,["Sump","Platform 7"][story.stop],cam.current.z-at.z]
@@ -167,6 +155,13 @@ func start_scene(kind):
 			child.hide()
 
 func close_scene():
+	if session:
+		session.shutdown()
+		session=null
+	if movie:
+		movie.stop()
+		movie.queue_free()
+		movie=null
 	if not phone.movie:return
 	for child in original:
 		if is_instance_valid(child):child.show()
@@ -181,7 +176,8 @@ func close_scene():
 func cancel():
 	match mode:
 		"intro":end_opening()
-		"credits":close_scene()
+		"leisure":session.back()
+		"credits","field":close_scene()
 		"talk":
 			callback=Callable()
 			close_scene()
@@ -194,137 +190,31 @@ func rectangle(parent,tint):
 	n.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return n
 
-func opening(again=false):
+func opening(again=false,short_cut=false):
+	if phone.movie:return
 	replay=again
 	start_scene("intro")
-	var stage=story.stage
-	scene=stage.group(stage)
-	var outside=Book.MAP.Fairhaven
-	hero=stage.actor("",scene,outside+Vector3(0,.15,0))
-	hero.rotation.y=PI
-	frank=stage.actor("Frankie",scene,outside+Vector3(-1.7,.15,-4))
-	june=stage.actor("June",scene,cam.room.position+Vector3(-.68,0,3.35))
-	june.rotation.y=PI+.25
-	hand=stage.block(scene,Vector3(.24,.17,.012),Vector3.ZERO,"fbe3b3")
-	hand.hide()
-	car=stage.motor(scene,true)
-	car.rotation.y=-PI*.5
-	for who in stage.cast:stage.cast[who].hide()
-	car.hide()
-	frank.hide()
-	hero.hide()
-	for bottom in [true,false]:
-		var strip=rectangle(overlay,"07151cfb")
-		if bottom:
-			strip.anchor_top=.855
-			cap=label(strip,"",15,"7ce2c4")
-			cap.position=Vector2(36,15)
-			subtitle=label(strip,"",22,"fff3da")
-			subtitle.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			subtitle.offset_top=39
-			subtitle.offset_left=36
-			subtitle.offset_right=-30
-			subtitle.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-		else:strip.anchor_bottom=.078
-	var skip=hud.button(overlay,"Skip   Esc",end_opening)
-	skip.position=Vector2(22,10)
-	blackout=rectangle(overlay,"050f17")
-	phase=0.
-	shot=-1
-	next_shot()
-
-func next_shot():
-	shot+=1
-	phase=0.
-	if shot==SHOTS.size():return end_opening()
-	var row=SHOTS[shot]
-	cap.text=story.personalize(row[1])
-	subtitle.text=row[2]
-	if row[3]!="":story.main.soundscape.radio.story_report(row[3])
-	if shot==5:
-		car.show()
-		hero.show()
-	if shot==6:frank.show()
-	if shot==9:photograph(overlay)
-	if shot==10 and is_instance_valid(photo):photo.queue_free()
-
-func film(dt):
-	phase+=dt
-	if phase>=SHOTS[shot][0]:
-		next_shot()
-		if mode!="intro":return
-	var t=phase/SHOTS[shot][0]
-	var focus=Book.MAP.Fairhaven
-	var eye=Vector3.ZERO
-	var target=Vector3.ZERO
-	var room=cam.room.position
-	var camera=hud.ed.rig.camera
-	camera.fov=48.
-	camera.near=.05
-	blackout.color.a=clampf(1.-minf(t,1.-t)*9,0.,1.)
-	match shot:
-		0:
-			eye=Vector3(43-30*t,34-8*t,176)
-			target=Vector3(-48,1,76)
-		1:
-			eye=Vector3(-133+19*t,10,137)
-			target=Vector3(-88,2,95)
-		2:
-			eye=Vector3(151-22*t,81-17*t,-439)
-			target=Vector3(0,10,-566)
-		3,4:
-			june.pose(phase,0.)
-			june.perform("wave" if shot==3 else "reach",t,0.)
-			cam.avatar.show()
-			cam.avatar.position=cam.current
-			if shot==3:
-				eye=room+Vector3(.66-.34*t,1.66,5.04)
-				target=june.position+Vector3.UP*1.35
-			else:
-				eye=room+Vector3(.81-.2*t,1.66,3.35)
-				target=cam.current+Vector3.UP*1.44
-		5:
-			eye=focus+Vector3(5.-t,2.8,2.4)
-			target=focus+Vector3(-1.6,1,-2.25)
-			car.position=focus+Vector3(-1.-16*pow(1.-t,2),.18,-4.7)
-			hero.position=focus+Vector3(.6,.18,2.7*maxf(0.,.55-t))
-			hero.rotation.y=lerpf(0.,1.96,smoothstep(.46,.92,t))
-			hero.pose(phase*7,1.-smoothstep(.32,.56,t))
-		6,7,8,9:
-			car.position=focus+Vector3(-1,.18,-4.7)
-			frank.position=focus+Vector3(-.96,.18,.29)
-			frank.rotation.y=-1.42
-			hero.rotation.y=1.85
-			frank.pose(phase,0.)
-			hero.pose(phase,0.)
-			frank.perform("reach",.55 if shot==6 else .05,0.)
-			hero.perform("reach",.45 if shot==7 else .45*smoothstep(.4,.9,t),0.)
-			hand.visible=shot in [6,7]
-			if hand.visible:
-				var from=frank.elbows[1].to_global(Vector3(0,-.28,0))
-				var to=hero.elbows[1].to_global(Vector3(0,-.28,0))
-				hand.global_position=from.lerp(to,smoothstep(.73,1.,t) if shot==6 else 1.)+Vector3.UP*.065
-			hand.rotation=Vector3(-.35,0,-.24)
-			eye=focus+Vector3(1.18-.42*t,1.84,1.68)
-			target=frank.position+Vector3.UP*1.43
-			if shot==7:
-				eye=focus+Vector3(-1.43,1.81,1.53-.28*t)
-				target=hero.position+Vector3.UP*1.39
-			if shot==8:camera.fov=34.
-		10:
-			eye=Vector3(48,58+24*t,184+17*t)
-			target=Vector3(-18,2,33)
-	camera.global_position=eye
-	camera.look_at(target)
+	movie=Opening.new()
+	hud.ed.add_child(movie)
+	# Replay uses a separate apartment set if we are on a shift or away from home.
+	# Entering the actual apartment here would cancel deliveries and train travel.
+	var room=cam.room
+	if not room or cam.room_kind!="Homes":
+		room=story.stage.group(movie,Vector3(0,1450,0))
+		var interior=load("res://scripts/world/interiors.gd").new()
+		interior.site_id=story.player().Homes
+		interior.build(room,story.main.life,"Homes","Fairhaven","Homes",interior.site_id.hash()%4)
+	for node in [cam.avatar,cam.vehicle,story.stage]:
+		if is_instance_valid(node) and node.visible:
+			node.hide()
+			original.append(node)
+	movie.start(story,room.position,overlay,end_opening,short_cut)
 
 func end_opening():
 	if mode!="intro":return
-	story.main.soundscape.radio.stop_story()
-	scene.queue_free()
-	shot=-1
 	close_scene()
 	story.opening_done(replay)
-	title("01    /    "+Book.TITLES[0] if not replay else "NEW AVALON")
+	if not replay:title("01    /    "+Book.TITLES[0])
 
 # Portraits and the glass plate use the same character rig and wardrobe as the street.
 func render_actor(parent,who,plate=false):
@@ -449,6 +339,6 @@ func credits(ending):
 	line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	line.custom_minimum_size.x=minf(hud.size.x*.8,650)
 	label(stack,story.state().press[1].line,17,"ffcc87")
-	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
+	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nTess, Sal, Dex, Anwar, Nia, Pearl, Cal and Bea\nExtended opening   /   Start Over     •     Short cut   /   Bach, BWV 847\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
 	hud.button(stack,"Continue free play",close_scene,true)
 

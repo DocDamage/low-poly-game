@@ -4,9 +4,6 @@ New-Item -ItemType Directory -Force -Path "$PSScriptRoot/../data/story" | Out-Nu
 Add-Type -AssemblyName System.Speech
 $voice = [System.Speech.Synthesis.SpeechSynthesizer]::new()
 $lines = [ordered]@{
- morning = "Good morning, New Avalon! Traffic's backed up on the waterfront."
- goat = "Somebody's lost a goat on Route Six. For once, the traffic report has a scapegoat."
- vote = "And apparently we're voting on another parking garage."
  echo = "This is Union wireless, July seventh, nineteen twenty eight. Number seven is running one hour late. Passengers, please remember your names."
  green = "From the Green this morning, the old market will stay in public hands. First stall goes to the fishmongers."
  vale = "Vale's first affordable apartments open today. The last stall on the Green has packed up for good."

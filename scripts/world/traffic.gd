@@ -24,6 +24,7 @@ var weather_key:=-1
 var snow_depth:=0.
 var weather_mat:=ShaderMaterial.new()
 var foliage_mat:=ShaderMaterial.new()
+var snow_tracks := preload("res://scripts/world/snow_tracks.gd").new()
 var lamps: Array = []
 var windows: Array = []
 var phase := 0.0
@@ -909,6 +910,7 @@ func summer_walks() -> void:
 		break
 
 func _advance(agent: Dictionary, dt: float) -> void:
+	if agent.get("street_chat",false):return
 	if agent.has("rail"):
 		commute.step(agent,dt)
 		return
@@ -1080,6 +1082,7 @@ func lighting(on: bool) -> void:
 
 
 func rebuild() -> void:
+	snow_tracks.clear(weather_mat)
 	if not is_same(w.city,active_world):
 		service_rounds={"collected":0,"delivered":0}
 		active_world=w.city
@@ -1192,22 +1195,18 @@ func rebuild() -> void:
 
 
 func _process(dt: float) -> void:
-	if not ed:
+	if not ed or not get_tree().current_scene or not "cinema" in get_tree().current_scene:
 		return
-	var dark: bool = (
-		get_tree().current_scene.cinema.night
-		if get_tree().current_scene and "cinema" in get_tree().current_scene
-		else false
-	)
+	var camera=get_tree().current_scene.cinema
+	var dark: bool = camera.night
 	if (
 		dirty
-		and (started or dark)
+		and (started or dark or camera.season == 3)
 		and not ed.selection.is_moving()
 		and not ed.sculpt_tool.stroking
 		and not ed.water_tool.stroking
 	):
 		rebuild()
-	var camera=get_tree().current_scene.cinema
 	var wet:bool=trade.storm or float(w.water.setting("rain"))>.05 or camera.cloud>.7
 	var status:int=camera.season*2+int(wet)
 	if not event_signs.is_empty() and event_period!=Landmarks.month(w.city):
@@ -1217,13 +1216,25 @@ func _process(dt: float) -> void:
 			if not site:continue
 			event_signs[uid].queue_free()
 			event_signs[uid]=Landmarks.sign(self,site)
-	if w.city.has("life_version") and running:
-		snow_depth=move_toward(float(w.city.get("snow_depth",0.)),1. if wet and camera.season==3 else 0.,dt*(.006 if camera.season==3 else .04))
-		w.city.snow_depth=snow_depth
-		for mat in [weather_mat,foliage_mat]:mat.set_shader_parameter("depth_factor",snow_depth)
-	if status!=weather_key:
+	var weather_changed := status != weather_key
+	if weather_changed:
 		weather_key=status
 		update_season(camera.season,wet)
+	var depth := 1.0 if camera.season == 3 else 0.0
+	if w.city.has("life_version"):
+		depth = float(w.city.get("snow_depth", 0.0))
+		if running:
+			depth = move_toward(depth, 1.0 if wet and camera.season == 3 else 0.0,
+				dt * (0.006 if camera.season == 3 else 0.04))
+			w.city.snow_depth = depth
+	if weather_changed or depth != snow_depth:
+		snow_depth = depth
+		for mat in [weather_mat, foliage_mat]:
+			mat.set_shader_parameter("depth_factor", snow_depth)
+	if camera.season != 3 or snow_depth <= 0.01:
+		snow_tracks.clear(weather_mat)
+	elif running or camera.mode == "Drive":
+		snow_tracks.update(dt, ed.rig.target, camera, cars, weather_mat)
 	if dark != night:
 		lighting(dark)
 	if not running:

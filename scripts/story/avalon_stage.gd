@@ -58,7 +58,15 @@ func actor(who,parent,at=Vector3.ZERO):
 		"Frankie":{"style":5,"Coat":"c57627","Hair":"342735","Skin":"ad6849","glasses":false,"beard":true,"outfit":4},
 		"Lena":{"style":6,"Coat":"38636f","glasses":true,"outfit":2},
 		"Vale":{"style":7,"Coat":"324363","Hair":"9c9b95","outfit":1},
-		"Ruth":{"style":6,"Coat":"b44736","Hair":"422938","outfit":2}}
+		"Ruth":{"style":6,"Coat":"b44736","Hair":"422938","outfit":2},
+		"Tess":{"style":2,"Coat":"47417b","glasses":true,"outfit":3},
+		"Sal":{"style":5,"Hair":"9c9b95","Coat":"d4742b","beard":true,"outfit":4},
+		"Dex":{"style":1,"Coat":"1c7eae","glasses":true,"outfit":5},
+		"Anwar":{"style":3,"Skin":"ad6849","Coat":"dbad33","beard":true,"outfit":0},
+		"Nia":{"style":1,"Skin":"935940","Coat":"468362","outfit":1},
+		"Pearl":{"style":6,"Hair":"232135","Coat":"9b4266","outfit":2},
+		"Cal":{"style":0,"Coat":"478a9e","Hair":"d6cab0","beard":true,"outfit":3},
+		"Bea":{"style":4,"glasses":true,"Hair":"912c23","Coat":"ad3e29","outfit":4}}
 	var n=life._person(37 if index<0 else 204+index,false,story.player() if index<0 else looks.get(who,{}), "chef" if who=="Eddie" else "")
 	parent.add_child(n)
 	n.position=at
@@ -336,13 +344,14 @@ func tick(dt):
 	var hour=int(cam.hour)
 	var visit=d.get("visit","")
 	var lead=story.beat()
+	var on_case=story.side=="" and story.activities.target_place()=="" and not story.wrong_era()
 	goat.position=Book.MAP.Grocer+Vector3(6.*sin(clock*.35),.12,-.6)
 	goat.rotation.y=-PI*.5 if cos(clock*.35)>0 else PI*.5
 	goat.visible=not cam.room and cam.current.distance_to(goat.position)<90.
 	for who in cast:
 		var n=cast[who]
 		var spot=Book.address(who,hour)
-		var meeting=lead.who==who and lead.place in Book.MAP and story.side=="" and not story.wrong_era()
+		var meeting=on_case and lead.who==who and lead.place in Book.MAP
 		if meeting:spot=lead.place
 		var i=Book.PEOPLE.keys().find(who)
 		var hosting=visit==who and cam.room and cam.room_uid==story.player().Homes
@@ -355,7 +364,7 @@ func tick(dt):
 		n.position=pos+Vector3(.62*sin(phase) if not hosting else 0.,0,0)
 		n.rotation.y=atan2(n.position.x-cam.current.x,n.position.z-cam.current.z)
 		n.pose(clock*4,.22*absf(cos(phase)) if not hosting else 0.)
-		var action={"June":"wave","Ruth":"photo","Wren":"water","Nell":"fish","Ivo":"fish","Lena":"photo","Otis":"wave"}.get(who,"reach")
+		var action={"June":"wave","Ruth":"photo","Wren":"water","Nell":"fish","Ivo":"fish","Lena":"photo","Otis":"wave","Sal":"wave","Cal":"photo","Bea":"wave","Dex":"photo"}.get(who,"reach")
 		if meeting or fmod(clock*.26+i*.15,4.)<1.:n.perform(action,fmod(clock*.26+i*.15,1.),.2)
 	visitor.visible=cam.room_uid=="pier_sushi" and story.beat().id=="service"
 	if visitor.visible:visitor.position=cam.room.position+Vector3(1.2,0,2.6)

@@ -65,7 +65,11 @@ func run():
 		s.outside(Book.MAP[loc])
 		phone.open("Mysteries")
 		phone.apps.discover(loc)
-	for tab in ["Home","Story","Messages","Journal","Newspaper","Election","Cast","Mysteries"]:phone.open(tab)
+	for tab in ["Home","Story","Messages","Journal","Newspaper","Election","Cast","Mysteries","Casebook","Activities"]:phone.open(tab)
+	s.activities.start("switch")
+	check(s.destination()==Book.MAP["Signal box"],"activity GPS")
+	s.activities.cancel()
+	check(s.destination()==Book.MAP.Fairhaven,"restore main GPS")
 	phone.close()
 	for i in 3:await process_frame
 	var count=0
@@ -74,7 +78,10 @@ func run():
 	var stay="--stay" in OS.get_cmdline_user_args()
 	var preserve="--green" in OS.get_cmdline_user_args()
 	var p=s.player()
-	while not d.end and count<112:
+	var expected=0
+	for ch in Book.TITLES.size():expected+=Book.script_for(ch).size()
+	var games=0
+	while not d.end and count<expected:
 		var b=s.beat()
 		var id=b.id
 		print("Investigate ",d.chapter+1," ",id)
@@ -167,12 +174,24 @@ func run():
 				s.interact()
 				cam.current=Book.MAP["Platform 7"]
 		if ui.mode!="talk":s.interact()
+		if b.has("game"):
+			check(ui.mode=="field","opened instrument "+id)
+			if ui.mode!="field":break
+			if games==0:
+				ui.cancel()
+				check(s.beat().id==id and not d.get("solved",{}).has(id),"left puzzle without solving")
+				s.interact()
+			var kit=ui.overlay.get_child(0)
+			if games<5:await process_frame
+			solve(kit)
+			games+=1
+			check(d.solved.get(id,false),"solved "+id)
 		if s.PUZZLES.has(id):ui.answer(s.PUZZLES[id][2])
 		if ui.mode!="talk":
 			check(false,"no dialogue at "+id+" • "+phone.page)
 			break
 		if id=="belong":check(s.ending_options().size()==4,"hidden option")
-		ui.answer((1 if stay else (0 if preserve else (2 if alt else 3))) if id=="belong" else (1 if id=="vote3" else 0))
+		ui.answer((1 if stay else (0 if preserve else (2 if alt else 3))) if id=="belong" else (1 if id=="vote3" or (alt and b.has("lead") and b.options.size()) else 0))
 		check(d.end or s.beat().id!=id,"advanced "+id)
 		if failures>4:break
 		count+=1
@@ -182,7 +201,8 @@ func run():
 	check(d.end and d.future==("green" if preserve else ("vale" if alt else "mayor")),"persistent decisions")
 	check(d.belong==("present" if stay else ("home" if preserve else ("past" if alt else "bridge"))),"independent ending")
 	check(d.bays.size()==3 and d.get("saved_shop",false),"restoration and business")
-	print("Encounters ",count)
+	check(count==expected and d.get("reports",[]).size()==Book.Cases.FILES.size(),"all cases complete")
+	print("Encounters ",count," • field tasks ",games)
 	if d.end:
 		ui.cancel()
 		check(s.save_slot(),"autosave")
@@ -190,6 +210,8 @@ func run():
 		for i in 6:await process_frame
 		check(s.state().end and s.state().evidence.size()>=90 and s.state().mysteries.size()==4 and s.state().future==d.future,"continue saved story")
 		check(ui.mode=="","no intro on continue")
+		check(s.state().get("reports",[]).size()==Book.Cases.FILES.size(),"casebook restored")
+		check(s.state().get("allies",[]).size()==(0 if alt else 8),"choice outcomes restored")
 		if stay:
 			var resident=s.player()
 			check(not resident.has("lease") and resident.Homes in resident.properties,"permanent home retained")
@@ -203,6 +225,21 @@ func run():
 	quit(failures)
 
 
+
+func solve(kit):
+	match kit.kind:
+		"ask":kit.answer(int(kit.question[5]))
+		"trace":
+			for i in kit.sequence.size():
+				if kit.sequence[i]:kit.flip(i)
+			kit.attempt()
+		"recall":
+			kit._process(10.)
+			for item in kit.sequence:kit.press_lamp(item)
+		_:
+			for i in absi(kit.target.x):kit.nudge(Vector2i(signi(kit.target.x),0))
+			for i in absi(kit.target.y):kit.nudge(Vector2i(0,signi(kit.target.y)))
+			kit.attempt()
 
 func audit_roads():
 	var w=m.editor.world

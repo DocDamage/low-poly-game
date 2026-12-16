@@ -92,6 +92,7 @@ func binding(cam,button:int)->int:
 	if button==JOY_BUTTON_LEFT_STICK:return KEY_C
 	if button==JOY_BUTTON_X:return KEY_SPACE
 	if not cam.room:
+		if button==JOY_BUTTON_DPAD_LEFT and cam.main.encounters.can_interact():return KEY_T
 		if cam.trail:
 			if button==JOY_BUTTON_Y and cam.trail.gear:return KEY_K
 			if button==JOY_BUTTON_LEFT_SHOULDER and not cam.trail.gear:return KEY_U

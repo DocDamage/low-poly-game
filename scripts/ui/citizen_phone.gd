@@ -97,7 +97,10 @@ func open(tab="Home"):
 		note(last_status)
 		last_status=""
 	if tale.active():
-		if tab in ["Story","Journal","Cast","Mysteries","Archive","Build","Person"]:
+		if tab=="Activities":
+			tale.activities.show_page()
+			return
+		if tab in ["Story","Journal","Cast","Mysteries","Archive","Build","Person","Casebook"]:
 			apps.show(tab)
 			return
 		if tab in ["Messages","Newspaper","Election"]:
@@ -114,7 +117,7 @@ func open(tab="Home"):
 			for pair in [["Neighbors",0],["Businesses",1],["Profile & cars",2],["Places",4]]:
 				action(pair[0],panel.bind(pair[1]),grid)
 			if tale.active():
-				for name in ["Journal","Cast","Mysteries"]:action(name,open.bind(name),grid)
+				for name in ["Journal","Cast","Mysteries","Activities"]:action(name,open.bind(name),grid)
 			note("Energy %d   •   Fullness %d   •   Social %d"%[p.needs.Energy,p.needs.Hunger,p.needs.Social])
 			if p.has("lease"):note("Rent $175 due on day %d"%[p.rent_due+1],true)
 		"Messages","Newspaper":
