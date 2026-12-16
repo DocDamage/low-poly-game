@@ -2,7 +2,7 @@ extends Node
 ## Runtime asset loading (autoload: AssetCache).
 ## Loads extracted asset scenes on demand in worker threads, binds their PNG
 ## textures from a shared cache (one GPU texture per image, reused by every asset
-## and instance), and prepares triangle data for precise picking.
+## and instance), and builds shared picking shapes on demand on the main thread.
 
 signal asset_loaded(asset_id: String, ok: bool)
 
@@ -16,8 +16,6 @@ var _order: Array = []     # LRU order of _scenes keys
 var _pinned := {}          # asset id -> use count (instances in the world)
 var _tex := {}             # png path -> Texture2D
 var _tex_lock := Mutex.new()
-var _faces := {}           # Mesh -> PackedVector3Array
-var _faces_lock := Mutex.new()
 var _shapes := {}          # Mesh -> ConcavePolygonShape3D (main thread)
 var _stale := {}           # asset id -> true: file was rebuilt while a load was in flight
 
@@ -177,9 +175,6 @@ func forget(ids: Dictionary) -> void:
 func clear() -> void:
 	_scenes.clear()
 	_order.clear()
-	_faces_lock.lock()
-	_faces.clear()
-	_faces_lock.unlock()
 	_shapes.clear()
 
 
@@ -197,14 +192,6 @@ func _bind_tree(root: Node, tex_dir: String) -> void:
 			_bind_material(mesh.surface_get_material(s), tex_dir)
 			_bind_material(mi.get_surface_override_material(s), tex_dir)
 		_bind_material(mi.material_override, tex_dir)
-		_faces_lock.lock()
-		var has := _faces.has(mesh)
-		_faces_lock.unlock()
-		if not has:
-			var f := mesh.get_faces()
-			_faces_lock.lock()
-			_faces[mesh] = f
-			_faces_lock.unlock()
 
 
 func _bind_material(m: Material, tex_dir: String) -> void:
@@ -245,14 +232,11 @@ func get_texture(png_path: String) -> Texture2D:
 func shape_for(mesh: Mesh) -> Shape3D:
 	if _shapes.has(mesh):
 		return _shapes[mesh]
-	_faces_lock.lock()
-	var faces: PackedVector3Array = _faces.get(mesh, PackedVector3Array())
-	_faces_lock.unlock()
-	if faces.is_empty():
-		faces = mesh.get_faces()
+	# Different scenes can reference the same mesh. get_faces() can build its
+	# internal triangle data, so never race it against another loader thread.
 	var shape := ConcavePolygonShape3D.new()
 	shape.backface_collision = true
-	shape.set_faces(faces)
+	shape.set_faces(mesh.get_faces())
 	_shapes[mesh] = shape
 	return shape
 

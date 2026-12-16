@@ -18,7 +18,9 @@ You start at 07:00 with $1,800. Rent is $175 every seven days. The first payment
 - To furnish a home, stand inside and face an open spot. **Decorate** places a piece 1.2 metres ahead. The last item can be returned.
 - Use **Neighbors** to talk or help out. Trust changes once a day per person. Two positive interactions make a friend. Use Election to see your progress.
 - **Businesses** lets you buy shops, set prices, hire, order fish and link two owned restaurants. Each branch keeps its own stock and balance sheet.
-- **Story** shows the current lead. Choose **Replay opening** to see the live introduction again. Esc skips it and keeps the photograph.
+- **Story** shows the current lead. Choose **Replay opening** to see the [18-shot film](OPENING.md) again. Esc skips it and keeps the photograph.
+- On foot, press **T** or **D-pad left** when you see a [street prompt](STREET_LIFE.md#meeting-neighbors-in-new-avalon). Help a stranded driver, talk to someone passing by or listen while two residents sort out a disagreement. Walking away keeps your lead intact.
+- In winter, snow builds up in wet weather and melts as the roads dry. Yellow avenue markings show through the slush. Traffic and the player leave paired tire marks near the camera. They fade over 24 seconds or disappear when you leave the area. The tire mask covers a 72 m square and checks surface height on bridges. Roads with markings baked into a single texture receive the general slush transparency.
 
 ## Somewhere Between Here and Tomorrow
 
@@ -41,6 +43,38 @@ The first conversation takes place on the Fairhaven pavement. Use **Q** by the g
 
 Story uses automatic world saves after progress and during play. **Save Story** writes immediately. **Restart chapter** returns to the start of that chapter and discards subsequent progress. Active vehicle jobs and train driving restart from the corresponding mission when reloaded. The files are in the Godot user data folder under `avalon/story.world.json` and `avalon/chapter.world.json`.
 
+### Casebook
+
+The eight chapters now contain 277 leads, including 24 investigations in eight three-part stories. Each has a decision at the end. The first two decisions in a character’s story change the next investigation. The last choice earns an immediate endorsement or a $150 commission. **P → Story → Casebook** lists your decisions and what happened afterward.
+
+| Chapter | Lead | First case |
+| --- | --- | --- |
+| 1 | Tess, cab dispatcher | Cab Zero |
+| 2 | Sal, harbor inspector | The Weight of Water |
+| 3 | Dex, field recordist | An Empty House |
+| 4 | Anwar, traction electrician | The Thirteenth Lamp |
+| 5 | Nia, housing advocate | Room Zero |
+| 6 | Pearl, typesetter | A Name in Lead |
+| 7 | Cal, weather observer | The Wrong Rain |
+| 8 | Bea, debate producer | Dead Air |
+
+Press **Q** to work on a lead. Align the gold and mint impressions, tune two waveforms, match wire labels, repeat flashes or answer a question using earlier testimony. **Hint** offers a clue. You can leave a puzzle with Esc and return. The game remembers solved tasks if you leave the following conversation.
+
+**P → Story** counts elapsed play while the simulation is running, including phone use, dialogue and optional activities before the ending. The opening, pauses and postgame are excluded. Twenty hours is a pacing target. The automated tests teleport between objectives, so they cannot measure a normal playthrough. Driving, walking and time spent on other activities will matter.
+
+Older saves and checkpoints resume at their original lead. They skip any new cases inserted before that lead. Completed saves stay in free play. To experience every branch point, use a fresh Story slot after backing up any saves you want to keep.
+
+### Activities
+
+Choose **P → Activities**. Each game supplies its own destination and instructions. Your main story stays where you left it. **Quit activity** or **Story → Track main story** returns to the investigation. Replays keep your best results. The first win pays the prize and a better result on the same city day pays only the difference.
+
+| Activity | How to play | Daily maximum |
+| --- | --- | --- |
+| Fairhaven Circuit | Press Q at Cab rank. Come on foot for a loaner. Pass through all four gates and finish in under 85 seconds for the bonus. Leaving the car or reloading resets the lap. | $100 |
+| Ruth’s Postcards | Visit three landmarks per roll, aim on foot and keep the dot inside the ring. Press Q when focused. The contact sheet keeps your best view of nine sites. | $70 |
+| Switchboard | At Signal box, rotate tiles until every lamp connects to the gold source. Match par for the bonus. | $35 |
+| Wharf Crane | At Wharf, time eight releases over the stack. Allow for sideways drift. Land four loads for a prize or seven for the bonus. | $35 |
+
 ### Map compatibility
 
 Opening an earlier New Avalon save with the untouched original layout upgrades the streets, buildings and facility locations in memory. Saves with custom street or building layouts keep those edits. The map generator checks building footprints, trees, facility pads, cycle lanes and sidewalks. The joined street geometry is used by the generated flat map. Hand-editing the road network returns it to the general-purpose road renderer.
@@ -49,7 +83,9 @@ Opening an earlier New Avalon save with the untouched original layout upgrades t
 
 Run `py -3.13 tools/new_avalon.py` from the project with Pillow installed to regenerate the example. `py -3.13 tools/avalon_layout.py` checks it without writing. Use an isolated APPDATA directory for tests so the Story slots stay separate from players’ data.
 
-Use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
+For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street and snow tests. It leaves the installed game and player saves alone.
+
+With local packs installed, use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
 
 | Script | What it exercises |
 | --- | --- |
@@ -60,8 +96,9 @@ Use the Godot 4.7.2 console executable with `--path . --script` followed by one 
 | `tests/test_avalon_story.gd -- --green` | The public trust and going home |
 | `tests/test_avalon_story.gd -- --stay` | Staying in Avalon and keeping the apartment after a reload |
 | `tests/test_avalon_continue.gd -- --avalon --story` | Cold launch and chapter restart immediately after a campaign test |
-| `tests/test_avalon_movie.gd -- --full` | The 11 live shots, investigation and journal input, hotel and tunnel |
+| `tests/test_avalon_movie.gd -- --full` | The 18 live shots, investigation and journal input, hotel and tunnel replay |
+| `tests/test_avalon_encounters.gd` | Sidewalk and shoulder placement, commuter pauses, controller and keyboard input |
 | `tests/test_avalon_layout.gd -- "path/to/legacy.world.json"` | Original starter layout upgrade and custom edit protection |
 
-The campaign checks navigate directly between objectives and simulate selected inputs. They do not time a normal playthrough. The rendered checks require a graphical renderer. The Windows voice clips can be regenerated with `tools/story_radio.ps1` and ffmpeg.
+The rendered checks require a graphical renderer. See [Opening and actor recording](OPENING.md) for the human dialogue workflow and score credits.
 

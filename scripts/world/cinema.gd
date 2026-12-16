@@ -901,6 +901,9 @@ func _input(e:InputEvent):
 var gesture:=0.
 var motion:="reach"
 func play_input(e:InputEvent):
+	if main and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_T and main.encounters.interact():
+		get_viewport().set_input_as_handled()
+		return
 	if mode=="Walk" and not room and ed.world.city.get("citizen",false) and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_B:
 		for obj in ed.world.query_aabb(AABB(current-Vector3.ONE*3.,Vector3.ONE*6.)):
 			if "bench" in obj.display_name.to_lower():

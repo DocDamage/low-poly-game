@@ -1,6 +1,8 @@
 extends Node
 ## Single source of narrative progress is world.city.story. Scene nodes never serialize.
 const Book=preload("res://scripts/story/avalon_book.gd")
+const FieldKit=preload("res://scripts/story/field_kit.gd")
+var activities=preload("res://scripts/story/activities.gd").new()
 const Life=preload("res://scripts/world/citizen_life.gd")
 const AUTO="user://avalon/story.world.json"
 const CHECK="user://avalon/chapter.world.json"
@@ -51,6 +53,8 @@ func setup(owner_phone):
 	ui=preload("res://scripts/story/story_view.gd").new()
 	add_child(ui)
 	ui.setup(self)
+	add_child(activities)
+	activities.setup(self)
 
 func city():return hud.ed.world.city
 func player():return main.life.trade.player()
@@ -91,6 +95,7 @@ func bind_world():
 	d.index=int(d.index)
 	d.era=int(d.era)
 	chapter=Book.script_for(d.chapter)
+	Book.Cases.restore_index(d,chapter)
 	stage=preload("res://scripts/story/avalon_stage.gd").new()
 	hud.ed.add_child(stage)
 	stage.setup(self)
@@ -119,7 +124,7 @@ func cue():
 
 func beat():
 	if not active() or chapter.is_empty() or state().end:return {"id":"","place":"*","task":"Free play","who":"","line":"","options":[]}
-	return chapter[state().index]
+	return Book.Cases.resolve(chapter[state().index],state().choices)
 
 func personalize(s):return s.replace("{you}",player().get("name","Alex"))
 
@@ -189,6 +194,7 @@ func dirty(boundary=false):
 func save_slot():
 	if not active() or not stage or not state().intro:return false
 	var d=state()
+	d.lead_id=chapter[d.index].id
 	var pos=cam.current
 	if driving:pos=Book.MAP.Union
 	elif cam.mode not in ["Walk","Drive"]:pos=WBUtil.arr_to_vec3(d.get("resume",{}).get("pos",[-1492,0,-6]))
@@ -210,10 +216,10 @@ func save_slot():
 	return true
 
 func opening_done(replay):
+	if replay:return
 	outside(Book.MAP.Fairhaven+Vector3(0,0,-3.))
 	cam.heading=PI
 	cam.foot_camera(0.,Basis(Vector3.UP,PI),cam.current,false,false)
-	if replay:return
 	var d=state()
 	d.intro=true
 	d.photos=["Pier 7  /  July 1928"]
@@ -271,6 +277,8 @@ func destination():
 	if driving:return Vector3(0,650,-[103,176][stop])
 	if contact!="":side=Book.address(contact,cam.hour)
 	if side!="":return Book.MAP[side]
+	var activity=activities.target_place()
+	if activity!="":return Book.MAP[activity]
 	var b=beat()
 	var place=b.place
 	if wrong_era():return Book.MAP.Union
@@ -376,6 +384,9 @@ func move_special(dt):
 
 func interact():
 	if not active() or phone.movie or driving:return
+	if side=="" and activities.target_place()!="":
+		activities.interact()
+		return
 	if side!="":
 		if not near(side):return phone.open("Story")
 		var loc=side
@@ -457,6 +468,9 @@ func interact():
 		"belong":return ui.dialogue(b.who,b.line,ending_options(),finish)
 	if PUZZLES.has(b.id) and (b.id!="rescue" or d.chapter==6) and not d.get("solved",{}).has(b.id):
 		return puzzle(b)
+	if b.has("game") and not d.get("solved",{}).has(b.id):
+		FieldKit.new().open(self,b)
+		return
 	var line=b.line
 	if b.id=="print":line+=(" The warning bought them ten minutes." if d.choices.paper==0 else " All sixty names are back in the register.")
 	if b.id=="service" and d.get("orders",0)>=3:line="I ordered the same thing yesterday. You knew my name then. Meet me outside at the pier."
@@ -478,8 +492,10 @@ func complete(choice,expected,line):
 	if b.options.size():
 		d.choices[b.id]=choice
 		d.evidence.push_front("My answer   /   "+b.options[choice])
-		adjust(b.who,1 if choice==0 or b.id in ["vote3","partner"] else -1)
-		send(b.who,["I’ll remember what you said.","I can’t promise I agree. But I heard you."][int(choice==1 and b.id not in ["partner","vote3"])])
+		if b.has("lead"):Book.Cases.result(self,b,choice)
+		else:
+			adjust(b.who,1 if choice==0 or b.id in ["vote3","partner"] else -1)
+			send(b.who,["I’ll remember what you said.","I can’t promise I agree. But I heard you."][int(choice==1 and b.id not in ["partner","vote3"])])
 	d.evidence.push_front("%d  /  %s  •  %s\n%s"%[d.chapter+1,b.place,b.who,personalize(line)])
 	match b.id:
 		"partner":
@@ -526,6 +542,8 @@ func complete(choice,expected,line):
 		cue()
 		ui.title(Book.TITLES[d.chapter])
 		send(beat().who,beat().task+"  /  "+beat().place)
+	d.lead_id=beat().id
+	if beat().get("step",0)==1:ui.title(beat().title)
 	dirty(transition)
 
 func travel():
@@ -647,6 +665,8 @@ func _process(dt):
 	if zone=="hotel" and not past():exit_zone()
 	stage.tick(dt)
 	ui.tick(dt)
+	if state().intro and not state().end and main.life.running and not cam.paused and not is_instance_valid(hud.start_screen) and ui.mode!="intro":
+		state().play_seconds=float(state().get("play_seconds",0.))+dt
 	if phone.movie or not state().intro:return
 	duration-=dt
 	interval+=dt

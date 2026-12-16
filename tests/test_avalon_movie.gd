@@ -10,11 +10,12 @@ func run():
 	await h.start_role("Story")
 	var s=h.phone.tale
 	var u=s.ui
+	var expected=u.Opening.CUTS.size()
 	var count=0
 	var errors=0
 	var last=-1
 	while h.phone.movie:
-		if u.shot!=last and u.phase>1.3:
+		if u.shot!=last and u.phase>=u.Opening.CUTS[u.shot].seconds*.5:
 			last=u.shot
 			count+=1
 			await snap("shot"+str(last+1))
@@ -46,8 +47,27 @@ func run():
 	current_scene.cinema.foot_camera(0.,Basis.IDENTITY,current_scene.cinema.current,false,false)
 	for i in 8:await process_frame
 	await snap("tube")
+	# Replaying away from home must leave the player at the current objective.
+	var before=s.cam.current
+	var evidence=s.state().evidence.duplicate()
+	h.phone.open("Story")
+	var replay=h.phone.rows.get_children().filter(func(n):return n is Button and n.text=="Replay opening")
+	if replay.size()==1:
+		replay.front().pressed.emit()
+		for i in 3:await process_frame
+		if u.mode!="intro":
+			printerr("FAIL replay did not start")
+			errors+=1
+		press(KEY_ESCAPE)
+		for i in 3:await process_frame
+	else:
+		printerr("FAIL replay button missing")
+		errors+=1
+	if h.phone.movie or s.zone!="tube" or not before.is_equal_approx(s.cam.current) or s.state().evidence!=evidence:
+		printerr("FAIL replay changed tunnel state or clues")
+		errors+=1
 	print("Live sequences ",count)
-	quit(errors+int(count!=11 and "--full" in OS.get_cmdline_user_args()))
+	quit(errors+int(count!=expected and "--full" in OS.get_cmdline_user_args()))
 
 func press(code):
 	for down in [true,false]:

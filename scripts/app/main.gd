@@ -11,6 +11,7 @@ var editor: WorldEditor
 var management:=preload("res://scripts/ui/city_management.gd").new()
 var batching:=preload("res://scripts/world/city_batches.gd").new()
 var life := preload("res://scripts/world/traffic.gd").new()
+var encounters := preload("res://scripts/world/street_encounters.gd").new()
 var play_button:Button
 var cinema := preload("res://scripts/world/cinema.gd").new()
 var studio := preload("res://scripts/ui/asset_studio.gd").new()
@@ -203,6 +204,7 @@ func _startup() -> void:
 	elif Catalog.assets.is_empty():
 		UITheme.popup_fit(import_dialog)
 	hud.setup(self)
+	encounters.setup(self)
 	soundscape.setup(self)
 	ops.setup(self)
 	if args.has("--railway"):ops.open_railway.call_deferred()

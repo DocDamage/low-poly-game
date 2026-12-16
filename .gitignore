@@ -28,6 +28,10 @@
 !/data/building_names.json
 !/data/import_rules.json
 !/data/road_kits.json
+# Only the public-domain synth render. Recorded dialogue and alternate mixes stay local.
+!/data/story/
+!/data/story/opening/
+!/data/story/opening/bwv847.ogg
 
 # Project tools and procedural layout specifications only.
 !/RailSource/
