@@ -18,6 +18,7 @@ var walkers=[]
 var clock=0.
 var stamp=""
 var occupied=[]
+const ROOF_HEIGHT = 7.98
 var scan=0.
 var vintage=false
 var partner
@@ -202,7 +203,7 @@ func facade(parent,at,label,tint):
 			block(n,Vector3(1.75,2.24,.23),Vector3(x,y,2.61),"38545c")
 			block(n,Vector3(.09,2.23,.07),Vector3(x,y,2.74),"d1b981")
 			block(n,Vector3(1.77,.09,.07),Vector3(x,y,2.74),"d1b981")
-	block(n,Vector3(8.25,.36,5.38),Vector3.UP*7.8,"372e32")
+	block(n,Vector3(8.25,.36,5.38),Vector3.UP*(ROOF_HEIGHT-.18),"372e32")
 	block(n,Vector3(8.1,.96,.33),Vector3(0,3.95,2.54),"1a3d3f")
 	signpost(n,label,Vector3(0,3.93,2.73),.013)
 	for i in 16:

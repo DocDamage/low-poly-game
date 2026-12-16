@@ -75,6 +75,26 @@ Choose **P → Activities**. Each game supplies its own destination and instruct
 | Switchboard | At Signal box, rotate tiles until every lamp connects to the gold source. Match par for the bonus. | $35 |
 | Wharf Crane | At Wharf, time eight releases over the stack. Allow for sideways drift. Land four loads for a prize or seven for the bonus. | $35 |
 
+### Free parkour
+
+In Story, Citizen or an outdoor Walk on another map, move toward a surface and hold **Space** or controller **X**. A short obstacle triggers a vault if there is room on the far side. Hold toward a wall to climb and pull yourself onto the roof. The controls also work on furniture with known heights in standard rooms.
+
+| Move | Keyboard | Xbox layout |
+| --- | --- | --- |
+| Jump | Tap Space | Tap X |
+| Long jump | Build speed with Shift, tap Space at the edge | Build speed with A, tap X at the edge |
+| Catch a wall or vault | Hold Space and steer into it | Hold X and steer into it |
+| Hang or shimmy | Keep Space held, stop moving or steer sideways | Keep X held, center the stick or tilt sideways |
+| Kick away | Keep Space held and move away from the wall | Keep X held and steer away |
+| Drop while hanging | Release Space | Release X |
+| Roll after a hard landing | Keep running with Shift | Keep running with A |
+
+Try the brick apartment by June in Fairhaven. Switch to third person with **V** or **R3**, face the wall and hold forward and jump. On the roof, release jump, turn west, take a running start and jump toward the next apartment. Keep jump held to catch its wall if you come up short.
+
+A Story save during an outdoor climb, jump or vault uses the last foothold. Standing on a roof saves that location. Moving traffic, thin decorations and trees do not provide holds. Open water and restricted operations areas still block movement. Landmark tours, the scripted hotel lobby and railway tunnel, and dedicated activities keep their own controls. Ironworks Roof Run remains the timed course with its existing controls and rewards.
+
+The controller uses rotated placement bounds for walls, plus downward mesh probes for loaded building and vehicle roofs. Complex overhangs and decorative roof sections can differ from the collision bounds. Standard rooms use measured furniture heights and a ceiling check.
+
 ### Sports
 
 From **P → Activities**, pick a sport and choose **Travel and play** to start there immediately. For the drive, choose **Follow GPS** and press **Q** at the marker. Finish your shift or train assignment first. These are dedicated courses. The game returns you to the venue after each session, with your current investigation intact.
@@ -113,7 +133,7 @@ Opening an earlier New Avalon save with the untouched original layout upgrades t
 
 Run `py -3.13 tools/new_avalon.py` from the project with Pillow installed to regenerate the example. `py -3.13 tools/avalon_layout.py` checks it without writing. Use an isolated APPDATA directory for tests so the Story slots stay separate from players’ data.
 
-For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score and optional local song into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street and snow tests. It leaves the installed game and player saves alone.
+For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score and optional local song into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street, free parkour and snow tests. The free parkour checks use selected New Avalon layout records and controlled obstacles at 30, 60 and 120 Hz. It leaves the installed game and player saves alone.
 
 With local packs installed, use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
 

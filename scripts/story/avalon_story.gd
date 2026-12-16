@@ -198,7 +198,10 @@ func save_slot():
 	var pos=cam.current
 	if driving:pos=Book.MAP.Union
 	elif cam.mode not in ["Walk","Drive"]:pos=WBUtil.arr_to_vec3(d.get("resume",{}).get("pos",[-1492,0,-6]))
-	if pos.y>100 and zone=="" and not cam.room:pos=Book.MAP.Fairhaven
+	if cam.mode=="Walk" and zone=="" and not cam.room:
+		# Save a stable foothold, never an unfinished vault or a midair pose.
+		pos=cam.parkour.resume_position(pos)
+	elif pos.y>100 and zone=="" and not cam.room:pos=Book.MAP.Fairhaven
 	d.resume={"room":cam.room_uid,"pos":[pos.x,pos.y,pos.z],"yaw":cam.heading,"zone":zone if not driving else ""}
 	city().hour=cam.hour
 	var err=WorldIO.save(AUTO,hud.ed.world,hud.ed.rig)

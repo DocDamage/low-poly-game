@@ -7,9 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ("avalon_cases", "avalon_opening", "story_activities", "street_encounters", "snow_roads",
-         "paradise", "aviation", "vertical", "watersports", "arcade_a", "arcade_b")
+         "paradise", "aviation", "vertical", "parkour", "watersports", "arcade_a", "arcade_b")
 WORLD = ("resident.gd", "wardrobe.gdshader", "street_encounters.gd", "street_scene.gd",
-         "season.gdshader", "snow_tracks.gd", "citizen_life.gd")
+         "season.gdshader", "snow_tracks.gd", "citizen_life.gd", "parkour.gd", "parkour_space.gd")
 
 
 def run():
@@ -20,6 +20,7 @@ def run():
         folder = Path(temp)
         (folder / "project.godot").write_text('config_version=5\n[application]\nconfig/name="New Avalon tests"\n')
         files = [ROOT / "scripts/ui/ui_theme.gd", ROOT / "data/story/opening/bwv847.ogg"]
+        files.append(ROOT / "build/Examples/NewAvalon.world.json")
         files.extend(ROOT / "tests" / f"test_{name}.gd" for name in TESTS)
         files.extend(ROOT / "scripts/world" / name for name in WORLD)
         track = ROOT / "data/story/opening/start_over.ogg"

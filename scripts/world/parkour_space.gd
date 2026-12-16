@@ -1,0 +1,187 @@
+extends RefCounted
+## Walk collisions from nearby placed objects, story scenery or the active room.
+## This helper only keeps the nearby objects for the duration of one frame.
+const RADIUS := .29
+const HEIGHT := 1.82
+const STEP := .32
+
+class Solid:
+	var id: String
+	var center: Vector3
+	var half: Vector3
+	var axes: Basis
+	var bottom: float
+	var top: float
+	var mesh := false
+	var climb := true
+	var radius := RADIUS
+
+	func _init(uid: String, base: Vector3, size: Vector3, rotation: Basis):
+		id = uid
+		center = base
+		half = size * .5
+		axes = rotation
+		bottom = base.y
+		top = bottom + size.y
+
+	func contains(p: Vector3, margin: float) -> bool:
+		var q := (p - center) * axes
+		return absf(q.x) <= half.x + margin and absf(q.z) <= half.z + margin
+
+	func normal(p: Vector3) -> Vector3:
+		var q := (p - center) * axes
+		if absf(q.x) - half.x > absf(q.z) - half.z:
+			return axes.x * signf(q.x)
+		return axes.z * signf(q.z)
+
+	func width(n: Vector3) -> float:
+		return 2. * (half.x if absf(n.dot(axes.x)) > .5 else half.z)
+
+var solids: Array[Solid] = []
+var roads: Array[AABB] = []
+var docks: Array[Solid] = []
+var world
+var streets
+var ops
+var area: Rect2
+var road := false
+var samples := {}
+var indoor_floor := -INF
+
+func scan(cam, feet: Vector3):
+	world = cam.ed.world
+	streets = cam.ed.avenues
+	ops = cam.main.ops
+	area = world.world_rect().grow(-.12)
+	solids.clear()
+	roads.clear()
+	docks.clear()
+	samples.clear()
+	indoor_floor = -INF
+	road = false
+	if cam.room:
+		_scan_room(cam.room.position, cam.fitout)
+		return
+	# Include the street below a roof and the full reach of a vault.
+	var low := minf(feet.y, world.terrain.height_at(Vector2(feet.x, feet.z))) - 2.
+	var box := AABB(Vector3(feet.x - 4., low, feet.z - 4.), Vector3(8., feet.y + 5. - low, 8.))
+	for obj in world.query_aabb(box):
+		if not obj.visible: continue
+		if obj.layer == "road":
+			roads.append(obj.world_aabb())
+			continue
+		if obj.layer not in ["structure", "prop", "vehicle", "furniture"]: continue
+		var size: Vector3 = obj.size * obj.scale.abs()
+		var base: Vector3 = obj.position
+		var axes: Basis = obj.basis.orthonormalized()
+		var upright := axes.y.dot(Vector3.UP) > .999
+		if not upright:
+			var bounds: AABB = obj.world_aabb()
+			size = bounds.size
+			base = bounds.get_center() - Vector3.UP * size.y * .5
+			axes = Basis.IDENTITY
+		var item := Solid.new(obj.uid, base, size, axes)
+		if obj.layer == "prop" and "dock" in obj.display_name.to_lower():
+			docks.append(item)
+			continue
+		# Paint, fields, street lights and narrow posts aren't platforms.
+		if size.y < .26: continue
+		if obj.layer in ["prop", "furniture"]:
+			if maxf(size.x, size.z) < .65: continue
+			var label: String = obj.display_name.to_lower()
+			if "lamp" in label or "sign" in label or "light" in label or "billboard" in label: continue
+		item.climb = upright and maxf(size.x, size.z) >= .65
+		item.mesh = obj.loaded and obj.layer in ["structure", "vehicle"]
+		solids.append(item)
+	# The six temporary 1928 facades are generated outside BuilderWorld.
+	var stage = cam.main.hud.phone.tale.stage
+	if stage and stage.vintage:
+		for rect in stage.occupied:
+			var at: Vector2 = rect.get_center()
+			if rect.grow(4.).has_point(Vector2(feet.x, feet.z)):
+				solids.append(Solid.new("1928/" + str(at), Vector3(at.x, 0., at.y),
+					Vector3(rect.size.x + .25, stage.ROOF_HEIGHT, rect.size.y + .38), Basis.IDENTITY))
+
+func _scan_room(base: Vector3, fit):
+	indoor_floor = base.y
+	var extent: Vector2 = Vector2.ONE * fit.LIMIT
+	area = Rect2(Vector2(base.x, base.z) - extent, extent * 2.)
+	var ceiling := Solid.new("ceiling", base + Vector3.UP * fit.CEILING, Vector3(12, .2, 12), Basis.IDENTITY)
+	ceiling.climb = false
+	solids.append(ceiling)
+	for rect in fit.obstacles:
+		var pos: Vector2 = rect.get_center()
+		var size: Vector2 = rect.grow(-fit.PADDING).size
+		var item := Solid.new("room/" + str(solids.size()), base + Vector3(pos.x, 0., pos.y),
+			Vector3(size.x, fit.tops.get(rect, fit.CEILING), size.y), Basis.IDENTITY)
+		item.climb = fit.tops.has(rect) and maxf(size.x, size.y) >= .6
+		item.radius = fit.PADDING
+		solids.append(item)
+
+func surface(item: Solid, p: Vector3) -> float:
+	if not item.mesh: return item.top
+	# Probe inside the lip, even when only the runner's toes overlap it.
+	# Stacked assets, unloaded models and thin trim can obscure a ray.
+	var q := (p - item.center) * item.axes
+	q = q.clamp(-item.half * .98, item.half * .98)
+	q.y = 0.
+	var at := item.center + item.axes * q
+	var key := Vector3(at.x, item.top, at.z)
+	if samples.has(key): return samples[key]
+	var hit: Dictionary = world.raycast(Vector3(at.x, item.top + .12, at.z),
+		Vector3(at.x, item.bottom + .05, at.z))
+	var y := item.top
+	if hit.get("uid", "") == item.id and hit.normal.y >= .58:
+		y = hit.position.y
+	samples[key] = y
+	return y
+
+func ground(p: Vector3) -> float:
+	var point := Vector2(p.x, p.z)
+	if not area.has_point(point): return -INF
+	if is_finite(indoor_floor): return indoor_floor
+	if samples.has(point):
+		road = samples[point][1]
+		return samples[point][0]
+	var y: float = world.terrain.height_at(point)
+	road = false
+	for tile in roads:
+		if Rect2(tile.position.x, tile.position.z, tile.size.x, tile.size.z).grow(.4).has_point(point):
+			y = maxf(y, tile.position.y + .24)
+			road = true
+	var deck = streets.height_at(point)
+	if deck != null:
+		y = deck
+		road = true
+	var dry: bool = road or not world.water.has_water_cell(point)
+	for dock in docks:
+		if dock.contains(p, .04):
+			dry = true
+			y = maxf(y, dock.top)
+	var at := Vector3(p.x, y, p.z)
+	y = ops.rail_floor(at) if dry and ops.walkable(at) else -INF
+	samples[point] = [y, road]
+	return y
+
+func blocker(p: Vector3, skip := "") -> Solid:
+	for item in solids:
+		if item.id == skip or item.bottom >= p.y + HEIGHT or item.top <= p.y + .012: continue
+		if item.contains(p, item.radius) and surface(item, p) > p.y + .012: return item
+	return null
+
+func floor_at(p: Vector3, limit: float, base: float) -> float:
+	var y := base
+	for item in solids:
+		if item.bottom > limit or item.top <= y or not item.contains(p, item.radius): continue
+		var top := surface(item, p)
+		if top <= limit + .012: y = maxf(y, top)
+	return y
+
+func clear_arc(a: Vector3, b: Vector3, skip: String) -> bool:
+	var steps := maxi(1, ceili(a.distance_to(b) / .16))
+	for i in range(1, steps + 1):
+		var p := a.lerp(b, float(i) / steps)
+		if blocker(p, skip) or not area.has_point(Vector2(p.x, p.z)): return false
+		if not is_finite(indoor_floor) and not ops.walkable(p): return false
+		if not is_finite(indoor_floor) and world.water.has_water_cell(Vector2(p.x, p.z)) and not is_finite(ground(p)): return false
+	return true

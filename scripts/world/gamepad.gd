@@ -129,7 +129,7 @@ func hint(cam,original:String)->String:
 		if cam.door_uid!="":return original.replace("E enter","→ enter")
 		if "board" in original:return original.replace("E board","→ board")
 		if cam.trail and cam.trail.gear:return cam.trail.hint()
-		return "A sprint   X jump   L3 crouch   R3 view   Y vehicle   LT focus"+("   "+cam.trail.hint() if cam.trail else "")
+		return "A sprint   X jump / hold to climb   L3 crouch   R3 view   Y vehicle   LT focus"+("   "+cam.trail.hint() if cam.trail else "")
 	if cam.landmark_view:return cam.room_name+"   •   Right stick rotate    B resume"
 	if cam.room_kind=="Landmark" and not cam.counter():
 		return cam.room_name+"  •  → visit   Y activity   LB/RB floors   ↑↓ views   ← talk   "+cam.room_action+"  "+cam.fitout.guide(cam).replace("PgUp/Dn","LB/RB")
@@ -144,7 +144,7 @@ func options(parent:Node):
 	dialog.add_child(rows)
 	rows.add_theme_constant_override("separation",10)
 	var help:=Label.new()
-	help.text="Left stick   Move or steer      Right stick   Look\nR3 / View   Camera      L3   Crouch      LT   Focus\nA   Sprint      X   Jump      Y   Vehicle      B   Back\nD-pad   → Use     ← Talk     ↑↓ Select\nDrive   RT Gas     LT Brake     RB Handbrake\nRadio   ← → Tune     ↑ Skip\nMovies   Y Play / Pause     LB / RB Browse\nLandmarks   Y Activity     LB / RB Floors"
+	help.text="Left stick   Move or steer      Right stick   Look\nR3 / View   Camera      L3   Crouch      LT   Focus\nA   Sprint      X   Jump / hold to climb      Y   Vehicle      B   Back\nD-pad   → Use     ← Talk     ↑↓ Select\nDrive   RT Gas     LT Brake     RB Handbrake\nRadio   ← → Tune     ↑ Skip\nMovies   Y Play / Pause     LB / RB Browse\nLandmarks   Y Activity     LB / RB Floors"
 	rows.add_child(help)
 	for option in ["sensitivity","deadzone"]:
 		var key:String=option

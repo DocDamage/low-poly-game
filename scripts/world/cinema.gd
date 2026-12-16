@@ -298,9 +298,11 @@ func guest_list() -> void:
 
 func doorway() -> void:
 	door_uid=""
+	if not parkour.grounded():return
 	var best:=4.4
 	for o in ed.world.query_aabb(AABB(current-Vector3(5,2,5),Vector3(10,6,10))):
 		if not o.visible or o.layer!="structure" or main.management.venue(o)=="": continue
+		if absf(current.y-o.position.y)>2.:continue
 		var delta:Vector3=o.basis.orthonormalized().inverse()*(current-o.position)
 		var half:Vector3=o.size*o.scale*0.5
 		var distance:=Vector2(maxf(0,absf(delta.x)-half.x),maxf(0,absf(delta.z)-half.z)).length()
@@ -408,6 +410,8 @@ var room_name := ""
 var chase := Vector3.ZERO
 
 func describe() -> String:
+	if mode=="Walk" and parkour.state=="climb":
+		return ("Hold X" if pad.active else "Hold Space")+"   •   Forward climb   •   Sideways shimmy   •   Center hang   •   Away kick   •   Release drop"
 	if angling and not (trail and trail.album):
 		var fishing:String=angling.hint(self)
 		if fishing!="":return ("Boat • " if angling.afloat else "Shore • ")+fishing+("  •  R3 view" if pad.active else "  •  V view")
@@ -448,7 +452,7 @@ func describe_keys() -> String:
 		var door:=ed.world.get_object(door_uid)
 		if door:return "E enter  •  "+main.management.title(door)
 		if trail and trail.gear:return trail.hint()
-		return ed.world.city.get("player",{}).get("name","Alex")+"   •   WASD   •   V view"+("   •   "+trail.hint() if trail else "")
+		return ed.world.city.get("player",{}).get("name","Alex")+"   •   WASD   •   Hold Space to climb or vault   •   V view"+("   •   "+trail.hint() if trail else "")
 	if mode=="Drive" and shift.get("story",false):
 		return "Mrs Bell   •   7 Bell Street, Old Town   •   Stop at the gold marker"
 	if mode=="Drive" and not shift.is_empty():
@@ -676,6 +680,7 @@ func enter(kind: String) -> void:
 
 
 func leave() -> void:
+	parkour.reset()
 	if angling:
 		angling.queue_free()
 		angling=null
@@ -725,6 +730,7 @@ func leave() -> void:
 
 var pad:=preload("res://scripts/world/gamepad.gd").new()
 var velocity:=Vector3.ZERO
+var parkour:=preload("res://scripts/world/parkour.gd").new()
 var jump_y:=0.
 var lift:=0.
 var crouch:=false
@@ -795,7 +801,7 @@ func look_input(delta:Vector2):
 func locomotion_key(code:int)->bool:
 	if mode not in ["Walk","Drive"] or landmark_view>0:return false
 	if code==KEY_F and not room:
-		vehicle_action()
+		if parkour.grounded():vehicle_action()
 		return true
 	if mode=="Drive" and code==KEY_V:
 		cockpit=not cockpit
@@ -805,9 +811,10 @@ func locomotion_key(code:int)->bool:
 	if mode=="Walk" and code==KEY_C and jump_y==0:
 		crouch=not crouch
 		return true
-	if mode=="Walk" and code==KEY_SPACE and lift==0. and jump_y==0.:
+	if mode=="Walk" and code==KEY_SPACE:
 		crouch=false
-		lift=4.45
+		if not room or room_kind!="Landmark":parkour.press_jump()
+		elif lift==0. and jump_y==0.:lift=4.45
 		return true
 	return false
 
@@ -828,19 +835,24 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 	var facing:=heading
 	if third_person:
 		facing=avatar.rotation.y
-		if traveled>.0001:facing=lerp_angle(facing,atan2(-delta.x,-delta.z),1.-exp(-dt*17.))
+		if parkour.state in ["climb","mantle","vault"]:
+			facing=lerp_angle(facing,atan2(parkour.normal.x,parkour.normal.z),1.-exp(-dt*17.))
+		elif traveled>.0001:facing=lerp_angle(facing,atan2(-delta.x,-delta.z),1.-exp(-dt*17.))
 	var contact:=floori(walk_phase/PI+.5)
 	walk_phase+=traveled*PI/(1.32 if running else .89)
-	if lift!=0. or jump_y>0.:
+	var on_tour:=room!=null and room_kind=="Landmark"
+	if on_tour and (lift!=0. or jump_y>0.):
 		lift-=12.6*dt
 		jump_y=maxf(0.,jump_y+lift*dt)
 		if jump_y==0.:
 			lift=0.
 			main.soundscape.foot(current,road)
 			pad.pulse(.22,.08)
-	elif contact!=floori(walk_phase/PI+.5):main.soundscape.foot(current,road)
+	elif parkour.grounded() and not parkour.landed and contact!=floori(walk_phase/PI+.5):
+		main.soundscape.foot(current,road)
+	var visual_lift:=jump_y if on_tour else 0.
 	duck=move_toward(duck,1. if crouch else 0.,dt*5.5)
-	avatar.transform=Transform3D(Basis(Vector3.UP,facing),current+Vector3.UP*jump_y)
+	avatar.transform=Transform3D(Basis(Vector3.UP,facing),current+Vector3.UP*visual_lift)
 	avatar.pose(walk_phase,clampf(traveled/maxf(.001,dt*2.7),0.,1.))
 	if running and jump_y<=0:avatar.run_stride(walk_phase,smoothstep(3.,5.8,velocity.length()))
 	avatar.hips.position.y-=duck*.25
@@ -848,10 +860,11 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 	for j in 2:
 		avatar.thighs[j].rotation.x+=duck*.87+minf(1.,jump_y*3.)*(.89 if j else .44)
 		avatar.shins[j].rotation.x-=duck*1.63+minf(1.,jump_y*3.)*1.12
+	if not on_tour:parkour.pose(avatar)
 	var focus:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 	cam.fov=lerpf(cam.fov,saved_fov-10.*focus,1.-exp(-dt*10.))
 	var view:=basis.rotated(basis.x,pitch)
-	var eye:=current+Vector3.UP*(1.72+jump_y-duck*.43)
+	var eye:=current+Vector3.UP*(1.72+visual_lift-duck*.43)
 	var boom:=lerpf(3.18,1.65,focus) if third_person else 0.
 	if third_person:
 		var offset:=view.z*boom+view.x*.36+Vector3.UP*.22
@@ -865,7 +878,7 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 				if room_kind=="Landmark":
 					hit=hit or not fitout.clear(probe) or probe.y>current.y+fitout.plan.height-.24
 				else:
-					hit=hit or not fitout.clear(probe) or probe.y>room.position.y+3.68
+					hit=hit or not fitout.clear(probe,true) or probe.y>room.position.y+3.68
 			elif not hit:
 				hit=probe.y<ed.world.terrain.height_at(Vector2(probe.x,probe.z))+.19
 				if not hit:
@@ -892,7 +905,11 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 
 
 func _input(e:InputEvent):
-	if main and (main.hud.phone.visible or main.hud.phone.movie):return
+	if main and (main.hud.phone.visible or main.hud.phone.movie):
+		# Releases while the phone owns input must still end a hold.
+		if e is InputEventJoypadButton and not e.pressed and e.device==pad.device:
+			pad.held.erase(e.button_index)
+		return
 	if main and main.hud.phone.tale.zone!="":
 		if e.is_action_pressed("ui_cancel"):
 			main.hud.phone.tale.exit_zone()
@@ -1003,6 +1020,7 @@ func play_input(e:InputEvent):
 		elif e.keycode==KEY_V:
 			third_person=not third_person
 			if third_person:avatar.rotation.y=heading
+		elif not parkour.grounded():return
 		elif room:
 			use_room()
 		elif main.ops.platform(current):main.ops.platform(current).board_local()
@@ -1081,56 +1099,52 @@ func _move(dt: float) -> void:
 		if ed.world.city.get("citizen",false):
 			var needs=ed.world.city.player.get("needs",{})
 			if minf(needs.get("Energy",100),needs.get("Hunger",100))<15:target*=.8
-		velocity=velocity.move_toward(target,(36. if target.is_zero_approx() else 26.)*dt)
-		next+=velocity*dt
-	if not room:
+		if room and room_kind=="Landmark":
+			velocity=velocity.move_toward(target,(36. if target.is_zero_approx() else 26.)*dt)
+			next+=velocity*dt
+		else:
+			var held:=Input.is_key_pressed(KEY_SPACE) or pad.held.has(JOY_BUTTON_X)
+			parkour.move(self,dt,target,held,running)
+	var road:=false
+	if drive:
 		var area:Rect2=ed.world.world_rect().grow(-.12)
 		var planar:=Vector2(current.x,current.z)
 		if area.has_point(planar):
 			var delta:=Vector2(next.x,next.z)-planar
-			# Keep the tangential component so walking and driving slide along the boundary.
+			# Keep the tangential component so the car slides along the boundary.
 			for axis in 2:
 				var margin:float=area.end[axis]-planar[axis] if delta[axis]>0 else planar[axis]-area.position[axis]
-				delta[axis]*=smoothstep(0.,12. if drive else 2.5,margin)
+				delta[axis]*=smoothstep(0.,12.,margin)
 			var safe:Vector2=(planar+delta).clamp(area.position,area.end)
 			next.x=safe.x
 			next.z=safe.y
-	var p := Vector2(next.x, next.z)
-	var clear := ed.world.world_rect().has_point(p)
-	if not room and main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(p):clear=false
-	var road := false
-	next.y = ed.world.terrain.height_at(p)
-	for obj in ed.world.query_aabb(AABB(next - Vector3(0.4, 1, 0.4), Vector3(0.8, 5, 0.8))):
-		if obj.layer == "structure" and obj.visible:
-			clear = false
-		if obj.layer == "road":
-			next.y = maxf(next.y, obj.position.y + 0.24)
+		var p := Vector2(next.x, next.z)
+		var clear := ed.world.world_rect().has_point(p)
+		if main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(p):clear=false
+		next.y = ed.world.terrain.height_at(p)
+		for obj in ed.world.query_aabb(AABB(next - Vector3(0.4, 1, 0.4), Vector3(0.8, 5, 0.8))):
+			if obj.layer == "structure" and obj.visible:
+				clear = false
+			if obj.layer == "road":
+				next.y = maxf(next.y, obj.position.y + 0.24)
+				road = true
+		var deck: Variant = ed.avenues.height_at(p)
+		if deck != null:
+			next.y = deck
 			road = true
-	var deck: Variant = ed.avenues.height_at(p)
-	if deck != null:
-		next.y = deck
-		road = true
-	if room:
-		if room_kind=="Landmark":
-			current=fitout.walk(current,next,self)
-			fitout.camera_update(self)
+		if clear and (road or not ed.world.water.has_water_cell(p)) and main.ops.walkable(next) and not main.ops.crossing_stop(next,(next-current).normalized()):
+			if ed.world.city.get("citizen",false):
+				var motor=ed.world.city.player
+				motor.fuel=maxf(0.,motor.get("fuel",100.)-current.distance_to(next)/200.)
+			current = next
 		else:
-			var steps:=maxi(1,ceili(current.distance_to(Vector3(next.x,current.y,next.z))/.12))
-			var step:=Vector3(next.x-current.x,0,next.z-current.z)/steps
-			for i in steps:
-				if fitout.clear(current+step):current+=step
-				elif fitout.clear(current+Vector3.RIGHT*step.x):current.x+=step.x
-				elif fitout.clear(current+Vector3.BACK*step.z):current.z+=step.z
-	elif clear and (road or not ed.world.water.has_water_cell(p)) and main.ops.walkable(next) and not (drive and main.ops.crossing_stop(next,(next-current).normalized())):
-		if drive and ed.world.city.get("citizen",false):
-			var motor=ed.world.city.player
-			motor.fuel=maxf(0.,motor.get("fuel",100.)-current.distance_to(next)/200.)
-		current = next
-		if not drive:current.y=main.ops.rail_floor(current)
-	else:
-		if drive and absf(speed)>3.:pad.pulse(.65,.2)
-		speed=0.
-		velocity=Vector3.ZERO
+			if absf(speed)>3.:pad.pulse(.65,.2)
+			speed=0.
+			velocity=Vector3.ZERO
+	elif room and room_kind=="Landmark":
+		current=fitout.walk(current,next,self)
+		fitout.camera_update(self)
+	else:road=parkour.space.road
 	var cam:=ed.rig.camera
 	cam.near=.05
 	cam.far=3500

@@ -6,6 +6,12 @@ var site_id:=""
 var room:Node3D
 var life
 var obstacles:Array[Rect2]=[]
+# Preserve the existing floor plan for NPCs and placement. Only objects
+# whose heights are known can support a player or be vaulted.
+var tops:Dictionary={}
+const LIMIT:=5.48
+const PADDING:=.23
+const CEILING:=4.
 var floor_mesh:MeshInstance3D
 var base_color:Color
 var models:=0
@@ -16,13 +22,16 @@ var cream:=Color("fff1d2")
 var teal:=Color("256d70")
 var white:=Color("f0f2ee")
 
-func block(x:float,z:float,w:float,d:float) -> void:
-	obstacles.append(Rect2(x-w/2,z-d/2,w,d).grow(0.23))
+func block(x:float,z:float,w:float,d:float,top:=0.) -> void:
+	var rect:=Rect2(x-w/2,z-d/2,w,d).grow(PADDING)
+	obstacles.append(rect)
+	if top>0.:tops[rect]=top
 
-func clear(p:Vector3) -> bool:
-	if maxf(absf(p.x),absf(p.z))>5.48:
+func clear(p:Vector3, camera:=false) -> bool:
+	if maxf(absf(p.x),absf(p.z))>LIMIT:
 		return false
 	for area in obstacles:
+		if camera and p.y>room.position.y+tops.get(area,CEILING)+.15:continue
 		if area.has_point(Vector2(p.x,p.z)):
 			return false
 	return true
@@ -51,7 +60,7 @@ func prop(key,x,y,z,yaw:=0.0,scale:=1.0,solid:=false) -> float:
 	if solid:
 		var bounds:=Basis(Vector3.UP,deg_to_rad(yaw))
 		var ext:=bounds.x.abs()*dim.x+bounds.z.abs()*dim.z
-		block(x,z,ext.x,ext.z)
+		block(x,z,ext.x,ext.z,y+dim.y)
 	return y+dim.y
 
 func text(value:String,x,y,z,size:float,color:Color,angle:=0.0) -> void:
@@ -191,7 +200,7 @@ func restaurant(title:String,theme:String) -> void:
 			var y:=prop(11,x,0,-5.13)
 			prop([90,140,274][i] if side==1 else [280,273,281][i],x,y,-5.08)
 	box(0,0.52,-3.32,8.6,1.04,0.84,ink)
-	block(0,-3.32,8.6,1.05)
+	block(0,-3.32,8.6,1.05,1.13)
 	for i in range(-22,23):
 		box(i*0.189,0.55,-2.88,0.14,0.88,0.05,wood)
 	box(0,1.06,-3.32,8.92,0.14,1.12,Color("d89c62"))
@@ -214,7 +223,7 @@ func restaurant(title:String,theme:String) -> void:
 	for x in [-3,3]:
 		for z in [-1,2]:
 			var top:=prop(190,x,0,z,0,0.84)
-			block(x,z,2.94,1.08)
+			block(x,z,2.94,1.08,top)
 			for side in [-1,1]:
 				prop(158,x+side*1.3,0,z,-side*90)
 				prop(69,x+side*0.68,top,z,0,2.0)
@@ -268,7 +277,7 @@ func classroom() -> void:
 		var z:float=-1.55+row*1.91
 		for x in [-3.92,-1.43,1.43,3.92]:
 			var top:=prop(7,x,0,z)
-			block(x,z+0.32,1.6,1.49)
+			block(x,z+0.32,1.6,1.49,top)
 			prop(220,x,0,z+0.78,180)
 			prop(17,x-0.55,top,z-0.12,0,1.1)
 			if (row+int(x))%3!=0:
@@ -697,7 +706,7 @@ func stand_goods(x:float,z:float,items:Array,width:=2.05) -> void:
 	box(x,0.39,z,width-0.15,0.78,0.78,wood)
 	box(x,0.8,z,width,0.09,0.95,cream)
 	box(x,0.63,z+0.4,width-0.28,0.04,0.03,brass)
-	block(x,z,width,0.95)
+	block(x,z,width,0.95,.845)
 	for i in items.size():
 		var px:=x+width*((i+0.5)/items.size()-0.5)
 		prop(items[i],px,0.85,z,0,1.12)

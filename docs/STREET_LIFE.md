@@ -14,6 +14,7 @@ Press **Start** in the world to walk. Use the left stick to move and the right s
 | Action | Xbox layout |
 | --- | --- |
 | Sprint, jump, crouch | Hold A, tap X, click the left stick |
+| [Climb or vault](NEW_AVALON.md#free-parkour) in Walk | Hold X and steer into the obstacle. Center the stick to hang, tilt sideways to shimmy, pull away to kick off or release X to drop. |
 | Focus the camera | Hold LT |
 | Interact or buy, talk, select an item | D-pad right, left, up/down |
 | Change floors or browse movies | LB / RB |
