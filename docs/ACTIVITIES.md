@@ -182,7 +182,7 @@ In World Exhibition, open **Town → Places** and search for the following sites
 
 ## Film programme
 
-Visit a cinema in Pier District or enter your home. Use **comma** and **period** to browse, then **M** to play, pause or resume. Browsing stops playback. Leaving the room unloads the video. Features include horror and historical shorts include period stereotypes. Playback starts only by choice.
+Visit a cinema in Pier District or enter your home. Use **comma** and **period** to browse alphabetically. Hold **Shift** while browsing to skip ten titles at a time. Use **M** to play, pause or resume. Browsing stops playback. Leaving the room unloads the video. Features include horror and historical shorts include period stereotypes. Playback starts only by choice.
 
 The optional Movies folder goes beside the executable. The player scans local .ogv files when entering the room. To save space, move any titles you do not want out of Movies. See Movies/Sources.txt for source links. The small-screen editions use Theora video up to 320 × 240 at 18 frames per second and mono Vorbis sound where present. Playback starts at the beginning on each visit.
 

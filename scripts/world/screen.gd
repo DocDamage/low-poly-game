@@ -39,7 +39,7 @@ func mount(parent:Node3D,pos:Vector3,angle:float,amount:float):
 	caption.outline_size=12
 	caption.text="No films in Movies" if films.is_empty() else label()
 func label()->String:
-	return "‹   %s   ›    •    M  Play    ,  /  .  Browse"%films[index].get_basename()
+	return "%d / %d    ‹  %s  ›"%[index+1,films.size(),films[index].get_basename()]
 func ended():
 	player.stop()
 	player.paused=false
@@ -48,10 +48,11 @@ func ended():
 	screen.scale=Vector3.ONE
 	paint.set_shader_parameter("playing",false)
 	caption.text=label()
-func key(code:int):
+func key(code:int,fast:bool=false):
 	if films.is_empty():return
 	if code!=KEY_M:
-		index=posmod(index+(1 if code==KEY_PERIOD else -1),films.size())
+		var step:=10 if fast and films.size()>10 else 1
+		index=posmod(index+(step if code==KEY_PERIOD else -step),films.size())
 		ended()
 		return
 	if player.is_playing() or player.paused:

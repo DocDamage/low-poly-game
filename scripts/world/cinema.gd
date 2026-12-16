@@ -434,7 +434,7 @@ func describe_keys() -> String:
 		if room_kind=="Landmark":
 			if room_action!="" and not counter():return room_name+"  •  "+room_action+"   •   "+room_prompt()
 			return room_name+"  •  "+room_prompt()+"  "+room_action
-		var cinema_keys:="   •   M Play / Pause    , . Browse" if room.has_node("MovieScreen") else ""
+		var cinema_keys:="   •   M Play / Pause    , . Browse    Shift ±10" if room.has_node("MovieScreen") else ""
 		return room_name+"   •   E "+room_prompt()+cinema_keys+"   "+room_action
 	if mode=="Walk":
 		var platform=main.ops.platform(current)
@@ -941,7 +941,7 @@ func play_input(e:InputEvent):
 		get_viewport().set_input_as_handled()
 		return
 	if room and e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_M,KEY_COMMA,KEY_PERIOD] and room.has_node("MovieScreen"):
-		room.get_node("MovieScreen").key(e.keycode)
+		room.get_node("MovieScreen").key(e.keycode,e.shift_pressed)
 		get_viewport().set_input_as_handled()
 		return
 	if room and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_L:
