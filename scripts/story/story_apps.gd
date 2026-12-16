@@ -100,6 +100,7 @@ func endorse(who):
 	phone.open("Election")
 
 func objectives():
+	if phone.expeditions.enabled():app("Expeditions")
 	note("%02d    /    "%[d.chapter+1]+Book.TITLES[d.chapter],true)
 	var minutes=int(d.get("play_seconds",0.)/60.)
 	note("Story time   %dh %02dm   •   %d cases closed"%[minutes/60,minutes%60,d.get("reports",[]).size()])

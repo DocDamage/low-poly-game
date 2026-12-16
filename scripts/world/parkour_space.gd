@@ -4,6 +4,7 @@ extends RefCounted
 const RADIUS := .29
 const HEIGHT := 1.82
 const STEP := .32
+const WADE := 1.05
 
 class Solid:
 	var id: String
@@ -47,6 +48,8 @@ var area: Rect2
 var road := false
 var samples := {}
 var indoor_floor := -INF
+# Only a Walk controller with a swimming motor may leave dry ground.
+var swim_enabled := false
 
 func scan(cam, feet: Vector3):
 	world = cam.ed.world
@@ -63,8 +66,10 @@ func scan(cam, feet: Vector3):
 		_scan_room(cam.room.position, cam.fitout)
 		return
 	# Include the street below a roof and the full reach of a vault.
-	var low := minf(feet.y, world.terrain.height_at(Vector2(feet.x, feet.z))) - 2.
-	var box := AABB(Vector3(feet.x - 4., low, feet.z - 4.), Vector3(8., feet.y + 5. - low, 8.))
+	var terrain: float = world.terrain.height_at(Vector2(feet.x, feet.z))
+	var low := minf(feet.y, terrain) - 2.
+	var high := maxf(feet.y, terrain) + 5.
+	var box := AABB(Vector3(feet.x - 4., low, feet.z - 4.), Vector3(8., high - low, 8.))
 	for obj in world.query_aabb(box):
 		if not obj.visible: continue
 		if obj.layer == "road":
@@ -101,6 +106,8 @@ func scan(cam, feet: Vector3):
 			if rect.grow(4.).has_point(Vector2(feet.x, feet.z)):
 				solids.append(Solid.new("1928/" + str(at), Vector3(at.x, 0., at.y),
 					Vector3(rect.size.x + .25, stage.ROOF_HEIGHT, rect.size.y + .38), Basis.IDENTITY))
+	if cam is Object and cam.get("expedition") and cam.expedition.enabled():
+		cam.expedition.add_collisions(self, feet)
 
 func _scan_room(base: Vector3, fit):
 	indoor_floor = base.y
@@ -158,10 +165,21 @@ func ground(p: Vector3) -> float:
 		if dock.contains(p, .04):
 			dry = true
 			y = maxf(y, dock.top)
+	var depth := 0.
+	if not dry and swim_enabled:
+		# Feet follow the bank through the shallows. Deeper water hands off
+		# to swimming instead of dropping the walker all the way to the bed.
+		depth = world.water.water_depth(point)
+		y = world.water.level_at(point) - minf(depth, WADE) if depth > 0. else world.water.bed_y(point)
+		dry = true
 	var at := Vector3(p.x, y, p.z)
 	y = ops.rail_floor(at) if dry and ops.walkable(at) else -INF
-	samples[point] = [y, road]
+	samples[point] = [y, road, depth]
 	return y
+
+func open_depth(p: Vector3) -> float:
+	if not swim_enabled or is_finite(indoor_floor) or not is_finite(ground(p)): return 0.
+	return samples[Vector2(p.x, p.z)][2]
 
 func blocker(p: Vector3, skip := "") -> Solid:
 	for item in solids:

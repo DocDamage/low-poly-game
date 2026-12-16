@@ -2,7 +2,7 @@
 
 Run **Launch New Avalon.cmd** for Citizen or **Launch Story.cmd** to start or resume the story. Both launch the Godot project. The separate Windows export does not automatically pick up project edits.
 
-New Avalon uses a 4 × 4 km world. Its harbor comes from Pier District. The other districts combine the project's city kits with landmarks from World Exhibition. Use Save to keep your own copy. For a different starting appearance, use Phone → Profile & cars, then choose Story from Modes. Story and Citizen share the current world.
+New Avalon now spans 5.68 × 5.68 km. Use **P → Expeditions** to visit [the new neighborhoods, cave network, dive sites and B-Sides](EXPEDITIONS.md). Its harbor comes from Pier District. The other districts combine the project's city kits with landmarks from World Exhibition. Use Save to keep your own copy. For a different starting appearance, use Phone → Profile & cars, then choose Story from Modes. Story and Citizen share the current world.
 
 ## First morning
 
@@ -91,7 +91,7 @@ In Story, Citizen or an outdoor Walk on another map, move toward a surface and h
 
 Try the brick apartment by June in Fairhaven. Switch to third person with **V** or **R3**, face the wall and hold forward and jump. On the roof, release jump, turn west, take a running start and jump toward the next apartment. Keep jump held to catch its wall if you come up short.
 
-A Story save during an outdoor climb, jump or vault uses the last foothold. Standing on a roof saves that location. Moving traffic, thin decorations and trees do not provide holds. Open water and restricted operations areas still block movement. Landmark tours, the scripted hotel lobby and railway tunnel, and dedicated activities keep their own controls. Ironworks Roof Run remains the timed course with its existing controls and rewards.
+A Story save during an outdoor climb, jump or vault uses the last foothold. Standing on a roof saves that location. Moving traffic, thin decorations and trees do not provide holds. Wade into open water to swim. Restricted operations areas still block movement. Landmark tours, the scripted hotel lobby and railway tunnel, and dedicated activities keep their own controls. Ironworks Roof Run remains the timed course with its existing controls and rewards.
 
 The controller uses rotated placement bounds for walls, plus downward mesh probes for loaded building and vehicle roofs. Complex overhangs and decorative roof sections can differ from the collision bounds. Standard rooms use measured furniture heights and a ceiling check.
 
@@ -133,7 +133,7 @@ Opening an earlier New Avalon save with the untouched original layout upgrades t
 
 Run `py -3.13 tools/new_avalon.py` from the project with Pillow installed to regenerate the example. `py -3.13 tools/avalon_layout.py` checks it without writing. Use an isolated APPDATA directory for tests so the Story slots stay separate from players’ data.
 
-For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score and optional local song into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street, free parkour and snow tests. The free parkour checks use selected New Avalon layout records and controlled obstacles at 30, 60 and 120 Hz. It leaves the installed game and player saves alone.
+For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score and optional local song into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street, parkour, swim, cave, expedition, B-Sides and snow tests. The free parkour checks use selected New Avalon layout records and controlled obstacles at 30, 60 and 120 Hz. It leaves the installed game and player saves alone.
 
 With local packs installed, use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
 

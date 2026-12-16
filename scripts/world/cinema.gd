@@ -54,13 +54,15 @@ var effect := ShaderMaterial.new()
 var trail
 const OpenFishing=preload("res://scripts/world/open_fishing.gd")
 var angling
+var expedition
+var swim:=preload("res://scripts/world/swim.gd").new()
 
 func update_fishing(dt:float):
 	var boat:=OpenFishing.on_boat(self)
-	if angling and (angling.afloat!=boat or room or (not boat and mode!="Walk")):
+	if angling and (swim.active or angling.afloat!=boat or room or (not boat and mode!="Walk")):
 		angling.queue_free()
 		angling=null
-	if room or (not boat and mode!="Walk"):return
+	if swim.active or room or (not boat and mode!="Walk"):return
 	if not angling:
 		angling=OpenFishing.new()
 		add_child(angling)
@@ -298,7 +300,7 @@ func guest_list() -> void:
 
 func doorway() -> void:
 	door_uid=""
-	if not parkour.grounded():return
+	if not parkour.grounded() or (expedition and expedition.cave):return
 	var best:=4.4
 	for o in ed.world.query_aabb(AABB(current-Vector3(5,2,5),Vector3(10,6,10))):
 		if not o.visible or o.layer!="structure" or main.management.venue(o)=="": continue
@@ -410,6 +412,8 @@ var room_name := ""
 var chase := Vector3.ZERO
 
 func describe() -> String:
+	if expedition and expedition.cave:return "Underground   •   G / LB face route   •   P / View survey"
+	if swim.active:return swim.hint
 	if mode=="Walk" and parkour.state=="climb":
 		return ("Hold X" if pad.active else "Hold Space")+"   •   Forward climb   •   Sideways shimmy   •   Center hang   •   Away kick   •   Release drop"
 	if angling and not (trail and trail.album):
@@ -680,6 +684,8 @@ func enter(kind: String) -> void:
 
 
 func leave() -> void:
+	if expedition:expedition.release()
+	swim.reset(self)
 	parkour.reset()
 	if angling:
 		angling.queue_free()
@@ -799,6 +805,7 @@ func look_input(delta:Vector2):
 		recenter=1.25
 
 func locomotion_key(code:int)->bool:
+	if swim.active and code in [KEY_F,KEY_C,KEY_SPACE]:return true
 	if mode not in ["Walk","Drive"] or landmark_view>0:return false
 	if code==KEY_F and not room:
 		if parkour.grounded():vehicle_action()
@@ -829,6 +836,9 @@ func tick_look(dt:float):
 	else:look_input(motion)
 
 func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bool):
+	if swim.active:
+		swim.camera(self,dt,basis)
+		return
 	var cam:=ed.rig.camera
 	var delta:=current-previous_step
 	var traveled:=Vector2(delta.x,delta.z).length()
@@ -910,6 +920,9 @@ func _input(e:InputEvent):
 		if e is InputEventJoypadButton and not e.pressed and e.device==pad.device:
 			pad.held.erase(e.button_index)
 		return
+	if expedition and expedition.cave_input(e):
+		get_viewport().set_input_as_handled()
+		return
 	if main and main.hud.phone.tale.zone!="":
 		if e.is_action_pressed("ui_cancel"):
 			main.hud.phone.tale.exit_zone()
@@ -924,6 +937,9 @@ func _input(e:InputEvent):
 var gesture:=0.
 var motion:="reach"
 func play_input(e:InputEvent):
+	if expedition and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_E and expedition.interact():
+		get_viewport().set_input_as_handled()
+		return
 	if main and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_T and main.encounters.interact():
 		get_viewport().set_input_as_handled()
 		return
@@ -940,7 +956,7 @@ func play_input(e:InputEvent):
 		if (e.keycode==KEY_R or angling.active() or mode=="Follow" or (door_uid=="" and not main.ops.platform(current))) and angling.interact(self):
 			get_viewport().set_input_as_handled()
 			return
-	if trail and trail.handle(e):
+	if not swim.active and trail and trail.handle(e):
 		get_viewport().set_input_as_handled()
 		return
 	if not activity and e is InputEventKey and e.pressed and not e.echo and locomotion_key(e.keycode):
@@ -1050,8 +1066,11 @@ func play_input(e:InputEvent):
 
 func _move(dt: float) -> void:
 	if main.hud.phone.visible or main.hud.phone.movie:return
+	if expedition and expedition.cave:
+		expedition.step(dt)
+		return
 	if main.hud.phone.tale.move_special(dt):return
-	if mode=="Walk" and not room and ed.world.get_object("pier_fern"):
+	if mode=="Walk" and not room and not swim.active and ed.world.get_object("pier_fern"):
 		if not trail:
 			trail=preload("res://scripts/world/river_trail.gd").new()
 			add_child(trail)
@@ -1104,7 +1123,7 @@ func _move(dt: float) -> void:
 			next+=velocity*dt
 		else:
 			var held:=Input.is_key_pressed(KEY_SPACE) or pad.held.has(JOY_BUTTON_X)
-			parkour.move(self,dt,target,held,running)
+			if not swim.move(self,dt,target,held,running):parkour.move(self,dt,target,held,running)
 	var road:=false
 	if drive:
 		var area:Rect2=ed.world.world_rect().grow(-.12)
@@ -1120,6 +1139,7 @@ func _move(dt: float) -> void:
 			next.z=safe.y
 		var p := Vector2(next.x, next.z)
 		var clear := ed.world.world_rect().has_point(p)
+		if expedition and expedition.enabled() and not expedition.lots.road_clear(next):clear=false
 		if main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(p):clear=false
 		next.y = ed.world.terrain.height_at(p)
 		for obj in ed.world.query_aabb(AABB(next - Vector3(0.4, 1, 0.4), Vector3(0.8, 5, 0.8))):

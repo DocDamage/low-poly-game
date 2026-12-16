@@ -19,6 +19,7 @@ var active_path := -1
 var handle := -1
 var draft: Array = []
 var routes: Array = []
+var deck_index := preload("res://scripts/world/road_height_index.gd").new()
 var junctions: Array = []
 var surface := MeshInstance3D.new()
 var preview := MeshInstance3D.new()
@@ -477,6 +478,7 @@ func rebuild() -> void:
 		preload("res://scripts/world/street_junctions.gd").new().build(self)
 	else:
 		_build_freeform()
+	deck_index.rebuild(routes)
 	surface.mesh = _mesh() if not routes.is_empty() else null
 	if not cut_texture:
 		cut_texture = ImageTexture.create_from_image(cutting)
@@ -544,12 +546,4 @@ func _snap_tile(o: PlacedObject) -> Vector2:
 
 
 func height_at(p: Vector2) -> Variant:
-	var d := INF
-	var result: Variant = null
-	for route in routes:
-		for v in route.line:
-			var gap := p.distance_to(Vector2(v.x, v.z))
-			if gap < d and gap < route.width * 0.5:
-				result = v.y
-				d = gap
-	return result
+	return deck_index.height_at(p)

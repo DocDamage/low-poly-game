@@ -166,6 +166,7 @@ func restore():
 	elif r.has("pos") and r.get("zone","")=="":
 		outside(WBUtil.arr_to_vec3(r.pos))
 		cam.heading=r.get("yaw",0.)
+		phone.expeditions.resume(r)
 	else:outside(Book.MAP.Fairhaven)
 	notify("Continue   /   "+Book.TITLES[d.chapter])
 
@@ -200,9 +201,11 @@ func save_slot():
 	elif cam.mode not in ["Walk","Drive"]:pos=WBUtil.arr_to_vec3(d.get("resume",{}).get("pos",[-1492,0,-6]))
 	if cam.mode=="Walk" and zone=="" and not cam.room:
 		# Save a stable foothold, never an unfinished vault or a midair pose.
-		pos=cam.parkour.resume_position(pos)
+		if not cam.swim.active:pos=cam.parkour.resume_position(pos)
 	elif pos.y>100 and zone=="" and not cam.room:pos=Book.MAP.Fairhaven
 	d.resume={"room":cam.room_uid,"pos":[pos.x,pos.y,pos.z],"yaw":cam.heading,"zone":zone if not driving else ""}
+	if phone.expeditions.cave:d.resume.survey=phone.expeditions.cave.snapshot()
+	elif cam.swim.active:d.resume.swim=cam.swim.snapshot()
 	city().hour=cam.hour
 	var err=WorldIO.save(AUTO,hud.ed.world,hud.ed.rig)
 	if err==OK and (checkpoint or not FileAccess.file_exists(CHECK)):
@@ -474,7 +477,7 @@ func interact():
 	if b.has("game") and not d.get("solved",{}).has(b.id):
 		FieldKit.new().open(self,b)
 		return
-	var line=b.line
+	var line=b.line+preload("res://scripts/expedition/dead_letters.gd").changed_line(b.id,d.get("letters_outcome",""))
 	if b.id=="print":line+=(" The warning bought them ten minutes." if d.choices.paper==0 else " All sixty names are back in the register.")
 	if b.id=="service" and d.get("orders",0)>=3:line="I ordered the same thing yesterday. You knew my name then. Meet me outside at the pier."
 	if b.id=="future":line+="\n"+{"green":"Preserve the Green in trust.","mayor":"Take office and open your public works.","vale":"Transfer the site for housing."}[d.ballot]

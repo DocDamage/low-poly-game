@@ -431,6 +431,9 @@ func _input(event: InputEvent) -> void:
 				hud.phone.tale.ui.cancel()
 				get_viewport().set_input_as_handled()
 			return
+		if cinema.expedition and cinema.expedition.cave_input(event):
+			get_viewport().set_input_as_handled()
+			return
 		if hud.phone.tale.active() and not hud.phone.visible and not cinema.activity and event is InputEventKey and event.pressed and not event.echo and not _typing() and event.keycode in [KEY_Q,KEY_Y] and not event.ctrl_pressed:
 			if event.keycode==KEY_Q:hud.phone.tale.interact()
 			else:hud.phone.open("Journal")

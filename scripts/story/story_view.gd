@@ -90,7 +90,7 @@ func title(words):
 
 func tick(dt):
 	var d=story.state()
-	panel.visible=not phone.movie and not is_instance_valid(hud.start_screen) and not hud.neighborhood.visible and not cam.activity
+	panel.visible=not phone.movie and not (cam.expedition and cam.expedition.cave) and not is_instance_valid(hud.start_screen) and not hud.neighborhood.visible and not cam.activity
 	if cut_time>0:
 		cut_time-=dt
 		title_line.modulate.a=clampf(minf(cut_time,4.-cut_time)*1.75,0.,1.)

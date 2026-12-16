@@ -12,6 +12,7 @@ var pet
 var active_city={}
 var movie
 var tale=preload("res://scripts/story/avalon_story.gd").new()
+var expeditions=preload("res://scripts/expedition/expedition.gd").new()
 var apps=preload("res://scripts/story/story_apps.gd").new()
 var mirror
 var rear
@@ -38,6 +39,7 @@ func setup(parent):
 	rows.add_theme_constant_override("separation",8)
 	tale.setup(self)
 	apps.setup(tale)
+	expeditions.setup(self)
 
 func note(s,accent=false):
 	var l=Label.new()
@@ -55,6 +57,7 @@ func action(s,fn,parent=rows):
 	return b
 
 func close():
+	expeditions.field_choice={}
 	hide()
 	if cam.mode!="":Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
@@ -75,6 +78,9 @@ func change(s):
 func open(tab="Home"):
 	var city=hud.ed.world.city
 	if not city.get("citizen",false) or movie:return
+	expeditions.sync()
+	if expeditions.cave and tab not in ["Expeditions","Cave survey","Dive log","B-Sides"]:tab="Expeditions"
+	if tab!="Expeditions":expeditions.field_choice={}
 	var t=main.life.trade
 	var p=t.player()
 	Life.begin(city,p)
@@ -90,12 +96,16 @@ func open(tab="Home"):
 	scroll.scroll_vertical=0
 	var head=HBoxContainer.new()
 	rows.add_child(head)
-	action("‹ Apps" if tab!="Home" else "Avalon",open.bind("Home"),head).grab_focus()
+	var back:="Expeditions" if tab in ["Cave survey","Dive log","B-Sides","Neighborhoods"] else "Home"
+	action("‹ Trips" if back=="Expeditions" else ("‹ Apps" if tab!="Home" else "Avalon"),open.bind(back),head).grab_focus()
 	action("Close  [P]",close,head)
 	note("%s   /   Day %d    %02d:%02d    $%d"%[tab,city.day+1,cam.hour,fmod(cam.hour,1.)*60,p.cash],true)
 	if last_status!="":
 		note(last_status)
 		last_status=""
+	if expeditions.enabled() and tab in ["Expeditions","Cave survey","Dive log","B-Sides","Neighborhoods"]:
+		expeditions.app.show(tab)
+		return
 	if tale.active():
 		if tab=="Activities":
 			tale.activities.show_page()
@@ -111,6 +121,7 @@ func open(tab="Home"):
 		"Home":
 			var grid=GridContainer.new()
 			grid.columns=2
+			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)
 			for name in ["Messages","Banking","GPS","Jobs","Inventory","Apartment","Pets","Newspaper","Story","Election","Garage","Decorate"]:
 				action(name,open.bind(name),grid)
@@ -344,6 +355,7 @@ func work(job):
 	if cam.shift.is_empty():open("Jobs")
 
 func route():
+	if expeditions.cave:return
 	if cam.room or cam.mode not in ["Walk","Drive"] or movie or tale.zone!="":return
 	var graph=main.life.graph
 	if graph.get_point_count()==0:return
@@ -351,6 +363,9 @@ func route():
 	var id=target if cam.shift.is_empty() else cam.shift.stops[cam.shift.index]
 	var o=hud.ed.world.get_object(id)
 	var lead=tale.destination() if tale.active() and (id=="" or cam.shift.get("story",false)) else Vector3.INF
+	if expeditions.enabled() and id=="" and cam.shift.is_empty():
+		var trip=expeditions.lead()
+		if not trip.is_empty():lead=trip.pos
 	var bounds=Rect2(22,hud.size.y-211,222,184)
 	var center=bounds.get_center()
 	hud.draw_rect(bounds,Color("0f2536ed"))

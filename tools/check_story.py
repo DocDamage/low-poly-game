@@ -7,9 +7,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ("avalon_cases", "avalon_opening", "story_activities", "street_encounters", "snow_roads",
-         "paradise", "aviation", "vertical", "parkour", "watersports", "arcade_a", "arcade_b")
+         "paradise", "aviation", "vertical", "parkour", "swimming", "caves", "secrets", "expedition", "watersports", "arcade_a", "arcade_b")
 WORLD = ("resident.gd", "wardrobe.gdshader", "street_encounters.gd", "street_scene.gd",
-         "season.gdshader", "snow_tracks.gd", "citizen_life.gd", "parkour.gd", "parkour_space.gd")
+         "season.gdshader", "snow_tracks.gd", "citizen_life.gd", "parkour.gd", "parkour_space.gd",
+         "road_height_index.gd", "swim.gd", "swim_effect.gdshader", "water_map.gd", "terrain_map.gd")
 
 
 def run():
@@ -21,12 +22,14 @@ def run():
         (folder / "project.godot").write_text('config_version=5\n[application]\nconfig/name="New Avalon tests"\n')
         files = [ROOT / "scripts/ui/ui_theme.gd", ROOT / "data/story/opening/bwv847.ogg"]
         files.append(ROOT / "build/Examples/NewAvalon.world.json")
+        files.append(ROOT / "scripts/core/wb_util.gd")
+        files.extend((ROOT / "assets/expedition").glob("*.glb"))
         files.extend(ROOT / "tests" / f"test_{name}.gd" for name in TESTS)
         files.extend(ROOT / "scripts/world" / name for name in WORLD)
         track = ROOT / "data/story/opening/start_over.ogg"
         if track.exists():
             files.append(track)
-        files.extend(path for folder_name in ("story", "leisure", "arcade")
+        files.extend(path for folder_name in ("story", "leisure", "arcade", "expedition")
                      for path in (ROOT / "scripts" / folder_name).glob("*.gd*")
                      if path.suffix in (".gd", ".gdshader") and path.name not in ("avalon_story.gd", "story_apps.gd"))
         for file in files:

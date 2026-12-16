@@ -65,7 +65,7 @@ func move(cam, dt: float, wish: Vector3, held: bool, sprint: bool):
 	cam.lift = vertical
 	# Retain the legacy jump readout for observers. feet already includes it.
 	cam.jump_y = 0. if grounded() else maxf(.01, feet.y - takeoff)
-	if landed:
+	if landed and space.open_depth(feet) < Space.WADE:
 		cam.main.soundscape.foot(feet, space.road)
 		cam.pad.pulse(.38 if roll > 0. else .22, .09)
 

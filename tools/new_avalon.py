@@ -4,6 +4,7 @@ import base64, io, json, random, copy, math
 from itertools import pairwise
 from PIL import Image, ImageDraw
 from avalon_layout import connect_grid, validate
+from avalon_expansion import expand, validate_expansion
 
 root = Path("build/Examples")
 world = json.loads((root/"PierDistrict.world.json").read_text())
@@ -164,6 +165,8 @@ for side in [-1,1]:
 city["paths"]=connect_grid(city["paths"])
 city["layout_revision"]=3
 city["grid_junctions"]=True
+expand(world, coast, models, trees, place, road)
 validate(world)
+validate_expansion(world)
 (root/"NewAvalon.world.json").write_text(json.dumps(world,separators=(",",":")))
 print(len(objects),"objects",len(city["paths"]),"routes")

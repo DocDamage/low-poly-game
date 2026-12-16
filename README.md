@@ -1,6 +1,10 @@
 # low-poly-game
 a low poly gta type game
 
+## New Avalon Expeditions
+
+Use **P → Expeditions** in Story or Citizen to explore 14 new districts, the connected cave network and four dive sites. Visit the bandstand on New Haven Green to begin **Dead Letters**. Look for pink tags to discover **B-Sides**. [Field guide and controls](docs/EXPEDITIONS.md)
+
 ## Source checkout
 
 This repository contains the Godot 4.7.2 project code, editor, story, tests, build scripts and six example map layouts. The playable game also depends on local resources. The example maps store references to models along with placements and terrain data.

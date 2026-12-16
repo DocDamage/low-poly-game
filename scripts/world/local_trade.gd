@@ -19,6 +19,15 @@ func setup(owner) -> void:
 
 func reset() -> void:
 	ledger=life.w.city.get_or_add("neighborhood",{})
+	# Seed only new areas. The simulation takes over after the first month.
+	if life.w.city.has("expedition_sites"):
+		var initial:=preload("res://scripts/expedition/expedition_sites.gd").DISTRICTS
+		var local:Dictionary=ledger.get_or_add("streets",{})
+		for place in initial:
+			if local.has(place):continue
+			var rating:int=initial[place][0]
+			local[place]={"value":rating,"rent":12+int(rating*.6),"safety":65,
+				"status":"Wealthy" if rating>=75 else ("Neglected" if rating<=30 else "Stable"),"low":rating<=30}
 	if life.w.city.has("in_transit") and life.get_tree().current_scene.cinema.shift.is_empty():
 		var parcel=life.w.city.in_transit
 		book(parcel.from)[parcel.item]+=parcel.amount
