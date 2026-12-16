@@ -612,6 +612,9 @@ func lobby(kind:String) -> void:
 				prop(225,s*4.83,2.74,-5.66,0,1.5)
 
 func leisure(kind:String) -> void:
+	if kind=="Arcade" and life.w.city.has("story") and life.w.city.get("story_enabled",true):
+		preload("res://scripts/arcade/floor.gd").build(self)
+		return
 	for s in [-1,1]:
 		for j in 3:
 			var z:float=-2.85+j*2.81

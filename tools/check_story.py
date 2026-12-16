@@ -6,7 +6,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TESTS = ("avalon_cases", "avalon_opening", "story_activities", "street_encounters", "snow_roads")
+TESTS = ("avalon_cases", "avalon_opening", "story_activities", "street_encounters", "snow_roads",
+         "paradise", "aviation", "vertical", "watersports", "arcade_a", "arcade_b")
 WORLD = ("resident.gd", "wardrobe.gdshader", "street_encounters.gd", "street_scene.gd",
          "season.gdshader", "snow_tracks.gd", "citizen_life.gd")
 
@@ -21,7 +22,11 @@ def run():
         files = [ROOT / "scripts/ui/ui_theme.gd", ROOT / "data/story/opening/bwv847.ogg"]
         files.extend(ROOT / "tests" / f"test_{name}.gd" for name in TESTS)
         files.extend(ROOT / "scripts/world" / name for name in WORLD)
-        files.extend(path for path in (ROOT / "scripts/story").glob("*.gd*")
+        track = ROOT / "data/story/opening/start_over.ogg"
+        if track.exists():
+            files.append(track)
+        files.extend(path for folder_name in ("story", "leisure", "arcade")
+                     for path in (ROOT / "scripts" / folder_name).glob("*.gd*")
                      if path.suffix in (".gd", ".gdshader") and path.name not in ("avalon_story.gd", "story_apps.gd"))
         for file in files:
             target = folder / file.relative_to(ROOT)

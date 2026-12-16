@@ -8,7 +8,7 @@ This repository contains the Godot 4.7.2 project code, editor, story, tests, bui
 Before opening the project on another machine, restore the following from your own licensed local installation. Keep the same paths relative to `project.godot`.
 
 - Restore the resource folders under `scenes/` alongside `main.tscn`. Godot loads some meshes and textures when compiling scripts.
-- Restore `CityAudio/`, `CityAudio_B/`, `CityAudio_C/`, `CityRadioPack/` (including its helper script) and `Music/`. Merge the local bulletins into `data/story/` without replacing `opening/`. Windows can generate the in-world bulletins with `tools/story_radio.ps1` and ffmpeg. The [opening](docs/OPENING.md) has a bundled instrumental and separate slots for recorded actors.
+- Restore `CityAudio/`, `CityAudio_B/`, `CityAudio_C/`, `CityRadioPack/` (including its helper script) and `Music/`. Merge the local bulletins into `data/story/` without replacing `opening/`. Windows can generate the in-world bulletins with `tools/story_radio.ps1` and ffmpeg. The [opening](docs/OPENING.md) includes a short instrumental cut and separate slots for recorded actors. Import the optional local song to unlock the full 105-shot film.
 - For the cinema and reading room, restore `build/Movies/` and `build/Collections/`. Preview images linked in the local guide are also kept offline.
 - Keep the source asset packs outside the repository. Set the asset folder in World Builder and run **Index / Rescan** to rebuild the local library. The paths in the original guide below are examples from the development machine.
 
@@ -21,6 +21,8 @@ Without local packs, run `python tools/avalon_layout.py` with Python 3.10 or lat
 **[New Avalon](Launch%20New%20Avalon.cmd)** · [Story mode](Launch%20Story.cmd) · [Citizen guide](docs/NEW_AVALON.md)
 
 Launch Story to start or resume the eight chapters of *Somewhere Between Here and Tomorrow*. Meet 28 characters and investigate 24 linked cases. Press **Q** at a gold marker, **T** to join a street encounter, **Y** for evidence and **P** for your phone. [Story and activities](docs/NEW_AVALON.md#somewhere-between-here-and-tomorrow) · [Opening and actor recording](docs/OPENING.md) · [Street encounters](docs/STREET_LIFE.md#meeting-neighbors-in-new-avalon)
+
+Open **P → Activities** in Story to fly the gate course, skydive, ride a jet ski, bungee jump, run the rooftops, climb East Ridge or play one of eight cabinets at Afterglow Arcade. [Sports controls and arcade guide](docs/NEW_AVALON.md#sports)
 
 **[Launch World Exhibition](Launch%20World%20Exhibition.cmd)** · [All 72 buildings](build/Examples/Landmarks.png) · [Outdoor tower](build/Examples/ExhibitionTower.png) · [Visitor guide](docs/LANDMARKS.md) · [Activities and museum collection](docs/ACTIVITIES.md)
 

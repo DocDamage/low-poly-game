@@ -1,8 +1,27 @@
 # New Avalon opening
 
-Use **Launch Story.cmd** to see the 18-shot opening on a new game. On an existing save, use **P → Story → Replay opening**. Esc skips the film. The first viewing grants the pier photograph even if skipped. Replays return to the same place without duplicating the clue.
+Use **Launch Story.cmd** to see the opening on a new game. On an existing save, use **P → Story → Replay opening**. Esc skips the film. The first viewing grants the pier photograph even if skipped. Replays return to the same place without duplicating the clue.
 
 The camera starts inside Ruth’s 1928 viewfinder, follows the waterfront broadcast and the cab, then cuts from the photograph to the moment it was taken. Film grain, split color, tape tracking, bloom and the chrome title run inside the opening overlay. The effect leaves captions and controls readable and ends when the film closes.
+
+## Full song cut
+
+Copy the audio pack’s `data` folder alongside `project.godot`, merging folders. The track belongs at `data/story/opening/start_over.ogg`. Open the project in Godot 4.7.2 and wait for the import. Keep looping off. Re-export to include it in a local Windows build. The source repository excludes this recording.
+
+**Replay opening** automatically picks the 105-shot version when the 5 min 47.60 sec track is installed. **Replay short cut** still plays the 18-shot version. To return to the short version by default, move the long track outside the project. If its duration differs by more than 0.20 seconds, the game logs a warning and uses the short cut.
+
+| Song time | Scene |
+| --- | --- |
+| 0:00–0:30 | Ruth raises her camera. A broadcast and a visitor bring the player back to Fairhaven. |
+| 0:30–1:50 | An earlier morning in a powder-blue coupe. A paper map points to Paradise Hotel, room 309. |
+| 1:50–2:21 | The third-floor corridor, a pair of heels, a fire escape, spilled oranges and a slide across the hood. |
+| 2:21–3:10 | The coupe races through dusk. A plane banks and a parachute opens over Avalon. |
+| 3:10–3:40 | The engine idles at the county line. The map changes hands. |
+| 3:40–4:52 | A roll, a second jump and a break in the clouds. The memories give way to sunrise. |
+| 4:52–5:22 | A jet ski spins off a ramp in the harbor. The map flies away on the road back to the cab. |
+| 5:22–5:47.60 | Frankie hands over a print from 1928. The chrome title appears over the last bars. |
+
+The long version follows the audio playhead, with a frame clock for silent playback. The first five recorded cues run during the instrumental introduction. The cab exchange stays subtitled under the vocals. The short version uses all nine cues.
 
 ## Recording human voices
 
@@ -27,7 +46,7 @@ For studio sessions, put separate takes in `data/story/opening/`. Godot checks W
 | 37.4–40.8 | `again.wav` | Frankie, a little tired of this routine. “Yeah, that’s what you said last time.” |
 | 40.8–46.7 | `print.wav` | Player, recognizing the face. “That’s me. On the pier.” At 44.1, quietly, “In 1928.” |
 
-## Score and sound
+## Short cut and sound settings
 
 The bundled instrumental, `data/story/opening/bwv847.ogg`, is a synth adaptation of the opening four bars of J. S. Bach’s Prelude in C minor, BWV 847. It uses the [1866 Bach-Gesellschaft score, edited by Franz Kroll, volume XIV, page 6](https://s9.imslp.org/files/imglnks/usimg/5/52/IMSLP02207-BWV0847.pdf). The edit repeats and revoices the figures over a synth bass, electronic drums and stereo pads. All sounds in the render are synthesized, with no sampled recordings. The composition is Bach’s.
 

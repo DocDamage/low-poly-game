@@ -7,6 +7,8 @@ const HOME = "avalon_1708"
 const SHOP = "pier_fern"
 const ROOMS = {"Fairhaven":HOME, "Eddie’s":"pier_sushi", "Stacks":"avalon_Stacks", "Union":"avalon_GrandTerminal", "Exchange":"avalon_Market", "Council":"avalon_Capitol","Fern":SHOP}
 const MAP = {
+ "Regional airport":Vector3(344,0,-292), "Jetty":Vector3(-66,0,107), "Jump tower":Vector3(78,0,109),
+ "Roof course":Vector3(1436,0,705), "Climbing wall":Vector3(1504,0,-995), "High Street arcade":Vector3(382.5,0,-159),
  "East Turn":Vector3(-1278,0,-10), "East Bend":Vector3(-1278,0,118),
  "West Bend":Vector3(-1662,0,118), "West Turn":Vector3(-1662,0,-10),
  "Fairhaven":Vector3(-1492,0,-3), "Grocer":Vector3(-1421,0,-2), "Row houses":Vector3(-1519,0,113),

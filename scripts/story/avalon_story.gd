@@ -665,7 +665,7 @@ func _process(dt):
 	if zone=="hotel" and not past():exit_zone()
 	stage.tick(dt)
 	ui.tick(dt)
-	if state().intro and not state().end and main.life.running and not cam.paused and not is_instance_valid(hud.start_screen) and ui.mode!="intro":
+	if state().intro and not state().end and main.life.running and not cam.paused and not is_instance_valid(hud.start_screen) and ui.mode!="intro" and not (ui.session and ui.session.paused):
 		state().play_seconds=float(state().get("play_seconds",0.))+dt
 	if phone.movie or not state().intro:return
 	duration-=dt

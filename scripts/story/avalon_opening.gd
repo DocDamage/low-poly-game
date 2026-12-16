@@ -31,6 +31,11 @@ const TAXI = Vector3(-1493.35,.16,-8.25)
 const CROSSING = Vector3(-1421,.16,-8.25)
 const PIER = Vector3(-18,.29,114)
 var mix:=preload("res://scripts/story/opening_audio.gd").new()
+const Edit=preload("res://scripts/story/start_over_edit.gd")
+var cuts:Array=CUTS
+var extended
+var clock=0.
+var saved_far
 var shot := 0
 var phase := 0.
 var story
@@ -53,20 +58,26 @@ var protest
 var petitioner
 var key_light
 
-func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable):
+func lead(parent):
+	var person=story.stage.life._person(37,false,story.state().appearance)
+	parent.add_child(person)
+	person.set_process(false)
+	return person
+
+func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable, short_cut:=false):
 	story=owner_story
 	room=apartment
 	camera=story.hud.ed.rig.camera
 	saved_projection=camera.projection
 	saved_near=camera.near
+	saved_far=camera.far
 	titles=Titles.new()
 	overlay.add_child(titles)
 	titles.setup(skip)
 	var stage=story.stage
 	# The person caught in the opening must match the saved glass plate,
 	# even after a haircut or outfit change later in the story.
-	hero=stage.life._person(37,false,story.state().appearance)
-	add_child(hero)
+	hero=lead(self)
 	june=stage.actor("June",self)
 	frank=stage.actor("Frankie",self)
 	ruth=stage.actor("Ruth",self)
@@ -112,31 +123,45 @@ func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable):
 	key_light=stage.glow(self,Vector3.ZERO,4.)
 	key_light.light_energy=1.05
 	add_child(mix)
-	mix.start(story.main.soundscape.radio,CUTS)
+	var track=null if short_cut else mix.clip("start_over")
+	if track and absf(track.get_length()-Edit.LENGTH)>.20:
+		push_warning("This cut needs the 5:47.60 track. Playing the short intro.")
+		track=null
+	if track:
+		cuts=Edit.timeline(CUTS)
+		extended=Edit.new()
+		add_child(extended)
+		extended.setup(self)
+		camera.far=maxf(saved_far,1100.)
+	mix.start(story.main.soundscape.radio,cuts,track)
 	begin_cut()
 	frame()
 
 func stop():
 	mix.stop()
 	camera.near=saved_near
+	camera.far=saved_far
 	camera.projection=saved_projection
 	hide()
 	titles.hide()
 
 func advance(dt:float) -> bool:
-	mix.advance(dt)
-	phase+=dt
+	var next=mix.position(clock+dt)
+	var delta=maxf(0.,next-clock)
+	clock+=delta
+	mix.advance(delta)
+	phase+=delta
 	var previous:=shot
-	while phase>=CUTS[shot].seconds:
-		phase-=CUTS[shot].seconds
+	while phase>=cuts[shot].seconds:
+		phase-=cuts[shot].seconds
 		shot+=1
-		if shot==CUTS.size():return true
+		if shot==cuts.size():return true
 	if shot!=previous:begin_cut()
 	frame()
 	return false
 
 func begin_cut():
-	var row=CUTS[shot]
+	var row=cuts[shot]
 	var id=row.id
 	var kitchen=id in ["rent","cake","lost"]
 	var outside=id in ["wheel","curb","driver","handoff","denial","again","print"]
@@ -151,7 +176,8 @@ func begin_cut():
 	protest.visible=id=="vote"
 	key_light.visible=hero.visible or ruth.visible
 	titles.caption(story.personalize(row.get("who","")),row.get("line",""),row.get("place",""))
-	mix.cue(id,phase)
+	if extended:extended.visible=row.get("feature",false)
+	if not extended or clock<26.1:mix.cue(id,phase)
 	if id=="print":
 		plate=story.ui.plate_card(titles)
 	elif is_instance_valid(plate):
@@ -176,10 +202,13 @@ func view(eye:Vector3, target:Vector3, fov:float, bank:=0.):
 		key_light.position=eye+camera.global_basis.x*.75+Vector3.UP*.6
 
 func frame():
-	var row=CUTS[shot]
+	var row=cuts[shot]
 	var id=row.id
 	var t:float=phase/row.seconds
 	var ease:=smoothstep(0.,1.,t)
+	if row.get("feature",false):
+		extended.sample(row,phase)
+		return
 	titles.animate(id,t,phase)
 	match id:
 		"lens":

@@ -155,6 +155,8 @@ func objectives():
 		note("Replace current progress with this chapter’s checkpoint?",true)
 		button("Confirm restart",s.reload_slot.bind(s.CHECK)))
 	button("Replay opening",s.ui.opening.bind(true))
+	if ResourceLoader.exists("res://data/story/opening/start_over.ogg"):
+		button("Replay short cut   /   52 sec",s.ui.opening.bind(true,true))
 
 func walk():
 	var home=s.hud.ed.world.get_object(cam.room_uid)

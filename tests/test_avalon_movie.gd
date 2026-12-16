@@ -10,12 +10,17 @@ func run():
 	await h.start_role("Story")
 	var s=h.phone.tale
 	var u=s.ui
-	var expected=u.Opening.CUTS.size()
+	var expected=u.movie.cuts.size()
+	var dry_run=DisplayServer.get_name()=="headless"
 	var count=0
 	var errors=0
 	var last=-1
 	while h.phone.movie:
-		if u.shot!=last and u.phase>=u.Opening.CUTS[u.shot].seconds*.5:
+		# Headless checks sample the same timeline without waiting six minutes.
+		if dry_run:
+			u.tick(.4)
+			if not h.phone.movie:break
+		if u.shot!=last and u.phase>=u.movie.cuts[u.shot].seconds*.5:
 			last=u.shot
 			count+=1
 			await snap("shot"+str(last+1))
@@ -78,6 +83,7 @@ func press(code):
 		Input.parse_input_event(event)
 
 func snap(label):
+	if DisplayServer.get_name()=="headless":return
 	await RenderingServer.frame_post_draw
 	var im=root.get_texture().get_image()
 	im.resize(960,540)

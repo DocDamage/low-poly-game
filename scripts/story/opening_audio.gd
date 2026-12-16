@@ -24,7 +24,16 @@ func clip(key:String) -> AudioStream:
 			return load(path) as AudioStream
 	return null
 
-func start(station, cuts:Array):
+# Sample the hardware playhead for the long cut. The fallback clock supports
+# muted play, the dummy headless mixer and deterministic frame stepping.
+var follow_audio=false
+var latency=0.
+func position(fallback:float) -> float:
+	if not follow_audio or not score.playing:return fallback
+	var audio_time=score.get_playback_position()+AudioServer.get_time_since_last_mix()-latency
+	return maxf(0.,audio_time)
+
+func start(station, cuts:Array,track:AudioStream=null):
 	radio=station
 	add_child(score)
 	add_child(speech)
@@ -37,7 +46,9 @@ func start(station, cuts:Array):
 		if take:
 			if take.get_length()>pair[1]+.03:push_warning("Opening take too long for its cue: "+pair[0])
 			takes[pair[0]]=take
-	score.stream=clip("score")
+	follow_audio=track!=null and DisplayServer.get_name()!="headless"
+	if follow_audio:latency=AudioServer.get_output_latency()
+	score.stream=track if track else clip("score")
 	if not score.stream:score.stream=clip("bwv847")
 	radio.stop_story()
 	radio.opening_mix=score.stream!=null
@@ -67,7 +78,8 @@ func advance(dt:float):
 	else:speech.volume_db=-3.
 	duck=move_toward(duck,1. if speech.playing else 0.,dt*(11. if speech.playing else 2.6))
 	if score.playing:
-		score.volume_linear=db_to_linear(-9.-duck*7.)*smoothstep(0.,.85,duration-time)
+		score.volume_linear=db_to_linear(-9.-duck*7.)
+		if duration<60.:score.volume_linear*=smoothstep(0.,.85,duration-time)
 
 func stop_players():
 	speech.stop()

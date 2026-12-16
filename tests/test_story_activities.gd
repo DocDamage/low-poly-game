@@ -103,7 +103,7 @@ func exercise():
 	games.setup(self)
 	check(games.target_place()=="" and not story.has("activities"),"old saves stay untouched")
 	phone.open("Activities")
-	check(phone.rows.get_child_count()==4,"four app buttons")
+	check(phone.rows.get_child_count()==11,"all eleven activity destinations")
 	test_lap()
 	await test_camera()
 	await test_switchboard()

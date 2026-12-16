@@ -43,7 +43,9 @@ func _person(index,child,appearance,job=""):
 	return actor
 
 func _box(parent,size,at,_color,_glow):
-	var prop=stage.group(parent,at)
+	var prop=MeshInstance3D.new()
+	parent.add_child(prop)
+	prop.position=at
 	prop.scale=size
 	return prop
 
@@ -86,7 +88,7 @@ func run():
 	hud.ed.add_child(cam.room)
 	cam.room.position=Vector3.UP*1200.
 	ui.setup(self)
-	ui.opening()
+	ui.opening(false,true)
 	var movie=ui.movie
 	if ResourceLoader.exists("res://data/story/opening/bwv847.ogg"):
 		check(movie.mix.score.playing and opening_mix,"intro score loaded and background paused")
@@ -129,7 +131,7 @@ func run():
 	check(completions==[false] and stopped==1,"finish once")
 	check(camera.position==Vector3(3,4,5) and is_equal_approx(camera.near,.37) and camera.fov==67. and camera.projection==Camera3D.PROJECTION_ORTHOGONAL,"restore camera")
 	check(stage.visible and cam.avatar.visible,"restore stage and avatar")
-	ui.opening(true)
+	ui.opening(true,true)
 	# Silent PCM stands in for an actor only in this test. Exercise the actual
 	# cue player and sidechain without requiring anyone's personal recordings.
 	var take=AudioStreamWAV.new()
@@ -149,7 +151,7 @@ func run():
 	check(not mix.speech.playing and not mix.score.playing and not opening_mix,"skip stops both players")
 	check(completions==[false,true] and stopped==2 and not phone.movie,"skip replay once")
 	preference="off"
-	ui.opening(true)
+	ui.opening(true,true)
 	ui.movie.mix.takes["morning"]=take
 	ui.tick(2.45)
 	check(not ui.movie.mix.speech.playing and not ui.movie.mix.score.playing,"respect audio preference")
@@ -157,7 +159,60 @@ func run():
 	check(completions==[false,true] and stopped==3 and stage.visible,"unload without rewards")
 	await process_frame
 	check(hud.ed.get_child_count()==4,"no leaked sets")
-	# Three rapid skip/replays finish faster than the mixer drains stopped streams.
+	await inspect_feature(camera)
+	# Rapid skip/replays finish faster than the mixer drains stopped streams.
 	await create_timer(.45).timeout
 	print("Opening shots ",seen.size()," • failures ",errors)
 	quit(errors)
+
+func inspect_feature(camera):
+	var shader=preload("res://scripts/story/start_over_sky.gdshader")
+	check(shader.get_shader_uniform_list().size()>=2,"sunset shader uniforms")
+	var cuts=View.Opening.Edit.timeline(View.Opening.CUTS)
+	var at=0.
+	for row in cuts:
+		check(row.seconds>0. and absf(at-row.get("at",at))<.0001,"cut point "+row.id)
+		at+=row.seconds
+	check(absf(at-347.6)<.0001 and cuts[-1].id=="title","full edit length")
+	if not ResourceLoader.exists("res://data/story/opening/start_over.ogg"):return
+	preference="auto"
+	var original=camera.global_transform
+	var old_far=camera.far
+	ui.opening(true)
+	var film=ui.movie
+	check(film.extended and film.mix.score.stream.resource_path.ends_with("start_over.ogg"),"feature track selected")
+	if not film.extended:
+		ui.cancel()
+		return
+	film.mix.follow_audio=false
+	var seen=[]
+	var timeline=0.
+	var car=film.extended.road.car
+	for i in 7100:
+		if not phone.movie:break
+		var row=film.cuts[film.shot]
+		if row.id not in seen:
+			seen.append(row.id)
+			if row.id in ["map","hall","county","pulse","title"]:await process_frame
+		check(camera.global_transform.is_finite(),"camera "+row.id)
+		check(film.extended.visible==row.get("feature",false),"set "+row.id)
+		if row.id=="map":check(film.extended.road.chart.visible,"map visible")
+		if row.id=="hall":check(film.extended.hotel.visible,"hotel visible")
+		if row.id=="jump":check(film.extended.harbor.ski.hull.is_visible_in_tree(),"harbor jump")
+		if row.id=="county":check(film.extended.road.ruth.visible,"passenger")
+		if row.id=="paper_trail":check(car.is_visible_in_tree(),"last chase")
+		if timeline>30.4:check(film.mix.played=="lost","no voiceover on vocals")
+		timeline+=.05
+		ui.tick(.05)
+	check(seen.size()==cuts.size() and not phone.movie,"all full cuts reached")
+	check(absf(timeline-347.6)<.06,"feature wall time")
+	check(camera.global_transform.is_equal_approx(original) and is_equal_approx(old_far,camera.far),"full camera restored")
+	check(not opening_mix and completions[-1],"feature completion")
+	await process_frame
+	ui.opening(true)
+	ui.tick(127.4)
+	check(ui.movie.extended.hotel.visible,"jump to second verse")
+	ui.cancel()
+	await process_frame
+	check(not opening_mix and hud.ed.get_child_count()==4,"no leaked feature sets")
+	print("Extended opening shots ",seen.size(),"    running time ",timeline)

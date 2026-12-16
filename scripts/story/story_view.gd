@@ -12,6 +12,7 @@ var goal
 var toast
 var tracker
 var movie
+var session
 var photo
 var title_line
 var phase:float:
@@ -154,6 +155,9 @@ func start_scene(kind):
 			child.hide()
 
 func close_scene():
+	if session:
+		session.shutdown()
+		session=null
 	if movie:
 		movie.stop()
 		movie.queue_free()
@@ -172,6 +176,7 @@ func close_scene():
 func cancel():
 	match mode:
 		"intro":end_opening()
+		"leisure":session.back()
 		"credits","field":close_scene()
 		"talk":
 			callback=Callable()
@@ -185,7 +190,7 @@ func rectangle(parent,tint):
 	n.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return n
 
-func opening(again=false):
+func opening(again=false,short_cut=false):
 	if phone.movie:return
 	replay=again
 	start_scene("intro")
@@ -203,7 +208,7 @@ func opening(again=false):
 		if is_instance_valid(node) and node.visible:
 			node.hide()
 			original.append(node)
-	movie.start(story,room.position,overlay,end_opening)
+	movie.start(story,room.position,overlay,end_opening,short_cut)
 
 func end_opening():
 	if mode!="intro":return
@@ -334,6 +339,6 @@ func credits(ending):
 	line.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
 	line.custom_minimum_size.x=minf(hud.size.x*.8,650)
 	label(stack,story.state().press[1].line,17,"ffcc87")
-	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nTess, Sal, Dex, Anwar, Nia, Pearl, Cal and Bea\nOpening   /   J. S. Bach, BWV 847  ·  New Avalon synth adaptation\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
+	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nTess, Sal, Dex, Anwar, Nia, Pearl, Cal and Bea\nExtended opening   /   Start Over     •     Short cut   /   Bach, BWV 847\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
 	hud.button(stack,"Continue free play",close_scene,true)
 

@@ -18,7 +18,7 @@ You start at 07:00 with $1,800. Rent is $175 every seven days. The first payment
 - To furnish a home, stand inside and face an open spot. **Decorate** places a piece 1.2 metres ahead. The last item can be returned.
 - Use **Neighbors** to talk or help out. Trust changes once a day per person. Two positive interactions make a friend. Use Election to see your progress.
 - **Businesses** lets you buy shops, set prices, hire, order fish and link two owned restaurants. Each branch keeps its own stock and balance sheet.
-- **Story** shows the current lead. Choose **Replay opening** to see the [18-shot film](OPENING.md) again. Esc skips it and keeps the photograph.
+- **Story** shows the current lead. Choose **Replay opening** to see the [full or short film](OPENING.md) again. Esc skips it and keeps the photograph.
 - On foot, press **T** or **D-pad left** when you see a [street prompt](STREET_LIFE.md#meeting-neighbors-in-new-avalon). Help a stranded driver, talk to someone passing by or listen while two residents sort out a disagreement. Walking away keeps your lead intact.
 - In winter, snow builds up in wet weather and melts as the roads dry. Yellow avenue markings show through the slush. Traffic and the player leave paired tire marks near the camera. They fade over 24 seconds or disappear when you leave the area. The tire mask covers a 72 m square and checks surface height on bridges. Roads with markings baked into a single texture receive the general slush transparency.
 
@@ -75,6 +75,36 @@ Choose **P → Activities**. Each game supplies its own destination and instruct
 | Switchboard | At Signal box, rotate tiles until every lamp connects to the gold source. Match par for the bonus. | $35 |
 | Wharf Crane | At Wharf, time eight releases over the stack. Allow for sideways drift. Land four loads for a prize or seven for the bonus. | $35 |
 
+### Sports
+
+From **P → Activities**, pick a sport and choose **Travel and play** to start there immediately. For the drive, choose **Follow GPS** and press **Q** at the marker. Finish your shift or train assignment first. These are dedicated courses. The game returns you to the venue after each session, with your current investigation intact.
+
+Move with WASD, arrow keys, left stick or D-pad. **Space** maps to controller **A**, and **Shift** to **X**. Press **P** or **Start** for pause and retry controls. Esc resumes a pause or leaves an active round. Every course has a separate personal best. A win pays once per city day.
+
+| Activity | What to do | Prize |
+| --- | --- | --- |
+| Runway Nine | Start airborne. A/D bank, W/S climb and dive. Hold Space for speed. Tap Shift for precision. Fly through nine gold rings. Mint shows the next gate. | $110 |
+| Open Sky | Steer in freefall. Press Space around 180 m to open the canopy. Shift toggles fast descent above 55 m. Hold Space below 10 m to flare over the target. | $95 |
+| Harbor Blast | W for throttle, S for brake, A/D to steer. Hold Space to boost. Follow 14 buoy gates in 95 seconds. Tap Shift off one of three ramps for a spin. | $85 |
+| Quay Drop | Space to jump. Steer through the rings, flip with Shift and press Space when POSE appears near the bottom of at least two rebounds. | $65 |
+| Ironworks Roof Run | Cross 12 roofs. Jump at the yellow stripes and hold Space to catch a ledge. Tap Shift to vault a rail or roll before a hard landing. | $80 |
+| East Ridge Ascent | Choose a hold with left/right, reach with Space. For gold holds release in the mint zone. Chalk with Shift once per pitch. | $75 |
+
+### Afterglow Arcade
+
+Visit High Street in Story or use **P → Activities → Afterglow Arcade**. Press **E** in front of a machine to play that game. In the center aisle, **E** opens all eight. Choose a card with the mouse or the movement controls, then press Space or A. Esc goes back to the selection, then the room, then the street. Each machine saves its high score and pays $25 for the first clear each city day.
+
+| Cabinet | How to play |
+| --- | --- |
+| Flux Patrol | Dodge diving kites. Hold Space to fire and tap Shift to reflect stars. |
+| Relay Run | Carry gold cells through the maze to the hub. Jam patrols with Space. |
+| Rooftop Post | Ride the teal platforms to the mail. Avoid red traffic and slow it with Space. |
+| Bloom Hop | Hop to bloom the garden before frost strikes. Space spreads pollen. |
+| Glowroot | Cut vines with Space. Shift bursts flowers before the vines regrow. |
+| Kite Lift | Jump between moving kites with Space. Hold it to glide past gulls. |
+| Prism Relay | Move both paddles together. Serve with Space and spend a charge with Shift to pierce gold cores. |
+| Sunset Shift | Steer along the coast. Hold Space or up to accelerate, down to brake. Hit cyan arrows for a boost. |
+
 ### Map compatibility
 
 Opening an earlier New Avalon save with the untouched original layout upgrades the streets, buildings and facility locations in memory. Saves with custom street or building layouts keep those edits. The map generator checks building footprints, trees, facility pads, cycle lanes and sidewalks. The joined street geometry is used by the generated flat map. Hand-editing the road network returns it to the general-purpose road renderer.
@@ -83,7 +113,7 @@ Opening an earlier New Avalon save with the untouched original layout upgrades t
 
 Run `py -3.13 tools/new_avalon.py` from the project with Pillow installed to regenerate the example. `py -3.13 tools/avalon_layout.py` checks it without writing. Use an isolated APPDATA directory for tests so the Story slots stay separate from players’ data.
 
-For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street and snow tests. It leaves the installed game and player saves alone.
+For the source checkout alone, run `py -3 tools/check_story.py` with Godot 4.7.2 on PATH or `GODOT_EXE` set. It imports the bundled score and optional local song into a temporary test project, checks both choices at each fork and every original save index, and runs the opening, activity, street and snow tests. It leaves the installed game and player saves alone.
 
 With local packs installed, use the Godot 4.7.2 console executable with `--path . --script` followed by one of these scripts.
 
@@ -96,7 +126,8 @@ With local packs installed, use the Godot 4.7.2 console executable with `--path 
 | `tests/test_avalon_story.gd -- --green` | The public trust and going home |
 | `tests/test_avalon_story.gd -- --stay` | Staying in Avalon and keeping the apartment after a reload |
 | `tests/test_avalon_continue.gd -- --avalon --story` | Cold launch and chapter restart immediately after a campaign test |
-| `tests/test_avalon_movie.gd -- --full` | The 18 live shots, investigation and journal input, hotel and tunnel replay |
+| `tests/test_avalon_movie.gd -- --full` | All shots in the installed cut, investigation and journal input, hotel and tunnel replay. Headless mode accelerates the timeline and skips screenshots. |
+| `tests/test_leisure_world.gd` | GPS and quick travel, six courses, physical cabinet selection, pause, daily cash limits and saved scores |
 | `tests/test_avalon_encounters.gd` | Sidewalk and shoulder placement, commuter pauses, controller and keyboard input |
 | `tests/test_avalon_layout.gd -- "path/to/legacy.world.json"` | Original starter layout upgrade and custom edit protection |
 
