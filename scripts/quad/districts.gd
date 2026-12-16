@@ -6,6 +6,10 @@ var phone
 var game
 var prompt
 var source
+const Habitat=preload("res://scripts/quad/wildlife/habitat.gd")
+var satellites={}
+var wildlife
+
 
 func person(id,outfit):
 	var body=phone.main.life._person(id,false,outfit)
@@ -24,7 +28,10 @@ func mount(id):
 	add_child(root)
 	root.transform=Sites.pose(id)
 	loaded[id]=root
-	part(root,id+"Walk")
+	if id in Sites.WILD:
+		var habitat=Habitat.new()
+		habitat.build(root,id,phone)
+	else:part(root,id+"Walk")
 	match id:
 		"campus":
 			part(root,"Green")
@@ -50,6 +57,7 @@ func mount(id):
 			var island=load("res://data/locations/Billa.glb").instantiate()
 			root.add_child(island)
 			for key in ["Pacific","LagoonShelf","Canoe","MountOverdraft"]:island.find_child(key,true,false).hide()
+	if id in ["jungle","reserve"]:return
 	var sign=Label3D.new()
 	root.add_child(sign)
 	sign.position=Vector3(Sites.GATE[id].x,3.8,Sites.GATE[id].y)
@@ -68,15 +76,37 @@ func sync(cam,dt,playing=""):
 	if source!=world:
 		for n in loaded.values():n.queue_free()
 		loaded.clear()
+		for n in satellites.values():n.queue_free()
+		satellites.clear()
 		source=world
+	wildlife=null
+	for i in Sites.EXTRA_BIRDS.size():
+		var site=Sites.EXTRA_BIRDS[i]
+		var center=Vector2(site[1],site[2])
+		if enabled and point.distance_to(center)<180:
+			if not satellites.has(i):
+				var satellite=Habitat.new()
+				satellite.build(self,site[0],phone)
+				satellite.position=Vector3(center.x,.065,center.y)
+				satellites[i]=satellite
+			satellites[i].tick(cam,dt)
+			if satellites[i].hint:wildlife=satellites[i]
+		elif satellites.has(i):
+			satellites[i].queue_free()
+			satellites.erase(i)
 	for id in Sites.ORIGIN:
-		var radius=980 if id=="dizzy" else 740 if id in ["billa","golf","campus"] else 490
+		var radius=840 if id in ["jungle","reserve"] else 210 if id in ["gardens","coast"] else 980 if id=="dizzy" else 740 if id in ["billa","golf","campus"] else 490
 		var wanted=enabled and point.distance_to(Sites.ORIGIN[id])<radius+(80 if loaded.has(id) else 0)
 		if wanted and not loaded.has(id):mount(id)
 		if not wanted and loaded.has(id):
 			loaded[id].queue_free()
 			loaded.erase(id)
-		if loaded.has(id):loaded[id].visible=playing!=id
+		if loaded.has(id):
+			loaded[id].visible=playing!=id
+			if id in Sites.WILD:
+				var habitat=loaded[id].get_node("Wildlife")
+				habitat.tick(cam,dt)
+				if habitat.hint:wildlife=habitat
 	var cut=Sites.ORIGIN.skate if (loaded.has("skate") or playing=="skate") else Vector2(99999,99999)
 	world.grid_view._ground_mat.set_shader_parameter("skate_center",cut)
 	if loaded.has("dizzy") and playing!="dizzy":
@@ -93,10 +123,14 @@ func sync(cam,dt,playing=""):
 	var near=Sites.nearby(point) if enabled and cam.mode=="Walk" and not playing and not phone.visible else ""
 	prompt.visible=near!=""
 	if near:prompt.text="Interact    /    "+Sites.TITLE[near]
+	if wildlife and cam.mode=="Walk" and not playing and not phone.visible:
+		prompt.show()
+		prompt.text="E  /  Interact     •     "+wildlife.hint
 
 func use(cam):
+	if is_instance_valid(wildlife) and wildlife.use():return true
 	var key=Sites.nearby(Vector2(cam.current.x,cam.current.z))
-	if not key:return false
+	if not key or key in Sites.WILD:return false
 	if key in ["hoops","golf"]:
 		phone.open("Field trips")
 	else:load("res://scripts/quad/outing.gd").start(phone,key,-1,0)

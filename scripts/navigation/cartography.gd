@@ -174,6 +174,14 @@ func directory():
 			var venue=gps.point(sites_data.gate(key),sites_data.TITLE[key],"park")
 			venue.alias=sites_data.TAGS[key]
 			spots.append(venue)
+		for row in sites_data.EXTRA_BIRDS:
+			var watch=gps.point(Vector2(row[1],row[2]),"Bird feeder" if row[0]=="gardens" else "Seabird colony","park")
+			watch.alias="wildlife birds nests"
+			spots.append(watch)
+		for row in preload("res://scripts/quad/wildlife/animal.gd").library().zoo:
+			var pen=gps.point(sites_data.ORIGIN.zoo+Vector2(row[1],row[2]+24),"Zoo · "+str(row[0]).capitalize(),"park")
+			pen.alias="wildlife exhibit feeding"
+			spots.append(pen)
 		for item in [["avalon_GrandTerminal","Union Station","train"],["high_32","Afterglow Arcade","arcade"],["pier_sushi","Eddie’s Restaurant","food"],["avalon_Lyric","Lyric Hall","star"],["avalon_Stacks","Civic Library","star"],["avalon_Market","Old Town Market","shop"],["avalon_Capitol","Council","star"]]:
 			var o=gps.world.get_object(item[0])
 			if o and o.visible:
@@ -235,6 +243,7 @@ func area(rect:Rect2) -> Rect2:
 func leisure():
 	var sites=preload("res://scripts/quad/sites.gd")
 	var areas={"campus":Rect2(-155,-221,310,442),"skate":Rect2(-90,-90,180,180),"dizzy":Rect2(-158,-145,316,402),"hoops":Rect2(-22,-17,44,34),"golf":Rect2(-89,-361,178,390),"billa":Rect2(-183,-80,366,82)}
+	for key in sites.WILD:areas[key]=Rect2(-sites.BOUNDS[key],sites.BOUNDS[key]*2.)
 	for key in areas:
 		var c=sites.ORIGIN[key]
 		var lot=Rect2(c+areas[key].position,areas[key].size)
@@ -244,6 +253,19 @@ func leisure():
 		var p=sites.gate(key)
 		var path=PackedVector2Array([project(p)])
 		match key:
+			"jungle","reserve":
+				var half=sites.BOUNDS[key].x*.9
+				for x in [-half,0,half]:
+					screen.draw_line(project(c+Vector2(x,-211)),project(c+Vector2(x,211)),Color("afc69a"),maxf(1.,4*zoom))
+				for z in [-211,0,211]:
+					screen.draw_line(project(c+Vector2(-half,z)),project(c+Vector2(half,z)),Color("afc69a"),maxf(1.,4*zoom))
+				path.append(project(c+Vector2(0,211)))
+				screen.draw_line(project(p),project(Vector2(p.x,-1530)),Color("afc69a"),maxf(1.,5*zoom))
+			"zoo":
+				for row in preload("res://scripts/quad/wildlife/animal.gd").library().zoo:
+					screen.draw_rect(area(Rect2(c+Vector2(row[1]-19,row[2]-21),Vector2(38,42))),Color("83995e"))
+				path.append(project(Vector2(-1470,p.y)))
+			"coast","gardens":continue
 			"campus":
 				for hall in sites.HALLS:screen.draw_rect(area(Rect2(c-Vector2(hall[2]+16,hall[3]+10),Vector2(32,20))),Color("98acaf"))
 				path.append(project(Vector2(p.x,-172)))

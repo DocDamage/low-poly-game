@@ -4,6 +4,7 @@ The local Blender projects are under `tools/blender`. One unit is one metre. Ble
 
 | Blender project | Content | Blender build script |
 | --- | --- | --- |
+| Locations/Wildlife.blend | Wildlife rigs, bird stations, habitat collections and Blender motion curves | wildlife.py with wild_habitats.py |
 | Locations/Kickturn.blend and KickturnBoard.blend | Skatepark, custom board, surface samples, rails and 16 flip clips | kickturn.py with deck_actions.py |
 | Locations/Dizzy.blend | Midway, rides, paths, shops, stage and mascot heads | dizzy.py with midway.py |
 | Locations/Billa.blend | Southern resort, overwater suites, wellness and kayak course | billa.py |
@@ -27,3 +28,7 @@ Story and Citizen share the road model. The stock road check covers the control 
 To refresh the fixed roads for a new flat stock layout, run Godot with a clean test user directory and `--script tools/blender/avenue_source.gd -- --survey-roads`. This loads the Citizen world and writes the road survey to `build`. Check the route count and source level before running `avenue_art.py`. The script updates the GLB and its signature. Preserve the import settings that disable position compression and automatic mesh simplification across the kilometre-scale network.
 
 Run `tests/test_avalon_roads.gd` to check the imported geometry and connectivity. Run `tests/test_atlas.gd -- --story-test` with isolated user data to check map edits and reloads. The vehicle, controller and activity tests are listed in [New Avalon](NEW_AVALON.md).
+
+## Wildlife assets
+
+Run `blender -b --factory-startup --python-exit-code 1 -P tools/blender/wildlife.py` and then `godot --headless --import`. Back up hand edits first. `Wildlife.glb` contains a mesh library with articulated animal hierarchies. `Wildlife.json` carries fixed Blender placements, exhibit bounds and sampled channels for 11 motion profiles. The runtime applies those channels to species-specific joints and uses instancing for repeated scenery. The local `Locations/Wildlife.blend` also contains linked habitat layouts for inspection. Edit the build scripts to make reproducible placement changes.

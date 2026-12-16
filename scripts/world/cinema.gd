@@ -1301,6 +1301,7 @@ func _move(dt: float) -> void:
 				for lot in ed.world.query_aabb(AABB(sample_point-Vector3(half_width,1,half_width),Vector3(2.*half_width,5,2.*half_width))):
 					if lot.visible and lot.layer=="structure":clear=false
 				if not clear:break
+		if ed.world.city.get("avalon",false) and preload("res://scripts/quad/sites.gd").protected_area(p):clear=false
 		if expedition and expedition.enabled() and not expedition.lots.road_clear(next):clear=false
 		if main.hud.phone.tale.stage and not main.hud.phone.tale.stage.street_clear(p):clear=false
 		next.y = ed.world.terrain.height_at(p)

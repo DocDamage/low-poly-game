@@ -75,6 +75,20 @@ func scan(cam, feet: Vector3):
 	var box := AABB(Vector3(feet.x - 4., low, feet.z - 4.), Vector3(8., high - low, 8.))
 	if in_avalon:
 		var xy=Vector2(feet.x,feet.z)
+		for zone in ["jungle","reserve","zoo"]:
+			var relative=xy-Sites.ORIGIN[zone]
+			if absf(relative.x)>Sites.BOUNDS[zone].x+12 or absf(relative.y)>Sites.BOUNDS[zone].y+12:continue
+			for entry in Sites.obstacles(zone,relative):
+				var at=Sites.ORIGIN[zone]+entry[0]
+				var width=entry[1]*1.66
+				solids.append(Solid.new("grove",Vector3(at.x,0,at.y),Vector3(width,entry[2],width),Basis.IDENTITY))
+		if xy.distance_squared_to(Sites.ORIGIN.zoo)<50000:
+			for edge in preload("res://scripts/quad/wildlife/animal.gd").library().walls:
+				var q=Sites.ORIGIN.zoo+Vector2(edge[0],edge[1])
+				if absf(q.x-xy.x)<edge[2]*.5+4 and absf(q.y-xy.y)<edge[3]*.5+4:
+					var barrier=Solid.new("habitat",Vector3(q.x,0,q.y),Vector3(edge[2],3.44,edge[3]),Basis.IDENTITY)
+					barrier.climb=false
+					solids.append(barrier)
 		if xy.distance_squared_to(Sites.ORIGIN.billa)<102400:
 			for item in Sites.island(xy,"solid"):
 				solids.append(Solid.new("resort",Vector3(item[0].x,1.,item[0].y),Vector3(item[1].x*2,3,item[1].y*2),Basis(Vector3.UP,item[2])))

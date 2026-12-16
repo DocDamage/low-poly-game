@@ -1,9 +1,12 @@
 extends RefCounted
 # Origins are Blender pivots. Gates are walking destinations in local X/Z.
-const ORIGIN={"campus":Vector2(-860,115),"skate":Vector2(850,-404),"dizzy":Vector2(960,-118),"hoops":Vector2(574,-352),"golf":Vector2(-1100,870),"billa":Vector2(-995,1125)}
-const GATE={"campus":Vector2(0,214),"skate":Vector2(-57,94),"dizzy":Vector2(0,121),"hoops":Vector2(0,17),"golf":Vector2(0,21),"billa":Vector2(0,82)}
-const TITLE={"campus":"Fail University","skate":"Kickturn Skatepark","dizzy":"Dizzy World","hoops":"Harbor Park","golf":"Nine Bells","billa":"Four Surcharges • Billa Billa"}
-const TAGS={"campus":"students lectures library","skate":"skateboard pool bowl deck lab halfpipe","dizzy":"theme park rides coaster amusement mascots","hoops":"basketball court horse","golf":"golf links tee","billa":"resort beach kayak spa"}
+const WILD=["jungle","zoo","reserve","gardens","coast"]
+const EXTRA_BIRDS=[["gardens",-940,-770],["gardens",810,-820],["coast",870,1010],["coast",-1500,1154],["coast",-1890,1226]]
+const BOUNDS={"jungle":Vector2(490,300),"zoo":Vector2(150,139),"reserve":Vector2(410,300),"gardens":Vector2(14,9),"coast":Vector2(14,9)}
+const ORIGIN={"jungle":Vector2(-865,-1910),"zoo":Vector2(-1695,685),"reserve":Vector2(885,-1910),"gardens":Vector2(-600,-380),"coast":Vector2(480,921),"campus":Vector2(-860,115),"skate":Vector2(850,-404),"dizzy":Vector2(960,-118),"hoops":Vector2(574,-352),"golf":Vector2(-1100,870),"billa":Vector2(-995,1125)}
+const GATE={"jungle":Vector2(0,299),"zoo":Vector2(144,27),"reserve":Vector2(0,299),"gardens":Vector2(1,7),"coast":Vector2(0,-7),"campus":Vector2(0,214),"skate":Vector2(-57,94),"dizzy":Vector2(0,121),"hoops":Vector2(0,17),"golf":Vector2(0,21),"billa":Vector2(0,82)}
+const TITLE={"jungle":"Emerald Basin Jungle","zoo":"Canopy City Zoo","reserve":"Stillwater Sanctuary","gardens":"Juniper Bird Garden","coast":"Tern Point Seabird Watch","campus":"Fail University","skate":"Kickturn Skatepark","dizzy":"Dizzy World","hoops":"Harbor Park","golf":"Nine Bells","billa":"Four Surcharges • Billa Billa"}
+const TAGS={"jungle":"rainforest wildlife animals macaw","zoo":"wildlife animals exhibits keeper feeding","reserve":"wildlife endangered sanctuary elephant tiger","gardens":"wildlife birds feeders nests","coast":"wildlife sea birds pelicans gulls shore","campus":"students lectures library","skate":"skateboard pool bowl deck lab halfpipe","dizzy":"theme park rides coaster amusement mascots","hoops":"basketball court horse","golf":"golf links tee","billa":"resort beach kayak spa"}
 const FLIPPED=["campus","dizzy","billa"]
 const HALLS=[
  ["Sterling Silver Memorial Library",1,0,-66,"Library","Seminar","Library"],
@@ -30,6 +33,22 @@ const HALLS=[
  ["Bio Fees Pavilion",3,-66,-188,"Laboratory","Laboratory"],
  ["Faculty Uncommons",0,116,35,"Administration","Seminar"],
  ["Degree Mill Press",6,28,174,"Studio","Library"]]
+static var habitat_grid={}
+static func obstacles(id,point):
+	if not habitat_grid.has(id):
+		var grid={}
+		for item in preload("res://scripts/quad/wildlife/animal.gd").library().lots[id]:
+			if not item[0].begins_with("Crown") and item[0]!="Basalt":continue
+			var center=Vector2(item[1],item[2])
+			var radius=item[3]*(1.76 if item[0]=="Basalt" else .64)
+			var lo=((center-Vector2.ONE*(radius+5))/12.).floor()
+			var hi=((center+Vector2.ONE*(radius+5))/12.).floor()
+			for x in range(lo.x,hi.x+1):
+				for z in range(lo.y,hi.y+1):
+					grid.get_or_add(Vector2i(x,z),[]).append([center,radius,3.*item[3] if item[0]=="Basalt" else 9.*item[3]])
+		habitat_grid[id]=grid
+	return habitat_grid[id].get(Vector2i((point/12.).floor()),[])
+
 static var resort={}
 static var plan
 static var walls=[]
@@ -38,10 +57,17 @@ static func gate(id):
 static func pose(id):
 	var c=ORIGIN[id]
 	return Transform3D(Basis(Vector3.UP,PI if id in FLIPPED else 0.),Vector3(c.x,.065,c.y))
+static func protected_area(point):
+	for id in ["reserve","zoo"]:
+		var q=(point-ORIGIN[id]).abs()
+		if q.x<BOUNDS[id].x+2 and q.y<BOUNDS[id].y+2:return true
+	return false
+
 static func nearby(point):
 	for id in ORIGIN:
 		if gate(id).distance_to(point)<9.:return id
 		var q=(point-ORIGIN[id])*(-1 if id in FLIPPED else 1)
+		if id in WILD and absf(q.x)<BOUNDS[id].x and absf(q.y)<BOUNDS[id].y:return id
 		if id=="dizzy" and absf(q.x)<136 and q.y>=-244 and q.y<=126:return id
 		if id=="campus" and absf(q.x)<155 and absf(q.y)<221:return id
 		if id=="skate" and absf(q.x)<89 and absf(q.y)<89:return id

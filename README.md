@@ -6,7 +6,7 @@ A low-poly city game and world editor built with Godot 4.7.2 and Blender. Play t
 
 ## Find a venue
 
-Open the map with **Tab** or **View / Touchpad**. Choose **Leisure**, select the place name and follow GPS to its entrance. Use **E** or your controller’s interact button on foot. Entries marked **Quick travel** and **Phone → Field trips** skip the journey. All six destinations use the city clock.
+Open the map with **Tab** or **View / Touchpad**. Choose **Leisure**, select the place name and follow GPS to its entrance. Use **E** or your controller’s interact button on foot. Entries marked **Quick travel** and **Phone → Field trips** skip the journey. All destinations use the city clock.
 
 | Destination | What to do |
 | --- | --- |
@@ -16,6 +16,20 @@ Open the map with **Tab** or **View / Touchpad**. Choose **Leisure**, select the
 | Fail University | Visit lectures, labs and the library. The original Quad entrance also offers a campus shortcut. |
 | Harbor Park | Play 1v1, 2v2, 3v3 or HORSE. |
 | Nine Bells | Start at the clubhouse and first tee. Nine- and eighteen-hole rounds load one hole at a time. |
+
+## Wildlife and birdwatching
+
+Open **Phone → Field trips** on foot or use **Map → Leisure**. Each wildlife shortcut drops you on a city path in Story or Citizen.
+
+| Destination | What to look for |
+| --- | --- |
+| Emerald Basin Jungle | Explore 980 × 600 metres of rainforest, riverbanks and trails. Look for howler monkeys, jaguars, tapirs, caimans, macaws and toucans. |
+| Canopy City Zoo | Search GPS for a species, approach its green sign and use **Interact** to start a keeper feeding. Visit all 30 exhibits. |
+| Stillwater Sanctuary | Watch elephants, tigers, red pandas and okapis roam in a protected area. Keep your distance and log sightings. |
+| Juniper Bird Garden | Refill the seed tray. Follow birds between the power lines, ground, feeder and nest. |
+| Tern Point Seabird Watch | Watch gulls, pelicans, terns, puffins and cormorants fly, fish and roost on the southern coast. |
+
+The wildlife library includes 28 land and semiaquatic animal designs and 16 bird types. **Field notes** on the Field trips page records the latest observed activity, place and time per species. See the [wildlife guide](docs/NEW_AVALON.md#wildlife-and-birdwatching) for controls and tests.
 
 ## Skate from anywhere on foot
 
@@ -32,9 +46,9 @@ Grind lines and coping are authored at Kickturn. Street skating uses the city’
 ## Project layout
 
 - `scripts/quad/sites.gd` defines venue locations, gates and surfaces. `districts.gd` streams the exteriors. `outing.gd` handles activity controls and the shared clock.
-- `scripts/quad/` groups gameplay under `campus/`, `community/`, `parks/`, `skating/` and `sports/`. Map and GPS code lives in `scripts/navigation/`.
+- `scripts/quad/` groups gameplay under `campus/`, `community/`, `parks/`, `skating/`, `sports/` and `wildlife/`. Map and GPS code lives in `scripts/navigation/`.
 - `tools/blender/` contains the Blender build scripts. Exported scenery and animation data live in `data/locations/`.
-- `tests/test_districts.gd` covers six entrances, GPS pins, live rides and street skating. Run `godot --path . --script tests/test_districts.gd` with the local game assets. Append `-- --story-test` to exercise Story mode. Use a separate Godot user profile for integration tests.
+- `tests/test_districts.gd` covers the city entrances, GPS pins, live rides and street skating. Run `godot --path . --script tests/test_districts.gd` with the local game assets. Append `-- --story-test` to exercise Story mode. Use a separate Godot user profile for integration tests.
 
 ## New Avalon Expeditions
 

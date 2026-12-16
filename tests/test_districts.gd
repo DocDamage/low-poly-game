@@ -37,6 +37,10 @@ func run():
 		await process_frame
 		await process_frame
 		check(cam.venues.loaded.has(key) and cam.venues.loaded[key].visible,"City exterior "+key)
+		if key in sites.WILD:
+			Outing.start(phone,key,0,0)
+			check(not phone.trip and Vector2(cam.current.x,cam.current.z).distance_to(gate)<1,"Walk-in field trip "+key)
+			continue
 		if key=="dizzy":
 			var ride=cam.venues.midway
 			var before=ride.distance

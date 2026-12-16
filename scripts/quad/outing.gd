@@ -34,6 +34,14 @@ static func page(p):
 	p.action("Kickturn   /   Skatepark & Deck Lab",start.bind(p,"skate",0,0))
 	p.action("Dizzy World   /   Theme park",start.bind(p,"dizzy",0,0))
 	p.action("Four Surcharges   /   Billa Billa Resort",start.bind(p,"billa",0,0))
+	if p.cam.ed.world.city.get("avalon",false):
+		p.note("WILDLIFE    /    City trails",true)
+		for key in Sites.WILD:p.action(Sites.TITLE[key],start.bind(p,key,0,0))
+		var logbook=p.main.life.trade.player().get("wildlife_log",{})
+		p.note("FIELD NOTES    /    %d species"%logbook.size(),true)
+		for key in logbook:
+			var entry=logbook[key]
+			p.note("%s  •  %s  •  %02d:%02d  •  %s"%[str(key).capitalize(),entry[0],int(entry[1]),int(entry[1]*60)%60,Sites.TITLE.get(entry[2],entry[2])])
 	p.note("HARBOR PARK    /    Basketball",true)
 	for n in [1,2,3]:
 		var row=HBoxContainer.new()
@@ -52,6 +60,17 @@ static func start(p,mode,n,goal):
 		return
 	if p.trip or p.cam.mode!="Walk" or p.cam.activity or (mode!="comics" and p.cam.room):
 		p.change("Start on foot.")
+		return
+	if mode in Sites.WILD:
+		if not p.cam.ed.world.city.get("avalon",false) or p.expeditions.cave:return
+		p.close()
+		var gate=Sites.gate(mode)
+		p.cam.current=Vector3(gate.x,.12,gate.y)
+		p.cam.heading=PI/2 if mode=="zoo" else PI if mode=="coast" else 0.
+		p.cam.velocity=Vector3.ZERO
+		p.cam.parkour.reset()
+		p.cam.pad.reset()
+		if p.cam.venues:p.cam.venues.sync(p.cam,0.)
 		return
 	p.close()
 	var trip=load("res://scripts/quad/outing.gd").new()

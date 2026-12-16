@@ -371,7 +371,7 @@ The rendered checks require a graphical renderer. See [Opening and actor recordi
 
 ## Field trips and the Golden Receipt
 
-Use **Map → Leisure** to route to a city entrance and interact on foot. **Phone → Field trips** and map entries marked **Quick travel** are shortcuts. All six locations advance city time. Esc or Menu ends the activity locally. Golf loads each hole separately and returns you to the clubhouse. Button names below use the Xbox layout.
+Use **Map → Leisure** to route to a city entrance and interact on foot. **Phone → Field trips** and map entries marked **Quick travel** are shortcuts. All destinations share city time. Esc or Menu ends the activity locally. Golf loads each hole separately and returns you to the clubhouse. Button names below use the Xbox layout.
 
 - **Fail University** has 24 entrances and 56 floor interiors including administration. Move with WASD or the left stick and look with the mouse or right stick. Outside, R or Y opens the shuttle directory. Browse with arrows or D-pad and confirm with E or X. Inside, R or Y changes floors and F or B exits.
 - **Sterling Silver Memorial Library** is the first shuttle stop. Q or LB opens the catalog. Up and down move one title, left and right move ten. Confirm to go to the spine, then press E or X to pull the book. Only numbered spines are interactive. After the cover opens, use left and right to turn pages, up and down to skip ten, and F or B to reshelve. Bookmarks share the reading room save. Keep Collections/Reading.zip under build in the editor or beside the executable in Collections for export. The local collection has 75 titles with text and one scanned picture book.
@@ -524,3 +524,23 @@ The Iron Ledger coaster follows about 1.89 km of track with nine inversions. Its
 
 Visit Cedar Sauna, Lagoon Massage, Cold Plunge or Sun Salutation through the island guide. Follow the four timed prompts with X or E for a larger benefit. F or B cancels without a fee. Finishing a session advances the city clock. Select Lagoon Sprint for a timed kayak run through seven markers. Your fastest finish is saved. Paddle & Pay still provides free paddling and the reef survey.
 
+
+## Wildlife and birdwatching
+
+Open **Phone → Field trips** outdoors on foot and scroll to Wildlife. Use **E** or the controller's interact button when prompted. The atlas and minimap show entrances, trails, exhibit locations and birdwatching sites. Search for **Bird feeder** or **Seabird colony** to find more sites around New Avalon.
+
+- **Canopy City Zoo** is west of the city. Follow the paths between the glass enclosures. Every habitat has a green nameplate facing south. Stand by the sign to activate the feeding tray. The two residents approach it, then resume their routines. Interact again during feeding to record a sighting.
+- **Emerald Basin Jungle** is northwest of the central lake. Walk north through the entrance arch. The main trail crosses three east–west paths. Explore away from the trail to find animals moving through the trees. Try another time of day to see different activity.
+- **Stillwater Sanctuary** is northeast of the lake. Approach quietly and log a sighting while the observation prompt is visible. Animals can retreat if you get too close. The sanctuary has no feeding stations. Road vehicles cannot enter the grounds.
+- **Juniper Bird Garden** has a wire perch, seed tray and nesting platform. The daytime routine compresses nest building and chick care into a repeating cycle. Watch for an adult carrying twigs and then food.
+- **Tern Point** and three other coastal bird colonies have resting rocks and fishing flights. Visit during the day to see active flocks.
+
+Each sighting updates a species entry under **Field notes** on the Field trips page. Wildlife streams in near the player. The journal persists with the player. Individual animal positions and nest progress reset when a habitat unloads.
+
+Run the graphical checks with local assets and a test user profile.
+
+```sh
+godot --path . --script tests/test_wildlife.gd
+godot --path . --script tests/test_wildlife.gd -- --story-test
+godot --path . --script tests/test_districts.gd
+```

@@ -24,6 +24,8 @@ def run():
         files.append(ROOT / "build/Examples/NewAvalon.world.json")
         files.append(ROOT / "scripts/core/wb_util.gd")
         files.append(ROOT / "scripts/quad/sites.gd")
+        files.append(ROOT / "scripts/quad/wildlife/animal.gd")
+        files.append(ROOT / "data/locations/Wildlife.json")
         files.extend(ROOT / "data/locations" / name for name in ("Dizzy.json", "Kickturn.json", "Billa.json"))
         files.extend(ROOT / "data/locations" / name for name in ("AvalonLocations.glb","FilmSets.glb","Survey.glb"))
         files.append(ROOT / "data/cast/HarborCast.glb")
