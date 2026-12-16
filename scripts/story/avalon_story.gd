@@ -282,7 +282,9 @@ func wrong_era():
 func destination():
 	if not active():return Vector3.INF
 	if driving:return Vector3(0,650,-[103,176][stop])
-	if meridian.foreground():return meridian.target()
+	if meridian.foreground():
+		var active_activity=activities.target_place()
+		return Book.MAP[active_activity] if active_activity!="" else meridian.target()
 	if contact!="":side=Book.address(contact,cam.hour)
 	if side!="":return Book.MAP[side]
 	var activity=activities.target_place()
@@ -400,7 +402,8 @@ func move_special(dt):
 func interact():
 	if not active() or phone.movie or driving:return
 	if meridian.foreground():
-		meridian.interact()
+		if activities.target_place()!="":activities.interact()
+		else:meridian.interact()
 		return
 	if side=="" and activities.target_place()!="":
 		activities.interact()

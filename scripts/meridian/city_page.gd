@@ -26,6 +26,10 @@ func open_page(tab: String) -> void:
 			for job in sim.career:
 				var row: Dictionary=sim.career[job]
 				phone.note("%s • %d shifts • Grade %d • $%d recorded pay"%[job,row.shifts,row.grade,row.earnings])
+			if not sim.case_reviews.is_empty():
+				phone.note("Investigation docket • private player records",true)
+				for review in sim.case_reviews.values():
+					phone.note("%s • %s • %s"%[review.district,review.title,review.phase])
 			phone.note("Recent city records",true)
 			for e in sim.events.slice(0,12):phone.note("Day %d • %s"%[int(e.day)+1,e.text])
 		"Resident directory":show_residents()

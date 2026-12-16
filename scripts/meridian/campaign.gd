@@ -1,15 +1,16 @@
 extends RefCounted
 ## Persistent pilot state. Only this module advances the objective cursor.
 ## The original story state/legacy chapter index and player cash remain untouched.
-const PATH = "res://data/meridian/chapter_one.json"
-const VERSION = 1
+const PATHS = ["res://data/meridian/chapter_one.json", "res://data/meridian/chapter_two.json", "res://data/meridian/chapter_three.json"]
+const VERSION = 2
 static var catalog: Array = []
 static var flat: Array = []
 
 static func missions() -> Array:
 	if catalog.is_empty():
-		var parsed = JSON.parse_string(FileAccess.get_file_as_string(PATH))
-		if parsed is Array: catalog = parsed
+		for path in PATHS:
+			var parsed = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if parsed is Array: catalog.append_array(parsed)
 	return catalog
 
 static func objectives() -> Array:
@@ -19,6 +20,7 @@ static func objectives() -> Array:
 		for objective in mission.objectives:
 			var entry: Dictionary = objective.duplicate(true)
 			entry.mission = mission.id
+			entry.chapter = int(mission.chapter)
 			entry.title = mission.title
 			entry.recovery = mission.recovery
 			result.append(entry)
@@ -27,7 +29,10 @@ static func objectives() -> Array:
 
 static func state(story: Dictionary) -> Dictionary:
 	var pilot: Dictionary = story.get_or_add("meridian", {})
-	pilot.get_or_add("version", VERSION)
+	pilot["version"] = maxi(int(pilot.get("version", 1)), VERSION)
+	pilot.get_or_add("routes", {})
+	pilot.get_or_add("privacy", {})
+	pilot.get_or_add("provenance", {})
 	pilot.get_or_add("enabled", false)
 	pilot.get_or_add("cursor", 0)
 	pilot.get_or_add("completed", [])
@@ -39,6 +44,7 @@ static func state(story: Dictionary) -> Dictionary:
 	pilot.get_or_add("work", {})
 	pilot.get_or_add("affiliation", "")
 	pilot.get_or_add("journal", [])
+	if "M05_O03" in pilot.completed and not pilot.routes.has("R1") and pilot.affiliation!="":pilot.routes.R1=pilot.affiliation
 	return pilot
 
 static func current(pilot: Dictionary) -> Dictionary:
@@ -67,16 +73,23 @@ static func rank(player: Dictionary, job: String) -> int:
 	return int(player.get("rank_by_job", {}).get(job, 0))
 
 static func start_work(pilot: Dictionary, player: Dictionary, job: String) -> void:
-	pilot.work = {"job": job, "baseline": rank(player, job), "orders": 0, "fish": 0}
+	pilot.work = {"job": job, "baseline": rank(player, job), "orders": 0, "fish": 0, "freight": false, "ride": false}
 
 static func paid(pilot: Dictionary, player: Dictionary) -> bool:
 	var job = pilot.work.get("job", "")
 	return not job.is_empty() and rank(player, job) > int(pilot.work.get("baseline", 0))
 
 static func record_activity(pilot: Dictionary, kind: String) -> bool:
-	if current(pilot).get("id", "") != "M05_O01" or not pilot.get("enabled", false):
+	if not pilot.get("enabled", false):
 		return false
-	if kind not in ["order", "fish"]: return false
+	var id: String = current(pilot).get("id", "")
+	if kind == "freight" and id in ["M06_O01","M07_O01"]:
+		pilot.work.freight = not pilot.work.is_empty()
+		return true
+	if kind == "ride" and id == "M13_O01":
+		pilot.work.ride = not pilot.work.is_empty()
+		return true
+	if id != "M05_O01" or kind not in ["order", "fish"]: return false
 	var key := "orders" if kind == "order" else "fish"
 	pilot.work[key] = int(pilot.work.get(key, 0)) + 1
 	return true

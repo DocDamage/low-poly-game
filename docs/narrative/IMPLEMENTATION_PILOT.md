@@ -1,4 +1,6 @@
 # Meridian implementation pilot — phase 1
+
+> Historical phase-one snapshot. For the current three-chapter implementation and test results, see [IMPLEMENTATION_CHAPTERS_2_3.md](IMPLEMENTATION_CHAPTERS_2_3.md).
 December 16, 2026. Companion to the narrative production package, not a replacement for the existing Godot game. Target repository baseline main e10142d9d078b17f715bcb2767c11503e66d548e, narrative PR #2. The available test engine is Godot 4.8 stable; target project declares 4.7.2.
 
 ## Try it in the full local project

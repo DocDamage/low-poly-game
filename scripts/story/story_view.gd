@@ -108,10 +108,10 @@ func tick(dt):
 			face.perform("reach",fmod(actor_time/3,1.),0.)
 		return
 	if not panel.visible:return
-	if story.meridian.foreground():
+	if story.meridian.foreground() and story.activities.target_place()=="":
 		var objective=story.meridian.current()
-		heading.text="MERIDIAN  /  CHAPTER ONE"
-		goal.text="Chapter one complete — open Meridian in your phone." if objective.is_empty() else objective.task
+		heading.text=story.meridian.heading()
+		goal.text="Chapter three complete — open Meridian in your phone." if objective.is_empty() else objective.task
 		var work=story.meridian.work_goal()
 		if work!="":goal.text=work
 		var at:Vector3=story.meridian.target()

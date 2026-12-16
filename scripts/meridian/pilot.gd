@@ -1,12 +1,15 @@
 extends RefCounted
 const Campaign = preload("res://scripts/meridian/campaign.gd")
-const Chapter = preload("res://scripts/meridian/chapter_one.gd")
+const Scenes = preload("res://scripts/meridian/scenes.gd")
+const Progression = preload("res://scripts/meridian/progression.gd")
 const Book = preload("res://scripts/story/avalon_book.gd")
 const Sites = preload("res://scripts/quad/sites.gd")
 var story
+var progression=Progression.new()
 
 func setup(owner) -> void:
 	story = owner
+	progression.setup(self)
 
 func data() -> Dictionary:
 	return Campaign.state(story.state())
@@ -21,7 +24,9 @@ func current() -> Dictionary:
 	return Campaign.current(data())
 
 func row() -> Array:
-	return Chapter.row(current().get("id", ""))
+	var id: String=current().get("id", "")
+	if id=="M08_O01" and not progression.has_expeditions():return ["Green","Lena","The expedition sites are not available in this city build. Review the certified archive copy of the wet postbag instead; this does not mark Dead Letters opened.",["Review archived postbag copy"],0,["POSTBAG"]]
+	return Scenes.row(id,progression.route(id))
 
 func subject() -> String:
 	var scene := row()
@@ -33,8 +38,8 @@ func place() -> String:
 
 func target() -> Vector3:
 	var loc := place()
-	if loc == "Harbor Park":
-		var gate: Vector2 = Sites.gate("hoops")
+	if loc in ["Harbor Park","Billa Billa","Tern Point"]:
+		var gate: Vector2 = Sites.gate({"Harbor Park":"hoops","Billa Billa":"billa","Tern Point":"coast"}[loc])
 		return Vector3(gate.x, story.hud.ed.world.ground_y(gate), gate.y)
 	if loc == "Regent Grand Hotel":
 		var regent = story.hud.ed.world.get_object("avalon_Regent")
@@ -44,6 +49,12 @@ func target() -> Vector3:
 			front.y = story.hud.ed.world.ground_y(Vector2(front.x, front.z))
 			return front
 		return Book.MAP["Neon Mile"]
+	if loc=="Wintergreen Shore":
+		var coords: Array=story.city().get("expedition_sites",{}).get("Lake Wintergreen Shore",[])
+		if coords.size()>=2:
+			var point=Vector2(float(coords[0]),float(coords[1]))
+			return Vector3(point.x,story.hud.ed.world.ground_y(point),point.y)
+		return Book.MAP["Lake"]
 	return Book.MAP.get(loc, Vector3.INF)
 
 func near() -> bool:
@@ -62,42 +73,50 @@ func work_goal() -> String:
 			return "Complete a paid "+str(data().work.get("job","shift"))+" shift using Jobs."
 		"M05_O01":
 			return "Serve 3 orders at Eddie's or sell 2 catches • %d orders / %d fish" % [data().work.get("orders",0),data().work.get("fish",0)]
-	return ""
+	return progression.goal()
+
+func heading() -> String:
+	return "MERIDIAN  /  CHAPTER %d"%int(current().get("chapter",3))
 
 func show() -> void:
 	var phone = story.phone
 	if not available():
-		phone.note("The Meridian chapter-one pilot is available after the opening, in present-day Chapter 1. The original campaign is unchanged.")
+		phone.note("The Meridian campaign is available after the opening, in present-day Chapter 1. The original campaign is unchanged.")
 		return
 	var d := data()
-	phone.note("THE MERIDIAN CONSPIRACY   /   CHAPTER ONE",true)
+	phone.note(heading(),true)
 	if not d.enabled:
-		phone.note("Opt in to the new 7-mission chapter. The original story remains paused; your city, jobs, money and character are shared. Resume the original story at any time.")
+		phone.note("Opt in to the first three chapters of the new investigation. The original story remains paused; your city, jobs, money and character are shared. Resume the original story at any time.")
 		phone.action("Resume Meridian" if int(d.cursor)>0 else "Start Meridian", toggle.bind(true))
 		return
 	var objective := current()
 	phone.note("%d / %d objectives completed" % [d.completed.size(),Campaign.objectives().size()])
 	if objective.is_empty():
-		phone.note("Chapter one complete. Investigation background and affiliation preserved. Chapter two is not implemented in this pilot.",true)
+		phone.note("Chapter three complete. Investigation records and route choices preserved for Chapter Four.",true)
 	else:
 		phone.note(objective.title,true)
 		phone.note(objective.task)
 		phone.note("Meet "+subject()+" • "+place())
 		if not work_goal().is_empty():
 			phone.note(work_goal())
-			phone.action("Open real Jobs",phone.open.bind("Jobs"))
+			if int(objective.chapter)==1:phone.action("Open real Jobs",phone.open.bind("Jobs"))
 			if objective.id in ["M02_O01","M02_O02"] and story.cam.shift.is_empty() and not story.player().get("on_duty",false) and not story.player().has("order"):
 				phone.note("If a route or business is unavailable, rebook a different paid shift.")
 				for job in ["Taxi","Delivery","Retail","Restaurant"]:
 					if job!=data().work.get("job",""):phone.action("Rebook • "+job,rebook.bind(job))
 			if objective.id == "M05_O01":
 				phone.action("Visit Eddie's",visit_eddie)
+		progression.show()
 		phone.note(objective.recovery)
 		phone.action("Follow marked objective",phone.close)
 		if near():phone.action("Investigate / speak",interact)
+	if objective.is_empty():progression.show()
 	phone.note("Affiliation: "+str(d.affiliation if d.affiliation!="" else "Undecided"))
+	for route in d.routes:phone.note(route+" • "+str(d.routes[route]))
+	for who in d.bonds:phone.note("Relationship • %s: %d"%[who,d.bonds[who]])
 	for proof in d.evidence:
-		phone.note("Evidence • "+str(proof))
+		var record: Dictionary=d.evidence[proof]
+		phone.note("Evidence • "+str(proof)+" • "+str(d.provenance.get(record.objective,"chapter_one")))
 	phone.action("Pause Meridian / return to original story",toggle.bind(false))
 
 func rebook(job: String) -> void:
@@ -116,7 +135,7 @@ func visit_eddie() -> void:
 	story.hud.neighborhood.visit("pier_sushi")
 
 func toggle(on: bool) -> void:
-	if not available() or story.phone.movie or story.phone.trip or story.zone!="" or story.cam.activity or not story.cam.shift.is_empty():
+	if not available() or story.phone.movie or story.phone.trip or story.zone!="" or story.cam.activity or not story.cam.shift.is_empty() or story.activities.target_place()!="":
 		story.phone.change("Finish your active activity or shift first.")
 		return
 	data().enabled=on
@@ -139,14 +158,21 @@ func tick() -> void:
 		finish(id,"paid shift • "+str(d.work.job),0)
 	elif id=="M05_O01" and Campaign.served(d,story.player()):
 		finish(id,"verified restaurant work",0)
+	elif int(current().get("chapter",0))>=2:progression.tick()
 
 func event(id: String) -> void:
 	if not foreground():return
 	if Campaign.record_activity(data(),id):story.dirty()
 
+func activity_result(id: String, score: float, prize: int) -> void:
+	progression.activity_result(id,score,prize)
+
 func interact() -> void:
 	if not foreground() or story.phone.movie or story.phone.trip or story.cam.activity:return
 	var objective := current()
+	if objective.is_empty() and story.zone=="tube":
+		progression.exit_concourse()
+		return
 	if objective.is_empty() or not near():
 		story.phone.open("Meridian")
 		return
@@ -155,6 +181,7 @@ func interact() -> void:
 	if objective.id in ["M02_O02","M05_O01"]:
 		story.phone.open("Meridian")
 		return
+	if progression.intercept():return
 	var words: String = scene[2]
 	var options: Array = scene[3]
 	if objective.id=="M01_O01":
@@ -193,22 +220,30 @@ func answer(index: int, expected: String) -> void:
 		story.dirty()
 		story.phone.open("Jobs")
 		return
+	if progression.answer(expected,index,str(scene[3][index])):return
 	if expected=="M05_O03":
 		d.affiliation=["law","street","independent"][index]
+		d.routes.R1=d.affiliation
 		story.city().get_or_add("meridian_city",{}).affiliation=d.affiliation
 	finish(expected,str(scene[3][index]),index)
 
-func finish(expected: String, choice: String, index: int) -> void:
-	var scene := Chapter.row(expected)
+func finish(expected: String, choice: String, index: int, source: String="authored_comparison") -> void:
+	if current().get("id","")!=expected:return
+	var old_chapter: int=int(current().get("chapter",1))
+	var scene := row()
 	if scene.is_empty():return
 	var delta := 1
 	if expected=="M01_O03" and index==1:delta=0
 	if not Campaign.complete(data(),expected,choice,scene[5],scene[1],delta,minute()):return
+	progression.record(expected,index,source)
+	progression.prepare()
 	if current().get("id","")=="M05_O01":
 		Campaign.start_work(data(),story.player(),"Restaurant")
 	story.notify("Meridian • "+expected+" complete")
 	story.dirty(true)
 	if current().is_empty():
-		story.ui.title("MERIDIAN   /   CHAPTER ONE COMPLETE")
+		story.ui.title("MERIDIAN   /   CHAPTER THREE COMPLETE")
+	elif int(current().chapter)!=old_chapter:
+		story.ui.title(heading())
 	elif current().id.ends_with("_O01"):
 		story.ui.title(current().title.split(" (")[0])

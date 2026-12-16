@@ -38,14 +38,19 @@ class View:
 		cb=callback
 	func title(_words):pass
 	func photograph():photos+=1
+class Activities:
+	var active_id=""
+	func target_place():return active_id
+	func start(id):active_id=id
 class Story:
 	var d={"chapter":0,"index":0,"era":0,"intro":true,"end":false}
-	var c={"day":1}
+	var c={"day":1,"expedition_sites":{"New Haven Green":[-16,-548],"Lake Wintergreen Shore":[0,-1504]},"expeditions":{"letters":{"opened":false,"dives":{}}}}
 	var p={"rank_by_job":{"Taxi":0,"Restaurant":0},"cash":100}
 	var phone=Phone.new()
 	var cam=Camera.new()
 	var hud=Hud.new()
 	var ui=View.new()
+	var activities=Activities.new()
 	var zone=""
 	var side=""
 	var contact=""
@@ -57,6 +62,10 @@ class Story:
 	func active():return true
 	func dirty(_checkpoint=false):saves+=1
 	func notify(msg):last=msg
+	func overlapping():return cam.hour>=7. and cam.hour<7.75 and c.day==1
+	func start_trip():cam.shift={"duty":"Taxi","story":true}
+	func enter_zone(which):zone=which;cam.current=Book.MAP.Concourse
+	func exit_zone():zone="";cam.current=Book.MAP.Union
 
 var failures=0
 var checks=0
@@ -76,9 +85,15 @@ func _initialize():
 	story.cam.current=Vector3(9999,0,9999)
 	pilot.interact()
 	check(story.phone.page=="Meridian" and int(pilot.data().cursor)==0,"remote investigation refused")
-	for index in 21:
+	for index in 63:
 		var objective=pilot.current()
 		check(not objective.is_empty(),"current objective exists")
+		if objective.id=="M07_O01":
+			pilot.progression.select_route("street")
+			check(pilot.row()[0]=="Wharf","street branch physically selects wharf")
+		if objective.id=="M12_O01":
+			pilot.progression.select_route("law")
+			check(pilot.row()[0]=="Lyric","legitimate branch selects Lyric")
 		var scene=pilot.row()
 		check(Book.PEOPLE.has(scene[1]),"existing cast member "+str(scene[1]))
 		story.cam.current=pilot.target()
@@ -94,6 +109,59 @@ func _initialize():
 			check(pilot.current().id=="M05_O01","one catch doesn't pass")
 			pilot.event("fish")
 			pilot.tick()
+		elif objective.id=="M06_O01":
+			pilot.tick()
+			pilot.activity_result("crane",5,0)
+			check(pilot.current().id==objective.id,"failed crane not accepted")
+			pilot.activity_result("crane",400,20)
+			check(pilot.data().provenance.M06_O01=="native_crane","actual crane provenance")
+		elif objective.id=="M07_O01":
+			pilot.tick()
+			story.p.rank_by_job.Delivery=1
+			pilot.tick()
+			check(pilot.current().id==objective.id,"non-fish delivery does not meet street requirement")
+			pilot.event("freight")
+			pilot.tick()
+			check(pilot.data().routes.R2=="street","street route persisted")
+		elif objective.id=="X04_O01":
+			pilot.tick()
+			check(pilot.current().id==objective.id,"old paid Delivery cannot satisfy fresh shift")
+			story.p.rank_by_job.Delivery=2
+			pilot.tick()
+		elif objective.id=="M08_O01":
+			pilot.tick()
+			check(pilot.current().id==objective.id,"postbag not granted")
+			story.c.expeditions.letters.opened=true
+			pilot.tick()
+		elif objective.id=="M08_O02":
+			pilot.interact()
+			story.ui.cb.call(1)
+			check(pilot.current().id==objective.id,"no unearned postmark")
+			pilot.interact()
+			story.ui.cb.call(0)
+			check(pilot.data().provenance.M08_O02=="certified_shore_review","source explicitly recorded")
+		elif objective.id=="M11_O02":
+			story.cam.hour=8.
+			pilot.interact()
+			story.ui.cb.call(1)
+			check(pilot.current().id==objective.id,"not a real overlap")
+			story.cam.hour=7.
+			pilot.interact()
+			story.ui.cb.call(1)
+			check(pilot.data().provenance.M11_O02=="native_overlap","real overlap verified")
+		elif objective.id=="M13_O01":
+			pilot.progression.book_fare()
+			check(story.cam.shift.get("story",false),"native taxi requested")
+			pilot.tick()
+			check(pilot.current().id==objective.id,"booking alone insufficient")
+			pilot.event("ride")
+			story.cam.shift={}
+			story.p.rank_by_job.Taxi=2
+			pilot.tick()
+		elif objective.id=="M15_O02":
+			pilot.activity_result("switch",0,0)
+			check(pilot.current().id==objective.id,"failed switchboard blocked")
+			pilot.activity_result("switch",0,35)
 		else:
 			if objective.id=="M01_O01":
 				pilot.interact()
@@ -104,7 +172,7 @@ func _initialize():
 				check(int(pilot.data().inspection)==2,"receipt inspected")
 			pilot.interact()
 			check(story.ui.cb.is_valid(),"real callback registered")
-			if int(scene[4])>=0:
+			if int(scene[4])>=0 and scene[3].size()>1:
 				story.ui.cb.call((int(scene[4])+1)%scene[3].size())
 				check(pilot.current().id==objective.id,"wrong clue answer rejected")
 				pilot.interact()
@@ -116,10 +184,36 @@ func _initialize():
 				story.p.erase("offer")
 				pilot.tick()
 		check(int(pilot.data().cursor)==index+1,"objective advances once: "+objective.id)
-	check(pilot.current().is_empty() and pilot.data().affiliation=="independent","pilot completed with selected path")
-	check(story.c.meridian_city.affiliation=="independent","city affiliation persisted")
+	check(pilot.current().is_empty() and pilot.data().affiliation=="law","pilot completed with selected path")
+	check(pilot.data().routes=={"R1":"independent","R2":"street","R3":"law"},"all affiliation choices preserved")
+	check(pilot.data().privacy.worker=="sealed" and pilot.data().privacy.resident=="sealed","consent choices saved")
+	check(story.zone=="tube" and story.cam.current==Book.MAP.Concourse,"real Concourse checkpoint entered")
+	pilot.progression.exit_concourse()
+	check(story.zone=="" and story.cam.current==Book.MAP.Union,"return to street")
+	check(story.c.meridian_city.affiliation=="law","city affiliation persisted")
 	check(story.p.cash==100 and story.d.chapter==0 and story.d.index==0,"adapter does not fabricate money or move legacy story")
 	pilot.toggle(false)
 	check(not pilot.foreground(),"pause returns to legacy")
+	var second=Story.new()
+	var branch=Pilot.new()
+	branch.setup(second)
+	branch.toggle(true)
+	# locate by stable ID, not implicit index
+	var objectives=preload("res://scripts/meridian/campaign.gd").objectives()
+	for i in objectives.size():
+		if objectives[i].id=="M08_O02":branch.data().cursor=i
+	second.c.expeditions.letters.dives["Lake Wintergreen Deep"]=1
+	second.cam.current=branch.target()
+	branch.interact()
+	second.ui.cb.call(1)
+	check(branch.data().provenance.M08_O02=="native_dive","native postmark imported")
+	for i in objectives.size():
+		if objectives[i].id=="M08_O01":branch.data().cursor=i
+	second.c.erase("expedition_sites")
+	second.c.erase("expeditions")
+	second.cam.current=branch.target()
+	branch.interact()
+	second.ui.cb.call(0)
+	check(branch.current().id=="M08_O02" and not second.c.has("expeditions"),"archived fallback does not fake expedition state")
 	print("Meridian adapter: %d checks, %d failures"%[checks,failures])
 	quit(1 if failures else 0)

@@ -172,6 +172,7 @@ func finish(current:Dictionary, score:float, prize:int):
 	elif prize>0:msg+="    •    Paid today"
 	else:msg+="    •    Land four to earn cash"
 	cancel()
+	s.meridian.activity_result(id,score,prize)
 	s.notify(msg)
 	if phone.visible:phone.change(msg)
 

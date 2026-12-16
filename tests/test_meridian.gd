@@ -1,6 +1,6 @@
 extends SceneTree
 const Campaign=preload("res://scripts/meridian/campaign.gd")
-const Chapter=preload("res://scripts/meridian/chapter_one.gd")
+const Chapter=preload("res://scripts/meridian/scenes.gd")
 const City=preload("res://scripts/meridian/city_state.gd")
 const Football=preload("res://scripts/meridian/football.gd")
 
@@ -17,9 +17,11 @@ func _initialize() -> void:
 	var story={"chapter":0,"index":0,"evidence":["legacy"]}
 	var d:=Campaign.state(story)
 	var list:=Campaign.objectives()
-	check(list.size()==21,"21 objectives")
-	check(Campaign.missions().size()==7,"seven mission families")
-	check(Chapter.SCENES.size()==21,"one runtime authored scene per objective")
+	check(list.size()==63,"63 objectives")
+	check(Campaign.missions().size()==21,"21 mission families")
+	check(list[20].chapter==1 and list[21].chapter==2 and list[42].chapter==3,"ordered chapter boundaries")
+	var old=Campaign.state({"meridian":{"version":1,"enabled":true,"cursor":21,"completed":list.slice(0,21).map(func(x):return x.id),"affiliation":"independent"}})
+	check(old.version==2 and Campaign.current(old).id=="M06_O01" and old.completed.size()==21,"old completed chapter continues without replay")
 	check(not Campaign.complete(d,"M01_O01","",[],"June",0,0),"opt-in required")
 	d.enabled=true
 	check(not Campaign.complete(d,"M02_O01","",[],"June",0,0),"out of order blocked")
@@ -46,7 +48,7 @@ func _initialize() -> void:
 		# WorldIO stores dictionaries as JSON. Exercise numeric roundtrip at every step.
 		story=JSON.parse_string(JSON.stringify(story))
 		d=Campaign.state(story)
-	check(Campaign.current(d).is_empty() and d.completed.size()==21,"pilot chapter finished")
+	check(Campaign.current(d).is_empty() and d.completed.size()==63,"three chapters finished")
 	check(story.chapter==0 and story.index==0 and story.evidence==["legacy"],"legacy state untouched")
 	check(d.evidence.has("INVESTIGATOR_BACKGROUND_CONFIRMED") and d.evidence.has("R1"),"final proofs")
 	var residents:=City.residents()
@@ -83,6 +85,13 @@ func _initialize() -> void:
 	check(City.fund(sim,"1",999,1)==0,"no duplicate debit")
 	City.tick(city,2,10)
 	check(sim.repairs["1"].phase=="closed","recovery closes")
+	check(City.file_review(sim,"M07_O03",{"worker":"sealed"},2,0),"file confidential review")
+	check(not City.file_review(sim,"M07_O03",{"worker":"approved_disclosure"},2,1),"cannot refile to expose witness")
+	check(City.file_review(sim,"M14_O03",{"resident":"approved_disclosure"},2,1),"file permitted public review")
+	City.tick(city,3,8)
+	check(sim.case_reviews.M07_O03.phase=="acknowledged" and not sim.event_ids.has("review:M07_O03"),"sealed case acknowledged without public news")
+	check(sim.case_reviews.M14_O03.phase=="acknowledged" and sim.event_ids.has("review:M14_O03"),"approved review posts anonymized notice")
+	check(sim.district_consequences.Westbrook["review:M14_O03"]=="acknowledged","district docket persists")
 	var games:=Football.fixtures()
 	var pairs={}
 	check(games.size()==14,"14 fixture weeks")

@@ -170,7 +170,7 @@ func open(tab="Home"):
 			action("Field trips    /    Parks, resort, campus & sports",open.bind("Field trips"))
 			if tale.active():action("The Golden Receipt   /   Optional case",open.bind("Golden Receipt"))
 			if tale.active():action("Radio",open.bind("Radio"))
-			if tale.active():action("Meridian • New story chapter",open.bind("Meridian"))
+			if tale.active():action("Meridian • New investigation campaign",open.bind("Meridian"))
 			if city.get("avalon",false):action("City pulse • League, residents and recovery",open.bind("City pulse"))
 			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)

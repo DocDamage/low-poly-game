@@ -22,6 +22,7 @@ static func state(city: Dictionary) -> Dictionary:
 	sim.get_or_add("weather_status","")
 	sim.get_or_add("festival","")
 	sim.get_or_add("district_consequences",{})
+	sim.get_or_add("case_reviews",{})
 	return sim
 
 static func add_event(sim: Dictionary, key: String, day: int, msg: String) -> bool:
@@ -122,6 +123,22 @@ static func fund(sim: Dictionary, key: String, available: int, day: int) -> int:
 	add_event(sim,"fund:"+key,day,"Recovery works scheduled • "+str(row.type))
 	return cost
 
+## A submitted review creates a saved municipal docket, never an automatic
+## conviction, payout, demolition or release of a protected identity.
+static func file_review(sim: Dictionary, id: String, privacy: Dictionary, day: int, choice: int) -> bool:
+	if sim.case_reviews.has(id):return false
+	var record: Array={
+		"M07_O03":["Waterfront","Duplicate repair invoice","worker"],
+		"X04_O02":["Waterfront","Crew aid recommendation" if choice==1 else "Reimbursement recommendation","worker"],
+		"M10_O03":["Waterfront","Deed review","deed"],
+		"M14_O03":["Westbrook","Occupied housing review","resident"]
+	}.get(id,[])
+	if record.is_empty():return false
+	var public: bool=privacy.get(record[2],"sealed")=="approved_disclosure"
+	sim.case_reviews[id]={"district":record[0],"title":record[1],"public":public,"phase":"filed","ready_day":day+1}
+	sim.district_consequences.get_or_add(record[0],{})["review:"+id]="filed"
+	return true
+
 static func tick(city: Dictionary, day: int, hour: float) -> Array:
 	var sim:=state(city)
 	var minute:=day*1440+int(hour*60)
@@ -136,6 +153,13 @@ static func tick(city: Dictionary, day: int, hour: float) -> Array:
 			row.closed_day=day
 			if add_event(sim,"repair:"+key,day,"Recovery works complete • "+str(row.type)):
 				notices.append("Recovery works complete • "+str(row.type))
+	for key in sim.case_reviews:
+		var review: Dictionary=sim.case_reviews[key]
+		if review.phase=="filed" and day>=int(review.ready_day):
+			review.phase="acknowledged"
+			sim.district_consequences.get_or_add(review.district,{})["review:"+key]="acknowledged"
+			if review.public and add_event(sim,"review:"+key,day,"Municipal review acknowledged • "+review.title):
+				notices.append("Municipal review acknowledged • "+review.title)
 	var today:=day%84
 	# Planning calendar only: existing site event/venue interactions still own actual events.
 	var fest: String=FESTIVALS.get(today,"")

@@ -291,17 +291,20 @@ func tick(dt):
 	goat.position=Book.MAP.Grocer+Vector3(6.*sin(clock*.35),.12,-.6)
 	goat.rotation.y=-PI*.5 if cos(clock*.35)>0 else PI*.5
 	goat.visible=not cam.room and cam.current.distance_to(goat.position)<90.
+	var pilot=story.meridian.foreground()
+	var pilot_active=pilot and story.activities.target_place()==""
+	var pilot_subject=story.meridian.subject() if pilot_active else ""
+	var pilot_target=story.meridian.target() if pilot_active else Vector3.INF
 	for who in cast:
 		var n=cast[who]
 		var spot=Book.address(who,hour)
-		var pilot=story.meridian.foreground()
 		var meeting=on_case and lead.who==who and lead.place in Book.MAP and not pilot
-		var pilot_meeting=pilot and story.meridian.subject()==who and story.meridian.target().is_finite()
+		var pilot_meeting=pilot_active and pilot_subject==who and pilot_target.is_finite()
 		if meeting:spot=lead.place
 		var i=Book.PEOPLE.keys().find(who)
 		var hosting=visit==who and cam.room and cam.room_uid==story.player().Homes
 		var pos=cam.room.position+Vector3(-1,0,2.7) if hosting else Book.MAP[spot]+Vector3((i%3-1)*1.7,0,1.4+(i%2)*.8)
-		if pilot_meeting and not hosting:pos=story.meridian.target()+Vector3(0,0,1.2)
+		if pilot_meeting and not hosting:pos=pilot_target+Vector3(0,0,1.2)
 		elif meeting and not hosting:pos=Book.MAP[spot]+Vector3(0,0,1.2)
 		elif spot=="Fairhaven" and not hosting:pos.x+=4.
 		n.visible=hosting or (story.ui.mode!="intro" and not cam.room and story.zone=="" and cam.current.distance_to(pos)<110)

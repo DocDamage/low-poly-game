@@ -12,7 +12,10 @@ import tempfile
 
 FILES = [
     "scripts/meridian/campaign.gd", "scripts/meridian/chapter_one.gd",
-    "scripts/meridian/pilot.gd", "scripts/meridian/city_state.gd",
+    "scripts/meridian/pilot.gd", "scripts/meridian/scenes.gd",
+    "scripts/meridian/chapter_two.gd", "scripts/meridian/chapter_three.gd",
+    "scripts/meridian/progression.gd", "data/meridian/chapter_two.json",
+    "data/meridian/chapter_three.json", "scripts/meridian/city_state.gd",
     "scripts/meridian/football.gd", "scripts/story/avalon_book.gd",
     "scripts/story/avalon_cases.gd", "scripts/story/cases_west.gd",
     "scripts/story/cases_east.gd", "scripts/quad/sites.gd",
