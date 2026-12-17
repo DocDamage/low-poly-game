@@ -14,6 +14,7 @@ var dimensions:=Vector3.ONE
 var cells:=Vector3.ONE
 var bay:=Vector3.ONE
 var dust_budget:=18
+var advanced_fx:Node3D # set by the owning scene; null keeps native dust only
 var split_budget:=14000
 var supports=[]
 var footprint={}
@@ -119,6 +120,8 @@ func frame():
 func puff(point:Vector3,radius:float):
 	if dust_budget<=0:return
 	dust_budget-=1
+	# Optional Effekseer burst (scripts/world/advanced/fx_router.gd); false = native dust below.
+	if is_instance_valid(advanced_fx) and advanced_fx.emit_at("collapse_dust",point):return
 	if not dust_mesh:
 		var tex=GradientTexture2D.new()
 		tex.fill=GradientTexture2D.FILL_RADIAL

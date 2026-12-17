@@ -152,3 +152,26 @@
 # City Radio: original audio made for this game, with its helper and catalogs.
 !/CityRadioPack/
 !/CityRadioPack/**
+
+
+# === Advanced foundation and Claude Code Game Studios (reviewed, tracked) ===
+!/CLAUDE.md
+!/project.yaml
+!/.claude/
+!/.claude/**/
+!/.claude/**
+!/docs/**/
+!/docs/advanced/*.md
+!/docs/engine-reference/**/*.md
+!/docs/CCGS-LICENSE.txt
+!/data/advanced/
+!/data/advanced/*.json
+!/tools/asset_pipeline/
+!/tools/asset_pipeline/*.py
+!/tools/asset_pipeline/*.gd
+# === Claude Code Game Studios (local only) ===
+.claude/settings.local.json
+CLAUDE.local.md
+project.local.yaml
+production/session-logs/
+production/session-state/

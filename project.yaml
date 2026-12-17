@@ -1,0 +1,20 @@
+# CCGS project configuration (framework 1.3.0, upstream ref abc0de79).
+# Adopted for New Avalon on 2026-12-17; see docs/advanced/IMPLEMENTATION.md (A1).
+# The engine table's Godot test command assumes gdUnit4, which this repo does not use:
+# run tests with tools/run_headless_tests.py (see .claude/skills/avalon-tests).
+# The Godot version is pinned in docs/engine-reference/godot/VERSION.md.
+
+schema_version: 1
+
+framework:
+  version: 1.3.0
+  last_upgraded: 2026-12-17
+
+engine:
+  name: Godot
+  code_root: scripts
+  test_root: tests
+
+modes:
+  rigor: standard
+  automation: collaborative
