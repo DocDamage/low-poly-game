@@ -49,7 +49,7 @@ Grind lines and coping are authored at Kickturn. Street skating uses the city’
 
 - `scripts/quad/sites.gd` defines venue locations, gates and surfaces. `districts.gd` streams the exteriors. `outing.gd` handles activity controls and the shared clock.
 - `scripts/quad/` groups gameplay under `campus/`, `community/`, `parks/`, `skating/`, `sports/` and `wildlife/`. Map and GPS code lives in `scripts/navigation/`.
-- `tools/blender/` contains the Blender build scripts (including 24 themed packs and standalone demos documented in [Blender packs](docs/BLENDER_PACKS.md)). Exported scenery and animation data live in `data/locations/`.
+- `tools/blender/` contains the Blender build scripts (including 33 themed packs and standalone demos documented in [Blender packs](docs/BLENDER_PACKS.md)). Exported scenery and animation data live in `data/locations/`.
 - `tests/test_districts.gd` covers the city entrances, GPS pins, live rides and street skating. Run `godot --path . --script tests/test_districts.gd` with the local game assets. Append `-- --story-test` to exercise Story mode. Use a separate Godot user profile for integration tests.
 
 ## New Avalon Expeditions

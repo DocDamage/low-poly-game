@@ -1,6 +1,6 @@
 # WorldBuilder Themed Blender Asset Packs
 
-This guide documents all **24 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
+This guide documents all **33 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
 
 ## Shared Technical Standards & Kits
 
@@ -42,6 +42,15 @@ This guide documents all **24 themed low-poly Blender 3D asset packs** located u
 | **22. Isolation Alien Tanks** | `tools/blender/AlienTanks/` | `AlienTanks` | `build_alien_tanks.py` *(+ `demo/alien_tank.gd`)* | 8 original bioluminescent creatures in 4.3 m glass/fluid stasis tanks + broken Tank 9 (`Vacant`) w/ eye-tracking, blinking & swaying limb demo |
 | **23. Mega Waterpark** | `tools/blender/MegaWaterpark/` | `MegaWaterpark` | `build_waterpark.py`, `park_kit.py` *(+ `demo/waterpark.gd`, `demo/water.gdshader`)* | 168×138 m waterpark w/ 28 m tower & lift, 4 slides, surf simulators, `The Big Swell` wave pool, jet-boat lagoon & optical **WorldBuilder-matched `water.gdshader`** |
 | **24. Unhinged Candy Factory** | `tools/blender/CandyFactory/` | `CandyFactory` | `build_candy_factory.py` *(+ `demo/factory.gd`, `demo/belt.gdshader`, `demo/goo.gdshader`)* | 56×50 m tourable factory w/ sweet-tin ride, tour tram, walking belts + stamps, 8 lab candies, `Mice Only` & `Big People Only` puzzles, skylight & **swirling `goo.gdshader`** |
+| **25. Luxury Private Island** | `tools/blender/LuxuryIsland/` | `LuxuryIsland` | `build_luxury_island.py` | Halcyon Island: two-storey Villa Halcyon (12 rooms, secret vault), Casa Marlowe, Tidewater Club, pool party with DJ, 36 m yacht *Calliope*, drivable launch, helipad & six autograph-signing celebrities |
+| **26. Interactive Science Museum** | `tools/blender/ScienceMuseum/` | `ScienceMuseum` | `build_science_museum.py` | 60×40 m museum with great hall, electricity theatre, physics hall, robotics lab, café & kinetic gallery; 25 working exhibits |
+| **27. International Exposition** | `tools/blender/InternationalExposition/` | `InternationalExposition` | `build_international_exposition.py` | Eight walk-in national pavilions (hall, kitchen, gallery) round a globe tower with lift, each with a dish, a show, an invention & a passport stamp; ridable Expo Express |
+| **28. Medieval Kingdom** | `tools/blender/MedievalKingdom/` | `MedievalKingdom` | `build_medieval_kingdom.py` | The Kingdom of Olde Avalon: walled castle with keep and great hall, tiltyard joust, archery butts, sword ring, costume shop and royal ceremonies; 22 goals |
+| **29. Indoor Snow Mountain** | `tools/blender/SnowMountain/` | `SnowMountain` | `build_snow_mountain.py` | One glazed roof over a ski slope, board park, chairlift, snowmobile circuit and ice sculpture festival, with lobby, hire shop and summit hut; 16 goals |
+| **30. Avalon Television Studios** | `tools/blender/TelevisionStudios/` | `TelevisionStudios` | `build_television_studios.py` | Four sound stages (quiz, sitcom, talent show, reality house), newsroom, control room with live monitors, dressing rooms, canteen and stunt street; 19 goals |
+| **31. Museum of Impossible Things** | `tools/blender/ImpossibleMuseum/` | `ImpossibleMuseum` | `build_impossible_museum.py` | Ames room, sight-line triangle, room that turns over, endless stair, vortex tunnel, shrinking chamber with a house in a sideboard, ballroom in a broom cupboard; 20 goals |
+| **32. Underground Shopping District** | `tools/blender/UndergroundShoppingDistrict/` | `UndergroundShoppingDistrict_Concourse`, `UndergroundShoppingDistrict_Performers_Cast` | `build_underground_district.py`, `build_underground_cast.py` | Subterranean concourse (`LOWER AVALON ARCADE` stairs & escalator), translucent fountain basin, `BUSKER PLAZA`, 4 hollow shops, 2-story loft apartments w/ fire escape, 3 hidden underworld businesses, & 12 cast performers/shopkeepers/agents |
+| **33. Renaissance Castle Hotel** | `tools/blender/RenaissanceCastleHotel/` | `RenaissanceCastleHotel_Keep_And_Lists`, `RenaissanceCastleHotel_Knights_Guests_Cast` | `build_castle_hotel.py`, `build_castle_cast.py` | Moat-encircled keep (`HOTEL ROYAL AVALON` drawbridge & East footbridge), hollow Banquet Hall & 2-story Guest Suites (`*_Roof`), hidden hearth-to-wardrobe Secret Passage & Treasure Vault, East Jousting Lists, 2 mounted warhorse knights, & 10 cast |
 
 ---
 
@@ -155,6 +164,42 @@ Modeled on **NASA Kennedy Space Center LC-39B**, the Vehicle Assembly Building, 
 ### 24. Unhinged Candy Factory (`tools/blender/CandyFactory/`)
 - **`build_candy_factory.py` (`CandyFactory.glb` + `CandyFactory.layout.json` + `demo/factory.gd`, `demo/belt.gdshader`, `demo/goo.gdshader`):** 56×50 m Avalon-trimmed factory with Lobby, Gift Shop, Sugar Store, Machine Hall (`Oven 451`, `Mixer` vat w/ swirling translucent **`goo.gdshader`**, `Gumball` globe, stamps, scrolling floor belts via `belt.gdshader`, sweet-tin ride, loop tour tram), skylight-lit Experiment Lab (8 effect candies, `Mice Only` shrunk door, `3.6 m` `Big People Only` shutter puzzle), and Jelly Room (`Try the candy factory.bat`).
 
+### 25. Luxury Private Island (`tools/blender/LuxuryIsland/`)
+- **`build_luxury_island.py` (`LuxuryIsland.glb` + `LuxuryIsland.layout.json`):** `Villa` / `Villa_Upper` / `Villa_Roof` (foyer with twin stairs, salon, library, vault behind a sliding bookcase, dining room, kitchen, master suite, bathroom, dressing room, games room, cinema), `Casa`, `Club` (stage, roulette, slots, bar), `PoolBar`, `Garden`, `Dock`, `Yacht` / `Yacht_Upper` (saloon, owner's cabin, sun deck, bridge), `Helicopter`, `Launch`, and 40 residents. `*_Roof` layers lift off for cutaways.
+
+### 26. Interactive Science Museum (`tools/blender/ScienceMuseum/`)
+- **`build_science_museum.py` (`ScienceMuseum.glb` + `ScienceMuseum.layout.json`):** Tesla coils, Jacob's ladder, Van de Graaff volunteer, plasma globe, dynamo and circuit table; Newton's cradle, pendulum wave, drop tower, gravity well, brachistochrone race, spinning chair, floating ball and car lever; stacking arm, mirror robot, robot band, line followers and robot dog; ball machine, Foucault pendulum, 84-sphere wave, orrery, great gears and the plaza wind sculpture.
+
+### 27. International Exposition (`tools/blender/InternationalExposition/`)
+- **`build_international_exposition.py` (`InternationalExposition.glb` + `InternationalExposition.layout.json`):** Japan (1964 Shinkansen), Mexico (colour television), Egypt (shadoof), India (chaturanga, Jantar Mantar), Italy (Volta's pile, Cristofori), Brazil (14-bis), Ghana (kente loom) and the Netherlands (wind sawmill), with a layer per pavilion (`Japan`, `Japan_Roof`, ...), plus `Tower`, `Globe`, `Deck` and `Express_0..3`.
+
+### 28. Medieval Kingdom (`tools/blender/MedievalKingdom/`)
+- **`build_medieval_kingdom.py` (`MedievalKingdom.glb` + `MedievalKingdom.layout.json`):** playable joust, archery and sword bouts, costume shop with dressing mirror, and the royal ceremonies, with 116 residents in 17 rooms.
+
+### 29. Indoor Snow Mountain (`tools/blender/SnowMountain/`)
+- **`build_snow_mountain.py` (`SnowMountain.glb` + `SnowMountain.layout.json`):** playable ski slalom, snowboard run and snowmobile race, a chairlift you ride to the summit, ice carving and a snowfall switch, with 64 residents in 14 rooms.
+
+### 30. Avalon Television Studios (`tools/blender/TelevisionStudios/`)
+- **`build_television_studios.py` (`TelevisionStudios.glb` + `TelevisionStudios.layout.json`):** quiz with a spinning wheel, sitcom audition and scene, judged talent act, confessional, weather map and bulletin, high fall on to an air bag, exploding car, custard pies and special effects. Empty nodes `Mon_*` mark where the demo hangs live camera screens.
+
+### 31. Museum of Impossible Things (`tools/blender/ImpossibleMuseum/`)
+- **`build_impossible_museum.py` (`ImpossibleMuseum.glb` + `ImpossibleMuseum.layout.json`):** every trick is geometry. `AmesRoom` is an ordinary room put through a projective map (`honest`), the triangle is three loose pieces on one set of sight lines, and `GravityRoom` turns in quarter steps. The endless stair and the cupboard (`FarSide`, 260 m east) need the demo's `shift` zones to join up.
+
+### 32. Underground Shopping District (`tools/blender/UndergroundShoppingDistrict/`)
+- **`build_underground_district.py` (`UndergroundShoppingDistrict_Concourse.glb`):** Subterranean checkered concourse beneath `Underground_VaultRoof` cast-iron ribs, accessed via the surface `LOWER AVALON ARCADE` split granite staircases and central escalator. Features `BUSKER PLAZA` stage w/ amp & tip case, circular stone fountain basin filled with translucent undulating `WATER_SURFACE` (`Underground_FountainWater`), 4 hollow walkable storefront shops (`Shop_Clockwork_Curios`, `Shop_Velvet_Vinyl`, `Shop_Lantern_Noodles`, `Shop_NeonArcana_Books` w/ `*_Roof` cutaways & interior furnishings), 2-story `Building_LoftApartments` w/ exterior fire-escape stair, and 3 hidden walkable underworld businesses behind back doors (`Secret_Smugglers_Speakeasy`, `Secret_BlackMarket_CyberVault`, `Secret_Forgery_Press`).
+- **`build_underground_cast.py` (`UndergroundShoppingDistrict_Performers_Cast.glb`):** **12 cast characters** — 5 street performers (`Cast_Perf_FireJuggler`, `Cast_Perf_ChromeStatue`, `Cast_Perf_SaxBusker`, `Cast_Perf_BoomboxDancer`, `Cast_Perf_StreetMagician`), 2 shopkeepers (`Cast_Shop_Clockmaker`, `Cast_Shop_NoodleChef`), 2 apartment tenants (`Cast_Tenant_Artist`, `Cast_Tenant_Courier`), and 3 secret operatives (`Cast_Secret_SpeakeasyBoss`, `Cast_Secret_CyberFixer`, `Cast_Secret_MasterForger`).
+
+### 33. Renaissance Castle Hotel (`tools/blender/RenaissanceCastleHotel/`)
+- **`build_castle_hotel.py` (`RenaissanceCastleHotel_Keep_And_Lists.glb`):** Crenellated curtain-wall island keep encircled by a continuous 4-sided translucent `WATER_SURFACE` moat (`Castle_MoatWater_*`) over recessed stone bridge pilings, entered across the South drawbridge (`HOTEL ROYAL AVALON`) or East tournament timber bridge. Houses the hollow walkable `Castle_Banquet_Hall` (feast tables, golden goblets, royal dais, stone fireplace hearth, `*_Roof` chandeliers), 2-story `Castle_Guest_Suites` (marble reception desk, luggage trolley, grand stair, functional Suite 101 / 201 / 202 w/ four-poster canopy bed & open doors), a candlelit `Castle_Secret_Passages` corridor & treasure/armory vault linking the Banquet Hall's tapestry door to the Suites, and the East `Castle_Tournament_Lists` tilt yard (`Pavilion_Crimson`, `Pavilion_Azure`, royal viewing box, quintain, archery targets, & 2 mounted knights mid-tilt).
+- **`build_castle_cast.py` (`RenaissanceCastleHotel_Knights_Guests_Cast.glb`):** **2 caparisoned warhorses with visored jousting knights** (`Knight_Mounted_Crimson`, `Knight_Mounted_Azure` w/ barding skirts, heater shields & striped lances) alongside **10 castle hotel staff, foot knights & royal VIPs** (`Cast_Hotel_Concierge`, `Cast_Hotel_Bellhop`, `Cast_Royal_Chef`, `Cast_Knight_Silver`, `Cast_Knight_Black`, `Cast_VIP_Duchess`, `Cast_VIP_Lord`, `Cast_Court_Jester`, `Cast_Tournament_Herald`, `Cast_Banquet_Minstrel`).
+
+### Story kits and the shared try-out (packs 25 to 31)
+- **[story_kit.py](../tools/blender/story_kit.py)** holds walls, roofs, stairs and the cast. The look follows Bell Street, Union Station and the story rooms. Residents are assembled from the game's own `data/cast/HarborCast.glb` with the pivots of `resident.gd` (`<name>_Hips`, `_Chest`, `_Head`, `_Arm_L/R`, `_Fore_L/R`, `_Leg_L/R`, `_Calf_L/R`). **[story_props.py](../tools/blender/story_props.py)** holds furniture, fittings and planting. **[story_fair.py](../tools/blender/story_fair.py)** adds goals, grandstands, gables, banners and dressing mirrors for packs 28 to 31.
+- Each `.layout.json` lists `things` (controls), `people`, `lights`, `rooms`, `runs` (motion that never stops), `zones` (boxes that lean, sway, shift or catch the visitor) and `info`, in Blender coordinates. The hidden `COL` object is the collision mesh.
+- **`tools/blender/StoryAttractions/demo/`** is one walkable Godot project for all seven. `games.gd` runs the playable games (shooting, courses, jousts, duels, quizzes, rhythm, staged scenes). Start `TryStoryAttractions.bat`. It reads the `.glb` and `.layout.json` from the pack folders, so nothing is copied and there is no import step.
+- `godot --headless --path tools/blender/StoryAttractions/demo -- test` walks each site, confirms that every room and control can be reached on foot, works every control and wins every game. Add `site=ImpossibleMuseum` to test one site.
+- Godot 4.7 only switches vertex colours on for a material that is not the first surface of some mesh, so `story_kit.py` exports the matte material last. Keep that order, or the pack imports white.
+
 ---
 
 ## Regenerating Any Pack & Running Standalone Demos
@@ -165,4 +210,4 @@ Regenerate any pack from the repository root with Blender 5.3+:
 & "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" --background --factory-startup --python-exit-code 1 --python tools/blender/NASASpaceCenter/build_working_rocket.py
 ```
 
-The script writes `<BundleName>.blend` and `<BundleName>.glb` inside the pack folder (and demo packs automatically copy updated `.glb`/`.layout.json` assets into `<Pack>/demo/`). Copy desired `.glb` files and controllers into `data/` or a scene folder without `.gdignore` to import into the main game, or launch any standalone demo (`MegaWaterpark`, `CandyFactory`, `Spaceship`, `AlienTanks`) directly via its `.bat` launcher or `godot --path tools/blender/<Pack>/demo`.
+The script writes `<BundleName>.blend` and `<BundleName>.glb` inside the pack folder (and demo packs automatically copy updated `.glb`/`.layout.json` assets into `<Pack>/demo/`). Copy desired `.glb` files and controllers into `data/` or a scene folder without `.gdignore` to import into the main game, or launch any standalone demo (`MegaWaterpark`, `CandyFactory`, `Spaceship`, `AlienTanks`, `StoryAttractions`) directly via its `.bat` launcher or `godot --path tools/blender/<Pack>/demo`.
