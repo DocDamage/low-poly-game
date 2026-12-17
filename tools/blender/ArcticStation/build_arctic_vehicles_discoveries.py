@@ -1,348 +1,421 @@
+"""High-detail low-poly Arctic vehicles, crew & anomalies builder (Blender 5.3).
+
+Outputs:
+  ArcticStation_Vehicles_Discoveries.blend
+  ArcticStation_Vehicles_Discoveries.glb
+
+Layout:
+  2 rows x 6 columns at (-8.5 + col * 3.4, 2.8 - row * 5.0, 0.0)
 """
-WorldBuilder Asset Generator: Arctic Tracked Vehicles, Field Gear, Crew & Unexplained Discoveries (12 Assets)
-  Row 1 (Tracked Polar Vehicles, Equipment & Explorers):
-    1. Veh_TrackedSnowcat_Orange - Dual tank treads, snowplow blade, crane bed & insulated cab
-    2. Veh_TrackedIceDrillRig    - Tracked lattice core-drill derrick w/ sample barrel
-    3. Veh_TwinTrackPolarScout   - Compact tracked polar recon buggy w/ roof radar dish
-    4. Equip_CryoCoreSampleSkid  - Towed sled carrying glowing cyan ice-core tubes
-    5. Char_Arctic_Glaciologist  - Fur-trimmed orange parka scientist w/ core auger
-    6. Char_Arctic_Anomalist     - Sub-zero yellow bio-suit specialist w/ anomaly EMF scanner
-  Row 2 (6 Unexplained Sub-Glacial Discoveries):
-    7. Disc_FrozenAlienMonolith  - Obsidian runic obelisk glowing cyan in jagged ice spires
-    8. Disc_SubglacialBioSphere  - Ancient creature silhouette frozen inside glowing amber crystal
-    9. Disc_BuriedCraftWing      - Half-excavated metallic saucer edge jutting out of blue glacier ice
-   10. Disc_MagneticAnomalyPylon - Levitating octahedron crystal tethered over ice emitter by beam rays
-   11. Disc_GlowingMeteorCrater  - Impact crystal crater glowing chartreuse in melted ice rim
-   12. Disc_FrozenSignalBeacon   - Metallic alien probe tripod transmitting pulsing cyan rings
-"""
-from math import cos, sin, pi, tau, radians
-from pathlib import Path
+
+import math
+import os
 import bpy
 import bmesh
-from mathutils import Vector, Euler
+from mathutils import Matrix, Vector
 
-OUT_DIR = Path(r"f:\dev\lowpoly world\WorldBuilder\tools\blender\ArcticStation")
+OUT_DIR = r"f:\dev\lowpoly world\WorldBuilder\tools\blender\ArcticStation"
+BLEND_PATH = os.path.join(OUT_DIR, "ArcticStation_Vehicles_Discoveries.blend")
+GLB_PATH = os.path.join(OUT_DIR, "ArcticStation_Vehicles_Discoveries.glb")
 
-SNOW_WHITE = "edf4fa"
-ICE_GLACIER = "7ec8e8"
-POD_ORANGE = "eb641c"
-DRILL_YELLOW = "ebb024"
-STEEL_DARK = "232830"
-STEEL_GREY = "586675"
-GLASS_BLUE = "5c8eb2"
-TREAD_DARK = "181b21"
-ANOMALY_BLK = "151921"
-FUR_BROWN = "6e4a32"
-SKIN_LIGHT = "f2c6a0"
-EYE_BLACK = "0d0f14"
 
-GLOW_CYAN = "4ef0ff"
-GLOW_AMBER = "ffaa2e"
-GLOW_VIOLET = "b866ff"
-GLOW_LIME = "6eff6e"
+def hex_lin(h: str):
+    h = h.lstrip("#")
+    srgb = [int(h[i:i+2], 16) / 255.0 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in srgb]
+    return (lin[0], lin[1], lin[2], 1.0)
+
+
+PAL = {
+    "SNOW_PLINTH":  hex_lin("#DDEBF2"),
+    "ICE_BLUE":     hex_lin("#7CC2E2"),
+    "ICE_DEEP":     hex_lin("#2A7AA6"),
+    "ORANGE":       hex_lin("#DF5B26"),
+    "YELLOW":       hex_lin("#E0A52B"),
+    "WHITE":        hex_lin("#EBEFF2"),
+    "BLACK_TRACK":  hex_lin("#1D2126"),
+    "STEEL_DARK":   hex_lin("#2E363E"),
+    "STEEL_MID":    hex_lin("#6A7782"),
+    "STEEL_LIGHT":  hex_lin("#A8B4BD"),
+    "GLASS_CYAN":   hex_lin("#459BB9"),
+    "SKIN_LIGHT":   hex_lin("#E8BA97"),
+    "FUR_CREAM":    hex_lin("#E2DAC8"),
+    "NAVY":         hex_lin("#233D58"),
+    "BONE_FOSSIL":  hex_lin("#DDD6BE"),
+    "BASALT":       hex_lin("#283038"),
+    "ALIEN_TITAN":  hex_lin("#3F4D5A"),
+}
+EMIT_CYAN  = hex_lin("#40F0E0")
+EMIT_AMBER = hex_lin("#FFAC38")
+
+
+def get_vc_material(name="Arctic_Veh_Mat"):
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = 0.83
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.25
+    vcol = nt.nodes.new("ShaderNodeVertexColor")
+    vcol.layer_name = "Col"
+    nt.links.new(vcol.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
+
+
+def get_emit_material(name, rgba, strength=3.2):
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Base Color"].default_value = rgba
+    bsdf.inputs["Emission Color"].default_value = rgba
+    bsdf.inputs["Emission Strength"].default_value = strength
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return mat
 
 
 class MeshBuilder:
     def __init__(self):
-        self.verts = []
-        self.faces = []
-        self.colors = []
-        self._hex_cache = {}
+        self.verts, self.faces, self.fcols = [], [], []
 
-    def rgba(self, hex_str):
-        if hex_str not in self._hex_cache:
-            h = hex_str.lstrip("#")
-            self._hex_cache[hex_str] = (
-                int(h[0:2], 16) / 255.0,
-                int(h[2:4], 16) / 255.0,
-                int(h[4:6], 16) / 255.0,
-                1.0,
-            )
-        return self._hex_cache[hex_str]
+    def _add_v(self, p):
+        idx = len(self.verts)
+        self.verts.append((float(p[0]), float(p[1]), float(p[2])))
+        return idx
 
-    def box(self, cx, cy, cz, sx, sy, sz, col, tilt_x=0.0, tilt_y=0.0, tilt_z=0.0):
-        hx, hy, hz = sx * 0.5, sy * 0.5, sz * 0.5
-        corners = [
-            Vector((-hx, -hy, -hz)), Vector((hx, -hy, -hz)), Vector((hx, hy, -hz)), Vector((-hx, hy, -hz)),
-            Vector((-hx, -hy, hz)), Vector((hx, -hy, hz)), Vector((hx, hy, hz)), Vector((-hx, hy, hz)),
-        ]
-        rot = Euler((tilt_x, tilt_y, tilt_z), 'XYZ').to_matrix()
-        c_vec = Vector((cx, cy, cz))
-        off = len(self.verts)
-        for p in corners:
-            self.verts.append(tuple(c_vec + rot @ p))
-        self.faces.extend([
-            (off + 3, off + 2, off + 1, off + 0),
-            (off + 4, off + 5, off + 6, off + 7),
-            (off + 0, off + 1, off + 5, off + 4),
-            (off + 1, off + 2, off + 6, off + 5),
-            (off + 2, off + 3, off + 7, off + 6),
-            (off + 3, off + 0, off + 4, off + 7),
-        ])
-        self.colors.extend([col] * 6)
+    def add_face(self, idxs, col):
+        if len(idxs) >= 3:
+            self.faces.append(tuple(idxs))
+            self.fcols.append(col)
 
-    def rod(self, a, b, radius, col, segs=8):
-        va, vb = Vector(a), Vector(b)
-        d = vb - va
-        if d.length < 1e-6:
+    def box(self, cx, cy, cz, sx, sy, sz, col, rx=0.0, ry=0.0, rz=0.0):
+        hx, hy, hz = sx*0.5, sy*0.5, sz*0.5
+        raw = [(-hx,-hy,-hz),(hx,-hy,-hz),(hx,hy,-hz),(-hx,hy,-hz),
+               (-hx,-hy,hz),(hx,-hy,hz),(hx,hy,hz),(-hx,hy,hz)]
+        rot = Matrix.Rotation(rz,3,'Z') @ Matrix.Rotation(ry,3,'Y') @ Matrix.Rotation(rx,3,'X')
+        c = Vector((cx, cy, cz))
+        vi = [self._add_v(c + rot @ Vector(p)) for p in raw]
+        for q in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)):
+            self.add_face([vi[k] for k in q], col)
+
+    def prism(self, p0, p1, w, h, col):
+        v0, v1 = Vector(p0), Vector(p1)
+        d = v1 - v0
+        L = d.length
+        if L < 1e-5:
             return
-        dn = d.normalized()
-        up = Vector((0.0, 0.0, 1.0)) if abs(dn.z) < 0.9 else Vector((1.0, 0.0, 0.0))
-        u = dn.cross(up).normalized()
-        v = dn.cross(u).normalized()
-        pts = []
-        for c in (va, vb):
-            for i in range(segs):
-                th = tau * i / segs
-                pts.append(tuple(c + (u * cos(th) + v * sin(th)) * radius))
-        off = len(self.verts)
-        self.verts.extend(pts)
-        for i in range(segs):
-            inext = (i + 1) % segs
-            self.faces.append((off + i, off + inext, off + segs + inext, off + segs + i))
-            self.colors.append(col)
-        self.faces.append(tuple(off + i for i in range(segs - 1, -1, -1)))
-        self.faces.append(tuple(off + segs + i for i in range(segs)))
-        self.colors.extend([col, col])
+        dn = d / L
+        up = Vector((0,0,1)) if abs(dn.z) < 0.95 else Vector((1,0,0))
+        side = dn.cross(up).normalized()
+        up2 = side.cross(dn).normalized()
+        hw, hh = w*0.5, h*0.5
+        ring = [(-hw,-hh),(hw,-hh),(hw,hh),(-hw,hh)]
+        vi0 = [self._add_v(v0 + side*sx + up2*sy) for sx, sy in ring]
+        vi1 = [self._add_v(v1 + side*sx + up2*sy) for sx, sy in ring]
+        self.add_face([vi0[3], vi0[2], vi0[1], vi0[0]], col)
+        self.add_face([vi1[0], vi1[1], vi1[2], vi1[3]], col)
+        for k in range(4):
+            kn = (k+1)%4
+            self.add_face([vi0[k], vi0[kn], vi1[kn], vi1[k]], col)
 
-    def tapered_cyl(self, cx, cy, z0, z1, r0, r1, col, segs=10):
-        pts = []
-        for z, r in ((z0, r0), (z1, r1)):
-            for i in range(segs):
-                th = tau * i / segs
-                pts.append((cx + r * cos(th), cy + r * sin(th), z))
-        off = len(self.verts)
-        self.verts.extend(pts)
+    def cyl(self, p0, p1, r0, r1, col, segs=8, cap0=True, cap1=True):
+        v0, v1 = Vector(p0), Vector(p1)
+        d = v1 - v0
+        L = d.length
+        if L < 1e-5:
+            return
+        dn = d / L
+        up = Vector((0,0,1)) if abs(dn.z) < 0.95 else Vector((1,0,0))
+        ax = dn.cross(up).normalized()
+        ay = dn.cross(ax).normalized()
+        r0v, r1v = [], []
         for i in range(segs):
-            inext = (i + 1) % segs
-            self.faces.append((off + i, off + inext, off + segs + inext, off + segs + i))
-            self.colors.append(col)
-        self.faces.append(tuple(off + i for i in range(segs - 1, -1, -1)))
-        self.faces.append(tuple(off + segs + i for i in range(segs)))
-        self.colors.extend([col, col])
+            a = 2.0*math.pi*i/segs
+            off = ax*math.cos(a) + ay*math.sin(a)
+            r0v.append(self._add_v(v0 + off*r0))
+            r1v.append(self._add_v(v1 + off*r1))
+        for i in range(segs):
+            inxt = (i+1)%segs
+            self.add_face([r0v[i], r0v[inxt], r1v[inxt], r1v[i]], col)
+        if cap0 and r0 > 1e-4:
+            self.add_face(list(reversed(r0v)), col)
+        if cap1 and r1 > 1e-4:
+            self.add_face(r1v, col)
 
-    def oval(self, cx, cy, cz, rx, ry, rz, col, n=10, m=4, tilt_y=0.0, tilt_z=0.0):
-        rot = Euler((0.0, tilt_y, tilt_z), 'XYZ').to_matrix()
-        c_vec = Vector((cx, cy, cz))
-        rings = []
-        for j in range(1, m):
-            ph = pi * j / m
-            sp, cp = sin(ph), cos(ph)
+    def oval(self, cx, cy, cz, rx, ry, rz, col, segs=8, rings=4):
+        pts = []
+        for ir in range(1, rings):
+            phi = math.pi * ir / rings
             ring = []
-            for i in range(n):
-                th = tau * i / n
-                p = Vector((rx * sp * cos(th), ry * sp * sin(th), rz * cp))
-                ring.append(len(self.verts))
-                self.verts.append(tuple(c_vec + rot @ p))
+            for iseg in range(segs):
+                th = 2.0 * math.pi * iseg / segs
+                ring.append(self._add_v((cx + rx*math.sin(phi)*math.cos(th),
+                                         cy + ry*math.sin(phi)*math.sin(th),
+                                         cz + rz*math.cos(phi))))
+            pts.append(ring)
+        top = self._add_v((cx, cy, cz+rz))
+        bot = self._add_v((cx, cy, cz-rz))
+        for iseg in range(segs):
+            inxt = (iseg+1)%segs
+            self.add_face([top, pts[0][iseg], pts[0][inxt]], col)
+            self.add_face([bot, pts[-1][inxt], pts[-1][iseg]], col)
+        for ir in range(len(pts)-1):
+            for iseg in range(segs):
+                inxt = (iseg+1)%segs
+                self.add_face([pts[ir][iseg], pts[ir+1][iseg], pts[ir+1][inxt], pts[ir][inxt]], col)
+
+    def torus_ring(self, cx, cy, cz, R, r, col, axis='Z', segs_maj=10, segs_min=5):
+        rot = Matrix.Identity(3)
+        if axis == 'X':
+            rot = Matrix.Rotation(math.pi*0.5, 3, 'Y')
+        elif axis == 'Y':
+            rot = Matrix.Rotation(math.pi*0.5, 3, 'X')
+        c = Vector((cx, cy, cz))
+        rings = []
+        for i in range(segs_maj):
+            u = 2.0*math.pi*i/segs_maj
+            ring = []
+            for j in range(segs_min):
+                v = 2.0*math.pi*j/segs_min
+                rr = R + r*math.cos(v)
+                ring.append(c + rot @ Vector((rr*math.cos(u), rr*math.sin(u), r*math.sin(v))))
             rings.append(ring)
-        top_idx = len(self.verts)
-        self.verts.append(tuple(c_vec + rot @ Vector((0.0, 0.0, rz))))
-        bot_idx = len(self.verts)
-        self.verts.append(tuple(c_vec + rot @ Vector((0.0, 0.0, -rz))))
-        for i in range(n):
-            inext = (i + 1) % n
-            self.faces.append((top_idx, rings[0][i], rings[0][inext]))
-            self.faces.append((bot_idx, rings[-1][inext], rings[-1][i]))
-            self.colors.extend([col, col])
-        for j in range(len(rings) - 1):
-            r0, r1 = rings[j], rings[j + 1]
-            for i in range(n):
-                inext = (i + 1) % n
-                self.faces.append((r0[i], r1[i], r1[inext], r0[inext]))
-                self.colors.append(col)
+        for i in range(segs_maj):
+            inxt = (i+1)%segs_maj
+            for j in range(segs_min):
+                jnxt = (j+1)%segs_min
+                a = self._add_v(rings[i][j]); b = self._add_v(rings[inxt][j])
+                c2 = self._add_v(rings[inxt][jnxt]); d = self._add_v(rings[i][jnxt])
+                self.add_face([a, b, c2, d], col)
 
-    def build_parka_char(self, parka_c, hood_c, hand_tool_fn):
-        for sx in (-0.11, 0.11):
-            self.box(sx, 0.03, 0.06, 0.13, 0.24, 0.12, STEEL_DARK)
-            self.rod((sx, 0.0, 0.12), (sx, 0.0, 0.72), 0.085, parka_c, 7)
-        self.oval(0.0, 0.0, 1.02, 0.24, 0.18, 0.36, parka_c, n=10, m=5)
-        self.rod((-0.22, 0.0, 1.24), (-0.22, 0.10, 0.90), 0.065, parka_c, 7)
-        self.rod((0.22, 0.0, 1.24), (0.24, 0.18, 0.98), 0.065, parka_c, 7)
-        self.oval(0.0, 0.0, 1.56, 0.18, 0.19, 0.19, hood_c, n=10, m=5)
-        self.box(0.0, 0.16, 1.58, 0.18, 0.06, 0.08, GLOW_AMBER)  # Ski/polar visor!
-        hand_tool_fn(self)
-
-    def build_mesh(self, name, collection):
-        mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(self.verts, [], self.faces)
-        ca = mesh.color_attributes.new(name="Wardrobe", type="FLOAT_COLOR", domain="CORNER")
-        mesh.color_attributes.active_color = ca
-        ca.data.foreach_set("color", [v for f, c in zip(self.faces, self.colors) for _ in f for v in self.rgba(c)])
-        bm = bmesh.new()
-        bm.from_mesh(mesh)
-        bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
-        bm.to_mesh(mesh)
-        bm.free()
-        mesh.update()
-        obj = bpy.data.objects.new(name, mesh)
+    def build_object(self, name, collection):
+        me = bpy.data.meshes.new(name + "_Mesh")
+        me.from_pydata(self.verts, [], self.faces)
+        me.update()
+        col_attr = me.color_attributes.new(name="Col", type="FLOAT_COLOR", domain="CORNER")
+        cf = []
+        for f, col in zip(me.polygons, self.fcols):
+            for _ in range(len(f.vertices)):
+                cf.extend(col)
+        if cf:
+            col_attr.data.foreach_set("color", cf)
+        me.polygons.foreach_set("use_smooth", [False] * len(me.polygons))
+        obj = bpy.data.objects.new(name, me)
         collection.objects.link(obj)
-        self.verts.clear()
-        self.faces.clear()
-        self.colors.clear()
+        obj.data.materials.append(get_vc_material())
         return obj
 
 
-def build_all(coll):
-    objs = []
-
-    # --- ROW 1: TRACKED VEHICLES, FIELD GEAR & EXPLORERS ---
-    # 1) Veh_TrackedSnowcat_Orange (Wide tank treads + plow blade + cab + cargo crane)
-    mb = MeshBuilder()
-    for tx in (-0.95, 0.95):
-        mb.box(tx, 0.0, 0.34, 0.48, 2.8, 0.56, TREAD_DARK)
-    mb.box(0.0, 0.45, 1.05, 1.85, 1.35, 1.05, POD_ORANGE)
-    mb.box(0.0, 1.15, 1.18, 1.55, 0.08, 0.48, GLASS_BLUE)
-    mb.box(0.0, -0.75, 0.85, 1.85, 1.35, 0.48, STEEL_GREY)
-    mb.box(0.0, 1.58, 0.38, 2.25, 0.24, 0.62, DRILL_YELLOW)  # Snowplow blade!
-    objs.append(mb.build_mesh("Veh_TrackedSnowcat_Orange", coll))
-
-    # 2) Veh_TrackedIceDrillRig
-    mb = MeshBuilder()
-    for tx in (-0.85, 0.85):
-        mb.box(tx, 0.0, 0.30, 0.42, 2.5, 0.50, TREAD_DARK)
-    mb.box(0.0, 0.0, 0.72, 1.75, 2.2, 0.42, DRILL_YELLOW)
-    mb.box(0.0, 0.65, 1.25, 1.45, 0.85, 0.72, STEEL_DARK)
-    mb.box(0.0, -0.65, 1.95, 0.72, 0.72, 2.35, DRILL_YELLOW)
-    mb.tapered_cyl(0.0, -0.65, 0.30, 2.85, 0.16, 0.08, STEEL_GREY, segs=8)
-    objs.append(mb.build_mesh("Veh_TrackedIceDrillRig", coll))
-
-    # 3) Veh_TwinTrackPolarScout
-    mb = MeshBuilder()
-    for tx in (-0.75, 0.75):
-        mb.box(tx, 0.0, 0.28, 0.38, 2.2, 0.46, TREAD_DARK)
-    mb.box(0.0, 0.0, 0.82, 1.45, 1.95, 0.72, SNOW_WHITE)
-    mb.box(0.0, 0.35, 1.05, 1.25, 0.75, 0.45, GLASS_BLUE)
-    mb.rod((0.0, -0.45, 1.18), (0.0, -0.45, 1.78), 0.05, STEEL_GREY, 6)
-    mb.oval(0.0, -0.35, 1.85, 0.35, 0.14, 0.35, POD_ORANGE, n=8, m=4)
-    objs.append(mb.build_mesh("Veh_TwinTrackPolarScout", coll))
-
-    # 4) Equip_CryoCoreSampleSkid
-    mb = MeshBuilder()
-    for sx in (-0.65, 0.65):
-        mb.box(sx, 0.0, 0.08, 0.14, 2.2, 0.12, STEEL_DARK)
-    mb.box(0.0, 0.0, 0.24, 1.55, 2.0, 0.18, POD_ORANGE)
-    for cz, cx in [(0.52, -0.35), (0.52, 0.35), (0.86, 0.0)]:
-        mb.tapered_cyl(cx, -0.3, cz, cz + 0.26, 0.16, 0.16, GLOW_CYAN, segs=8)
-    mb.box(0.0, 0.65, 0.58, 0.95, 0.55, 0.52, DRILL_YELLOW)
-    objs.append(mb.build_mesh("Equip_CryoCoreSampleSkid", coll))
-
-    # 5) Char_Arctic_Glaciologist
-    mb = MeshBuilder()
-    mb.build_parka_char(POD_ORANGE, FUR_BROWN, lambda m: m.tapered_cyl(0.24, 0.22, 0.25, 1.25, 0.04, 0.04, STEEL_GREY, 6))
-    objs.append(mb.build_mesh("Char_Arctic_Glaciologist", coll))
-
-    # 6) Char_Arctic_Anomalist
-    mb = MeshBuilder()
-    mb.build_parka_char(DRILL_YELLOW, DRILL_YELLOW, lambda m: m.box(0.24, 0.28, 1.0, 0.12, 0.24, 0.12, GLOW_LIME))
-    objs.append(mb.build_mesh("Char_Arctic_Anomalist", coll))
-
-    # --- ROW 2: 6 UNEXPLAINED SUB-GLACIAL DISCOVERIES ---
-    # 7) Disc_FrozenAlienMonolith
-    mb = MeshBuilder()
-    mb.oval(0.0, 0.0, 0.14, 1.35, 1.25, 0.20, SNOW_WHITE, n=12, m=4)
-    mb.box(0.0, 0.0, 1.25, 0.58, 0.58, 2.35, ANOMALY_BLK, tilt_z=radians(15))
-    mb.box(0.0, 0.28, 1.35, 0.16, 0.08, 1.85, GLOW_CYAN)
-    for ix, iy, h in [(-0.65, 0.35, 1.2), (0.65, -0.35, 1.1)]:
-        mb.tapered_cyl(ix, iy, 0.18, 0.18 + h, 0.32, 0.06, ICE_GLACIER, segs=6)
-    objs.append(mb.build_mesh("Disc_FrozenAlienMonolith", coll))
-
-    # 8) Disc_SubglacialBioSphere (Frozen creature glowing inside crystal ice!)
-    mb = MeshBuilder()
-    mb.oval(0.0, 0.0, 0.14, 1.35, 1.25, 0.20, ICE_GLACIER, n=12, m=4)
-    mb.tapered_cyl(0.0, 0.0, 0.20, 2.15, 0.72, 0.42, GLOW_AMBER, segs=7)
-    mb.oval(0.0, 0.0, 1.25, 0.28, 0.24, 0.55, ANOMALY_BLK, n=8, m=4)
-    objs.append(mb.build_mesh("Disc_SubglacialBioSphere", coll))
-
-    # 9) Disc_BuriedCraftWing (Tilted metallic craft edge sticking out of blue ice!)
-    mb = MeshBuilder()
-    mb.oval(0.0, 0.0, 0.14, 1.45, 1.35, 0.22, ICE_GLACIER, n=12, m=4)
-    mb.oval(0.0, 0.0, 0.75, 1.25, 1.15, 0.32, STEEL_DARK, n=12, m=4, tilt_y=radians(32))
-    mb.oval(0.0, 0.0, 0.95, 0.52, 0.52, 0.18, GLOW_CYAN, n=10, m=3, tilt_y=radians(32))
-    objs.append(mb.build_mesh("Disc_BuriedCraftWing", coll))
-
-    # 10) Disc_MagneticAnomalyPylon (Floating violet shard tethered by emitter beams!)
-    mb = MeshBuilder()
-    mb.tapered_cyl(0.0, 0.0, 0.0, 0.28, 1.05, 0.95, STEEL_DARK, segs=12)
-    for k in range(3):
-        a = k * tau / 3
-        mb.rod((0.72 * cos(a), 0.72 * sin(a), 0.28), (0.0, 0.0, 1.45), 0.035, GLOW_CYAN, 5)
-    mb.oval(0.0, 0.0, 1.45, 0.35, 0.35, 0.52, GLOW_VIOLET, n=6, m=3)
-    objs.append(mb.build_mesh("Disc_MagneticAnomalyPylon", coll))
-
-    # 11) Disc_GlowingMeteorCrater
-    mb = MeshBuilder()
-    mb.oval(0.0, 0.0, 0.16, 1.35, 1.35, 0.22, SNOW_WHITE, n=12, m=4)
-    mb.oval(0.0, 0.0, 0.24, 0.85, 0.85, 0.12, ICE_GLACIER, n=10, m=3)
-    mb.oval(0.0, 0.0, 0.45, 0.36, 0.32, 0.34, GLOW_LIME, n=7, m=3)
-    objs.append(mb.build_mesh("Disc_GlowingMeteorCrater", coll))
-
-    # 12) Disc_FrozenSignalBeacon
-    mb = MeshBuilder()
-    mb.oval(0.0, 0.0, 0.14, 1.25, 1.25, 0.18, ICE_GLACIER, n=10, m=4)
-    for k in range(3):
-        a = k * tau / 3
-        mb.rod((0.68 * cos(a), 0.68 * sin(a), 0.20), (0.0, 0.0, 1.45), 0.06, STEEL_GREY, 6)
-    mb.tapered_cyl(0.0, 0.0, 1.45, 1.95, 0.28, 0.12, ANOMALY_BLK, segs=8)
-    mb.oval(0.0, 0.0, 2.05, 0.22, 0.22, 0.22, GLOW_CYAN, n=8, m=4)
-    objs.append(mb.build_mesh("Disc_FrozenSignalBeacon", coll))
-
-    for idx, ob in enumerate(objs):
-        row = idx // 6
-        col = idx % 6
-        ob.location = (-8.5 + col * 3.4, 2.8 - row * 5.0, 0.0)
-    return objs
+def emit_orb(name, col_collection, pos, r, mat):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=1, radius=r)
+    me = bpy.data.meshes.new(name + "_M")
+    bm.to_mesh(me)
+    bm.free()
+    obj = bpy.data.objects.new(name, me)
+    obj.location = pos
+    col_collection.objects.link(obj)
+    obj.data.materials.append(mat)
+    return obj
 
 
-def hex_to_linear(h):
-    return tuple((int(h[k:k + 2], 16) / 255.0) ** 2.2 for k in (0, 2, 4))
+def slot_pos(idx):
+    row = idx // 6
+    col = idx % 6
+    return (-8.5 + col * 3.4, 2.8 - row * 5.0, 0.0)
 
 
-def apply_preview_materials(objs, emissive_hexes=()):
-    emissive_lin = {tuple(round(c, 3) for c in hex_to_linear(h)) for h in emissive_hexes}
-    mats = {}
-    for obj in objs:
-        me = obj.data
-        ca = me.color_attributes.active_color
-        for poly in me.polygons:
-            r, g, b, _ = ca.data[poly.loop_start].color
-            rgb = (r ** 2.2, g ** 2.2, b ** 2.2)
-            key = tuple(round(c, 4) for c in rgb)
-            if key not in mats:
-                mat = bpy.data.materials.new(f"ArcticDet_Mat_{len(mats)}")
-                mat.diffuse_color = (*rgb, 1.0)
-                if not mat.node_tree:
-                    mat.use_nodes = True
-                bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
-                if bsdf:
-                    bsdf.inputs["Base Color"].default_value = (*rgb, 1.0)
-                    bsdf.inputs["Roughness"].default_value = 0.83
-                    if tuple(round(c, 3) for c in rgb) in emissive_lin:
-                        bsdf.inputs["Emission Color"].default_value = (*rgb, 1.0)
-                        bsdf.inputs["Emission Strength"].default_value = 3.2
-                mats[key] = mat
-            mat = mats[key]
-            if mat.name not in [m.name for m in me.materials]:
-                me.materials.append(mat)
-            poly.material_index = me.materials.find(mat.name)
+def add_bogie_track_pod(mb: MeshBuilder, cx, cy, z0, length, width, height, n_wheels=4):
+    """Articulated crawler track assembly with visible individual road wheels, sprockets, and track cleats!"""
+    # Track tension beam frame
+    mb.box(cx, cy, z0 + height * 0.5, length * 0.78, width * 0.45, height * 0.35, PAL["STEEL_MID"])
+    # Individual road wheels & elevated drive idler
+    for i in range(n_wheels):
+        t = i / max(1, n_wheels - 1)
+        wx = cx - length * 0.36 + t * length * 0.72
+        wz = z0 + height * 0.42 + (0.08 if i in (0, n_wheels - 1) else 0.0)
+        mb.cyl((wx, cy - width * 0.48, wz), (wx, cy + width * 0.48, wz), height * 0.34, height * 0.34, PAL["STEEL_DARK"], segs=8)
+        mb.cyl((wx, cy - width * 0.50, wz), (wx, cy + width * 0.50, wz), height * 0.14, height * 0.14, PAL["YELLOW"], segs=6)
+    # Upper & lower cleated track belt slabs wrapping wheels
+    mb.box(cx, cy, z0 + height * 0.88, length * 0.82, width, 0.07, PAL["BLACK_TRACK"])
+    mb.box(cx, cy, z0 + 0.04, length * 0.74, width, 0.07, PAL["BLACK_TRACK"])
+    mb.box(cx - length * 0.44, cy, z0 + height * 0.46, 0.07, width, height * 0.52, PAL["BLACK_TRACK"], ry=-0.42)
+    mb.box(cx + length * 0.44, cy, z0 + height * 0.46, 0.07, width, height * 0.52, PAL["BLACK_TRACK"], ry=0.42)
+
+
+def add_arctic_crew(mb: MeshBuilder, pos, parka_col, pants_col, hood_fur=True, gear="core"):
+    ox, oy, oz = pos[0], pos[1], pos[2] + 0.08
+    mb.cyl((ox, oy, oz - 0.08), (ox, oy, oz), 1.0, 0.92, PAL["SNOW_PLINTH"], segs=8)
+    for s in (-0.13, 0.13):
+        mb.box(ox + s, oy + 0.04, oz + 0.07, 0.15, 0.25, 0.14, PAL["BLACK_TRACK"])
+        mb.cyl((ox + s, oy, oz + 0.14), (ox + s, oy, oz + 0.72), 0.09, 0.10, pants_col, segs=7)
+    mb.cyl((ox, oy, oz + 0.68), (ox, oy, oz + 1.38), 0.23, 0.26, parka_col, segs=8)
+    mb.oval(ox, oy, oz + 1.60, 0.18, 0.19, 0.21, PAL["SKIN_LIGHT"], segs=8, rings=4)
+    if hood_fur:
+        mb.torus_ring(ox, oy + 0.08, oz + 1.60, 0.21, 0.06, PAL["FUR_CREAM"], axis='Y', segs_maj=10, segs_min=5)
+    mb.box(ox, oy + 0.18, oz + 1.66, 0.22, 0.07, 0.08, PAL["GLASS_CYAN"])
+    for sx, pose in ((-0.26, (-0.10, 0.24, -0.32)), (0.26, (0.10, 0.26, -0.10))):
+        sh = Vector((ox + sx, oy, oz + 1.30))
+        wr = sh + Vector(pose)
+        mb.cyl(sh, wr, 0.07, 0.05, parka_col, segs=6)
+        mb.oval(wr.x, wr.y, wr.z, 0.06, 0.06, 0.06, PAL["BLACK_TRACK"], segs=6, rings=2)
+    if gear == "core":
+        mb.cyl((ox + 0.36, oy + 0.26, oz + 0.4), (ox + 0.36, oy + 0.26, oz + 1.45), 0.07, 0.07, PAL["ICE_BLUE"], segs=8)
+    elif gear == "wrench":
+        mb.prism((ox + 0.36, oy + 0.26, oz + 1.1), (ox + 0.36, oy + 0.34, oz + 1.65), 0.05, 0.05, PAL["STEEL_LIGHT"])
+        mb.box(ox, oy - 0.24, oz + 1.05, 0.34, 0.18, 0.42, PAL["STEEL_DARK"])
+    elif gear == "rifle":
+        mb.prism((ox + 0.30, oy + 0.18, oz + 1.15), (ox + 0.30, oy + 0.72, oz + 1.25), 0.05, 0.08, PAL["STEEL_DARK"])
+        mb.cyl((ox - 0.18, oy - 0.22, oz + 1.2), (ox - 0.18, oy - 0.22, oz + 1.95), 0.015, 0.01, PAL["STEEL_LIGHT"], segs=4)
+    return oz
 
 
 def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    coll = bpy.data.collections.new("ArcticDetails")
-    bpy.context.scene.collection.children.link(coll)
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    coll = bpy.data.collections.new("Arctic_Vehicles_And_Discoveries")
+    scene.collection.children.link(coll)
 
-    objs = build_all(coll)
-    apply_preview_materials(objs, emissive_hexes=(GLOW_CYAN, GLOW_AMBER, GLOW_VIOLET, GLOW_LIME))
+    ec = get_emit_material("Emit_AlienCyan", EMIT_CYAN, 3.2)
+    ea = get_emit_material("Emit_Amber", EMIT_AMBER, 3.2)
 
-    bpy.ops.export_scene.gltf(
-        filepath=str(OUT_DIR / "ArcticStation_Vehicles_Discoveries.glb"),
-        export_format='GLB',
-        export_apply=True,
-        export_attributes=True,
-    )
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUT_DIR / "ArcticStation_Vehicles_Discoveries.blend"))
-    print("Saved ArcticStation_Vehicles_Discoveries.blend and .glb cleanly.")
+    # 1. Tracked Snowcat Hauler (4 independent quad-track bogie pods + sloped cab + V-plow!)
+    p = slot_pos(0); mb = MeshBuilder(); px, py, pz = p
+    for sx in (-0.82, 0.78):
+        for sy in (-0.68, 0.68):
+            add_bogie_track_pod(mb, px + sx, py + sy, pz, 1.08, 0.38, 0.46, n_wheels=3)
+    mb.box(px, py, pz + 0.56, 2.35, 1.25, 0.18, PAL["STEEL_DARK"])
+    # Sloped forward cab + windshield + cargo shelter + V-plow
+    mb.box(px + 0.65, py, pz + 1.05, 0.95, 1.32, 0.85, PAL["ORANGE"])
+    mb.box(px + 1.15, py, pz + 1.18, 0.12, 1.12, 0.52, PAL["GLASS_CYAN"], ry=-0.35)
+    mb.box(px - 0.55, py, pz + 1.08, 1.35, 1.36, 0.92, PAL["ORANGE"])
+    mb.box(px - 0.55, py, pz + 1.58, 1.15, 1.15, 0.10, PAL["STEEL_MID"])
+    # Articulated front snowplow blade
+    mb.prism((px + 1.1, py - 0.4, pz + 0.45), (px + 1.55, py, pz + 0.35), 0.10, 0.10, PAL["YELLOW"])
+    mb.prism((px + 1.1, py + 0.4, pz + 0.45), (px + 1.55, py, pz + 0.35), 0.10, 0.10, PAL["YELLOW"])
+    mb.box(px + 1.62, py - 0.44, pz + 0.38, 0.14, 0.92, 0.58, PAL["YELLOW"], rz=-0.32)
+    mb.box(px + 1.62, py + 0.44, pz + 0.38, 0.14, 0.92, 0.58, PAL["YELLOW"], rz=0.32)
+    mb.build_object("Veh_Tracked_Snowcat_Hauler", coll)
+    emit_orb("Snowcat_Beacon", coll, (px + 0.65, py, pz + 1.58), 0.10, ea)
+
+    # 2. Mobile Ice-Core Drill Rig (6-bogie crawler + folding truss mast + auger)
+    p = slot_pos(1); mb = MeshBuilder(); px, py, pz = p
+    for sy in (-0.65, 0.65):
+        add_bogie_track_pod(mb, px, py + sy, pz, 2.35, 0.36, 0.44, n_wheels=5)
+    mb.box(px, py, pz + 0.56, 2.25, 1.15, 0.22, PAL["STEEL_DARK"])
+    mb.box(px + 0.65, py - 0.22, pz + 0.98, 0.85, 0.68, 0.68, PAL["YELLOW"])
+    mb.box(px + 1.08, py - 0.22, pz + 1.05, 0.08, 0.52, 0.40, PAL["GLASS_CYAN"], ry=-0.2)
+    # Tilted open-truss drill mast
+    m0 = Vector((px - 0.65, py, pz + 0.65))
+    m1 = Vector((px - 0.95, py, pz + 2.45))
+    for dy in (-0.20, 0.20):
+        mb.prism(m0 + Vector((0, dy, 0)), m1 + Vector((0, dy, 0)), 0.07, 0.07, PAL["YELLOW"])
+    mb.prism(m0 + Vector((0, -0.2, 0.4)), m1 + Vector((0, 0.2, 0)), 0.05, 0.05, PAL["STEEL_MID"])
+    mb.cyl(m0 + Vector((-0.25, 0, -0.4)), m1 + Vector((-0.20, 0, 0)), 0.09, 0.09, PAL["STEEL_LIGHT"], segs=8)
+    mb.build_object("Veh_Mobile_IceCore_DrillRig", coll)
+
+    # 3. Arctic Hovercraft Patrol (Beveled skirt + stern ducted twin rotors)
+    p = slot_pos(2); mb = MeshBuilder(); px, py, pz = p
+    mb.box(px, py, pz + 0.22, 2.5, 1.48, 0.36, PAL["STEEL_DARK"])
+    mb.box(px, py, pz + 0.48, 2.25, 1.32, 0.16, PAL["ORANGE"])
+    mb.box(px + 0.35, py, pz + 0.88, 1.15, 0.92, 0.64, PAL["WHITE"])
+    mb.box(px + 0.94, py, pz + 0.95, 0.10, 0.82, 0.44, PAL["GLASS_CYAN"], ry=-0.35)
+    for sy in (-0.36, 0.36):
+        mb.torus_ring(px - 0.92, py + sy, pz + 0.92, 0.30, 0.06, PAL["ORANGE"], axis='X', segs_maj=10, segs_min=5)
+        mb.cyl((px - 0.96, py + sy, pz + 0.92), (px - 0.88, py + sy, pz + 0.92), 0.10, 0.10, PAL["STEEL_LIGHT"], segs=6)
+    mb.build_object("Veh_Arctic_Hovercraft_Patrol", coll)
+
+    # 4. Polar Scout Snowmobile (Twin curved front skis + track rear)
+    p = slot_pos(3); mb = MeshBuilder(); px, py, pz = p
+    for sy in (-0.42, 0.42):
+        mb.box(px + 0.72, py + sy, pz + 0.05, 0.92, 0.16, 0.05, PAL["BLACK_TRACK"])
+        mb.prism((px + 0.55, py + sy, pz + 0.08), (px + 0.35, py + sy*0.5, pz + 0.42), 0.05, 0.05, PAL["STEEL_LIGHT"])
+    add_bogie_track_pod(mb, px - 0.48, py, pz, 1.15, 0.46, 0.34, n_wheels=3)
+    mb.box(px + 0.18, py, pz + 0.52, 1.15, 0.62, 0.40, PAL["ORANGE"], ry=0.12)
+    mb.box(px - 0.38, py, pz + 0.62, 0.75, 0.38, 0.24, PAL["BLACK_TRACK"])
+    mb.box(px + 0.45, py, pz + 0.85, 0.12, 0.52, 0.35, PAL["GLASS_CYAN"], ry=-0.5)
+    mb.build_object("Veh_Polar_Scout_Snowmobile", coll)
+
+    # 5. Lab Bench Core Scanner Console (Open tubular frame desk + drawer + scanner gantry)
+    p = slot_pos(4); mb = MeshBuilder(); px, py, pz = p
+    for lx in (-0.82, 0.82):
+        for ly in (-0.40, 0.40):
+            mb.cyl((px + lx, py + ly, pz), (px + lx, py + ly, pz + 0.78), 0.04, 0.04, PAL["STEEL_DARK"], segs=6)
+    mb.box(px, py, pz + 0.82, 1.85, 0.95, 0.09, PAL["STEEL_MID"])
+    mb.box(px + 0.50, py, pz + 0.46, 0.52, 0.76, 0.62, PAL["STEEL_DARK"])
+    mb.torus_ring(px - 0.35, py, pz + 1.14, 0.30, 0.05, PAL["STEEL_LIGHT"], axis='X', segs_maj=10, segs_min=5)
+    mb.cyl((px - 0.75, py, pz + 1.14), (px + 0.05, py, pz + 1.14), 0.11, 0.11, PAL["ICE_BLUE"], segs=8)
+    mb.box(px + 0.48, py - 0.15, pz + 1.14, 0.08, 0.68, 0.46, PAL["STEEL_DARK"], rz=0.2)
+    mb.build_object("Lab_Bench_CoreScanner_Console", coll)
+    emit_orb("Scanner_Laser", coll, (px - 0.35, py, pz + 1.14), 0.12, ec)
+
+    # 6. Cryo-Thermal Generator Pod (Roll-cage + louvered vents + muffler + wheels)
+    p = slot_pos(5); mb = MeshBuilder(); px, py, pz = p
+    mb.box(px, py, pz + 0.16, 1.95, 1.15, 0.14, PAL["STEEL_DARK"])
+    for wy_o in (-0.62, 0.62):
+        mb.cyl((px - 0.55, py + wy_o - 0.08, pz + 0.22), (px - 0.55, py + wy_o + 0.08, pz + 0.22), 0.22, 0.22, PAL["BLACK_TRACK"], segs=8)
+    mb.box(px - 0.25, py, pz + 0.68, 1.25, 0.90, 0.88, PAL["ORANGE"])
+    for vz in (0.45, 0.65, 0.85):
+        mb.box(px - 0.25, py, pz + vz, 0.95, 0.94, 0.06, PAL["STEEL_DARK"])
+    for rx_o in (-0.90, 0.38):
+        mb.cyl((px + rx_o, py - 0.52, pz + 0.22), (px + rx_o, py - 0.52, pz + 1.25), 0.04, 0.04, PAL["YELLOW"], segs=6)
+        mb.cyl((px + rx_o, py + 0.52, pz + 0.22), (px + rx_o, py + 0.52, pz + 1.25), 0.04, 0.04, PAL["YELLOW"], segs=6)
+    mb.cyl((px + 0.62, py, pz + 0.22), (px + 0.62, py, pz + 0.98), 0.24, 0.24, PAL["YELLOW"], segs=8)
+    mb.cyl((px - 0.55, py + 0.28, pz + 1.12), (px - 0.55, py + 0.28, pz + 1.72), 0.08, 0.07, PAL["STEEL_DARK"], segs=7)
+    mb.build_object("Equip_Cryo_Thermal_GeneratorPod", coll)
+
+    # 7-9. Arctic Station Personnel
+    mb = MeshBuilder(); add_arctic_crew(mb, slot_pos(6), PAL["ORANGE"], PAL["NAVY"], True, "core")
+    mb.build_object("Char_Glaciologist_DrVoss", coll)
+
+    mb = MeshBuilder(); add_arctic_crew(mb, slot_pos(7), PAL["YELLOW"], PAL["STEEL_DARK"], False, "wrench")
+    mb.build_object("Char_Expedition_Mechanic_Kovacs", coll)
+
+    mb = MeshBuilder(); add_arctic_crew(mb, slot_pos(8), PAL["WHITE"], PAL["STEEL_MID"], True, "rifle")
+    mb.build_object("Char_Security_ColdWeather_Guard", coll)
+
+    # 10. Frozen Plesiosaur Ribs & Spine inside Jagged Ice Shard Cluster (no cube!)
+    p = slot_pos(9); mb = MeshBuilder(); px, py, pz = p
+    mb.cyl((px, py, pz), (px, py, pz + 0.16), 1.05, 0.90, PAL["SNOW_PLINTH"], segs=8)
+    for sx_i, sy_i, h_i, r_i in ((-0.35, -0.15, 1.25, 0.32), (0.32, 0.18, 1.38, 0.34), (0.0, 0.30, 1.05, 0.28), (-0.1, -0.32, 0.95, 0.26)):
+        mb.cyl((px + sx_i, py + sy_i, pz + 0.14), (px + sx_i * 1.15, py + sy_i * 1.15, pz + h_i), r_i, 0.05, PAL["ICE_BLUE"], segs=5)
+    mb.cyl((px - 0.55, py, pz + 0.72), (px + 0.55, py, pz + 0.72), 0.09, 0.05, PAL["BONE_FOSSIL"], segs=7)
+    for rx in (-0.38, -0.15, 0.08, 0.30):
+        mb.prism((px + rx, py, pz + 0.72), (px + rx, py - 0.42, pz + 1.06), 0.06, 0.05, PAL["BONE_FOSSIL"])
+        mb.prism((px + rx, py, pz + 0.72), (px + rx, py + 0.42, pz + 1.06), 0.06, 0.05, PAL["BONE_FOSSIL"])
+    mb.build_object("Discovery_Frozen_Plesiosaur_Ribs", coll)
+
+    # 11. Crashed Saucer Hull Fragment in Snow
+    p = slot_pos(10); mb = MeshBuilder(); px, py, pz = p
+    mb.cyl((px, py, pz), (px, py, pz + 0.16), 1.1, 0.95, PAL["SNOW_PLINTH"], segs=8)
+    mb.box(px, py, pz + 0.65, 1.35, 0.24, 1.25, PAL["ALIEN_TITAN"], ry=0.35, rz=0.2)
+    mb.prism((px - 0.3, py, pz + 0.25), (px + 0.4, py + 0.12, pz + 1.15), 0.09, 0.09, PAL["STEEL_LIGHT"])
+    mb.build_object("Discovery_Crashed_Saucer_HullFragment", coll)
+    emit_orb("Saucer_Conduit", coll, (px + 0.18, py + 0.15, pz + 0.85), 0.16, ec)
+
+    # 12. Bioluminescent Cryo-Monolith with Floating Halo Ring
+    p = slot_pos(11); mb = MeshBuilder(); px, py, pz = p
+    mb.cyl((px, py, pz), (px, py, pz + 0.14), 1.05, 0.90, PAL["SNOW_PLINTH"], segs=8)
+    mb.cyl((px, py, pz + 0.14), (px, py, pz + 1.75), 0.36, 0.16, PAL["BASALT"], segs=6)
+    mb.torus_ring(px, py, pz + 1.18, 0.56, 0.05, PAL["STEEL_LIGHT"], axis='Z', segs_maj=10, segs_min=5)
+    mb.build_object("Discovery_Bioluminescent_CryoMonolith", coll)
+    emit_orb("Monolith_Core", coll, (px, py, pz + 1.88), 0.20, ec)
+
+    bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
+    bpy.ops.export_scene.gltf(filepath=GLB_PATH, export_format="GLB", use_selection=False)
+    print(f"Exported {BLEND_PATH} and {GLB_PATH}")
 
 
 if __name__ == "__main__":
