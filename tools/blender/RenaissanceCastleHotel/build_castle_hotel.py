@@ -1,5 +1,9 @@
 """Avalon-style Renaissance Castle Hotel: Banquet Hall, Secret Passages, Tournaments & Guest Suites (Blender 5.3).
 
+Styled directly after WorldBuilder's MedievalKingdom & Story interior kits:
+warm limestone masonry with ashlar relief blocks, Roofgreen & Slate closed-gable roofs,
+manicured courtyard lawns with trees & multi-globe lamps, wainscoting interiors, and striped list grandstands.
+
 Exports:
   RenaissanceCastleHotel_Keep_And_Lists.blend
   RenaissanceCastleHotel_Keep_And_Lists.glb
@@ -24,15 +28,18 @@ for d in (BLENDER_ROOT, HERE_DIR):
 
 import avalon_world_kit as wk
 from avalon_world_kit import (
-    AMBER, BLACK, BRICK, CANVAS, CHROME, CLAY, CLEAR_GLASS, COAL, COAT, COPPER,
-    CREAM, FIRE_GLOW, GLASS, GLOW, GOLD, HAIR, INK, IRIS, IRONGREEN, JUMPSUIT,
-    LAMPGLOW, LEAF, MARIGOLD, MOSS, NAVY, OCHRE, OLIVE, ORANGE, PANTS, PLUM, RED,
-    RUST, RUST_RED, SAFELIGHT, SAGE, SAIL, SAND, SEAL, SKIN, SLATE, SNOW, STEEL,
-    STONE, STRAW, TEAK, TEAL, TIRE, TRIM, WATER_DEEP, WATER_SURFACE, Builder,
-    Piece, avalon_paint, build_awning_strip, build_cornice, build_ocean_sheet,
-    build_signboard_3d, clean_export_glb, family, fresh, furn_bar_counter,
-    furn_barrel, furn_bed, furn_desk_and_chair, furn_staircase,
-    furn_table_and_stools, wall_pierced,
+    AMBER, BEACH, BLACK, BRICK, CANVAS, CHROME, CLAY, CLEAR_GLASS, COAL, COAT,
+    COPPER, CREAM, FIRE_GLOW, GLASS, GLOW, GOLD, HAIR, HEDGE, INK, IRIS,
+    IRONGREEN, JUMPSUIT, LAMPGLOW, LAWN, LEAF, MARIGOLD, MOSS, NAVY, OCHRE,
+    OLIVE, ORANGE, PALE, PANTS, PLUM, RED, ROOFGREEN, RUST, RUST_RED,
+    SAFELIGHT, SAGE, SAIL, SAND, SEAL, SKIN, SLATE, SNOW, STEEL, STONE, STRAW,
+    TEAK, TEAL, TIRE, TRIM, WATER_DEEP, WATER_SURFACE, Builder, Piece,
+    add_ashlar_relief, add_avalon_lamp, add_avalon_tree, add_bunting_strand,
+    add_flower_box, add_gable_roof, add_slatted_counter,
+    add_wainscot_and_tile_floor, avalon_paint, build_awning_strip,
+    build_cornice, build_ocean_sheet, build_signboard_3d, clean_export_glb,
+    family, fresh, furn_bar_counter, furn_barrel, furn_bed,
+    furn_desk_and_chair, furn_staircase, furn_table_and_stools, wall_pierced,
 )
 from build_castle_cast import build_warhorse_with_knight
 
@@ -40,90 +47,117 @@ HERE = wk.kit.HERE = HERE_DIR
 
 
 def build_moat_and_gatehouse(coll):
-    """Stone keep courtyard, continuous translucent moat over recessed bed, South drawbridge & East joust bridge."""
+    """Limestone island keep, continuous translucent moat w/ lilypads, drawbridge, ashlar walls & spires."""
     p = Piece("Castle_Walls_Gatehouse", coll)
     m = p.m
 
     # Outer lawn & subterranean dark moat bed
-    m.box(0.0, 0.0, -0.75, 86.0, 68.0, 0.40, WATER_DEEP)
-    # West, North & South green castle lawns framing the moat island
-    m.box(-31.0,  0.0, -0.08, 22.0, 66.0, 0.35, LEAF)
-    m.box(  0.0, 26.5, -0.08, 44.0, 15.0, 0.35, LEAF)
-    m.box(  0.0,-26.5, -0.08, 44.0, 15.0, 0.35, LEAF)
-    # East Tournament Grounds Lawn (right of East moat!)
-    m.box( 31.3,  0.0, -0.05, 24.0, 66.0, 0.40, LEAF)
-    # Cobblestone Island Keep Courtyard surrounded by moat (-15..+15, -14..+14)
-    m.box(0.0, 0.0, -0.25, 30.0, 28.0, 0.50, SEAL)
-    # Submerged stone pilings visible beneath translucent WATER_SURFACE
+    m.box(0.0, 0.0, -0.75, 92.0, 72.0, 0.40, WATER_DEEP)
+    m.box(-32.0,  0.0, -0.08, 24.0, 68.0, 0.35, LAWN)
+    m.box(  0.0, 27.0, -0.08, 44.0, 15.0, 0.35, LAWN)
+    m.box(  0.0,-27.0, -0.08, 44.0, 15.0, 0.35, LAWN)
+    m.box( 31.8,  0.0, -0.05, 25.0, 68.0, 0.40, LAWN)
+    # Scatter low-poly Avalon trees along outer castle lawns & tournament perimeter
+    for tx, ty, sc in ((-24.5, -18.5, 1.15), (-24.5, 12.0, 1.0), (24.5, 22.0, 1.1),
+                       (40.0, -14.0, 1.15), (40.0, 14.0, 1.05), (-18.0, 24.0, 1.1)):
+        add_avalon_tree(m, tx, ty, 0.12, scale=sc)
+
+    # Cobblestone / Pale Limestone Courtyard Keep Island (-15..+15, -14..+14) w/ central LAWN quadrangles!
+    m.box(0.0, 0.0, -0.25, 30.0, 28.0, 0.50, PALE)
+    for lx_q in (-7.2, 7.2):
+        m.box(lx_q, -6.2, 0.02, 8.6, 5.2, 0.06, LAWN)
+        add_avalon_tree(m, lx_q, -6.8, 0.05, scale=0.78)
+    # Ornamented courtyard fountain + 3-globe Avalon lamps + overhead festival bunting
+    m.lathe([(0.0, 1.65, 1.65, -7.8, 0.0), (0.38, 1.65, 1.65, -7.8, 0.0)], STONE, 14)
+    m.lathe([(0.20, 1.32, 1.32, -7.8, 0.0), (0.28, 1.32, 1.32, -7.8, 0.0)], WATER_SURFACE, 12)
+    m.lathe([(0.05, 0.35, 0.35, -7.8, 0.0), (1.05, 0.20, 0.20, -7.8, 0.0)], STONE, 10)
+    m.ball(0.0, -7.8, 1.18, 0.22, STONE, 8, 5)
+    for lx_l in (-2.4, 2.4):
+        add_avalon_lamp(m, lx_l, -8.5, 0.0, h=3.4, post_col=HEDGE)
+    add_bunting_strand(m, (-11.5, -3.5, 3.6), (11.5, -3.5, 3.6), sag=0.55)
+    add_bunting_strand(m, (-11.5, -9.5, 3.6), (11.5, -9.5, 3.6), sag=0.55)
+
+    # Submerged stone bridge pilings & moat lilypads visible on WATER_SURFACE
     for px in (-15.8, 15.8):
         for py in range(-14, 15, 4):
             m.box(px, py, -0.42, 0.85, 0.85, 0.72, STONE)
     for py in (-14.8, 14.8):
         for px in range(-14, 15, 4):
             m.box(px, py, -0.42, 0.85, 0.85, 0.72, STONE)
+    for lpx, lpy in ((-9.2, -16.8), (-6.8, -18.2), (8.4, -16.5), (11.2, -17.9), (-17.5, 4.2), (16.5, -6.4)):
+        m.disc(lpx, lpy, -0.14, 0.48, 0.04, HEDGE, "z", 8)
 
-    # Outer Crenellated Limestone Curtain Walls + 4 Corner Turrets (opening at South Gate & East Arch)
+    # Warm Limestone Curtain Walls (`CANVAS`) w/ Ashlar Stone Relief & Crenellations!
     def crenels(p_x0, p_y0, p_x1, p_y1, count, z0=4.2):
         for i in range(count):
             t = (i + 0.5) / count
-            cx = p_x0 + (p_x1 - p_x0) * t
-            cy = p_y0 + (p_y1 - p_y0) * t
-            m.box(cx, cy, z0 + 0.42, 0.95, 0.95, 0.84, STONE)
+            m.box(p_x0 + (p_x1 - p_x0) * t, p_y0 + (p_y1 - p_y0) * t, z0 + 0.42, 0.95, 0.95, 0.84, CANVAS)
 
-    # North curtain wall
-    wall_pierced(m, (13.6, 13.4), (-13.6, 13.4), 0.0, 4.2, 0.85, SAND, [], trim_col=STONE)
+    wall_pierced(m, (13.6, 13.4), (-13.6, 13.4), 0.0, 4.2, 0.85, CANVAS, [], trim_col=STONE)
     crenels(-13.0, 13.4, 13.0, 13.4, 12)
-    # West curtain wall
-    wall_pierced(m, (-13.6, 13.4), (-13.6, -13.4), 0.0, 4.2, 0.85, SAND, [], trim_col=STONE)
+    add_ashlar_relief(m, -12.5, 13.0, 12.5, 13.0, 0.2, 3.8, "-y", STONE)
+
+    wall_pierced(m, (-13.6, 13.4), (-13.6, -13.4), 0.0, 4.2, 0.85, CANVAS, [], trim_col=STONE)
     crenels(-13.6, -13.0, -13.6, 13.0, 12)
-    # East curtain wall w/ arched gateway out to Jousting Lists
-    wall_pierced(m, (13.6, -13.4), (13.6, 13.4), 0.0, 4.2, 0.85, SAND,
+    add_ashlar_relief(m, -14.0, -12.0, -14.0, 12.0, 0.2, 3.8, "-x", STONE)
+
+    wall_pierced(m, (13.6, -13.4), (13.6, 13.4), 0.0, 4.2, 0.85, CANVAS,
                  [{"kind": "door", "s": 0.0, "w": 3.4, "z0": 0.0, "z1": 3.3, "hinge_open": 80.0, "door_col": TEAK}],
                  trim_col=STONE)
     crenels(13.6, -13.0, 13.6, 13.0, 12)
-    # South curtain wall w/ wide Drawbridge Gatehouse portal
-    wall_pierced(m, (-13.6, -13.4), (-4.0, -13.4), 0.0, 4.2, 0.85, SAND, [], trim_col=STONE)
-    wall_pierced(m, ( 4.0, -13.4), (13.6, -13.4), 0.0, 4.2, 0.85, SAND, [], trim_col=STONE)
+    add_ashlar_relief(m, 14.0, -12.0, 14.0, 12.0, 0.2, 3.8, "+x", STONE)
 
-    # Twin Portcullis Gatehouse Towers (x = +/-3.2, y = -13.6) + Royal Signboard
-    for gx in (-3.2, 3.2):
-        m.box(gx, -13.6, 3.4, 2.8, 2.8, 6.8, SAND)
-        for ci in range(4):
-            a = ci * tau / 4
-            m.box(gx + 1.05 * cos(a), -13.6 + 1.05 * sin(a), 7.1, 0.65, 0.65, 0.65, STONE)
-        m.cone(gx, -13.6, 7.2, 1.85, 0.05, 3.2, RUST_RED, n=8)
-        m.ball(gx, -13.6, 10.55, 0.22, GOLD, 8, 5)
-    m.box(0.0, -13.6, 4.8, 4.4, 2.2, 2.2, SAND)
-    # Raised iron portcullis bars
+    wall_pierced(m, (-13.6, -13.4), (-4.0, -13.4), 0.0, 4.2, 0.85, CANVAS, [], trim_col=STONE)
+    wall_pierced(m, ( 4.0, -13.4), (13.6, -13.4), 0.0, 4.2, 0.85, CANVAS, [], trim_col=STONE)
+    add_ashlar_relief(m, -12.0, -13.8, -5.0, -13.8, 0.2, 3.8, "-y", STONE)
+    add_ashlar_relief(m,   5.0, -13.8, 12.0, -13.8, 0.2, 3.8, "-y", STONE)
+
+    # Twin Portcullis Gatehouse Towers w/ Roofgreen Spires, Heraldic Banners & Pennants!
+    for idx_g, gx in enumerate((-3.2, 3.2)):
+        m.lathe([(0.0, 1.55, 1.55, -13.6, gx), (6.8, 1.50, 1.50, -13.6, gx)], CANVAS, 10)
+        m.lathe([(6.8, 1.75, 1.75, -13.6, gx), (7.35, 1.75, 1.75, -13.6, gx)], STONE, 10)
+        for ci in range(8):
+            a = ci * tau / 8
+            m.box(gx + 1.48 * cos(a), -13.6 + 1.48 * sin(a), 7.62, 0.42, 0.42, 0.52, STONE)
+        m.cone(gx, -13.6, 7.90, 1.98, 0.04, 3.3, ROOFGREEN, n=10)
+        m.rod((gx, -13.6, 11.20), (gx, -13.6, 11.95), 0.04, GOLD, 6)
+        m.box(gx + 0.45, -13.6, 11.7, 0.85, 0.04, 0.42, RED if idx_g == 0 else TEAL)
+        # Hanging vertical heraldic gatehouse banners
+        m.box(gx, -15.18, 4.4, 0.85, 0.06, 2.2, RED if idx_g == 0 else TEAL)
+        m.box(gx, -15.22, 4.5, 0.45, 0.04, 0.45, GOLD)
+    m.box(0.0, -13.6, 4.8, 4.4, 2.2, 2.2, CANVAS)
     for px in (-1.4, -0.7, 0.0, 0.7, 1.4):
         m.rod((px, -14.1, 2.9), (px, -14.1, 4.3), 0.06, INK, 6)
     m.box(0.0, -14.1, 3.4, 3.4, 0.08, 0.10, INK)
-    build_signboard_3d(p, "HOTEL ROYAL AVALON", 0.0, -14.75, 5.1, 6.0, h=0.72, bg=NAVY, trim=GOLD, ink=GOLD, facing="-y")
+    build_signboard_3d(p, "HOTEL ROYAL AVALON", 0.0, -14.75, 5.1, 5.6, h=0.72, bg=RED, trim=GOLD, ink=CREAM, facing="-y")
 
-    # 4 Corner Battlement Turrets
+    # 4 Corner Battlement Turrets w/ Roofgreen Spires & Flags
     for tx, ty in ((-13.8, 13.6), (13.8, 13.6), (-13.8, -13.6), (13.8, -13.6)):
-        m.lathe([(0.0, 2.1, 2.1, ty, tx), (7.0, 2.0, 2.0, ty, tx)], SAND, 10)
-        m.lathe([(7.0, 2.3, 2.3, ty, tx), (7.7, 2.3, 2.3, ty, tx)], STONE, 10)
-        m.cone(tx, ty, 7.7, 2.45, 0.05, 3.8, RUST_RED, n=10)
-        m.ball(tx, ty, 11.65, 0.24, GOLD, 8, 5)
+        m.lathe([(0.0, 2.1, 2.1, ty, tx), (7.0, 2.0, 2.0, ty, tx)], CANVAS, 12)
+        m.lathe([(7.0, 2.35, 2.35, ty, tx), (7.75, 2.35, 2.35, ty, tx)], STONE, 12)
+        for ci in range(8):
+            a = ci * tau / 8
+            m.box(tx + 2.05 * cos(a), ty + 2.05 * sin(a), 8.02, 0.52, 0.52, 0.56, STONE)
+        m.cone(tx, ty, 8.32, 2.55, 0.05, 3.9, ROOFGREEN, n=12)
+        m.rod((tx, ty, 12.22), (tx, ty, 13.1), 0.04, GOLD, 6)
+        m.box(tx + 0.55, ty, 12.8, 1.0, 0.05, 0.45, MARIGOLD)
 
-    # South Drawbridge spanning the South Moat (-14.2 -> -20.0) & Timber East Tournament Bridge (+14.2 -> +19.2)
-    m.box(0.0, -17.2, 0.08, 4.2, 6.2, 0.22, TEAK)
-    for rx in (-2.0, 2.0):
-        m.rod((rx, -14.4, 3.8), (rx, -19.8, 0.2), 0.055, CHROME, 6)  # hoist chains
-    m.box(0.0, -22.5, 0.0, 5.2, 5.2, 0.15, STONE)  # welcome carriage approach
-    m.box(16.8, 0.0, 0.08, 5.6, 3.8, 0.22, TEAK)  # East jousting list footbridge
+    # South Drawbridge & Timber East Tournament Bridge + Paved Approaches
+    m.box(0.0, -17.2, 0.08, 4.4, 6.4, 0.22, TEAK)
+    for rx in (-2.1, 2.1):
+        m.rod((rx, -14.4, 3.8), (rx, -19.8, 0.2), 0.055, INK, 6)
+        m.box(rx, -17.2, 0.65, 0.12, 6.2, 0.12, TEAK)
+    m.box(0.0, -23.0, 0.0, 5.4, 6.0, 0.15, PALE)
+    m.box(16.8, 0.0, 0.08, 5.6, 3.8, 0.22, TEAK)
     for ry in (-1.85, 1.85):
-        m.box(16.8, ry, 0.62, 5.6, 0.14, 0.12, GOLD)
+        m.box(16.8, ry, 0.62, 5.6, 0.14, 0.12, TEAK)
 
     ob = p.done()
     avalon_paint(family(ob), tag="CastleWalls")
 
-    # Translucent glossy Moat Water surrounding the central castle island!
-    # Built as 4 joined moat channels at z_water = -0.18 so island & approach lawns sit cleanly above water.
     for wname, cx, cy, ww, wd in (
-        ("Castle_MoatWater_South",  0.0, -17.2, 41.0,  6.2),
-        ("Castle_MoatWater_North",  0.0,  17.2, 41.0,  6.2),
+        ("Castle_MoatWater_South",  0.0, -17.2, 42.0,  6.2),
+        ("Castle_MoatWater_North",  0.0,  17.2, 42.0,  6.2),
         ("Castle_MoatWater_West", -17.6,  0.0,  6.2, 34.4),
         ("Castle_MoatWater_East",  16.8,  0.0,  5.0, 34.4),
     ):
@@ -133,53 +167,58 @@ def build_moat_and_gatehouse(coll):
 
 
 def build_banquet_hall_and_suites(coll):
-    """Hollow walkable West Grand Banquet Hall + East 2-Story Hotel Guest Suites w/ *_Roof cutaways."""
+    """Hollow walkable Banquet Hall (`great_hall.png` style) + 2-Story Hotel Guest Suites (`kings_bedchamber.png` style)."""
     made = []
 
-    # 1. WEST WING: GRAND BANQUET HALL (`Castle_Banquet_Hall`, cx=-6.8, cy=3.8, L=10.4, Wd=12.6, H=5.2)
+    # 1. WEST WING: GRAND BANQUET HALL (`Castle_Banquet_Hall`, cx=-6.8, cy=3.8)
     pb = Piece("Castle_Banquet_Hall", coll)
     rpb = Piece("Castle_Banquet_Hall_Roof", coll)
     m, mr = pb.m, rpb.m
     bx, by, bl, bw, bh = -6.8, 3.8, 10.4, 12.6, 5.2
     hl, hw = bl * 0.5, bw * 0.5
     m.box(bx, by, 0.08, bl + 0.4, bw + 0.4, 0.16, STONE)
-    m.box(bx, by, 0.17, bl - 0.6, bw - 0.6, 0.04, RUST_RED)  # crimson banquet hall carpet
+    # Checkered PALE/SLATE floor + Navy Wainscoting + Royal Center Carpet Runner (`great_hall.png`!)
+    add_wainscot_and_tile_floor(m, bx, by, 0.16, bl, bw, c1=PALE, c2=SLATE, wainscot=NAVY, rail=TEAK)
+    m.box(bx, by - 0.5, 0.19, 2.2, bw - 2.6, 0.03, RED)
 
-    # East wall facing central courtyard (+X) w/ wide double banquet doors & Gothic stained glass
-    wall_pierced(m, (bx + hl, by - hw), (bx + hl, by + hw), 0.16, bh - 0.16, 0.34, SAND,
+    wall_pierced(m, (bx + hl, by - hw), (bx + hl, by + hw), 0.16, bh - 0.16, 0.34, PALE,
                  [{"kind": "door", "s": -3.2, "w": 1.9, "z0": 0.0, "z1": 2.9, "hinge_open": 75.0, "door_col": TEAK},
                   {"kind": "window", "s": 0.8, "w": 2.2, "z0": 1.2, "z1": 3.8},
                   {"kind": "window", "s": 4.0, "w": 2.2, "z0": 1.2, "z1": 3.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    # West & South walls w/ tall Gothic windows
-    wall_pierced(m, (bx - hl, by + hw), (bx - hl, by - hw), 0.16, bh - 0.16, 0.34, SAND,
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
+    wall_pierced(m, (bx - hl, by + hw), (bx - hl, by - hw), 0.16, bh - 0.16, 0.34, PALE,
                  [{"kind": "window", "s": -2.4, "w": 2.2, "z0": 1.2, "z1": 3.8},
                   {"kind": "window", "s":  2.4, "w": 2.2, "z0": 1.2, "z1": 3.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    wall_pierced(m, (bx - hl, by - hw), (bx + hl, by - hw), 0.16, bh - 0.16, 0.34, SAND,
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
+    wall_pierced(m, (bx - hl, by - hw), (bx + hl, by - hw), 0.16, bh - 0.16, 0.34, PALE,
                  [{"kind": "window", "s": 0.0, "w": 2.6, "z0": 1.2, "z1": 3.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    # North wall houses the Grand Hearth Fireplace + HIDDEN SWUNG TAPESTRY SECRET DOOR!
-    wall_pierced(m, (bx + hl, by + hw), (bx - hl, by + hw), 0.16, bh - 0.16, 0.34, SAND,
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
+    wall_pierced(m, (bx + hl, by + hw), (bx - hl, by + hw), 0.16, bh - 0.16, 0.34, PALE,
                  [{"kind": "door", "s": 2.8, "w": 1.45, "z0": 0.0, "z1": 2.45, "hinge_open": 78.0, "door_col": RUST_RED}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
+    add_flower_box(m, bx, by - hw, 1.05, w=2.2, facing="-y")
+    # Hanging Purple/Gold Courtyard Banners flanking South Banquet Wall
+    for ban_x, ban_c in ((bx - 3.6, PLUM), (bx + 3.6, RED)):
+        m.box(ban_x, by - hw - 0.18, 2.8, 0.95, 0.06, 2.4, ban_c)
+        m.box(ban_x, by - hw - 0.21, 2.9, 0.45, 0.04, 0.45, GOLD)
 
-    # Grand Stone Hearth & Glowing Fire (North Wall Center-West)
-    m.cbox(bx - 1.2, by + hw - 0.55, 1.35, 3.2, 0.95, 2.4, STONE, 0.04)
-    m.cbox(bx - 1.2, by + hw - 0.52, 2.65, 3.6, 1.10, 0.28, TEAK, 0.03)
-    m.ball(bx - 1.2, by + hw - 0.65, 0.62, 0.42, FIRE_GLOW, 7, 5)
-    # Raised Royal High-Table Dais + Long Oak Banquet Feast Tables & Benches
-    m.box(bx - 0.2, by + 3.2, 0.28, 6.2, 2.0, 0.24, TEAK)
-    furn_table_and_stools(m, bx - 0.2, by + 3.2, 0.40, top_col=CREAM, stool_col=GOLD, n_stools=4)
-    for fy in (-2.4, 0.4):
-        m.box(bx - 0.4, by + fy, 0.88, 5.2, 1.25, 0.14, TEAK)
-        m.box(bx - 0.4, by + fy, 0.48, 4.4, 0.32, 0.68, TEAK)
-        for dx in (-1.8, -0.6, 0.6, 1.8):
-            m.lathe([(0.0, 0.08, 0.08, by + fy, bx - 0.4 + dx),
-                     (0.22, 0.11, 0.11, by + fy, bx - 0.4 + dx)], GOLD, 8)  # golden goblets
-        for side_y in (-1.05, 1.05):
-            m.box(bx - 0.4, by + fy + side_y, 0.48, 5.0, 0.42, 0.12, TEAK)
-    # Overhead Iron Candelabra Chandeliers (parented inside *_Roof so clear when cut away!)
+    # Grand Stone Hearth w/ Roaring Flame Tongue + Royal High Dais & Two Thrones + White-Clothed Feast Tables!
+    m.cbox(bx - 1.5, by + hw - 0.55, 1.35, 3.0, 0.95, 2.4, STONE, 0.04)
+    m.cbox(bx - 1.5, by + hw - 0.52, 2.65, 3.4, 1.10, 0.26, TEAK, 0.03)
+    for fx_off, fh in ((-0.45, 0.55), (0.0, 0.78), (0.45, 0.50)):
+        m.cone(bx - 1.5 + fx_off, by + hw - 0.65, 0.28, 0.22, 0.02, fh, FIRE_GLOW, n=6)
+    m.box(bx - 0.2, by + 3.5, 0.28, 5.4, 1.8, 0.24, TEAK)
+    for tx_t in (-0.9, 0.5):
+        m.cbox(bx + tx_t, by + 3.6, 0.95, 0.95, 0.85, 1.1, PLUM, 0.04)  # twin royal thrones
+        m.box(bx + tx_t, by + 3.95, 1.45, 0.85, 0.14, 0.75, GOLD)
+    # Two long white-draped feast tables w/ golden goblets & feast plates!
+    for tx_f in (bx - 2.8, bx + 2.4):
+        m.box(tx_f, by - 1.0, 0.86, 1.45, 5.2, 0.14, TEAK)
+        m.box(tx_f, by - 1.0, 0.78, 1.52, 5.25, 0.28, CREAM)
+        for gy_p in range(-2, 3):
+            m.disc(tx_f, by - 1.0 + gy_p * 1.05, 0.94, 0.24, 0.04, GOLD, "z", 8)
+            m.ball(tx_f + (0.28 if gy_p % 2 else -0.28), by - 1.0 + gy_p * 1.05, 1.02, 0.09, RED, 6, 4)
+
     for cy_c in (by - 2.0, by + 2.2):
         mr.rod((bx, cy_c, bh - 0.1), (bx, cy_c, bh - 1.2), 0.06, INK, 6)
         mr.lathe([(bh - 1.3, 1.15, 1.15, cy_c, bx), (bh - 1.15, 1.15, 1.15, cy_c, bx)], GOLD, 12)
@@ -189,77 +228,73 @@ def build_banquet_hall_and_suites(coll):
 
     build_signboard_3d(pb, "GRAND BANQUET HALL", bx, by - hw - 0.16, 4.4, 5.8, h=0.58,
                        bg=RUST_RED, trim=GOLD, ink=CREAM, facing="-y")
-    # Pitched Peaked Slate Roof (tilt_y>0 dips +X down / lifts -X -> wait: -X slope needs +26 or -26?
-    # Since previous -26 on -X and +26 on +X made a V-valley, flipping both (+26 on -X, -26 on +X) makes a peaked gable A-frame!)
-    mr.box(bx - bl * 0.25, by, bh + 1.15, bl * 0.56, bw + 0.6, 0.28, SLATE, tilt_y=radians(26))
-    mr.box(bx + bl * 0.25, by, bh + 1.15, bl * 0.56, bw + 0.6, 0.28, SLATE, tilt_y=radians(-26))
-    mr.box(bx, by, bh + 0.05, bl + 0.3, bw + 0.3, 0.22, STONE)
+    add_gable_roof(mr, mr, bx, by, bh, bl, bw, pitch_h=2.0, roof_col=ROOFGREEN, gable_col=CANVAS, trim_col=CREAM, ridge_axis="y")
+    mr.disc(bx, by - hw + 0.05, bh + 0.95, 0.55, 0.12, GOLD, "y", 12)  # royal crest medallion on south gable!
 
     ob_b = pb.done(); ro_b = rpb.done(); ro_b.parent = ob_b
     avalon_paint(family(ob_b), tag="Banquet")
     made.append(ob_b)
 
-    # 2. EAST WING: 2-STORY HOTEL RECEPTION & FUNCTIONAL GUEST SUITES (`Castle_Guest_Suites`, cx=+6.8, cy=3.2, L=10.0, Wd=12.8, H=6.8)
+    # 2. EAST WING: 2-STORY HOTEL RECEPTION & FUNCTIONAL GUEST SUITES (`Castle_Guest_Suites`, cx=+6.8, cy=3.2)
     ps = Piece("Castle_Guest_Suites", coll)
     rps = Piece("Castle_Guest_Suites_Roof", coll)
     m, mr = ps.m, rps.m
     sx, sy, sl, sw, sh = 6.8, 3.2, 10.0, 12.8, 6.8
     shl, shw = sl * 0.5, sw * 0.5
     m.box(sx, sy, 0.08, sl + 0.4, sw + 0.4, 0.16, STONE)
-    # 2nd Floor Walkable Mezzanine Slab (North/East Suite Gallery, leaving South Lobby Atrium double-height!)
     m.box(sx, sy + 2.2, 3.35, sl - 0.3, sw - 4.8, 0.20, TEAK)
+    # Checkered lobby ground floor + Oak upper suites floor + Navy wainscoting!
+    add_wainscot_and_tile_floor(m, sx, sy, 0.16, sl, sw, c1=PALE, c2=BEACH, wainscot=NAVY, rail=TEAK)
+    add_wainscot_and_tile_floor(m, sx, sy + 2.2, 3.45, sl - 0.3, sw - 4.8, c1=TEAK, c2=CLAY, wainscot=NAVY, rail=CREAM)
 
-    # West facade facing courtyard (-X)
     wall_pierced(m, (sx - shl, sy + shw), (sx - shl, sy - shw), 0.16, sh - 0.16, 0.32, CREAM,
                  [{"kind": "door", "s": -3.2, "w": 1.75, "z0": 0.0, "z1": 2.65, "hinge_open": 75.0, "door_col": NAVY},
                   {"kind": "window", "s":  0.6, "w": 2.2, "z0": 1.0, "z1": 2.6},
                   {"kind": "window", "s":  3.6, "w": 2.2, "z0": 4.2, "z1": 5.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    # East & South walls w/ staggered non-overlapping multi-story guest suite windows!
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
     wall_pierced(m, (sx + shl, sy - shw), (sx + shl, sy + shw), 0.16, sh - 0.16, 0.32, CREAM,
                  [{"kind": "window", "s": -2.4, "w": 2.2, "z0": 1.0, "z1": 2.6},
                   {"kind": "window", "s":  2.4, "w": 2.2, "z0": 4.2, "z1": 5.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
     wall_pierced(m, (sx - shl, sy - shw), (sx + shl, sy - shw), 0.16, sh - 0.16, 0.32, CREAM,
                  [{"kind": "window", "s": -2.0, "w": 2.2, "z0": 1.0, "z1": 2.6},
                   {"kind": "window", "s":  2.0, "w": 2.2, "z0": 4.2, "z1": 5.8}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    # North wall houses the HIDDEN SLIDING WARDROBE DOOR connecting from the Secret Passage!
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
     wall_pierced(m, (sx + shl, sy + shw), (sx - shl, sy + shw), 0.16, sh - 0.16, 0.32, CREAM,
                  [{"kind": "door", "s": -1.8, "w": 1.4, "z0": 0.0, "z1": 2.4, "hinge_open": 75.0, "door_col": TEAK}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
+                 trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
+    add_flower_box(m, sx - 2.0, sy - shw, 0.92, w=1.8, facing="-y")
 
-    # Interior Suite Partition Wall (splits 2nd Floor into Suite 201 Rose & Suite 202 Emerald, & Ground Suite 101 Royal!)
     wall_pierced(m, (sx - shl + 0.3, sy + 2.2), (sx + shl - 0.3, sy + 2.2), 3.45, 3.1, 0.20, CREAM,
                  [{"kind": "door", "s": -2.4, "w": 1.25, "z0": 0.0, "z1": 2.25, "hinge_open": 75.0, "door_col": TEAK},
                   {"kind": "door", "s":  2.4, "w": 1.25, "z0": 0.0, "z1": 2.25, "hinge_open": 75.0, "door_col": TEAK}],
                  trim_col=GOLD)
 
-    # Ground Lobby Marble Reception Desk, Brass Luggage Cart & Grand Staircase up to Level 2 Suites!
-    furn_bar_counter(m, sx + 1.8, sy - 3.6, 0.16, length=3.8, col_body=NAVY, col_top=CREAM, rot_z=pi * 0.5)
-    m.cbox(sx - 2.2, sy - 4.4, 0.24, 1.35, 0.85, 0.14, GOLD, 0.02)  # luggage trolley base
-    m.rod((sx - 2.7, sy - 4.4, 0.25), (sx - 2.7, sy - 4.4, 1.65), 0.04, GOLD, 6)
-    m.rod((sx - 1.7, sy - 4.4, 0.25), (sx - 1.7, sy - 4.4, 1.65), 0.04, GOLD, 6)
+    # Slatted Concierge Reception Counter + Brass Luggage Trolley + Grand Staircase
+    add_slatted_counter(m, sx + 1.8, sy - 3.6, 0.18, length=3.8, col_body=NAVY, col_slat=TEAK, col_top=CREAM, rot_z=pi * 0.5)
+    m.cbox(sx - 2.2, sy - 4.4, 0.26, 1.35, 0.85, 0.14, GOLD, 0.02)
+    m.rod((sx - 2.7, sy - 4.4, 0.28), (sx - 2.7, sy - 4.4, 1.65), 0.04, GOLD, 6)
+    m.rod((sx - 1.7, sy - 4.4, 0.28), (sx - 1.7, sy - 4.4, 1.65), 0.04, GOLD, 6)
     m.rod((sx - 2.7, sy - 4.4, 1.65), (sx - 1.7, sy - 4.4, 1.65), 0.04, GOLD, 6)
-    furn_staircase(m, (sx - 3.2, sy - 2.2), (sx - 3.2, sy + 0.2), 0.16, 3.45, width=1.6, col_step=STONE, col_rail=GOLD)
+    furn_staircase(m, (sx - 3.2, sy - 2.2), (sx - 3.2, sy + 0.2), 0.16, 3.45, width=1.6, col_step=TEAK, col_rail=GOLD)
 
-    # Ground Guest Suite 101 (North Ground Bay) + 2nd Floor Canopy Four-Poster Royal Suites!
-    furn_bed(m, sx + 2.4, sy + 4.0, 0.16, col_frame=TEAK, col_blanket=NAVY)
-    furn_desk_and_chair(m, sx - 1.8, sy + 4.2, 0.16, col_desk=TEAK, has_monitor=False, rot_z=pi)
-    furn_bed(m, sx - 2.4, sy + 4.2, 3.45, col_frame=GOLD, col_blanket=RUST_RED)
-    furn_bed(m, sx + 2.4, sy + 4.2, 3.45, col_frame=TEAK, col_blanket=IRONGREEN)
-    # Four-poster canopy posts & royal velvet drapes on Suite 201!
+    # Functional Ground & Upper Royal Suites w/ Fringed Rugs, Canopy Four-Poster Bed & Armchairs!
+    furn_bed(m, sx + 2.4, sy + 4.0, 0.18, col_frame=TEAK, col_blanket=NAVY)
+    furn_desk_and_chair(m, sx - 1.8, sy + 4.2, 0.18, col_desk=TEAK, has_monitor=False, rot_z=pi)
+    furn_bed(m, sx - 2.4, sy + 4.2, 3.48, col_frame=GOLD, col_blanket=RED)
+    furn_bed(m, sx + 2.4, sy + 4.2, 3.48, col_frame=TEAK, col_blanket=IRONGREEN)
+    m.box(sx - 2.4, sy + 2.8, 3.48, 2.2, 1.4, 0.03, NAVY)  # fringed velvet suite rug
+    m.box(sx - 2.4, sy + 2.8, 3.49, 2.0, 1.2, 0.03, GOLD)
     for px in (sx - 3.4, sx - 1.4):
         for py in (sy + 3.2, sy + 5.2):
-            m.rod((px, py, 3.45), (px, py, 5.55), 0.06, GOLD, 6)
-    m.box(sx - 2.4, sy + 4.2, 5.60, 2.2, 2.2, 0.14, RUST_RED)
-    furn_desk_and_chair(m, sx + 2.4, sy + 0.2, 3.45, col_desk=TEAK, has_monitor=False, rot_z=0.0)
+            m.rod((px, py, 3.48), (px, py, 5.55), 0.06, GOLD, 6)
+    m.box(sx - 2.4, sy + 4.2, 5.60, 2.2, 2.2, 0.14, RED)
+    furn_desk_and_chair(m, sx + 2.4, sy + 0.2, 3.48, col_desk=TEAK, has_monitor=False, rot_z=0.0)
 
     build_signboard_3d(ps, "ROYAL GUEST SUITES", sx, sy - shw - 0.16, 6.2, 5.8, h=0.58,
                        bg=NAVY, trim=GOLD, ink=CREAM, facing="-y")
-    mr.box(sx - sl * 0.25, sy, sh + 1.10, sl * 0.56, sw + 0.6, 0.28, IRONGREEN, tilt_y=radians(24))
-    mr.box(sx + sl * 0.25, sy, sh + 1.10, sl * 0.56, sw + 0.6, 0.28, IRONGREEN, tilt_y=radians(-24))
-    mr.box(sx, sy, sh + 0.05, sl + 0.3, sw + 0.3, 0.22, STONE)
+    add_gable_roof(mr, mr, sx, sy, sh, sl, sw, pitch_h=2.1, roof_col=SLATE, gable_col=CREAM, trim_col=CREAM, ridge_axis="y")
+    mr.disc(sx, sy - shw + 0.05, sh + 1.0, 0.55, 0.12, GOLD, "y", 12)
 
     ob_s = ps.done(); ro_s = rps.done(); ro_s.parent = ob_s
     avalon_paint(family(ob_s), tag="Suites")
@@ -268,29 +303,25 @@ def build_banquet_hall_and_suites(coll):
 
 
 def build_secret_passage_and_joust(coll):
-    """Candlelit Secret Stone Passage & Armory Vault connecting Banquet Hall & Suites + East Jousting Lists."""
+    """Candlelit Secret Stone Passage & Armory Vault + MedievalKingdom-Style Jousting Lists & Striped Grandstand."""
     made = []
 
-    # 1. NORTH SECRET PASSAGE & HIDDEN TREASURE/ARMORY VAULT (`Castle_Secret_Passages`, y=+11.4, x=-9..+9)
     pp = Piece("Castle_Secret_Passages", coll)
     rpp = Piece("Castle_Secret_Passages_Roof", coll)
     m, mr = pp.m, rpp.m
     m.box(0.0, 11.4, 0.08, 18.6, 2.8, 0.16, SEAL)
-    # Stone passage enclosing walls w/ doorway exits to Banquet Hall (-4.0) & Guest Suites (+5.0)
     wall_pierced(m, (-9.0, 10.1), (9.0, 10.1), 0.16, 2.9, 0.24, STONE,
                  [{"kind": "door", "s": -4.0, "w": 1.45, "z0": 0.0, "z1": 2.4, "hinge_open": 75.0, "door_col": RUST_RED},
                   {"kind": "door", "s":  5.0, "w": 1.45, "z0": 0.0, "z1": 2.4, "hinge_open": 75.0, "door_col": TEAK}],
                  trim_col=COAL)
     wall_pierced(m, ( 9.0, 12.7), (-9.0, 12.7), 0.16, 2.9, 0.24, STONE, [], trim_col=COAL)
-    # Glowing wall sconces + Secret Knight Armory Rack + Gold Bullion Chests & Wine Barrels!
     for lx in (-7.2, -1.2, 2.2, 7.2):
         m.rod((lx, 12.45, 1.85), (lx, 12.25, 1.95), 0.04, INK, 6)
         m.ball(lx, 12.22, 2.08, 0.13, FIRE_GLOW, 6, 4)
-    m.cbox(0.0, 11.8, 0.56, 1.5, 0.9, 0.78, TEAK, 0.04)  # treasure chest
+    m.cbox(0.0, 11.8, 0.56, 1.5, 0.9, 0.78, TEAK, 0.04)
     m.cbox(0.0, 11.8, 0.96, 1.35, 0.75, 0.14, GOLD, 0.02)
     furn_barrel(m, -1.6, 11.8, 0.16, r=0.34, h=0.88, col=TEAK)
     furn_barrel(m,  1.6, 11.8, 0.16, r=0.34, h=0.88, col=TEAK)
-    # Hidden Armory Shield & Sword Rack inside Secret Passage
     m.box(-6.8, 12.1, 1.25, 1.8, 0.25, 1.8, TEAK)
     for swx in (-7.3, -6.8, -6.3):
         m.box(swx, 11.95, 1.35, 0.08, 0.06, 1.15, CHROME)
@@ -301,33 +332,43 @@ def build_secret_passage_and_joust(coll):
     avalon_paint(family(ob_p), tag="SecretPassage")
     made.append(ob_p)
 
-    # 2. EAST TOURNAMENT JOUSTING LISTS (`Castle_Tournament_Lists`, cx=+28.0, cy=0.0)
+    # EAST TOURNAMENT JOUSTING LISTS matching `MedievalKingdom/the_lists.png`!
     pt = Piece("Castle_Tournament_Lists", coll)
     mt = pt.m
     jx, jy = 28.0, 0.0
-    # Sandy Jousting Tilt Track (-11..+11 along Y -> 22m run, 9m wide)
-    mt.cbox(jx, jy, 0.14, 9.2, 23.0, 0.14, SAND, 0.04)
-    # Painted Center Tilt Barrier Rail dividing the two Knight lanes!
-    mt.box(jx, jy, 0.72, 0.24, 18.5, 1.10, CREAM)
-    mt.box(jx, jy, 1.30, 0.30, 18.6, 0.12, GOLD)
-    for py in range(-9, 10, 3):
-        mt.box(jx, py, 0.65, 0.34, 0.34, 1.35, TEAK)
-    # Outer spectator list fences along West & East edges
+    mt.cbox(jx, jy, 0.14, 9.2, 23.0, 0.14, BEACH, 0.04)
+    # Red-and-Cream Paneled Central Tilt Barrier (`the_lists.png` style!)
+    for idx_r, ry_seg in enumerate(range(-8, 9, 2)):
+        mt.box(jx, ry_seg, 0.68, 0.22, 1.9, 0.95, RED if idx_r % 2 == 0 else CREAM)
+        mt.box(jx, ry_seg - 0.95, 0.68, 0.32, 0.28, 1.35, TEAK)
+    mt.box(jx, jy, 1.22, 0.28, 18.5, 0.10, TEAK)
     for fx in (jx - 4.8, jx + 4.8):
         mt.box(fx, jy, 0.72, 0.16, 22.0, 0.95, TEAK)
+    # Festival Bunting Overhead across Joust Track!
+    add_bunting_strand(mt, (jx - 4.8, -8.0, 3.8), (jx + 4.8, -8.0, 3.8), sag=0.45)
+    add_bunting_strand(mt, (jx - 4.8,  8.0, 3.8), (jx + 4.8,  8.0, 3.8), sag=0.45)
 
-    # Royal Tournament Viewing Box Canopy (West side of lists, facing East!)
+    # Striped Canopy Bleacher Grandstand along East List Fence (`the_lists.png`!)
+    gx_b = jx + 6.8
+    for tier in range(3):
+        mt.box(gx_b + tier * 0.9, jy, 0.45 + tier * 0.45, 0.9, 14.0, 0.45, TEAK)
+        mt.box(gx_b + tier * 0.9 - 0.1, jy, 0.72 + tier * 0.45, 0.6, 13.8, 0.10, RED if tier % 2 == 0 else CREAM)
+    for sy_b in (-6.6, 0.0, 6.6):
+        mt.rod((gx_b - 0.4, sy_b, 0.5), (gx_b - 0.4, sy_b, 3.4), 0.08, TEAK, 6)
+        mt.rod((gx_b + 2.1, sy_b, 1.5), (gx_b + 2.1, sy_b, 3.9), 0.08, TEAK, 6)
+    build_awning_strip(mt, gx_b + 0.85, jy, 3.9, 14.5, 0.0, out=2.8, drop=0.48, c1=RED, c2=CREAM, rot_z=pi * 0.5)
+
+    # West Royal Viewing Box facing East Tilt Yard
     mt.box(jx - 6.6, jy, 0.36, 3.4, 7.6, 0.56, STONE)
     for rx in (jx - 8.0, jx - 5.2):
         for ry in (-3.4, 3.4):
             mt.rod((rx, ry, 0.64), (rx, ry, 3.55), 0.08, GOLD, 6)
-    mt.box(jx - 6.6, jy, 3.72, 3.8, 8.0, 0.25, RUST_RED)
+    mt.box(jx - 6.6, jy, 3.72, 3.8, 8.0, 0.25, RED)
     mt.box(jx - 6.6, jy, 3.92, 4.0, 8.2, 0.18, GOLD)
     for cy_s in (-2.0, 0.0, 2.0):
-        mt.cbox(jx - 6.8, cy_s, 1.05, 0.9, 1.2, 0.85, PLUM, 0.04)  # velvet royal thrones
+        mt.cbox(jx - 6.8, cy_s, 1.05, 0.9, 1.2, 0.85, PLUM, 0.04)
 
-    # North & South Striped Jouster Pavilions (`Pavilion_Crimson` North + `Pavilion_Azure` South)
-    for py_t, tcol, ttrim, lbl in ((14.2, RUST_RED, GOLD, "CRIMSON CHAMPION"),
+    for py_t, tcol, ttrim, lbl in ((14.2, RED, CREAM, "CRIMSON CHAMPION"),
                                    (-14.2, NAVY, CREAM, "AZURE CHALLENGER")):
         mt.lathe([(0.15, 2.4, 2.4, py_t, jx), (2.2, 2.4, 2.4, py_t, jx)], tcol, 10)
         mt.cone(jx, py_t, 2.2, 2.6, 0.05, 3.0, ttrim, n=10)
@@ -336,25 +377,22 @@ def build_secret_passage_and_joust(coll):
         pt.t.text(lbl, jx, py_t - 2.55 if py_t < 0 else py_t + 2.55, 1.95, 0.28, GOLD,
                   "-y" if py_t < 0 else "+y", fit=4.4)
 
-    # Archery Targets & Spinning Wooden Joust Quintain (SE corner of lists)
-    mt.rod((jx + 7.2, -7.0, 0.15), (jx + 7.2, -7.0, 2.4), 0.08, TEAK, 6)
-    mt.box(jx + 7.2, -7.0, 2.05, 1.6, 0.14, 0.14, TEAK)
-    mt.cbox(jx + 6.5, -7.0, 2.05, 0.52, 0.52, 0.64, RED, 0.03)  # shield target
-    for ay in (-1.5, 1.5):
-        mt.disc(jx + 7.8, ay, 1.45, 0.72, 0.14, STRAW, "x", 12)
-        mt.disc(jx + 7.72, ay, 1.45, 0.45, 0.04, RED, "x", 12)
-        mt.disc(jx + 7.70, ay, 1.45, 0.18, 0.04, GOLD, "x", 12)
+    # Archery Shelter & Targets South-East of Bleachers
+    for ay in (-11.0, -14.0):
+        mt.disc(jx + 11.0, ay, 1.45, 0.72, 0.14, STRAW, "x", 12)
+        mt.disc(jx + 10.92, ay, 1.45, 0.45, 0.04, RED, "x", 12)
+        mt.disc(jx + 10.90, ay, 1.45, 0.18, 0.04, GOLD, "x", 12)
 
     mt.rod((jx - 3.0, -11.4, 0.15), (jx - 3.0, -11.4, 3.25), 0.12, TEAK, 6)
     mt.rod((jx + 3.0, -11.4, 0.15), (jx + 3.0, -11.4, 3.25), 0.12, TEAK, 6)
-    build_signboard_3d(pt, "ROYAL JOUSTING LISTS", jx, -11.4, 3.1, 6.2, h=0.58, bg=RUST_RED, trim=GOLD, ink=GOLD, facing="-y")
+    build_signboard_3d(pt, "ROYAL JOUSTING LISTS", jx, -11.4, 3.1, 6.2, h=0.58, bg=RED, trim=GOLD, ink=CREAM, facing="-y")
+
     ob_t = pt.done()
     avalon_paint(family(ob_t), tag="Tournament")
     made.append(ob_t)
 
-    # Place 2 live Mounted Jousting Knights charging each other down opposite sides of the Tilt Rail!
     made.append(build_warhorse_with_knight(
-        coll, "Lists_Knight_Crimson", (jx - 1.65, -4.8, 0.21), 0.0, RUST_RED, GOLD, CHROME, MARIGOLD, horse_coat=SAIL))
+        coll, "Lists_Knight_Crimson", (jx - 1.65, -4.8, 0.21), 0.0, RED, GOLD, CHROME, MARIGOLD, horse_coat=SAIL))
     made.append(build_warhorse_with_knight(
         coll, "Lists_Knight_Azure", (jx + 1.65, 4.8, 0.21), pi, NAVY, CREAM, STEEL, TEAL, horse_coat=COAL))
     return made

@@ -27,6 +27,12 @@ from avalon1928_kit import (
     TRIM, WHISKERS, Builder, Piece, family, fresh, npcs, report,
 )
 
+SAND = "955841"
+BEACH = "ecd3a0"
+PALE = "e9dfc6"
+ROOFGREEN = "4f7a6c"
+LAWN = "7fa650"
+HEDGE = "3f7048"
 ICE = "cfe9ef"
 CLEAR_GLASS = "9ad4e6"
 RUST_RED = "9c3a2c"
@@ -446,3 +452,158 @@ def build_avalon_npc(coll, nid, pos, rot_z, outfit, hat, glasses, prop, skin, ha
     }
     avalon_paint(list(parts.values()), pal, tag=nid)
     return root
+
+
+# ---------------------------------------------------------------------------
+# Authentic Avalon Game-Art Scenery, Masonry & Interior Helpers
+# ---------------------------------------------------------------------------
+
+def add_avalon_tree(m: Builder, x, y, z=0.0, scale=1.0, trunk_col=TEAK, leaf_col=LEAF):
+    """Low-poly faceted Avalon broadleaf tree matching Story & MedievalKingdom foliage."""
+    m.rod((x, y, z), (x, y, z + 1.55 * scale), 0.14 * scale, trunk_col, 7)
+    for ox, oy, oz, rr, cc in (
+        (0.0,          0.0,          2.35 * scale, 0.92 * scale, leaf_col),
+        (-0.55 * scale, 0.25 * scale, 1.95 * scale, 0.68 * scale, HEDGE),
+        (0.50 * scale, -0.30 * scale, 2.05 * scale, 0.65 * scale, leaf_col),
+        (0.05 * scale,  0.42 * scale, 2.65 * scale, 0.62 * scale, LAWN),
+    ):
+        m.ball(x + ox, y + oy, z + oz, rr, cc, 7, 5)
+
+
+def add_pine_tree(m: Builder, x, y, z=0.0, scale=1.0, trunk_col=TEAK, needle_col=HEDGE):
+    """Tiered alpine evergreen pine tree matching SnowMountain slopes."""
+    m.rod((x, y, z), (x, y, z + 1.0 * scale), 0.13 * scale, trunk_col, 7)
+    for tier_z, r_b, h_c, col_t in (
+        (0.75 * scale, 1.05 * scale, 1.35 * scale, needle_col),
+        (1.60 * scale, 0.82 * scale, 1.25 * scale, OLIVE),
+        (2.40 * scale, 0.56 * scale, 1.15 * scale, needle_col),
+    ):
+        m.cone(x, y, z + tier_z, r_b, 0.04, h_c, col_t, n=8)
+
+
+def add_avalon_lamp(m: Builder, x, y, z=0.0, h=3.6, post_col=INK):
+    """Ornate 3-globe wrought-iron Avalon plaza & promenade lamppost."""
+    m.lathe([(z, 0.22, 0.22, y, x), (z + 0.35, 0.16, 0.16, y, x)], post_col, 8)
+    m.rod((x, y, z + 0.3), (x, y, z + h), 0.075, post_col, 8)
+    m.box(x, y, z + h - 0.18, 0.68, 0.08, 0.08, post_col)
+    m.ball(x, y, z + h + 0.18, 0.17, LAMPGLOW, 8, 5)
+    for sx in (-0.34, 0.34):
+        m.ball(x + sx, y, z + h + 0.02, 0.14, LAMPGLOW, 7, 4)
+
+
+def add_flower_box(m: Builder, x, y, z, w=1.4, facing="-y", rot_z=0.0):
+    """Timber window flower box with colorful Avalon blossoms."""
+    cr, sr = cos(rot_z), sin(rot_z)
+    dy = -0.18 if facing == "-y" else 0.18
+    bx, by = x - dy * sr, y + dy * cr
+    m.box(bx, by, z, w, 0.28, 0.22, TEAK, tilt_z=rot_z)
+    m.box(bx, by, z + 0.13, w - 0.08, 0.22, 0.08, HEDGE, tilt_z=rot_z)
+    n_f = max(3, int(w / 0.32))
+    for k in range(n_f):
+        lx = -w * 0.36 + k * (w * 0.72 / max(1, n_f - 1))
+        fx, fy = bx + lx * cr, by + lx * sr
+        m.ball(fx, fy, z + 0.20, 0.09, (RED, GOLD, PLUM, SNOW)[k % 4], 6, 4)
+
+
+def add_gable_roof(mr: Builder, m_gable: Builder, cx, cy, z_eave, w, d, pitch_h=1.8,
+                   roof_col=ROOFGREEN, gable_col=PALE, trim_col=CREAM, ridge_axis="y"):
+    """Pitched gable roof slopes on `mr` (*_Roof) + solid triangular gable tympanum infills."""
+    slope_len = math.hypot((w if ridge_axis == "y" else d) * 0.5 + 0.35, pitch_h)
+    ang = math.atan2(pitch_h, (w if ridge_axis == "y" else d) * 0.5)
+    if ridge_axis == "y":
+        dx_c = (w * 0.25 + 0.16)
+        cz_c = z_eave + pitch_h * 0.5
+        mr.box(cx - dx_c, cy, cz_c, slope_len, d + 0.55, 0.18, roof_col, tilt_y= ang)
+        mr.box(cx + dx_c, cy, cz_c, slope_len, d + 0.55, 0.18, roof_col, tilt_y=-ang)
+        mr.box(cx, cy, z_eave + pitch_h + 0.08, 0.24, d + 0.62, 0.18, trim_col)
+        # Solid closed gable end triangles + raking fascia inside mr (so cutaway hides whole attic cleanly!)
+        for sy in (cy - d * 0.5 + 0.10, cy + d * 0.5 - 0.10):
+            mr.surface([
+                [(cx - w * 0.5, sy - 0.12, z_eave), (cx + w * 0.5, sy - 0.12, z_eave), (cx, sy - 0.12, z_eave + pitch_h)],
+                [(cx - w * 0.5, sy + 0.12, z_eave), (cx + w * 0.5, sy + 0.12, z_eave), (cx, sy + 0.12, z_eave + pitch_h)],
+            ], gable_col)
+    else:
+        dy_c = (d * 0.25 + 0.16)
+        cz_c = z_eave + pitch_h * 0.5
+        mr.box(cx, cy - dy_c, cz_c, w + 0.55, slope_len, 0.18, roof_col, tilt_x= ang)
+        mr.box(cx, cy + dy_c, cz_c, w + 0.55, slope_len, 0.18, roof_col, tilt_x=-ang)
+        mr.box(cx, cy, z_eave + pitch_h + 0.08, w + 0.62, 0.24, 0.18, trim_col)
+        for sx in (cx - w * 0.5 + 0.10, cx + w * 0.5 - 0.10):
+            mr.surface([
+                [(sx - 0.12, cy - d * 0.5, z_eave), (sx - 0.12, cy + d * 0.5, z_eave), (sx - 0.12, cy, z_eave + pitch_h)],
+                [(sx + 0.12, cy - d * 0.5, z_eave), (sx + 0.12, cy + d * 0.5, z_eave), (sx + 0.12, cy, z_eave + pitch_h)],
+            ], gable_col)
+
+
+def add_ashlar_relief(m: Builder, x0, y0, x1, y1, z0, z1, normal_dir="-y", col=STONE):
+    """Scattered projecting ashlar masonry blocks matching MedievalKingdom castle stonework."""
+    dx, dy = x1 - x0, y1 - y0
+    L = math.hypot(dx, dy)
+    if L < 1.0:
+        return
+    ang = math.atan2(dy, dx)
+    nx = 0.10 if normal_dir == "+x" else (-0.10 if normal_dir == "-x" else 0.0)
+    ny = 0.10 if normal_dir == "+y" else (-0.10 if normal_dir == "-y" else 0.0)
+    n_blocks = max(3, int(L / 1.8))
+    for k in range(n_blocks):
+        t = (k + 0.5) / n_blocks
+        bz = z0 + 0.45 + ((k * 1.37) % max(0.6, (z1 - z0 - 0.9)))
+        m.box(x0 + dx * t + nx, y0 + dy * t + ny, bz, 0.68 if k % 2 == 0 else 0.92, 0.14, 0.34, col, tilt_z=ang)
+
+
+def add_wainscot_and_tile_floor(m: Builder, cx, cy, z0, w, d, c1=CREAM, c2=SLATE, wainscot=NAVY, rail=TEAK):
+    """Checkered Avalon floor + rich interior wainscoting dado rail around perimeter walls."""
+    nx = max(4, int(w / 1.0))
+    ny = max(4, int(d / 1.0))
+    tw, td = (w - 0.45) / nx, (d - 0.45) / ny
+    for i in range(nx):
+        for j in range(ny):
+            col_t = c1 if (i + j) % 2 == 0 else c2
+            tx = cx - (w - 0.45) * 0.5 + (i + 0.5) * tw
+            ty = cy - (d - 0.45) * 0.5 + (j + 0.5) * td
+            m.box(tx, ty, z0 + 0.015, tw - 0.02, td - 0.02, 0.03, col_t)
+    # Interior dado wainscot + oak chair rail (set 0.14 inside walls)
+    iw, id_ = w - 0.48, d - 0.48
+    for sx in (-iw * 0.5, iw * 0.5):
+        m.box(cx + sx, cy, z0 + 0.38, 0.06, id_, 0.72, wainscot)
+        m.box(cx + sx, cy, z0 + 0.76, 0.08, id_, 0.06, rail)
+    for sy in (-id_ * 0.5, id_ * 0.5):
+        m.box(cx, cy + sy, z0 + 0.38, iw, 0.06, 0.72, wainscot)
+        m.box(cx, cy + sy, z0 + 0.76, iw, 0.08, 0.06, rail)
+
+
+def add_bunting_strand(m: Builder, p0, p1, sag=0.45, colors=(RED, GOLD, TEAL, CREAM)):
+    """Overhead triangular festival bunting line matching MedievalKingdom & Bell Street."""
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    L = math.hypot(dx, dy)
+    n = max(5, int(L / 1.1))
+    yaw = math.atan2(dy, dx)
+    for i in range(n):
+        t0, t1 = i / n, (i + 1) / n
+        z_s0 = -sag * 4 * t0 * (1.0 - t0)
+        z_s1 = -sag * 4 * t1 * (1.0 - t1)
+        x0, y0, z0 = p0[0] + dx * t0, p0[1] + dy * t0, p0[2] + dz * t0 + z_s0
+        x1, y1, z1 = p0[0] + dx * t1, p0[1] + dy * t1, p0[2] + dz * t1 + z_s1
+        m.rod((x0, y0, z0), (x1, y1, z1), 0.018, INK, 4)
+        xm, ym, zm = (x0 + x1) * 0.5, (y0 + y1) * 0.5, (z0 + z1) * 0.5
+        m.box(xm, ym, zm - 0.16, 0.36, 0.04, 0.30, colors[i % len(colors)], tilt_z=yaw)
+
+
+def add_slatted_counter(m: Builder, x, y, z0, length=3.2, col_body=NAVY, col_slat=TEAK, col_top=CREAM, rot_z=0.0):
+    """Story-mode slatted reception/shop counter with glowing edge trim & brass foot rail."""
+    cr, sr = cos(rot_z), sin(rot_z)
+    def W(lx, ly, lz):
+        return (x + lx * cr - ly * sr, y + lx * sr + ly * cr, z0 + lz)
+    m.box(x, y, z0 + 0.54, length, 0.78, 1.08, col_body, tilt_z=rot_z)
+    n = max(4, int(length / 0.24))
+    for k in range(n):
+        lx = -length * 0.5 + (k + 0.5) * (length / n)
+        wx, wy, wz = W(lx, -0.41, 0.54)
+        m.box(wx, wy, wz, 0.12, 0.05, 0.82, col_slat, tilt_z=rot_z)
+    tcx, tcy, tcz = W(0.0, -0.04, 1.12)
+    m.cbox(tcx, tcy, tcz, length + 0.22, 0.96, 0.10, col_top, 0.03)
+    gcx, gcy, gcz = W(0.0, -0.43, 1.02)
+    m.box(gcx, gcy, gcz, length - 0.12, 0.04, 0.04, LAMPGLOW, tilt_z=rot_z)
+    r0, r1 = W(-length * 0.48, -0.58, 0.17), W(length * 0.48, -0.58, 0.17)
+    m.rod(r0, r1, 0.028, GOLD, 6)
+

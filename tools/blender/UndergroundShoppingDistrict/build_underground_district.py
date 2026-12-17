@@ -28,11 +28,14 @@ from avalon_world_kit import (
     CREAM, FIRE_GLOW, GLASS, GLOW, GOLD, HAIR, INK, IRIS, IRONGREEN, JUMPSUIT,
     LAMPGLOW, LEAF, MARIGOLD, MOSS, NAVY, OCHRE, OLIVE, ORANGE, PANTS, PLUM, RED,
     RUST, RUST_RED, SAFELIGHT, SAGE, SAIL, SAND, SEAL, SKIN, SLATE, SNOW, STEEL,
-    STONE, STRAW, TEAK, TEAL, TIRE, TRIM, WATER_DEEP, WATER_SURFACE, Builder,
-    Piece, avalon_paint, build_awning_strip, build_cornice, build_goosenecks,
-    build_ocean_sheet, build_quoins, build_signboard_3d, clean_export_glb,
-    family, fresh, furn_bar_counter, furn_barrel, furn_bed,
-    furn_desk_and_chair, furn_staircase, furn_table_and_stools, wall_pierced,
+    SNOW, STEEL, STONE, STRAW, TEAK, TEAL, TIRE, TRIM, WATER_DEEP, WATER_SURFACE,
+    BEACH, PALE, ROOFGREEN, LAWN, HEDGE, Builder, Piece, avalon_paint,
+    build_awning_strip, build_cornice, build_goosenecks, build_ocean_sheet,
+    build_quoins, build_signboard_3d, clean_export_glb, family, fresh,
+    furn_bar_counter, furn_barrel, furn_bed, furn_desk_and_chair,
+    furn_staircase, furn_table_and_stools, wall_pierced, add_avalon_lamp,
+    add_avalon_tree, add_bunting_strand, add_flower_box, add_gable_roof,
+    add_ashlar_relief, add_wainscot_and_tile_floor, add_slatted_counter,
 )
 from build_underground_cast import CYAN_GLOW
 
@@ -45,18 +48,29 @@ def build_concourse_and_entry(coll):
     rp = Piece("Underground_VaultRoof", coll)
     m, mr = p.m, rp.m
 
-    # Subterranean cobblestone concourse deck & textured tile walkways
+    # Subterranean cobblestone concourse deck & checkered promenade tiles (Story/Bell-Street contrast)
     m.box(0.0, 0.0, -0.25, 62.0, 34.0, 0.50, SEAL)
-    for gx in range(-9, 10):
-        for gy in range(-5, 6):
-            if (gx + gy) % 2 == 0:
-                m.box(gx * 2.2, gy * 2.2, 0.01, 2.1, 2.1, 0.03, SLATE)
-    # Outer brick & limestone subterranean retaining walls (North & South, West & East)
+    for gx in range(-12, 13):
+        for gy in range(-7, 8):
+            m.box(gx * 2.1, gy * 2.1, 0.01, 2.02, 2.02, 0.03, PALE if (gx + gy) % 2 == 0 else SLATE)
+    # Promenade brick curbing & lush potted Avalon plaza trees!
+    for tx_p, ty_p in ((-7.2, 4.0), (7.2, 4.0), (-7.2, -7.8), (7.2, -7.8)):
+        m.lathe([(0.0, 0.95, 0.95, ty_p, tx_p), (0.65, 1.05, 1.05, ty_p, tx_p)], STONE, 10)
+        add_avalon_tree(m, tx_p, ty_p, 0.58, scale=0.82)
+    # Outer brick & sandstone subterranean retaining walls + ashlar relief blocks
     m.box(0.0, -16.8, 3.2, 62.0, 0.6, 6.4, BRICK)
     m.box(-30.6, 0.0, 3.2, 0.6, 34.0, 6.4, BRICK)
     m.box( 30.6, 0.0, 3.2, 0.6, 34.0, 6.4, BRICK)
     m.box(-18.6, 16.8, 3.2, 24.4, 0.6, 6.4, BRICK)
     m.box( 18.6, 16.8, 3.2, 24.4, 0.6, 6.4, BRICK)
+    add_ashlar_relief(m, -29.0, 16.4, -7.0, 16.4, 0.2, 5.8, "-y", STONE)
+    add_ashlar_relief(m,   7.0, 16.4, 29.0, 16.4, 0.2, 5.8, "-y", STONE)
+    # Plaza benches & Bell-Street newsstand booth near Busker Stage
+    for bx_p in (-7.2, 7.2):
+        m.box(bx_p, -1.8, 0.42, 0.65, 1.95, 0.10, TEAK)
+        m.box(bx_p - 0.28, -1.8, 0.72, 0.08, 1.95, 0.55, TEAK)
+        m.box(bx_p, -2.65, 0.22, 0.55, 0.10, 0.44, INK)
+        m.box(bx_p, -0.95, 0.22, 0.55, 0.10, 0.44, INK)
 
     # Grand Surface Entrance Plaza (Z = +5.6) + Wide Split Granite Staircases descending to Z = 0.0!
     m.box(0.0, 14.5, 5.45, 13.0, 6.2, 0.35, STONE)
@@ -101,14 +115,15 @@ def build_concourse_and_entry(coll):
     m.lathe([(0.05, 0.45, 0.45, fy, fx), (1.35, 0.28, 0.28, fy, fx)], STONE, 12)
     m.lathe([(1.35, 0.95, 0.95, fy, fx), (1.52, 1.05, 1.05, fy, fx)], COPPER, 12)
 
-    # Ornate Cast-Iron Promenade Lamp Posts & Arch Pillars along Main Walk
+    # Ornate 3-Globe Avalon Promenade Lamps, Overhead Bunting Strands & Cast-Iron Vault Ribs!
+    for lx in (-8.5, 8.5):
+        for ly in (-9.8, 2.6):
+            add_avalon_lamp(m, lx, ly, 0.0, h=3.8, post_col=INK)
     for lx in (-8.5, -1.2, 8.5):
-        for ly in (-10.0, 2.5):
-            m.rod((lx, ly, 0.0), (lx, ly, 4.4), 0.14, INK, 8)
-            m.rod((lx, ly, 3.6), (lx, ly + (0.6 if ly < 0 else -0.6), 3.6), 0.06, GOLD, 6)
-            m.ball(lx, ly + (0.6 if ly < 0 else -0.6), 3.45, 0.22, LAMPGLOW, 8, 5)
-            # Vaulted cast-iron ceiling ribs in cutaway *_VaultRoof!
-            mr.box(lx, 0.0, 6.6, 0.35, 32.0, 0.45, COAL)
+        mr.box(lx, 0.0, 6.6, 0.35, 32.0, 0.45, COAL)
+    add_bunting_strand(m, (-9.8, 2.5, 3.7),  (9.8, 2.5, 3.7),  sag=0.55)
+    add_bunting_strand(m, (-9.8, -5.8, 3.7), (9.8, -5.8, 3.7), sag=0.55)
+    add_bunting_strand(m, (-9.8, -9.8, 3.7), (9.8, -9.8, 3.7), sag=0.55)
     mr.box(0.0, -10.5, 6.75, 58.0, 0.45, 0.35, COAL)
     mr.box(0.0,  2.5,  6.75, 58.0, 0.45, 0.35, COAL)
 
@@ -165,6 +180,10 @@ def build_underground_shop(coll, name, cx, cy, wall_col, trim_col, awning_c1, aw
                  [{"kind": "window", "s": 0.0, "w": 2.4, "z0": 0.95, "z1": 2.55}], trim_col=trim_col, mul_col=INK, glass_col=CLEAR_GLASS)
 
     build_quoins(m, cx, cy, L, Wd, 0.12, H - 0.15, col1=trim_col, col2=INK)
+    # Checkered interior shop floor & Story wainscoting + window flower boxes
+    add_wainscot_and_tile_floor(m, cx, cy, 0.12, L, Wd, c1=PALE, c2=BEACH, wainscot=sign_bg, rail=TEAK)
+    add_flower_box(m, cx, cy - hw, 0.85, w=1.8, facing="-y")
+    add_flower_box(m, cx, cy + hw, 0.85, w=1.8, facing="+y")
     sx_face = cx + front_x_dir * (hl + 0.18)
     m.cbox(sx_face, cy, 3.25, 0.24, 6.4, 0.68, sign_bg, 0.04)
     p.t.text(title, sx_face + front_x_dir * 0.14, cy, 3.25, 0.36, GOLD, facing, fit=5.6)
@@ -173,33 +192,34 @@ def build_underground_shop(coll, name, cx, cy, wall_col, trim_col, awning_c1, aw
     build_awning_strip(m, cx + front_x_dir * (hl + 0.05), cy, 2.75, 5.2, 0.0, out=0.95, drop=0.32,
                        c1=awning_c1, c2=awning_c2, rot_z=radians(-90 if facing == "+x" else 90))
 
-    # Rich Stocked Interior per Shop!
+    # Rich Stocked Story-Style Interior per Shop!
     if interior == "curios":
-        furn_bar_counter(m, cx - 1.5, cy + 1.4, 0.12, length=3.0, col_body=TEAK, col_top=GOLD)
+        add_slatted_counter(m, cx - 1.5, cy + 1.4, 0.15, length=3.0, col_body=NAVY, col_slat=TEAK, col_top=CREAM)
         m.box(cx - 2.6, cy - 2.4, 1.25, 0.9, 0.9, 2.2, TEAK)
         m.disc(cx - 2.12, cy - 2.4, 1.85, 0.32, 0.06, GOLD, "x", 12)
-        furn_table_and_stools(m, cx + 1.2, cy - 1.8, 0.12, top_col=TEAK, stool_col=BRICK, n_stools=3)
+        furn_table_and_stools(m, cx + 1.2, cy - 1.8, 0.15, top_col=TEAK, stool_col=BRICK, n_stools=3)
     elif interior == "vinyl":
-        furn_bar_counter(m, cx - 1.5, cy + 1.8, 0.12, length=3.2, col_body=PLUM, col_top=CYAN_GLOW)
+        add_slatted_counter(m, cx - 1.5, cy + 1.8, 0.15, length=3.2, col_body=PLUM, col_slat=TEAK, col_top=CYAN_GLOW)
         for bx in (-1.2, 0.8):
             m.box(cx + bx, cy - 1.8, 0.55, 1.4, 0.9, 0.85, TEAK)
             for c_v, dy in ((RED, -0.2), (GOLD, 0.0), (CYAN_GLOW, 0.2)):
                 m.box(cx + bx, cy - 1.8 + dy, 1.06, 0.95, 0.05, 0.36, c_v)
     elif interior == "noodles":
-        furn_bar_counter(m, cx + 1.4, cy + 0.5, 0.12, length=4.2, col_body=RED, col_top=TEAK, rot_z=pi * 0.5)
+        add_slatted_counter(m, cx + 1.4, cy + 0.5, 0.15, length=4.2, col_body=RUST_RED, col_slat=TEAK, col_top=CREAM, rot_z=pi * 0.5)
         for ly in (-1.6, 1.6):
             m.ball(cx - 1.2, cy + ly, 2.65, 0.34, LAMPGLOW, 8, 6)
-        furn_table_and_stools(m, cx - 1.6, cy - 1.8, 0.12, top_col=RED, stool_col=GOLD, n_stools=4)
+        furn_table_and_stools(m, cx - 1.6, cy - 1.8, 0.15, top_col=RED, stool_col=GOLD, n_stools=4)
     elif interior == "books":
         for by in (-2.6, 2.6):
             m.box(cx, cy + by, 1.35, 4.6, 0.55, 2.4, TEAK)
             for bi in range(8):
                 m.box(cx - 1.8 + bi * 0.5, cy + by - 0.12 * (1 if by > 0 else -1), 1.45, 0.38, 0.32, 0.32,
                       (RED, NAVY, GOLD, IRONGREEN)[bi % 4])
-        furn_table_and_stools(m, cx - 1.2, cy, 0.12, top_col=TEAK, stool_col=IRONGREEN, n_stools=4)
+        m.cbox(cx - 1.2, cy, 0.17, 2.8, 2.2, 0.03, PLUM, 0.01)  # fringed reading rug
+        furn_table_and_stools(m, cx - 1.2, cy, 0.18, top_col=TEAK, stool_col=IRONGREEN, n_stools=4)
 
     build_cornice(mr, cx, cy, H + 0.06, L + 0.2, Wd + 0.2, col=trim_col, cap_col=INK)
-    mr.box(cx, cy, H + 0.26, L + 0.3, Wd + 0.3, 0.20, SLATE)
+    add_gable_roof(mr, mr, cx, cy, H + 0.16, L, Wd, pitch_h=1.45, roof_col=ROOFGREEN if interior != "vinyl" else PLUM, gable_col=wall_col, ridge_axis="x" if facing in ("+x", "-x") else "y")
 
     ob = p.done(); ro = rp.done(); ro.parent = ob
     avalon_paint(family(ob), tag=name, emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, FIRE_GLOW))
@@ -238,9 +258,17 @@ def build_apartments_and_secrets(coll):
     furn_table_and_stools(m, cx + 1.2, cy - 1.4, 0.16, top_col=TEAK, stool_col=NAVY, n_stools=2)
     furn_bed(m, cx - 2.0, cy + 2.0, 3.29, col_frame=INK, col_blanket=PLUM)
     furn_desk_and_chair(m, cx + 2.0, cy + 2.0, 3.29, col_desk=TEAK, has_monitor=True, rot_z=pi)
+    build_quoins(m, cx, cy, L, Wd, 0.16, H - 0.16, col1=CREAM, col2=INK)
+    add_wainscot_and_tile_floor(m, cx, cy, 3.29, L, Wd, c1=BEACH, c2=TEAK, wainscot=NAVY, rail=CREAM)
     build_signboard_3d(pa, "AVALON UNDERGROUND LOFTS", cx, cy - hw - 0.12, 6.0, 6.6, h=0.58, bg=NAVY, trim=GOLD, ink=CREAM, facing="-y")
     build_cornice(mr, cx, cy, H + 0.06, L + 0.2, Wd + 0.2, col=CREAM, cap_col=INK)
     mr.box(cx, cy, H + 0.26, L + 0.3, Wd + 0.3, 0.20, SLATE)
+    # Iconic Bell-Street rooftop timber water tower on Loft Apartments!
+    for lx_t in (-0.65, 0.65):
+        for ly_t in (-0.65, 0.65):
+            mr.rod((cx + 2.2 + lx_t, cy + 1.8 + ly_t, H + 0.35), (cx + 2.2 + lx_t * 0.85, cy + 1.8 + ly_t * 0.85, H + 1.55), 0.06, INK, 6)
+    mr.lathe([(H + 1.55, 1.05, 1.05, cy + 1.8, cx + 2.2), (H + 2.85, 1.05, 1.05, cy + 1.8, cx + 2.2)], TEAK, 10)
+    mr.cone(cx + 2.2, cy + 1.8, H + 2.85, 1.18, 0.05, 0.72, COAL, n=10)
     ob = pa.done(); ro = ra.done(); ro.parent = ob
     avalon_paint(family(ob), tag="Lofts", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW,))
     made.append(ob)
@@ -270,18 +298,19 @@ def build_apartments_and_secrets(coll):
             wall_pierced(sm, (sx - shl, sy + shw), (sx - shl, sy - shw), 0.12, sh - 0.12, 0.22, wcol, [], trim_col=acol)
         wall_pierced(sm, (sx - shl, sy - shw), (sx + shl, sy - shw), 0.12, sh - 0.12, 0.22, wcol, [], trim_col=acol)
         wall_pierced(sm, (sx + shl, sy + shw), (sx - shl, sy + shw), 0.12, sh - 0.12, 0.22, wcol, [], trim_col=acol)
+        add_wainscot_and_tile_floor(sm, sx, sy, 0.12, sl, sw, c1=PALE if kind != "cyber" else SLATE, c2=BEACH if kind != "cyber" else INK, wainscot=wcol, rail=GOLD)
         if kind == "speakeasy":
-            furn_bar_counter(sm, sx + 1.4, sy + 1.6, 0.12, length=3.4, col_body=RUST_RED, col_top=GOLD)
-            furn_table_and_stools(sm, sx - 1.2, sy - 1.5, 0.12, top_col=IRONGREEN, stool_col=GOLD, n_stools=4)
-            furn_barrel(sm, sx + 2.8, sy - 2.2, 0.12, r=0.30, h=0.82, col=TEAK)
+            add_slatted_counter(sm, sx + 1.4, sy + 1.6, 0.15, length=3.4, col_body=RUST_RED, col_slat=TEAK, col_top=GOLD)
+            furn_table_and_stools(sm, sx - 1.2, sy - 1.5, 0.15, top_col=IRONGREEN, stool_col=GOLD, n_stools=4)
+            furn_barrel(sm, sx + 2.8, sy - 2.2, 0.15, r=0.30, h=0.82, col=TEAK)
         elif kind == "cyber":
-            furn_desk_and_chair(sm, sx + 1.4, sy + 1.4, 0.12, col_desk=INK, has_monitor=True, rot_z=pi)
+            furn_desk_and_chair(sm, sx + 1.4, sy + 1.4, 0.15, col_desk=INK, has_monitor=True, rot_z=pi)
             sm.cbox(sx - 1.2, sy - 1.6, 0.95, 1.4, 1.2, 1.6, STEEL, 0.05)  # bullion vault safe
             sm.disc(sx - 1.2, sy - 2.24, 0.95, 0.24, 0.08, GOLD, "y", 10)
             sm.box(sx + 2.6, sy - 1.6, 1.1, 0.7, 2.2, 1.9, COAL)
             sm.box(sx + 2.24, sy - 1.6, 1.3, 0.04, 1.6, 0.9, CYAN_GLOW)
         else:
-            furn_desk_and_chair(sm, sx - 1.2, sy + 1.6, 0.12, col_desk=TEAK, has_monitor=False, rot_z=pi)
+            furn_desk_and_chair(sm, sx - 1.2, sy + 1.6, 0.15, col_desk=TEAK, has_monitor=False, rot_z=pi)
             sm.cbox(sx + 1.0, sy - 1.5, 0.85, 2.4, 1.2, 1.4, STEEL, 0.04)  # printing press
             sm.rod((sx + 0.1, sy - 1.5, 1.62), (sx + 1.9, sy - 1.5, 1.62), 0.24, CHROME, 10)
             sm.box(sx - 2.2, sy - 1.8, 0.48, 0.9, 0.9, 0.72, SAIL)  # bond paper stacks
