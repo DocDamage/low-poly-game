@@ -1,0 +1,1505 @@
+[
+  {
+    "chunk": "CT_BaseMuseum",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_CT_Entry",
+        "blender_xyz": [
+          0.0,
+          -15.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 11,
+    "lods": [
+      {
+        "file": "CT_BaseMuseum.glb",
+        "objects": 55,
+        "triangles": 3932
+      },
+      {
+        "file": "CT_BaseMuseum_LOD1.glb",
+        "objects": 36,
+        "triangles": 3704
+      },
+      {
+        "file": "CT_BaseMuseum_LOD2.glb",
+        "objects": 23,
+        "triangles": 584
+      }
+    ]
+  },
+  {
+    "chunk": "CT_ClockMechanisms",
+    "mechanisms": [
+      "MOVE_CT_Minute_CT_Dial0",
+      "MOVE_CT_Hour_CT_Dial0",
+      "MOVE_CT_Minute_CT_Dial1",
+      "MOVE_CT_Hour_CT_Dial1",
+      "MOVE_CT_Minute_CT_Dial2",
+      "MOVE_CT_Hour_CT_Dial2",
+      "MOVE_CT_Minute_CT_Dial3",
+      "MOVE_CT_Hour_CT_Dial3",
+      "MOVE_CT_Gear_00",
+      "MOVE_CT_Gear_01",
+      "MOVE_CT_Gear_02",
+      "MOVE_CT_Gear_03",
+      "MOVE_CT_Gear_04",
+      "MOVE_CT_Gear_05",
+      "MOVE_CT_Pendulum",
+      "MOVE_CT_Bell_B-4_-4",
+      "MOVE_CT_Bell_B-4_4",
+      "MOVE_CT_Bell_B4_-4",
+      "MOVE_CT_Bell_B4_4"
+    ],
+    "markers": [],
+    "colliders": 0,
+    "lods": [
+      {
+        "file": "CT_ClockMechanisms.glb",
+        "objects": 531,
+        "triangles": 14744
+      },
+      {
+        "file": "CT_ClockMechanisms_LOD1.glb",
+        "objects": 531,
+        "triangles": 14744
+      },
+      {
+        "file": "CT_ClockMechanisms_LOD2.glb",
+        "objects": 291,
+        "triangles": 11864
+      }
+    ]
+  },
+  {
+    "chunk": "CT_Galleries",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_CT_Stop_012",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          12.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_024",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          24.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_036",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          36.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_048",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          48.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_060",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          60.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_072",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          72.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_084",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          84.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_096",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          96.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_108",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          108.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_120",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          120.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_132",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          132.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_144",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          144.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_156",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          156.0
+        ]
+      },
+      {
+        "name": "MARK_CT_Stop_168",
+        "blender_xyz": [
+          8.0,
+          0.0,
+          168.0
+        ]
+      }
+    ],
+    "colliders": 66,
+    "lods": [
+      {
+        "file": "CT_Galleries.glb",
+        "objects": 603,
+        "triangles": 23716
+      },
+      {
+        "file": "CT_Galleries_LOD1.glb",
+        "objects": 223,
+        "triangles": 19156
+      },
+      {
+        "file": "CT_Galleries_LOD2.glb",
+        "objects": 95,
+        "triangles": 972
+      }
+    ]
+  },
+  {
+    "chunk": "CT_LiftAndRoof",
+    "mechanisms": [
+      "MOVE_CT_Lift"
+    ],
+    "markers": [
+      {
+        "name": "MARK_CT_RoofJump",
+        "blender_xyz": [
+          0.0,
+          9.0,
+          174.25
+        ]
+      }
+    ],
+    "colliders": 6,
+    "lods": [
+      {
+        "file": "CT_LiftAndRoof.glb",
+        "objects": 121,
+        "triangles": 1420
+      },
+      {
+        "file": "CT_LiftAndRoof_LOD1.glb",
+        "objects": 55,
+        "triangles": 648
+      },
+      {
+        "file": "CT_LiftAndRoof_LOD2.glb",
+        "objects": 15,
+        "triangles": 168
+      }
+    ]
+  },
+  {
+    "chunk": "CT_StoneFrame",
+    "mechanisms": [],
+    "markers": [],
+    "colliders": 320,
+    "lods": [
+      {
+        "file": "CT_StoneFrame.glb",
+        "objects": 696,
+        "triangles": 8352
+      },
+      {
+        "file": "CT_StoneFrame_LOD1.glb",
+        "objects": 376,
+        "triangles": 4512
+      },
+      {
+        "file": "CT_StoneFrame_LOD2.glb",
+        "objects": 320,
+        "triangles": 3840
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Ancient_Earth",
+    "mechanisms": [
+      "MOVE_EN_Fan_4"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Ancient_Earth_Entry",
+        "blender_xyz": [
+          -81.0,
+          13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Ancient_Earth.glb",
+        "objects": 1827,
+        "triangles": 15380
+      },
+      {
+        "file": "EN_Ancient_Earth_LOD1.glb",
+        "objects": 1790,
+        "triangles": 14902
+      },
+      {
+        "file": "EN_Ancient_Earth_LOD2.glb",
+        "objects": 1495,
+        "triangles": 10250
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Concourse",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_EN_Entry",
+        "blender_xyz": [
+          -110.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 9,
+    "lods": [
+      {
+        "file": "EN_Concourse.glb",
+        "objects": 64,
+        "triangles": 2000
+      },
+      {
+        "file": "EN_Concourse_LOD1.glb",
+        "objects": 55,
+        "triangles": 1892
+      },
+      {
+        "file": "EN_Concourse_LOD2.glb",
+        "objects": 46,
+        "triangles": 540
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Crimson_Dunes",
+    "mechanisms": [
+      "MOVE_EN_Fan_1"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Crimson_Dunes_Entry",
+        "blender_xyz": [
+          -27.0,
+          -13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Crimson_Dunes.glb",
+        "objects": 483,
+        "triangles": 13176
+      },
+      {
+        "file": "EN_Crimson_Dunes_LOD1.glb",
+        "objects": 446,
+        "triangles": 12698
+      },
+      {
+        "file": "EN_Crimson_Dunes_LOD2.glb",
+        "objects": 311,
+        "triangles": 8266
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Emerald_Canopy",
+    "mechanisms": [
+      "MOVE_EN_Fan_0"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Emerald_Canopy_Entry",
+        "blender_xyz": [
+          -81.0,
+          -13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Emerald_Canopy.glb",
+        "objects": 543,
+        "triangles": 9924
+      },
+      {
+        "file": "EN_Emerald_Canopy_LOD1.glb",
+        "objects": 506,
+        "triangles": 9446
+      },
+      {
+        "file": "EN_Emerald_Canopy_LOD2.glb",
+        "objects": 371,
+        "triangles": 5930
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Eternal_Spring",
+    "mechanisms": [
+      "MOVE_EN_Fan_6"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Eternal_Spring_Entry",
+        "blender_xyz": [
+          27.0,
+          13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Eternal_Spring.glb",
+        "objects": 591,
+        "triangles": 18464
+      },
+      {
+        "file": "EN_Eternal_Spring_LOD1.glb",
+        "objects": 554,
+        "triangles": 17986
+      },
+      {
+        "file": "EN_Eternal_Spring_LOD2.glb",
+        "objects": 419,
+        "triangles": 14250
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Frozen_Frontier",
+    "mechanisms": [
+      "MOVE_EN_Fan_2"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Frozen_Frontier_Entry",
+        "blender_xyz": [
+          27.0,
+          -13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Frozen_Frontier.glb",
+        "objects": 467,
+        "triangles": 10884
+      },
+      {
+        "file": "EN_Frozen_Frontier_LOD1.glb",
+        "objects": 430,
+        "triangles": 10406
+      },
+      {
+        "file": "EN_Frozen_Frontier_LOD2.glb",
+        "objects": 295,
+        "triangles": 6602
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Midnight_Garden",
+    "mechanisms": [
+      "MOVE_EN_Fan_3"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Midnight_Garden_Entry",
+        "blender_xyz": [
+          81.0,
+          -13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Midnight_Garden.glb",
+        "objects": 507,
+        "triangles": 17912
+      },
+      {
+        "file": "EN_Midnight_Garden_LOD1.glb",
+        "objects": 470,
+        "triangles": 17434
+      },
+      {
+        "file": "EN_Midnight_Garden_LOD2.glb",
+        "objects": 239,
+        "triangles": 6218
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Project_Genesis",
+    "mechanisms": [
+      "MOVE_EN_Fan_7"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Project_Genesis_Entry",
+        "blender_xyz": [
+          81.0,
+          13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Project_Genesis.glb",
+        "objects": 663,
+        "triangles": 13240
+      },
+      {
+        "file": "EN_Project_Genesis_LOD1.glb",
+        "objects": 626,
+        "triangles": 12762
+      },
+      {
+        "file": "EN_Project_Genesis_LOD2.glb",
+        "objects": 491,
+        "triangles": 8042
+      }
+    ]
+  },
+  {
+    "chunk": "EN_Wetlands",
+    "mechanisms": [
+      "MOVE_EN_Fan_5"
+    ],
+    "markers": [
+      {
+        "name": "MARK_EN_Wetlands_Entry",
+        "blender_xyz": [
+          -27.0,
+          13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 33,
+    "lods": [
+      {
+        "file": "EN_Wetlands.glb",
+        "objects": 639,
+        "triangles": 19688
+      },
+      {
+        "file": "EN_Wetlands_LOD1.glb",
+        "objects": 602,
+        "triangles": 19210
+      },
+      {
+        "file": "EN_Wetlands_LOD2.glb",
+        "objects": 339,
+        "triangles": 6442
+      }
+    ]
+  },
+  {
+    "chunk": "TH_AccessLift",
+    "mechanisms": [
+      "MOVE_TH_Lift"
+    ],
+    "markers": [
+      {
+        "name": "MARK_TH_LiftCall",
+        "blender_xyz": [
+          65.0,
+          -13.399999618530273,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 7,
+    "lods": [
+      {
+        "file": "TH_AccessLift.glb",
+        "objects": 51,
+        "triangles": 664
+      },
+      {
+        "file": "TH_AccessLift_LOD1.glb",
+        "objects": 35,
+        "triangles": 482
+      },
+      {
+        "file": "TH_AccessLift_LOD2.glb",
+        "objects": 15,
+        "triangles": 242
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Adventure",
+    "mechanisms": [
+      "MOVE_TH_Zip"
+    ],
+    "markers": [
+      {
+        "name": "MARK_TH_ZipStart",
+        "blender_xyz": [
+          10.0,
+          -2.25,
+          60.0
+        ]
+      },
+      {
+        "name": "MARK_TH_ZipEnd",
+        "blender_xyz": [
+          58.0,
+          0.0,
+          8.199999809265137
+        ]
+      }
+    ],
+    "colliders": 18,
+    "lods": [
+      {
+        "file": "TH_Adventure.glb",
+        "objects": 1278,
+        "triangles": 18328
+      },
+      {
+        "file": "TH_Adventure_LOD1.glb",
+        "objects": 345,
+        "triangles": 7282
+      },
+      {
+        "file": "TH_Adventure_LOD2.glb",
+        "objects": 38,
+        "triangles": 326
+      }
+    ]
+  },
+  {
+    "chunk": "TH_CanopyBridges",
+    "mechanisms": [],
+    "markers": [],
+    "colliders": 20,
+    "lods": [
+      {
+        "file": "TH_CanopyBridges.glb",
+        "objects": 960,
+        "triangles": 11120
+      },
+      {
+        "file": "TH_CanopyBridges_LOD1.glb",
+        "objects": 420,
+        "triangles": 4840
+      },
+      {
+        "file": "TH_CanopyBridges_LOD2.glb",
+        "objects": 20,
+        "triangles": 40
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Ground",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Entry",
+        "blender_xyz": [
+          65.0,
+          -13.0,
+          0.0
+        ]
+      }
+    ],
+    "colliders": 1,
+    "lods": [
+      {
+        "file": "TH_Ground.glb",
+        "objects": 4,
+        "triangles": 1160
+      },
+      {
+        "file": "TH_Ground_LOD1.glb",
+        "objects": 3,
+        "triangles": 1148
+      },
+      {
+        "file": "TH_Ground_LOD2.glb",
+        "objects": 2,
+        "triangles": 12
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_01",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_00_Entry",
+        "blender_xyz": [
+          65.0,
+          -4.199999809265137,
+          8.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_00",
+        "blender_xyz": [
+          65.0,
+          6.0,
+          8.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_01.glb",
+        "objects": 106,
+        "triangles": 3382
+      },
+      {
+        "file": "TH_Home_01_LOD1.glb",
+        "objects": 80,
+        "triangles": 3090
+      },
+      {
+        "file": "TH_Home_01_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_02",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_01_Entry",
+        "blender_xyz": [
+          61.81867218017578,
+          15.886104583740234,
+          10.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_01",
+        "blender_xyz": [
+          61.81867218017578,
+          26.086105346679688,
+          10.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_02.glb",
+        "objects": 106,
+        "triangles": 3722
+      },
+      {
+        "file": "TH_Home_02_LOD1.glb",
+        "objects": 80,
+        "triangles": 3430
+      },
+      {
+        "file": "TH_Home_02_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_03",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_02_Entry",
+        "blender_xyz": [
+          52.58610534667969,
+          34.00604248046875,
+          12.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_02",
+        "blender_xyz": [
+          52.58610534667969,
+          44.2060432434082,
+          12.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_03.glb",
+        "objects": 106,
+        "triangles": 3954
+      },
+      {
+        "file": "TH_Home_03_LOD1.glb",
+        "objects": 80,
+        "triangles": 3662
+      },
+      {
+        "file": "TH_Home_03_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_04",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_03_Entry",
+        "blender_xyz": [
+          38.2060432434082,
+          48.136104583740234,
+          14.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_03",
+        "blender_xyz": [
+          38.2060432434082,
+          58.58610534667969,
+          14.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_04.glb",
+        "objects": 106,
+        "triangles": 3430
+      },
+      {
+        "file": "TH_Home_04_LOD1.glb",
+        "objects": 80,
+        "triangles": 3138
+      },
+      {
+        "file": "TH_Home_04_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_05",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_04_Entry",
+        "blender_xyz": [
+          20.086105346679688,
+          57.368675231933594,
+          16.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_04",
+        "blender_xyz": [
+          20.086105346679688,
+          67.81867218017578,
+          16.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_05.glb",
+        "objects": 106,
+        "triangles": 3678
+      },
+      {
+        "file": "TH_Home_05_LOD1.glb",
+        "objects": 80,
+        "triangles": 3386
+      },
+      {
+        "file": "TH_Home_05_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_06",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_05_Entry",
+        "blender_xyz": [
+          3.9801019400295505e-15,
+          60.54999923706055,
+          18.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_05",
+        "blender_xyz": [
+          3.9801019400295505e-15,
+          71.0,
+          18.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_06.glb",
+        "objects": 106,
+        "triangles": 3854
+      },
+      {
+        "file": "TH_Home_06_LOD1.glb",
+        "objects": 80,
+        "triangles": 3562
+      },
+      {
+        "file": "TH_Home_06_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_07",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_06_Entry",
+        "blender_xyz": [
+          -20.086105346679688,
+          57.118675231933594,
+          20.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_06",
+        "blender_xyz": [
+          -20.086105346679688,
+          67.81867218017578,
+          20.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_07.glb",
+        "objects": 106,
+        "triangles": 3390
+      },
+      {
+        "file": "TH_Home_07_LOD1.glb",
+        "objects": 80,
+        "triangles": 3098
+      },
+      {
+        "file": "TH_Home_07_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_08",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_07_Entry",
+        "blender_xyz": [
+          -38.2060432434082,
+          47.886104583740234,
+          22.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_07",
+        "blender_xyz": [
+          -38.2060432434082,
+          58.58610534667969,
+          22.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_08.glb",
+        "objects": 106,
+        "triangles": 4142
+      },
+      {
+        "file": "TH_Home_08_LOD1.glb",
+        "objects": 80,
+        "triangles": 3850
+      },
+      {
+        "file": "TH_Home_08_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_09",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_08_Entry",
+        "blender_xyz": [
+          -52.58610534667969,
+          33.50604248046875,
+          24.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_08",
+        "blender_xyz": [
+          -52.58610534667969,
+          44.2060432434082,
+          24.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_09.glb",
+        "objects": 106,
+        "triangles": 3902
+      },
+      {
+        "file": "TH_Home_09_LOD1.glb",
+        "objects": 80,
+        "triangles": 3610
+      },
+      {
+        "file": "TH_Home_09_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_10",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_09_Entry",
+        "blender_xyz": [
+          -61.81867218017578,
+          15.886104583740234,
+          26.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_09",
+        "blender_xyz": [
+          -61.81867218017578,
+          26.086105346679688,
+          26.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_10.glb",
+        "objects": 106,
+        "triangles": 3382
+      },
+      {
+        "file": "TH_Home_10_LOD1.glb",
+        "objects": 80,
+        "triangles": 3090
+      },
+      {
+        "file": "TH_Home_10_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_11",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_10_Entry",
+        "blender_xyz": [
+          -65.0,
+          -4.199999809265137,
+          28.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_10",
+        "blender_xyz": [
+          -65.0,
+          6.0,
+          28.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_11.glb",
+        "objects": 106,
+        "triangles": 3010
+      },
+      {
+        "file": "TH_Home_11_LOD1.glb",
+        "objects": 80,
+        "triangles": 2718
+      },
+      {
+        "file": "TH_Home_11_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_12",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_11_Entry",
+        "blender_xyz": [
+          -61.81867218017578,
+          -24.286104202270508,
+          26.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_11",
+        "blender_xyz": [
+          -61.81867218017578,
+          -14.086104393005371,
+          26.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_12.glb",
+        "objects": 106,
+        "triangles": 3350
+      },
+      {
+        "file": "TH_Home_12_LOD1.glb",
+        "objects": 80,
+        "triangles": 3058
+      },
+      {
+        "file": "TH_Home_12_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_13",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_12_Entry",
+        "blender_xyz": [
+          -52.58610534667969,
+          -42.65604019165039,
+          24.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_12",
+        "blender_xyz": [
+          -52.58610534667969,
+          -32.2060432434082,
+          24.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_13.glb",
+        "objects": 106,
+        "triangles": 3582
+      },
+      {
+        "file": "TH_Home_13_LOD1.glb",
+        "objects": 80,
+        "triangles": 3290
+      },
+      {
+        "file": "TH_Home_13_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_14",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_13_Entry",
+        "blender_xyz": [
+          -38.2060432434082,
+          -57.03610610961914,
+          22.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_13",
+        "blender_xyz": [
+          -38.2060432434082,
+          -46.58610534667969,
+          22.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_14.glb",
+        "objects": 106,
+        "triangles": 3058
+      },
+      {
+        "file": "TH_Home_14_LOD1.glb",
+        "objects": 80,
+        "triangles": 2766
+      },
+      {
+        "file": "TH_Home_14_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_15",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_14_Entry",
+        "blender_xyz": [
+          -20.086105346679688,
+          -66.2686767578125,
+          20.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_14",
+        "blender_xyz": [
+          -20.086105346679688,
+          -55.81867218017578,
+          20.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_15.glb",
+        "objects": 106,
+        "triangles": 3306
+      },
+      {
+        "file": "TH_Home_15_LOD1.glb",
+        "objects": 80,
+        "triangles": 3014
+      },
+      {
+        "file": "TH_Home_15_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_16",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_15_Entry",
+        "blender_xyz": [
+          -1.1940306667121599e-14,
+          -69.69999694824219,
+          18.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_15",
+        "blender_xyz": [
+          -1.1940306667121599e-14,
+          -59.0,
+          18.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_16.glb",
+        "objects": 106,
+        "triangles": 3482
+      },
+      {
+        "file": "TH_Home_16_LOD1.glb",
+        "objects": 80,
+        "triangles": 3190
+      },
+      {
+        "file": "TH_Home_16_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_17",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_16_Entry",
+        "blender_xyz": [
+          20.086105346679688,
+          -66.5186767578125,
+          16.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_16",
+        "blender_xyz": [
+          20.086105346679688,
+          -55.81867218017578,
+          16.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_17.glb",
+        "objects": 106,
+        "triangles": 3018
+      },
+      {
+        "file": "TH_Home_17_LOD1.glb",
+        "objects": 80,
+        "triangles": 2726
+      },
+      {
+        "file": "TH_Home_17_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_18",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_17_Entry",
+        "blender_xyz": [
+          38.2060432434082,
+          -57.28610610961914,
+          14.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_17",
+        "blender_xyz": [
+          38.2060432434082,
+          -46.58610534667969,
+          14.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_18.glb",
+        "objects": 106,
+        "triangles": 3770
+      },
+      {
+        "file": "TH_Home_18_LOD1.glb",
+        "objects": 80,
+        "triangles": 3478
+      },
+      {
+        "file": "TH_Home_18_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_19",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_18_Entry",
+        "blender_xyz": [
+          52.58610534667969,
+          -42.40604019165039,
+          12.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_18",
+        "blender_xyz": [
+          52.58610534667969,
+          -32.2060432434082,
+          12.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_19.glb",
+        "objects": 106,
+        "triangles": 3530
+      },
+      {
+        "file": "TH_Home_19_LOD1.glb",
+        "objects": 80,
+        "triangles": 3238
+      },
+      {
+        "file": "TH_Home_19_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  },
+  {
+    "chunk": "TH_Home_20",
+    "mechanisms": [],
+    "markers": [
+      {
+        "name": "MARK_TH_Residence_19_Entry",
+        "blender_xyz": [
+          61.81867218017578,
+          -24.286104202270508,
+          10.0
+        ]
+      },
+      {
+        "name": "MARK_TH_Climb_19",
+        "blender_xyz": [
+          61.81867218017578,
+          -14.086104393005371,
+          10.0
+        ]
+      }
+    ],
+    "colliders": 22,
+    "lods": [
+      {
+        "file": "TH_Home_20.glb",
+        "objects": 106,
+        "triangles": 3722
+      },
+      {
+        "file": "TH_Home_20_LOD1.glb",
+        "objects": 80,
+        "triangles": 3430
+      },
+      {
+        "file": "TH_Home_20_LOD2.glb",
+        "objects": 47,
+        "triangles": 522
+      }
+    ]
+  }
+]

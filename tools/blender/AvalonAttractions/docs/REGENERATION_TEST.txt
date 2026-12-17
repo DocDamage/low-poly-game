@@ -1,0 +1,4 @@
+PASS: owned generated objects removed; unrelated objects and scene objects preserved
+Blender 4.3.2
+
+Blender quit

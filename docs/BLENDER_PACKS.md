@@ -1,6 +1,6 @@
 # WorldBuilder Themed Blender Asset Packs
 
-This guide documents all **41 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
+This guide documents all **42 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
 
 ## Shared Technical Standards & Kits
 
@@ -59,6 +59,7 @@ This guide documents all **41 themed low-poly Blender 3D asset packs** located u
 | **39. The Forgotten Underground** | `tools/blender/ForgottenUnderground/` | `ForgottenUnderground_Network`, `ForgottenUnderground_Dwellers_Cast` | `build_forgotten_underground.py`, `build_forgotten_cast.py` | Vaulted rebar `GRAND CENTRAL` station w/ brass turnstiles, tilted 1928 Sprague car & `Avalon1928` brick concourse wall (`add_avalon_window`, `goosenecks`), 14-segment bolted cast-iron flooded tunnel (`Subway_FloodWater`), gold-trimmed lit Blue Metro settlement cars & bazaar, animated Maintenance Work Train, sealed 1904 Phantom Vault, Horseshoe `DEEPSTONE CAVE JUNCTION`, & 10 cast/Phantom Conductor |
 | **40. The Reclamation District** | `tools/blender/ReclamationDistrict/` | `ReclamationDistrict_Facility`, `ReclamationDistrict_Crew_Cast` | `build_reclamation_district.py`, `build_reclamation_cast.py` | `Avalon1928`-detailed (`brickwork`, `quoins`, `dentils`, `goosenecks`) MRF Sorting Hall w/ green/orange cyclone towers, yellow catwalk & conveyors, `WEIGHBRIDGE #1` booth, jagged `surface()` scrap heaps & landscaped landfill mound, animated `Scrap_Magnetic_Crane` & `Scrap_Crusher_Platen`, walkable Salvage Depot & WTE Plant, Motor-Row-style check-tile Municipal Garage, flooded SE Drainage Tunnel (`Reclamation_DrainWater`), & 10 cast |
 | **41. Emberfall Island** | `tools/blender/EmberfallIsland/` | `EmberfallIsland_Volcano_Campus`, `EmberfallIsland_Expedition_Cast` | `build_emberfall_island.py`, `build_emberfall_cast.py` | Polar `surface()` volcanic landmass (`Emberfall_OceanWater`, black-sand cove, fluted stratovolcano w/ lava fissures & plume), rocky ridge A-frame telemetry, white X-truss Helipad (`H`) w/ spinning `Emberfall_Research_Chopper`, `SnowMountain` tiered glass `Emberfall_BioDome_Lab`, `1928`/half-timber `VOLCANO OBSERVATORY HQ` & `EMBERFALL HARBOR & DIVE POST`, `surface()` basalt arch `Emberfall_LavaTube_Geothermal` magma channel & `Emberfall_HotSpringWater`, Ferry Pier + Vessel, & 10 cast |
+| **42. Avalon Attractions** | `tools/blender/AvalonAttractions/` | `Attractions`, `Wildlife`; 168 local GLBs including LODs | `build_all.py`, `build_fauna.py` | Timberhaven, Chronos Tower and Eden Nexus; wildlife, eight climate zones, parkour, NPC route graphs and thirteen investigation objectives |
 
 ---
 
@@ -244,6 +245,10 @@ Modeled on **NASA Kennedy Space Center LC-39B**, the Vehicle Assembly Building, 
 - Godot 4.7 only switches vertex colours on for a material that is not the first surface of some mesh, so `story_kit.py` exports the matte material last. Keep that order, or the pack imports white.
 
 ---
+
+### 25. Avalon Attractions (`tools/blender/AvalonAttractions/`)
+
+Standalone expandable destination kit: 38 environment chunks, 18 reusable wildlife/NPC/quest objects and 51 procedural texture maps. Includes a complete isolated Godot demo with climate fault/recovery, procedural wildlife behavior, A* route graphs, parkour physics and 13 objectives. See [pack instructions](../tools/blender/AvalonAttractions/README.md) for local builds and tested scope (Blender 4.3.2 / Godot 4.8). Generated binaries are deliberately excluded from the public source tree.
 
 ## Regenerating Any Pack & Running Standalone Demos
 
