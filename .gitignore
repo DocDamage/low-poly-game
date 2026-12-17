@@ -1,5 +1,6 @@
 # Public source tree. Track only reviewed source types in the directories below.
-# Keep local asset packs, Godot imports, generated models, media and saves out.
+# Game resources (scenes, data, audio, radio) are allowed further down. Keep third-party
+# asset packs, Godot imports, Blender working files, pack exports and saves out.
 *
 !/.gitignore
 !/.gitattributes

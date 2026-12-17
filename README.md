@@ -58,15 +58,21 @@ Use **P → Expeditions** in Story or Citizen to explore 14 new districts, the c
 
 ## Source checkout
 
-This repository contains the Godot 4.7.2 project code, editor, story, tests, build scripts and six example map layouts. The playable game also depends on local resources. The example maps store references to models along with placements and terrain data.
+This repository contains the Godot 4.7.2 project code, editor, story, tests, build scripts and six example map layouts. It also contains the resources the game loads, so a fresh clone opens and compiles in Godot without any extra files:
 
-Before opening the project on another machine, restore the following from your own licensed local installation. Keep the same paths relative to `project.godot`.
+- `scenes/`: meshes, textures and sign artwork imported from `tools/blender/StreetSource`, plus public-domain collection images.
+- `data/`: the exported scenery, vehicles, cast and story audio for New Avalon and its venues.
+- `CityAudio/`, `CityAudio_B/` and `CityAudio_C/`: CC0 and public-domain sound effects. Credits are in each folder's `Sources.txt`.
+- `Music/`: *Morning to Midnight*, made with CC BY 3.0 piano samples. Credits are in `Music/Music_Credits.txt`.
+- `CityRadioPack/`: the original City Radio stations, catalogs and helper script.
 
-- Restore the resource folders under `scenes/` alongside `main.tscn`. Godot loads some meshes and textures when compiling scripts.
-- Restore `CityAudio/`, `CityAudio_B/`, `CityAudio_C/`, `CityRadioPack/` (including its helper script) and `Music/`. Merge the local bulletins into `data/story/` without replacing `opening/`. Windows can generate the in-world bulletins with `tools/story_radio.ps1` and ffmpeg. The [opening](docs/OPENING.md) includes a short instrumental cut and separate slots for recorded actors. Import the optional local song to unlock the full 105-shot film.
-- For the cinema and reading room, restore `build/Movies/` and `build/Collections/`. Preview images linked in the local guide are also kept offline.
-- Keep the source asset packs outside the repository. Set the asset folder in World Builder and run **Index / Rescan** to rebuild the local library. The paths in the World Builder manual are examples from the development machine.
+Every tracked file is under 50 MB, so the repository needs no Git LFS. A few things still stay local:
 
-With the resources in place, open `project.godot` in Godot to import them. On Windows, set `GODOT_EXE` to the Godot executable and run **Launch Story.cmd**. See the [New Avalon guide](docs/NEW_AVALON.md) for controls and tests.
+- The Blender working files and the `.glb` bundles under `tools/blender/`. The Python scripts next to them rebuild both. Some are larger than GitHub allows.
+- The cinema and reading room resources in `build/Movies/` and `build/Collections/`, and the preview images linked in the local guide.
+- The optional full-length opening song, which unlocks the full 105-shot film. Windows can regenerate the in-world bulletins with `tools/story_radio.ps1` and ffmpeg. The [opening](docs/OPENING.md) includes a short instrumental cut and separate slots for recorded actors.
+- The third-party asset packs World Builder indexes. Keep them outside the repository, set the asset folder in World Builder and run **Index / Rescan** to rebuild the local library. The paths in the World Builder manual are examples from the development machine.
+
+Open `project.godot` in Godot and let it import the resources. On Windows, set `GODOT_EXE` to the Godot executable and run **Launch Story.cmd**. See the [New Avalon guide](docs/NEW_AVALON.md) for controls and tests.
 
 Without local packs, run `python tools/avalon_layout.py` with Python 3.10 or later for street layout checks. Run `python tools/check_story.py` with Godot 4.7.2 installed for story, opening, activity, street and snow checks.
