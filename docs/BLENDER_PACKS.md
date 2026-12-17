@@ -1,6 +1,6 @@
 # WorldBuilder Themed Blender Asset Packs
 
-This guide documents all **24 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
+This guide documents all **25 themed low-poly Blender 3D asset packs** located under `tools/blender/`. Each pack is generated reproducibly with Blender 5.3+ headless scripts (`--background --factory-startup --python-exit-code 1 --python <script>.py`) and exports both an editable `.blend` scene and a Godot-ready `.glb` bundle using WorldBuilder conventions.
 
 ## Shared Technical Standards & Kits
 
@@ -42,6 +42,7 @@ This guide documents all **24 themed low-poly Blender 3D asset packs** located u
 | **22. Isolation Alien Tanks** | `tools/blender/AlienTanks/` | `AlienTanks` | `build_alien_tanks.py` *(+ `demo/alien_tank.gd`)* | 8 original bioluminescent creatures in 4.3 m glass/fluid stasis tanks + broken Tank 9 (`Vacant`) w/ eye-tracking, blinking & swaying limb demo |
 | **23. Mega Waterpark** | `tools/blender/MegaWaterpark/` | `MegaWaterpark` | `build_waterpark.py`, `park_kit.py` *(+ `demo/waterpark.gd`, `demo/water.gdshader`)* | 168×138 m waterpark w/ 28 m tower & lift, 4 slides, surf simulators, `The Big Swell` wave pool, jet-boat lagoon & optical **WorldBuilder-matched `water.gdshader`** |
 | **24. Unhinged Candy Factory** | `tools/blender/CandyFactory/` | `CandyFactory` | `build_candy_factory.py` *(+ `demo/factory.gd`, `demo/belt.gdshader`, `demo/goo.gdshader`)* | 56×50 m tourable factory w/ sweet-tin ride, tour tram, walking belts + stamps, 8 lab candies, `Mice Only` & `Big People Only` puzzles, skylight & **swirling `goo.gdshader`** |
+| **25. Avalon Attractions** | `tools/blender/AvalonAttractions/` | `Attractions`, `Wildlife`; 168 local GLBs including LODs | `build_all.py`, `build_fauna.py` | Timberhaven, Chronos Tower and Eden Nexus; wildlife, eight climate zones, parkour, NPC route graphs and thirteen investigation objectives |
 
 ---
 
@@ -156,6 +157,10 @@ Modeled on **NASA Kennedy Space Center LC-39B**, the Vehicle Assembly Building, 
 - **`build_candy_factory.py` (`CandyFactory.glb` + `CandyFactory.layout.json` + `demo/factory.gd`, `demo/belt.gdshader`, `demo/goo.gdshader`):** 56×50 m Avalon-trimmed factory with Lobby, Gift Shop, Sugar Store, Machine Hall (`Oven 451`, `Mixer` vat w/ swirling translucent **`goo.gdshader`**, `Gumball` globe, stamps, scrolling floor belts via `belt.gdshader`, sweet-tin ride, loop tour tram), skylight-lit Experiment Lab (8 effect candies, `Mice Only` shrunk door, `3.6 m` `Big People Only` shutter puzzle), and Jelly Room (`Try the candy factory.bat`).
 
 ---
+
+### 25. Avalon Attractions (`tools/blender/AvalonAttractions/`)
+
+Standalone expandable destination kit: 38 environment chunks, 18 reusable wildlife/NPC/quest objects and 51 procedural texture maps. Includes a complete isolated Godot demo with climate fault/recovery, procedural wildlife behavior, A* route graphs, parkour physics and 13 objectives. See [pack instructions](../tools/blender/AvalonAttractions/README.md) for local builds and tested scope (Blender 4.3.2 / Godot 4.8). Generated binaries are deliberately excluded from the public source tree.
 
 ## Regenerating Any Pack & Running Standalone Demos
 

@@ -126,3 +126,10 @@
 !/data/locations/Wildlife.glb
 !/data/locations/Wildlife.glb.import
 !/data/locations/Wildlife.json
+
+# Avalon attraction reproducible source, standalone demo and QA evidence only.
+!/tools/blender/AvalonAttractions/**/*.md
+!/tools/blender/AvalonAttractions/**/*.txt
+!/tools/blender/AvalonAttractions/docs/*.json
+!/tools/blender/AvalonAttractions/godot/project.godot
+!/tools/blender/AvalonAttractions/godot/*.tscn

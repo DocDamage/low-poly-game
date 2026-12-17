@@ -1,0 +1,52 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AVA_MECHANISMS 2
+AVD_DESTINATION TH chunks=24 bodies=488
+AVA_MECHANISMS 2
+AVD_DESTINATION TH chunks=24 bodies=488
+PASS TH story markers
+PASS TH modelled objective prop
+PASS TH NPCs installed
+PASS TH A* route
+PASS TH NPC traverses physics route
+PASS TH wildlife spawned
+PASS TH wildlife moves
+PASS TH interaction proximity gate
+PASS TH objective chain completed
+PASS TH evidence inventory
+AVA_MECHANISMS 20
+AVD_DESTINATION CT chunks=5 bodies=423
+PASS CT story markers
+PASS CT modelled objective prop
+PASS CT NPCs installed
+PASS CT A* route
+PASS CT NPC traverses physics route
+PASS CT interaction proximity gate
+PASS CT objective chain completed
+PASS CT evidence inventory
+AVA_MECHANISMS 8
+AVD_DESTINATION EN chunks=9 bodies=281
+PASS EN story markers
+PASS EN modelled objective prop
+PASS EN NPCs installed
+PASS EN A* route
+PASS NPC graph reroutes around closed edge
+PASS EN NPC traverses physics route
+PASS EN wildlife spawned
+PASS EN wildlife moves
+PASS EN interaction proximity gate
+PASS Genesis mission triggers climate fault
+PASS Fault drifts climate
+PASS Console restores climate
+PASS EN objective chain completed
+PASS EN evidence inventory
+AVA_MECHANISMS 2
+AVD_DESTINATION TH chunks=24 bodies=488
+PASS Crouch capsule
+PASS Stand clearance
+PASS Vault detects obstacle and safe top
+PASS Vault physically clears obstacle
+PASS Climb detects tall vertical wall
+PASS Climb consumes stamina and generates upward motion
+PASS Airborne sprint detects side wall
+EXTENDED_TEST failures=0

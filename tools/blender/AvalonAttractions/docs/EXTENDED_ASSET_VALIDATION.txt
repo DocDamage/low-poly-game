@@ -1,0 +1,3 @@
+PASS 168 GLBs; 18 reusable wildlife/NPC/prop assets; 51 source texture maps
+PASS 809 textured material instances have embedded basecolor, normal and metallic-roughness textures
+LOD0 exported indexed triangles (all assets): 286056

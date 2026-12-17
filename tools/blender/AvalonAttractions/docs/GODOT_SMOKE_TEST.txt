@@ -1,0 +1,14 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+AVA_MECHANISMS 2
+AVD_DESTINATION TH chunks=24 bodies=488
+AVA_MECHANISMS 2
+AVD_DESTINATION TH chunks=24 bodies=488
+AVA_TEST TH static=484 mechanisms=2 markers=44 moved=2
+AVA_MECHANISMS 20
+AVD_DESTINATION CT chunks=5 bodies=423
+AVA_TEST CT static=420 mechanisms=20 markers=16 moved=20
+AVA_MECHANISMS 8
+AVD_DESTINATION EN chunks=9 bodies=281
+AVA_TEST EN static=281 mechanisms=8 markers=9 moved=8
+AVA_TEST failures=0
