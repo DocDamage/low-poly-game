@@ -148,9 +148,6 @@
 !/scenes/**
 **/.godot/
 **/__pycache__/
-# Radio helper and catalogs only. The radio audio stays local.
+# City Radio: original audio made for this game, with its helper and catalogs.
 !/CityRadioPack/
-!/CityRadioPack/RadioPack.gd
-!/CityRadioPack/RadioPack.gd.uid
-!/CityRadioPack/Catalog.json
-!/CityRadioPack/Stations.json
+!/CityRadioPack/**
