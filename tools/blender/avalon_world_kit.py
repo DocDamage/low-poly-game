@@ -41,24 +41,28 @@ WATER_DEEP = "174c69"
 WATER_MID = "226a87"
 WATER_SURFACE = "3b9db5"
 WATER_FOAM = "d9f5f8"
+WATER_MUD = "5e4729"
+FIRE_GLOW = "ff7a1f"
 
-TRANSLUCENT_HEXES = {CLEAR_GLASS, ICE, WATER_SURFACE}
+TRANSLUCENT_HEXES = {CLEAR_GLASS, ICE, WATER_SURFACE, WATER_MUD}
 
 
 def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
-    """Apply Avalon PBR materials (Roughness=0.83, emissives, and translucent glass/ice/water)."""
+    """Apply Avalon PBR materials (Roughness=0.83, emissives, and translucent glass/ice/water/mud)."""
     npcs.apply_preview_materials(
         [o for o in objs if o.type == "MESH"],
         palette or {},
         tag,
-        emissive_hexes=tuple(emissive_hexes),
+        emissive_hexes=tuple(emissive_hexes) + (FIRE_GLOW,),
     )
     trans_lins = {tuple(round(c, 3) for c in npcs.hex_to_linear(h)) for h in TRANSLUCENT_HEXES}
     water_lin = tuple(round(c, 3) for c in npcs.hex_to_linear(WATER_SURFACE))
+    mud_lin = tuple(round(c, 3) for c in npcs.hex_to_linear(WATER_MUD))
     glow_lins = {
         tuple(round(c, 3) for c in npcs.hex_to_linear(GLOW)): 0.55,
         tuple(round(c, 3) for c in npcs.hex_to_linear(SAFELIGHT)): 0.45,
         tuple(round(c, 3) for c in npcs.hex_to_linear(LAMPGLOW)): 2.2,
+        tuple(round(c, 3) for c in npcs.hex_to_linear(FIRE_GLOW)): 2.4,
     }
     for mat in bpy.data.materials:
         if not mat.name.startswith(tag + "_Mat"):
@@ -74,6 +78,13 @@ def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
             bsdf.inputs["Alpha"].default_value = 0.66
             if "Specular IOR Level" in bsdf.inputs:
                 bsdf.inputs["Specular IOR Level"].default_value = 0.55
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
+        elif c_key == mud_lin:
+            bsdf.inputs["Roughness"].default_value = 0.09
+            bsdf.inputs["Alpha"].default_value = 0.74
+            if "Specular IOR Level" in bsdf.inputs:
+                bsdf.inputs["Specular IOR Level"].default_value = 0.50
             if hasattr(mat, "surface_render_method"):
                 mat.surface_render_method = "BLENDED"
         elif c_key in trans_lins:
