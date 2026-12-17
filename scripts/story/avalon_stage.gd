@@ -15,6 +15,7 @@ var crossing_light
 var lamps=[]
 var swapped={}
 var walkers=[]
+var period_locals=[]
 var clock=0.
 var stamp=""
 var occupied=[]
@@ -132,6 +133,15 @@ func setup(owner_story):
 			var walker=actor("Ruth" if i else "Otis",period)
 			clothe(walker)
 			walkers.append([walker,Book.MAP[row[0]]+Vector3(0,0,2*i),i*3.])
+	# Additional local pedestrians use existing resident rigs and period hats.
+	# They never replace story cast or modern census identities.
+	for i in 6:
+		var site:Vector3=Book.MAP[["Old Town","Print works","Pier","Depot","Bell Street","Union"][i]]
+		var worker=life._person(510+i,false,{"outfit":i%3,"Coat":["68534b","766b4e","43564c"][i%3]})
+		period.add_child(worker)
+		worker.set_process(false)
+		clothe(worker)
+		period_locals.append([worker,site+Vector3(2.8,0,-1.8),i*2.7])
 	bell=group(period,Vector3(0,720,0))
 	Art.place(bell,"Lobby")
 	signpost(bell,"BELL   •   7",Vector3(0,2.8,-4.88),.024)
@@ -262,6 +272,11 @@ func tick(dt):
 			row[0].position=row[1]+Vector3(sin(t)*5,0,0)
 			row[0].rotation.y=PI*.5 if cos(t)<0 else -PI*.5
 			row[0].pose(clock*6,absf(cos(t)))
+		for row in period_locals:
+			var t=clock*.17+row[2]
+			row[0].position=row[1]+Vector3(sin(t)*3.0,0,cos(t)*.7)
+			row[0].rotation.y=PI*.5 if cos(t)<0 else -PI*.5
+			row[0].pose(clock*5,absf(cos(t))*.8)
 	gate.rotation.z=move_toward(gate.rotation.z,0. if old else -PI*.48,dt*1.35)
 	crossing_light.visible=old and fmod(clock,.78)<.42
 	tram.visible=old or d.get("rail",false)

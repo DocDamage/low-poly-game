@@ -1,4 +1,6 @@
 extends RefCounted
+const Factions=preload("res://scripts/meridian/factions.gd")
+const Book=preload("res://scripts/story/avalon_book.gd")
 const Programs=preload("res://scripts/meridian/city_programs.gd")
 const Paths=preload("res://scripts/meridian/career_paths.gd")
 const City=preload("res://scripts/meridian/city_state.gd")
@@ -6,8 +8,13 @@ const Football=preload("res://scripts/meridian/football.gd")
 const Life=preload("res://scripts/world/citizen_life.gd")
 var district=""
 var phone
+var episode=preload("res://scripts/meridian/episode_page.gd").new()
+var venues=preload("res://scripts/meridian/venue_page.gd").new()
 
-func setup(owner) -> void:phone=owner
+func setup(owner) -> void:
+	phone=owner
+	venues.setup(self)
+	episode.setup(self)
 func open_page(tab: String) -> void:
 	var city: Dictionary=phone.hud.ed.world.city
 	if not city.get("avalon",false):return
@@ -44,6 +51,9 @@ func open_page(tab: String) -> void:
 		"Career contacts":show_contacts(sim)
 		"Afterword":show_programs(sim)
 		"Game plan":show_game_plan(sim,int(city.get("day",0)))
+		"Football practice":venues.show_practice()
+		"Music career":venues.show_music()
+		"Continuing story":episode.show_episode()
 
 func show_residents() -> void:
 	var roster:=City.residents()
@@ -70,7 +80,7 @@ func select_district(value: String) -> void:
 
 func show_recovery(sim: Dictionary) -> void:
 	phone.note("Emergency recovery • operations follow-up",true)
-	phone.note("Dispatch, response vehicles and closures are owned by the existing Operations system. Follow-up recovery records are simulated and do not replace actual construction or collapse meshes.")
+	phone.note("Dispatch and response vehicles use native Operations. Eligible physical damage persists until native reconstruction crews finish; other incidents retain municipal recovery records.")
 	var day: int=phone.hud.ed.world.city.get("day",0)
 	phone.note("Completed physical contractor rebuilds • "+str(Programs.data(sim).counts.get("physical_rebuild",0)))
 	if sim.repairs.is_empty():phone.note("No recorded Meridian recovery incidents.")
@@ -81,7 +91,11 @@ func show_recovery(sim: Dictionary) -> void:
 			phone.note("Assessment ready on day %d • estimated $%d"%[int(row.ready_day)+1,row.cost])
 			if day>=int(row.ready_day):
 				phone.action("Sponsor recovery • $%d"%row.cost,fund.bind(str(id)))
-		elif row.phase=="work_scheduled":phone.note("Simulated work completes day %d"%(int(row.ready_day)+1))
+		elif row.phase=="work_scheduled":
+			phone.note("Contractor dispatch eligible day %d; closes after actual reconstruction."%(int(row.ready_day)+1) if row.has("physical_uid") else "Municipal work completes day %d"%(int(row.ready_day)+1))
+		if row.has("physical_uid") and row.phase!="closed":
+			var parcel=phone.hud.ed.world.get_object(row.physical_uid)
+			if parcel:phone.note("Closed parcel • "+parcel.display_name)
 
 func fund(id: String) -> void:
 	var city: Dictionary=phone.hud.ed.world.city
@@ -106,6 +120,7 @@ func show_league(sim: Dictionary, day: int) -> void:
 	phone.note("Season %d • Week %d • Sunday %02d:00 • Final scores after %02d:00"%[season_num+1,week+1,Football.KICKOFF,Football.FINAL_HOUR])
 	phone.note("Manage Harbor Kings quarter strategies before kickoff and track the official live score.")
 	phone.action("Game plan • live play calling",phone.open.bind("Game plan"))
+	phone.action("Practice • two-minute drive",phone.open.bind("Football practice"))
 	var stadiums:=placed_landmarks("Bowl")
 	for o in stadiums:phone.action("Route to "+o.display_name,phone.navigate.bind(o.uid))
 	if stadiums.is_empty():phone.note("Metropolitan Stadium is in the asset catalog but is not placed in this world.")
@@ -135,6 +150,7 @@ func show_league(sim: Dictionary, day: int) -> void:
 func show_destinations(city: Dictionary, sim: Dictionary) -> void:
 	phone.note("DESTINATIONS • New Avalon",true)
 	phone.action("Music & live entertainment",phone.open.bind("Nightlife"))
+	phone.action("Music career • rehearsals and bookings",phone.open.bind("Music career"))
 	phone.action("Marina & watercraft rentals",phone.open.bind("Rentals"))
 	phone.action("Bird watching / wildlife field notes",phone.open.bind("Field trips"))
 	phone.action("Reef, wreck & cave expeditions",phone.open.bind("Expeditions"))
@@ -155,12 +171,23 @@ func show_contacts(sim: Dictionary) -> void:
 	phone.note("Normal paid job completion advances contact standing; affiliation is separate from conduct.")
 	var paths:=Paths.data(sim)
 	phone.note("Legitimate • "+Paths.tier(int(paths.lawful))+" / Street • "+Paths.tier(int(paths.street))+" / Scrutiny "+str(paths.scrutiny))
+	var orgs:=Factions.data(sim)
+	for id in Factions.GROUPS:
+		var group: Dictionary=Factions.GROUPS[id]
+		var standing:Dictionary=orgs.standing.get(id,{})
+		var territory:Dictionary=orgs.districts.get(group.district,{})
+		phone.note("%s • %s • standing %d • district scrutiny %d"%[group.name,group.district,standing.get("trust",0),territory.get("scrutiny",0)])
+	phone.note("Active road patrol units • "+str(phone.main.life.cars.filter(func(a):return a.get("vehicle","")=="patrol").size()))
 	for id in paths.cases:
 		var row: Dictionary=paths.cases[id]
 		phone.note(row.subject+" • "+row.status)
 		if row.status=="review":
-			phone.action("Cooperate with review",resolve_case.bind(str(id),"cooperate"))
-			phone.action("Withdraw from the arrangement",resolve_case.bind(str(id),"withdraw"))
+			if near_hearing():
+				phone.action("Attend review • cooperate",resolve_case.bind(str(id),"cooperate"))
+				phone.action("Attend review • withdraw",resolve_case.bind(str(id),"withdraw"))
+			else:
+				phone.note("Visit the civic district to meet the review liaison.")
+				if phone.hud.ed.world.get_object("avalon_Capitol"):phone.action("Route to Council",phone.navigate.bind("avalon_Capitol"))
 	phone.note("Disputed authorizations are fictional investigation records; no automatic arrest, payout or conviction.")
 	if not sim.contract.is_empty():
 		phone.note("%s • %s • complete one paid shift"%[sim.contract.route,sim.contract.job])
@@ -206,12 +233,18 @@ func changed(tab: String) -> void:
 	if phone.tale.active():phone.tale.dirty()
 	phone.open(tab)
 
+func near_hearing()->bool:
+	if phone.cam.room:return phone.cam.room_uid=="avalon_Capitol"
+	return phone.cam.mode=="Walk" and phone.cam.current.distance_to(Book.MAP.Council)<15.
+
 func resolve_case(id: String, action: String) -> void:
+	if not near_hearing():return
 	var city: Dictionary=phone.hud.ed.world.city
 	if Paths.respond(City.state(city),id,action,int(city.day)):changed("Career contacts")
 
 func show_programs(sim: Dictionary) -> void:
 	phone.note("AFTERWORD • community assignments",true)
+	phone.action("Continuing story • ending-specific episode",phone.open.bind("Continuing story"))
 	if sim.governance.is_empty():
 		phone.note("Available after the main story's civic resolution.")
 		return

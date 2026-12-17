@@ -1,5 +1,6 @@
 extends RefCounted
 ## Saved stock belongs to buildings. A van reserves goods until it unloads.
+const MarketSignals=preload("res://scripts/meridian/market_signals.gd")
 const Street=preload("res://scripts/world/high_street.gd")
 var displays:={}
 var processors:=[]
@@ -60,7 +61,11 @@ func book(uid:String) -> Dictionary:
 
 func hires(uid:String) -> int:
 	var b:Dictionary=ledger.get("books",{}).get(uid,{})
-	return mini(6,int(b.get("sales",0))/5+int(b.get("staff",0)))
+	var sales:int=b.get("sales",0)
+	if life.w.city.get("avalon",false) and b.has("market_signals"):
+		var row:=MarketSignals.weekly(b,int(life.w.city.get("day",0)))
+		if row.tracked:sales=int(row.sales)
+	return mini(6,sales/5+int(b.get("staff",0)))
 
 func describe(uid:String) -> String:
 	var b:=book(uid)
@@ -68,7 +73,12 @@ func describe(uid:String) -> String:
 	if uid in depots:stock+=" • %d goods"%b.goods
 	stock+=" • %d raw • $%d reserve • $%d last profit"%[b.crop,b.reserve,b.get("profit",0)]
 	if b.get("closed",false):stock="BANKRUPT • "+stock
-	return "%s • %d received\n%d sales • $%d earned • %d extra jobs" % [stock,b.received,b.sales,b.revenue,hires(uid)]
+	var description: String="%s • %d received\n%d sales • $%d earned • %d extra jobs" % [stock,b.received,b.sales,b.revenue,hires(uid)]
+	if life.w.city.get("avalon",false):
+		var day:int=life.w.city.get("day",0)
+		var row:=MarketSignals.weekly(b,day)
+		description+="\n7-day demand: %s • %d sales • %d shortages • %d delivered • service %d/100"%[MarketSignals.demand_grade(b,day),row.sales,row.shortages,row.delivered,int(row.quality)]
+	return description
 
 func log_event(message:String,uid:String="") -> void:
 	var journal:Array=ledger.get_or_add("journal",[])
@@ -214,6 +224,7 @@ func unload(a:Dictionary) -> bool:
 	b.cost+=rate*parcel.amount
 	refresh(a.destination)
 	b.received+=parcel.amount
+	if life.w.city.get("avalon",false):MarketSignals.delivery(b,int(life.w.city.get("day",0)),int(parcel.amount))
 	freight.erase(a.depot)
 	log_event("Van delivered %d %s to %s" % [parcel.amount,parcel.item,life.title(life.w.get_object(a.destination))],a.destination)
 	return true
@@ -241,9 +252,12 @@ func sale(uid:String,customer:String,passenger:=false,choice:=0,profile:Dictiona
 	if uid in dry_goods or kind in Street.GOODS and kind!="Market":
 		item="goods"
 	if uid=="pier_sushi" and life.w.city.has("life_version"):
-		if b.fish<=0:return false
+		if b.fish<=0:
+			if life.w.city.get("avalon",false):MarketSignals.shortage(b,int(life.w.city.get("day",0)))
+			return false
 		item="fish"
 	elif not service and b[item]<=0:
+		if life.w.city.get("avalon",false):MarketSignals.shortage(b,int(life.w.city.get("day",0)))
 		return false
 	# Hold the last four portions for the evening shift.
 	if not life.w.city.has("life_version") and uid in coast and item=="fish" and life.bus_routes>0 and not passenger and b.fish<=4:
@@ -261,6 +275,7 @@ func sale(uid:String,customer:String,passenger:=false,choice:=0,profile:Dictiona
 		bag[product]=int(bag.get(product,0))+1
 	if not service:b[item]-=1
 	b.sales+=1
+	if life.w.city.get("avalon",false):MarketSignals.sale(b,int(life.w.city.get("day",0)),amount)
 	if kind in Street.FOOD or kind in Street.GOODS:
 		receipt(uid,title if title else Street.items(kind,life.title(o))[choice],amount)
 	var game=life.get_tree().current_scene
@@ -327,6 +342,7 @@ func choose(a:Dictionary,options:Array) -> String:
 		if kind=="Dispensary" and a.profile.get("age",0)<21:continue
 		var score:float=10 if kind==a.profile.get("favorite") else 0
 		if b.has("franchise"):score+=4.
+		if life.w.city.get("avalon",false):score+=MarketSignals.score(b,int(life.w.city.get("day",0)))
 		if b.fish+b.produce+b.goods==0:score-=30
 		if kind=="Dispensary":
 			var preferred:String=preload("res://scripts/world/venues.gd").BRANDS[kind][a.index%3]
@@ -357,6 +373,7 @@ func month(s:Dictionary,data:Dictionary) -> void:
 	events(s)
 	if life.started and life.population>0 and not life.dirty:
 		settle(s,data)
+		if life.w.city.get("avalon",false):life.population_changed=true
 	if storm:
 		log_event("Storm • fishing suspended, roads slower")
 	if incident>=0:

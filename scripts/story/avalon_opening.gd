@@ -3,37 +3,15 @@ extends Node3D
 ## including the handoff across three cuts. Nothing is added to the saved world.
 const Book = preload("res://scripts/story/avalon_book.gd")
 const Titles = preload("res://scripts/story/opening_titles.gd")
-const RADIO = "98.7 FM"
-const CUTS = [
-	{"id":"lens", "seconds":2.4},
-	{"id":"skim", "seconds":2.2, "who":RADIO, "line":"Good morning, New Avalon!", "place":"The waterfront"},
-	{"id":"shore", "seconds":3.0, "who":RADIO, "line":"Traffic’s backed up on the waterfront."},
-	{"id":"brake", "seconds":2.9, "who":RADIO, "line":"Somebody’s lost a goat on Route Six.", "place":"Route Six"},
-	{"id":"goat", "seconds":3.4, "who":RADIO, "line":"For once, the traffic report has a scapegoat."},
-	{"id":"vote", "seconds":3.6, "who":RADIO, "line":"And apparently we’re voting on another parking garage.", "place":"The Green"},
-	{"id":"rent", "seconds":3.2, "who":"June", "line":"Your rent is due in seven days. I take cash.", "place":"Fairhaven    /    07:00"},
-	{"id":"cake", "seconds":1.9, "who":"June", "line":"And occasionally cake."},
-	{"id":"lost", "seconds":3.5, "who":"{you}", "line":"Where am I? And why do I owe somebody money?"},
-	{"id":"wheel", "seconds":1.8},
-	{"id":"curb", "seconds":2.4},
-	{"id":"driver", "seconds":2.7, "who":"Frankie", "line":"You left this in my cab last night."},
-	{"id":"handoff", "seconds":1.6},
-	{"id":"denial", "seconds":2.8, "who":"{you}", "line":"I’ve never been in your cab."},
-	{"id":"again", "seconds":3.4, "who":"Frankie", "line":"Yeah, that’s what you said last time."},
-	{"id":"print", "seconds":3.3, "who":"{you}", "line":"That’s me. On the pier."},
-	{"id":"exposure", "seconds":2.6, "who":"{you}", "line":"In 1928.", "place":"Pier Seven    /    7 July 1928"},
-	{"id":"title", "seconds":5.2}
-]
-
+const Cut=preload("res://scripts/story/meridian_opening_cut.gd")
+const RADIO=Cut.RADIO
 # The two sidewalks sit above the cycle lanes and the street bed.
 const CURB = Book.MAP.Fairhaven + Vector3(0,.34,-1.1)
 const TAXI = Vector3(-1493.35,.16,-8.25)
 const CROSSING = Vector3(-1421,.16,-8.25)
 const PIER = Vector3(-18,.29,114)
 var mix:=preload("res://scripts/story/opening_audio.gd").new()
-const Edit=preload("res://scripts/story/start_over_edit.gd")
-var cuts:Array=CUTS
-var extended
+var cuts:Array=[]
 var clock=0.
 var saved_far
 var shot := 0
@@ -56,6 +34,7 @@ var paper
 var plate
 var protest
 var petitioner
+var cameos:Dictionary={}
 var key_light
 
 func lead(parent):
@@ -83,6 +62,11 @@ func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable, short
 	ruth=stage.actor("Ruth",self)
 	for actor in [hero,june,frank,ruth]:
 		actor.set_process(false)
+	for row in Cut.CAMEOS.values():
+		var actor=stage.actor(row[0],self)
+		actor.set_process(false)
+		actor.hide()
+		cameos[row[0]]=actor
 	stage.clothe(ruth)
 	camera_box=stage.group(ruth.chest)
 	var art=preload("res://scripts/story/location_art.gd")
@@ -108,16 +92,13 @@ func start(owner_story, apartment:Vector3, overlay:Control, skip:Callable, short
 	key_light.light_energy=1.05
 	add_child(mix)
 	var track=null if short_cut else mix.clip("start_over")
-	if track and absf(track.get_length()-Edit.LENGTH)>.20:
-		push_warning("This cut needs the 5:47.60 track. Playing the short intro.")
+	if track and absf(track.get_length()-Cut.LENGTH)>.20:
+		push_warning("The Start Over edit needs the 5:47.60 master. Playing the narrative short cut.")
 		track=null
-	if track:
-		cuts=Edit.timeline(CUTS)
-		extended=Edit.new()
-		add_child(extended)
-		extended.setup(self)
-		camera.far=maxf(saved_far,1100.)
-	mix.start(story.main.soundscape.radio,cuts,track)
+	cuts=Cut.long_cut() if track else Cut.short_cut()
+	camera.far=maxf(saved_far,1800.)
+	mix.start(story.main.soundscape.radio,cuts,track,Cut.voice_windows(cuts))
+
 	begin_cut()
 	frame()
 
@@ -159,9 +140,13 @@ func begin_cut():
 	goat.visible=traffic
 	protest.visible=id=="vote"
 	key_light.visible=hero.visible or ruth.visible
-	titles.caption(story.personalize(row.get("who","")),row.get("line",""),row.get("place",""))
-	if extended:extended.visible=row.get("feature",false)
-	if not extended or clock<26.1:mix.cue(id,phase)
+	var where: String=row.get("place","")
+	if row.has("landmark"):
+		var landmark=placed(row.landmark)
+		where=landmark.display_name if landmark else str(row.get("anchor","New Avalon"))
+	titles.caption(story.personalize(row.get("who","")),row.get("line",""),where)
+	mix.cue(row.get("take",""),phase)
+	for who in cameos:cameos[who].visible=row.get("cameo",[]).size()>0 and row.cameo[0]==who
 	if id=="print":
 		plate=story.ui.plate_card(titles)
 	elif is_instance_valid(plate):
@@ -190,9 +175,6 @@ func frame():
 	var id=row.id
 	var t:float=phase/row.seconds
 	var ease:=smoothstep(0.,1.,t)
-	if row.get("feature",false):
-		extended.sample(row,phase)
-		return
 	titles.animate(id,t,phase)
 	match id:
 		"lens":
@@ -209,6 +191,12 @@ func frame():
 		"shore":
 			view(Vector3(-28-35*t,9+16*ease,136+8*t),Vector3(-64-16*t,4,78),49.-6.*ease,2.*(1.-ease))
 		"brake","goat":route_six(id,t)
+		"city":city_shot(row,t)
+		"signal":
+			var signal_point:Vector3=Book.MAP.Crossing
+			view(signal_point+Vector3(-6.+t*1.2,2.1+t*.24,7.-2.*t),signal_point+Vector3(0,1.4,0),39.,-.9*(1.-ease))
+			titles.grade.set_shader_parameter("tape_position",lerpf(-.3,1.3,smoothstep(.55,.75,t)))
+			titles.grade.set_shader_parameter("exposure_burn",.19*sin(t*PI)*sin(t*PI))
 		"vote":
 			petitioner.pose(phase,0.)
 			petitioner.perform("wave",t,0.)
@@ -328,3 +316,30 @@ func exchange(id:String, t:float, ease:float):
 			plate.position=titles.size*Vector2(.5,.46+.25*(1.-lift))-plate.pivot_offset
 			plate.rotation=-.18+.14*lift
 			plate.modulate.a=smoothstep(0.,.12,t)
+
+## No landmark is spawned by an intro. Use the placed original asset when it
+## exists and label its actual name; otherwise photograph the real district.
+func placed(key: String):
+	for o in story.hud.ed.world.objects.values():
+		if o.visible and not o.missing and o.asset_id=="@site/Landmark/"+key:return o
+	return null
+
+func city_shot(row: Dictionary,t: float):
+	var at: Vector3=Book.MAP.get(row.get("anchor","Green"),Book.MAP.Green)
+	var landmark=placed(row.landmark) if row.has("landmark") else null
+	var extent:=40.
+	if landmark:
+		at=landmark.position+Vector3.UP*landmark.size.y*.25
+		extent=clampf(landmark.size.length()*maxf(absf(landmark.scale.x),absf(landmark.scale.z))*.72,35.,260.)
+	else:
+		at.y=story.hud.ed.world.ground_y(Vector2(at.x,at.z))
+	if row.has("cameo"):
+		var actor=cameos[row.cameo[0]]
+		pose(actor,at+Vector3(0,0,1.2),-.22,0.)
+		actor.perform(row.cameo[1],fmod(phase*.6,1.),.22)
+		var focus:Vector3=actor.position+Vector3.UP*1.15
+		view(focus+Vector3(1.7-.5*t,.18,-4.1+.7*t),focus,43.+3.*t)
+		return
+	var angle:=float(row.get("anchor","Green").hash()%180)*PI/180.+.30*t
+	var direction:=Vector3(cos(angle),.40+.13*t,sin(angle))
+	view(at+direction*extent*lerpf(1.42,1.,smoothstep(0.,1.,t)),at+Vector3.UP*3.4,52.-8.*t,1.4*(1.-t))

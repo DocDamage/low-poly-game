@@ -32,6 +32,7 @@ var selected:=""
 var line_paths:=[]
 var alignment_mode:=0
 var last_school:=false
+var recovery=preload("res://scripts/world/operations/disaster_recovery.gd").new()
 
 func setup(m) -> void:
 	game=m
@@ -39,9 +40,12 @@ func setup(m) -> void:
 	ed.add_child(self)
 	ui=preload("res://scripts/ui/operations_panel.gd").new()
 	ui.setup(self)
+	add_child(recovery)
+	recovery.setup(self)
 	refresh_world()
 
 func refresh_world() -> void:
+	recovery.reset()
 	world=ed.world.city
 	records=world.get_or_add("operations",{})
 	records.get_or_add("sites",[])
@@ -504,6 +508,7 @@ func update_incident(dt:float) -> void:
 			if world.get("avalon",false) and world.get("citizen",false):
 				if MeridianCity.incident_cleared(MeridianCity.state(world),int(records.get("cases",0)),int(incident.loss),int(world.get("day",0))):
 					news("Recovery assessment scheduled • "+incident.type)
+					recovery.damage(str(int(records.get("cases",0))),response.position if is_instance_valid(response) else WBUtil.arr_to_vec3(incident.at))
 				ed.history.mark_dirty()
 			incident.clear()
 			clear_response()
@@ -532,6 +537,7 @@ func _process(dt:float) -> void:
 		if n.kind=="Rail" and n.closed:blocked_roads[n.data.id]=n.position+Vector3(31,0,4)
 		for key in n.loops:active_audio[n.data.id+key]=n.loops[key]
 	update_incident(elapsed)
+	recovery.update(elapsed)
 	var school:bool=game.cinema.hour>=8 and game.cinema.hour<16
 	if last_school!=school:
 		last_school=school

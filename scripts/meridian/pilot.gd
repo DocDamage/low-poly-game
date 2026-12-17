@@ -12,6 +12,11 @@ var contacts=Contacts.new()
 var ledger_open=false
 # Fictional inscriptions at already-staged 1928 facades. These are optional
 # field notes, not mission evidence or new buildings.
+const PERIOD_EPISODE=[
+	["Print works","Ruth","The evening paper can print a correction without printing your name. First, find Otis's dispatch record at the depot."],
+	["Depot","Otis","The timetable says the bag reached the pier. The ledger never does. Take the note to Ruth at the waterfront."],
+	["Pier","Ruth","Both records agree on the delivery, but the clock does not. We can print the discrepancy with my signature or keep the names out of it."]
+]
 const PERIOD_NOTES={
 	"Bell Street":"Bell Rooms • Residents' names are recorded on brass keys. The night clerk keeps the register by the desk.",
 	"Old Town":"The Penny Post • The counter publishes local notices and accepts letters for the next morning's dispatch.",
@@ -295,6 +300,7 @@ func show_afterword() -> void:
 	if e.commit.personal=="bridge" and near_union():
 		phone.action("Visit the supervised historical corridor" if int(data().era)==0 else "Return to present-day Union",bridge_trip)
 	if int(data().era)==1928:return
+	phone.action("Continuing story • ending-specific episode",phone.open.bind("Continuing story"))
 	phone.action("Afterword • ongoing assignments",phone.open.bind("Afterword"))
 	phone.action("Continue city occupations and contacts",phone.open.bind("Career contacts"))
 	phone.action("Recovery and civic follow-up",phone.open.bind("Recovery"))
@@ -323,6 +329,7 @@ func show_period_notes() -> void:
 		if visited.has(site):phone.note(PERIOD_NOTES[site])
 		elif near_period_note(site):phone.action("Read period notice • "+site,read_period_note.bind(site))
 		else:phone.note(site+" • Visit in person")
+	show_period_episode()
 
 func near_period_note(site: String) -> bool:
 	if not foreground() or int(data().era)!=1928 or story.zone!="" or story.cam.mode!="Walk" or story.cam.room or not PERIOD_NOTES.has(site):return false
@@ -337,4 +344,30 @@ func read_period_note(site: String) -> void:
 	visited[site]=PERIOD_NOTES[site]
 	story.notify("Historical fieldbook • "+site)
 	story.dirty()
+	story.phone.open("Story")
+
+func show_period_episode()->void:
+	var d:Dictionary=data().get_or_add("evening_edition",{"step":0})
+	story.phone.note("1928 side story • The Evening Edition",true)
+	if int(d.step)>=PERIOD_EPISODE.size():
+		story.phone.note("The evening paper • "+d.disposition)
+		return
+	var row:Array=PERIOD_EPISODE[int(d.step)]
+	story.phone.note("Meet "+row[1]+" at "+row[0])
+	if near_period_note(row[0]):story.phone.action("Speak to "+row[1],period_scene.bind(int(d.step)))
+
+func period_scene(expected:int)->void:
+	var d:Dictionary=data().get_or_add("evening_edition",{"step":0})
+	if expected!=int(d.step) or expected>=PERIOD_EPISODE.size():return
+	var row:Array=PERIOD_EPISODE[expected]
+	if not near_period_note(row[0]):return
+	story.ui.dialogue(row[1],row[2],["Print the signed correction","Print an anonymous correction"] if expected==2 else ["Continue"],period_answer.bind(expected),false,"historical")
+
+func period_answer(index:int,expected:int)->void:
+	var d:Dictionary=data().get_or_add("evening_edition",{"step":0})
+	if int(d.step)!=expected or int(data().era)!=1928:return
+	if index not in ([0,1] if expected==2 else [0]):return
+	d.step=expected+1
+	if expected==2:d.disposition="Signed correction" if index==0 else "Anonymous correction"
+	story.dirty(true)
 	story.phone.open("Story")

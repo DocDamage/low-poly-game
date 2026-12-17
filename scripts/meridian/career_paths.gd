@@ -44,6 +44,7 @@ static func respond(sim: Dictionary, id: String, action: String, day: int) -> bo
 		d.scrutiny=maxi(0,int(d.scrutiny)-1)
 	else:return false
 	row.closed_day=day
+	preload("res://scripts/meridian/factions.gd").resolve(sim,id,action)
 	return true
 
 static func tier(count: int) -> String:

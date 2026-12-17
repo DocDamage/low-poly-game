@@ -1,7 +1,7 @@
 """Run Meridian's real GDScript in a clean, headless Godot test project.
 
 No missing project resources are replaced. This copies only the actual dependency
-closure used by these two isolated tests, so local art and audio are not needed.
+closure used by these isolated tests, so local art and audio are not needed.
 Full-game checks remain a separate task using the complete Godot project.
 """
 from pathlib import Path
@@ -24,12 +24,15 @@ FILES = [
     "scripts/meridian/progression.gd", "data/meridian/chapter_two.json",
     "data/meridian/chapter_three.json", "scripts/meridian/city_state.gd",
     "scripts/meridian/football.gd", "scripts/meridian/city_programs.gd",
-    "scripts/meridian/career_paths.gd", "scripts/meridian/resident_social.gd", "scripts/story/avalon_book.gd",
+    "scripts/meridian/career_paths.gd", "scripts/meridian/resident_social.gd",
+    "scripts/meridian/factions.gd", "scripts/meridian/music_career.gd",
+    "scripts/meridian/football_practice.gd", "scripts/meridian/market_signals.gd",
+    "scripts/meridian/ending_episode.gd", "scripts/story/meridian_opening_cut.gd", "scripts/story/avalon_book.gd",
     "scripts/story/avalon_cases.gd", "scripts/story/cases_west.gd",
     "scripts/story/cases_east.gd", "scripts/quad/sites.gd",
     "scripts/quad/wildlife/animal.gd", "data/meridian/chapter_one.json",
     "data/meridian/residents.json", "data/meridian/harbor_kings.json",
-    "tests/test_meridian.gd", "tests/test_meridian_adapter.gd", "tests/test_city_expansion.gd",
+    "tests/test_meridian.gd", "tests/test_meridian_adapter.gd", "tests/test_city_expansion.gd", "tests/test_city_production.gd",
 ]
 
 def main():
@@ -48,7 +51,7 @@ def main():
             '[rendering]\nrenderer/rendering_method="gl_compatibility"\n',
             encoding="utf-8",
         )
-        for script in ("test_meridian.gd", "test_meridian_adapter.gd", "test_city_expansion.gd"):
+        for script in ("test_meridian.gd", "test_meridian_adapter.gd", "test_city_expansion.gd", "test_city_production.gd"):
             subprocess.run(
                 [args.godot, "--headless", "--path", str(harness),
                  "--script", "res://tests/" + script],

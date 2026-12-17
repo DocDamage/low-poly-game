@@ -246,7 +246,12 @@ func finish():
 	book[key]=int(book.get(key,0))+1
 	var city: Dictionary=cam.ed.world.city
 	if city.get("avalon",false):
-		preload("res://scripts/meridian/city_programs.gd").activity(preload("res://scripts/meridian/city_state.gd").state(city),key,int(city.get("day",0)))
+		var sim:=preload("res://scripts/meridian/city_state.gd").state(city)
+		preload("res://scripts/meridian/city_programs.gd").activity(sim,key,int(city.get("day",0)))
+		var music:=preload("res://scripts/meridian/music_career.gd").record(sim,cam.room_uid,key,int(city.get("day",0)),cam.hour)
+		if music=="show":
+			preload("res://scripts/meridian/city_programs.gd").credit(sim,"music:show",cam.room_uid,int(city.get("day",0)))
+			cam.main.life.trade.log_event("Booked recital completed",cam.room_uid)
 	if mode=="art":player.get_or_add("curated",{})[key]=chosen.duplicate()
 	cam.room_action=title+" completed"
 	cam.main.life.trade.log_event(cam.room_action,cam.room_uid)

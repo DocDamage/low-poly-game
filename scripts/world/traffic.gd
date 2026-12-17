@@ -259,10 +259,11 @@ func decorate(parent:Node3D,id:String,at:Vector3,length:float) -> void:
 
 func _model(role: String, length: float) -> Node3D:
 	if role!="boat":
+		if role=="patrol":return Motor.new().build("Patrol",Color(Motor.SPECS["Patrol"][6]),length)
 		if role in ["bus","garbage"]:
 			var service="Metro" if role=="bus" else "Foundry"
 			return Motor.new().build(service,Color(Motor.SPECS[service][6]),length)
-		var choices=["Courier","Parcel","Frost"] if role=="van" else ["Ranch","Summit","Hauler","Canyon","Granite","Cascade"] if role=="truck" else ["Saloon","Touring","Sprint","Pip","Estate","Harrier","Solstice","Belmont","Vertex","Comet","Rally","Mesa","Ridgeline","Shuttle","Flare","Ion","Surf","Marshal","Interceptor","Patrol","Taxi"]
+		var choices=["Courier","Parcel","Frost"] if role=="van" else ["Ranch","Summit","Hauler","Canyon","Granite","Cascade"] if role=="truck" else ["Saloon","Touring","Sprint","Pip","Estate","Harrier","Solstice","Belmont","Vertex","Comet","Rally","Mesa","Ridgeline","Shuttle","Flare","Ion","Surf","Marshal","Taxi"]
 		var style=choices[rng.randi()%choices.size()]
 		var tint=Motor.SPECS[style][6] if role=="van" or style in ["Patrol","Taxi","Marshal","Interceptor"] else Motor.PAINTS.values()[rng.randi()%Motor.PAINTS.size()]
 		return Motor.new().build(style,Color(tint),length)
@@ -866,6 +867,22 @@ func _wait(a: Dictionary,dt:float) -> void:
 	a.b=path[1]
 	commute.plan(a)
 	_position(a,net.get_point_position(a.a),net.get_point_position(a.b),0)
+func patrol_units()->void:
+	if not w.city.get("avalon",false) or not w.city.get("citizen",false) or graph.get_point_count()<2:return
+	if not w.city.get("story_enabled",true):return
+	var Book=preload("res://scripts/story/avalon_book.gd")
+	var scrutiny:int=w.city.get("meridian_city",{}).get("career_paths",{}).get("scrutiny",0)
+	var points:Array=[Book.MAP.Council,Book.MAP.Union]
+	if scrutiny>=4:points.append(Book.MAP.Wharf)
+	for at in points:
+		var id:=graph.get_closest_point(at)
+		if id<0 or graph.get_point_connections(id).is_empty():continue
+		var old:=agents.size()
+		_spawn(id,false,PackedInt64Array(),"patrol")
+		if agents.size()>old:
+			agents.back().title="Avalon Police • patrol"
+			agents.back().activity="Routine patrol"
+
 func _spawn(id: int, ped: bool, route := PackedInt64Array(), vehicle := "car",index:=0,child:=false) -> void:
 	var net := walk if ped else graph
 	var options := net.get_point_connections(id)
@@ -1202,6 +1219,7 @@ func rebuild() -> void:
 		return
 	day_hour = get_tree().current_scene.cinema.hour
 	_commuters()
+	patrol_units()
 	for uid in dining+parks:
 		var o := w.get_object(uid)
 		var garden:=Node3D.new()

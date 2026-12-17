@@ -68,6 +68,7 @@ static func job(sim: Dictionary, job_name: String, rank: int, wage: int, day: in
 		progress.reputation+=1
 		Programs.credit(sim,"contract",str(contract.id),day)
 		add_event(sim,"contract:"+str(contract.id),day,"%s contact contract complete • reputation %d"%[route,progress.reputation])
+		preload("res://scripts/meridian/factions.gd").complete(sim,contract,day)
 		var case_id:=Paths.complete(sim,contract,day)
 		if case_id!="":add_event(sim,"conduct:"+case_id,day,"Disputed contract referred for review")
 		sim.contract={}
@@ -153,9 +154,11 @@ static func tick(city: Dictionary, day: int, hour: float) -> Array:
 	sim.last_minute=minute
 	var notices:=Football.advance(sim,day,hour)
 	Paths.advance(sim,day)
+	var music:=preload("res://scripts/meridian/music_career.gd").tick(sim,day)
+	if music!="":notices.append(music)
 	for key in sim.repairs:
 		var row: Dictionary=sim.repairs[key]
-		if row.phase=="work_scheduled" and day>=int(row.ready_day):
+		if row.phase=="work_scheduled" and day>=int(row.ready_day) and not row.has("physical_uid"):
 			row.phase="closed"
 			sim.district_consequences.get_or_add(row.get("district","Citywide"),{})[key]="closed"
 			row.closed_day=day
@@ -190,3 +193,17 @@ static func storm_response(sim: Dictionary, day: int, storm: bool, eligible: boo
 	if int(sim.get("storm_response_month",-1))>=month:return ""
 	sim.storm_response_month=month
 	return "Flash flood" if month%2 else "Burst main"
+
+static func physical_damage(sim: Dictionary,key: String,uid: String) -> bool:
+	var row: Dictionary=sim.repairs.get(key,{})
+	if uid=="" or row.get("phase","")!="assessment" or row.has("physical_uid"):return false
+	row.physical_uid=uid
+	return true
+
+static func physical_closed(sim: Dictionary,key: String,uid: String,day: int) -> bool:
+	var row: Dictionary=sim.repairs.get(key,{})
+	if row.get("phase","")!="work_scheduled" or row.get("physical_uid","")!=uid or day<int(row.ready_day):return false
+	row.phase="closed"
+	row.closed_day=day
+	sim.district_consequences.get_or_add(row.get("district","Citywide"),{})[key]="closed"
+	return add_event(sim,"repair:"+key,day,"Physical reconstruction completed • "+str(row.type))

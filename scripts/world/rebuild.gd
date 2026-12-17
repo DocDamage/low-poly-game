@@ -3,6 +3,8 @@ const Kit=preload("res://scripts/world/night_kit.gd")
 const Worker=preload("res://scripts/world/trade_worker.gd")
 const Trades=preload("res://scripts/world/trades.gd")
 var obj
+var persistent_case:=""
+var completed:=false
 var fx
 var address
 var site
@@ -211,6 +213,16 @@ func step(dt,eye):
 		if fitted:s[0].global_transform=Transform3D(Basis.IDENTITY,s[5])
 	if work<96.:return false
 	complete_phase()
+	if persistent_case!="":
+		# Restore only the exact parcel that this persistent contractor owns.
+		if str(obj.extra.get("disaster_case",""))!=persistent_case:
+			finish()
+			return true
+		var record: Dictionary=obj.to_record()
+		record.erase("hidden")
+		record.erase("disaster_case")
+		world.apply_records([record])
+	completed=true
 	if is_instance_valid(obj) and world.city.get("avalon",false):
 		preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(world.city),"physical_rebuild",address,int(world.city.get("day",0)))
 		parent.cam.ed.history.mark_dirty()

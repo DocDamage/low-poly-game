@@ -253,7 +253,9 @@ func opening_done(replay):
 	meridian.adopt()
 	sync_meridian_chapter()
 	d.photos=["Pier 7  /  July 1928"]
-	d.evidence.append("An old print • That’s me at the pier in 1928. I’ve never been there.")
+	var clue="An old print • That’s me at the pier in 1928. Frankie returned it on my instructions."
+	if clue not in d.evidence:d.evidence.append(clue)
+	d.opening_revision=preload("res://scripts/story/meridian_opening_cut.gd").VERSION
 	d.first_pay=shifts()
 	send("June","Keys are in your pocket. Come see me out front.")
 	dirty(true)
