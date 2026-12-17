@@ -10,6 +10,9 @@ uniform sampler2D water_mask : filter_linear_mipmap, repeat_disable;
 uniform float water_span = 1000.0;
 uniform vec2 city_bounds = vec2(100000.0);
 uniform float water_depth_max = 4.0;
+uniform sampler2D water_bathy : filter_linear, repeat_disable;     // charted seabed (see WaterMap.bathy)
+uniform bool has_bathy = false;
+uniform float bathy_max = 0.0;
 uniform float water_level = -0.35;
 uniform bool has_water = false;
 uniform sampler2D water_base : filter_linear_mipmap, repeat_disable;   // the land each water cell belongs to (see WaterMap.base)
@@ -105,6 +108,12 @@ float bed_depth(vec2 xz) {
 	float b1 = mask_cubic(uv, 1.0);
 	if (b1 <= 0.5) {
 		return 0.0;
+	}
+	if (has_bathy) {
+		vec2 c = textureLod(water_bathy, uv, 0.0).ra;
+		if (c.y > 0.5) {
+			return c.x * c.x * bathy_max;
+		}
 	}
 	float s = wramp(b1);
 	float g = 0.25 + 0.2 * wramp(mask_cubic(uv, 3.0)) + 0.25 * wramp(mask_cubic(uv, 5.0)) + 0.3 * wramp(mask_cubic(uv, 6.0));

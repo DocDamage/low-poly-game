@@ -44,6 +44,14 @@ var empty := true
 var version := 0                   # bumped on every change of the mask
 
 var _levels: Array = []            # Image per mip level (0 = mask), for sampling on the CPU
+## A charted seabed (optional, see tools/bathymetry): LA8, L = sqrt(bed depth / bathy_max),
+## A = where the chart applies. Where it applies it replaces the mask-based bed.
+var bathy: Image
+var bathy_texture: ImageTexture
+var bathy_max := 0.0
+var has_bathy := false
+var _bathy_b64 := ""
+var bathy_rev := 0
 var _base_dirty := true
 
 
@@ -53,6 +61,7 @@ func _init(p_span: float = 1000.0) -> void:
 	base.resize(N * N)
 	base.fill(0.0)
 	_base_dirty = true
+	set_bathymetry("", 0.0)
 	rebuild()
 
 
@@ -217,6 +226,7 @@ func has_water_cell(p: Vector2) -> bool:
 
 
 func clear() -> void:
+	set_bathymetry("", 0.0)
 	mask.fill(Color(0, 0, 0))
 	base.fill(0.0)
 	_base_dirty = true
@@ -471,8 +481,50 @@ func bed_depth(p: Vector2) -> float:
 	if b1 <= 0.5:
 		return 0.0
 	var s := _ramp(b1)
+	if has_bathy:
+		var c := _bathy_at(uv)
+		if c.a > 0.5:
+			return c.r * c.r * bathy_max
 	var g := 0.25 + 0.2 * _ramp(sample(3, uv)) + 0.25 * _ramp(sample(5, uv)) + 0.3 * _ramp(sample(6, uv))
 	return float(setting("depth")) * s * g
+
+
+## Bilinear sample of the charted seabed (as the GPU's linear filter).
+func _bathy_at(uv: Vector2) -> Color:
+	var w := bathy.get_width()
+	var x := clampf(uv.x * w - 0.5, 0.0, w - 1.0)
+	var y := clampf(uv.y * w - 0.5, 0.0, w - 1.0)
+	var ix := mini(int(x), w - 2)
+	var iy := mini(int(y), w - 2)
+	var fx := x - ix
+	var fy := y - iy
+	var top := bathy.get_pixel(ix, iy).lerp(bathy.get_pixel(ix + 1, iy), fx)
+	var low := bathy.get_pixel(ix, iy + 1).lerp(bathy.get_pixel(ix + 1, iy + 1), fx)
+	return top.lerp(low, fy)
+
+
+## The deepest the bed goes anywhere (for culling boxes).
+func max_depth() -> float:
+	return maxf(float(setting("depth")), bathy_max if has_bathy else 0.0)
+
+
+## Loads a charted seabed (base64 PNG from tools/bathymetry), or clears it ("").
+func set_bathymetry(b64: String, deepest: float) -> void:
+	_bathy_b64 = b64
+	has_bathy = false
+	var img := Image.create(2, 2, false, Image.FORMAT_LA8)
+	if b64 != "" and deepest > 0.0:
+		var loaded := Image.new()
+		if loaded.load_png_from_buffer(Marshalls.base64_to_raw(b64)) == OK and loaded.get_width() >= 2:
+			loaded.convert(Image.FORMAT_LA8)
+			img = loaded
+			has_bathy = true
+	bathy = img
+	bathy_max = deepest if has_bathy else 0.0
+	if bathy_texture == null:
+		bathy_texture = ImageTexture.create_from_image(img)
+	else:
+		bathy_texture.set_image(img)
 
 
 ## How open the water is around p: 0 in a pond or a narrow river, 1 out on a big lake.
@@ -556,6 +608,10 @@ func to_dict() -> Dictionary:
 			var raw := base.to_byte_array()
 			d["base"] = Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_ZSTD))
 			d["base_size"] = raw.size()
+		if has_bathy:
+			d["bathymetry"] = _bathy_b64
+			d["bed_max"] = bathy_max
+			d["bathy_rev"] = bathy_rev
 	return d
 
 
@@ -566,6 +622,8 @@ func from_dict(d: Dictionary, world_span: float) -> void:
 		if d.has(k):
 			settings[k] = d[k]
 	span = maxf(10.0, world_span)
+	set_bathymetry(String(d.get("bathymetry", "")), float(d.get("bed_max", 0.0)))
+	bathy_rev = int(d.get("bathy_rev", 1))
 	mask.fill(Color(0, 0, 0))
 	base.fill(0.0)
 	_base_dirty = true
@@ -614,6 +672,7 @@ func set_span(new_span: float) -> void:
 		var bi: Image = fit.call(Image.create_from_data(N, N, false, Image.FORMAT_RF, base.to_byte_array()), Image.FORMAT_RF)
 		base = bi.get_data().to_float32_array()
 		_base_dirty = true
+	set_bathymetry("", 0.0)    # the chart was drawn for the old size
 	span = new_span
 	rebuild()
 

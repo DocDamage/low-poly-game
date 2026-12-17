@@ -10,7 +10,7 @@ func fleet_tick(dt):
 	var session=main.hud.phone.tale.ui.session
 	var rental=is_instance_valid(session) and session.get("rental")==true
 	var key=session.rental_model if rental else fleet_ride
-	if not Heron.military(key):
+	if not Heron.military(key) or (not rental and Motor.FRONTIER.DATA.has(key)):
 		if arcade_pulse and arcade_pulse.active_model!="":arcade_pulse.end_round()
 		return
 	if paused or main.hud.phone.visible or (rental and (session.paused or session.done or not session.scene)):
@@ -30,6 +30,30 @@ func fleet_tick(dt):
 	arcade_pulse.tick(minf(dt,.05),key,source,0. if fly else 1.33,fly,firing)
 
 var fleet_ride:=""
+## Frontier Motors state: height above ground or water, dive depth, climb rate.
+var alt:=0.
+var depth:=0.
+var climb:=0.
+func water_spot(from:Vector3):
+	var water=ed.world.water
+	var fallback=null
+	var shallow=null
+	for r in range(8,3200,8):
+		var turns:=maxi(24,r/14)
+		for k in turns:
+			var p:=Vector2(from.x,from.z)+Vector2.from_angle(k*TAU/turns)*r
+			if not ed.world.world_rect().grow(-6).has_point(p) or not water.has_water_cell(p):continue
+			var room:=true
+			for o in [Vector2(5,0),Vector2(-5,0),Vector2(0,5),Vector2(0,-5)]:room=room and water.has_water_cell(p+o)
+			if not room:continue
+			var spot:=Vector3(p.x,maxf(water.level_at(p)-1.25,water.bed_y(p)+.05),p.y)
+			# Launches where there is room to dive (8 m); else the nearest water with any room.
+			var deep:float=water.water_depth(p)
+			if deep>8.:return spot
+			if shallow==null and deep>4.:shallow=spot
+			if fallback==null:fallback=spot
+		if shallow!=null and r>1600:return shallow
+	return shallow if shallow!=null else fallback
 func next_post_ride():
 	return posts.nearest(current) if is_instance_valid(posts) and mode=="Walk" and not room else ""
 const Motor=preload("res://scripts/world/avalon_motor.gd")
@@ -520,7 +544,12 @@ func describe_keys() -> String:
 	if mode=="Drive":
 		var radio=main.soundscape.radio
 		var tuned:String=radio.station.get("name","Radio off")
-		return "Drive   •   WASD   •   %s   •   , . tune   M skip   %s"%[tuned,shift_result]
+		var ride=vehicle.get_node_or_null("AvalonMotor") if vehicle else null
+		var extra:String={"fly":"Space climb   C descend   •   ","jet":"Space climb   C descend   •   ","balloon":"Space burner   C vent   •   ","dive":"Space surface   C dive   •   "}.get(ride.mode if ride else "","")
+		if ride and ride.mode=="dive" and vehicle:
+			var under:=Vector2(current.x,current.z)
+			extra="%.0f m down   •   %.0f m to the bed   •   "%[depth,maxf(0.,current.y-ed.world.water.bed_y(under))]+extra
+		return "Drive   •   WASD   •   %s%s   •   , . tune   M skip   %s"%[extra,tuned,shift_result]
 	return mode+"   •   WASD   "+shift_result
 
 func interact(p:Vector2) -> bool:
@@ -693,6 +722,9 @@ func enter(kind: String) -> void:
 	recenter=0.
 	jump_y=0.
 	lift=0.
+	alt=0.
+	depth=0.
+	climb=0.
 	crouch=false
 	duck=0.
 	approach_view=ed.rig.camera.global_transform
@@ -854,6 +886,12 @@ func test_drive(style:String)->bool:
 				best=dist
 				start=pos
 				angle=yaw
+	if Motor.mode_of(style)=="dive":
+		var spot=water_spot(current)
+		if spot==null:return false
+		best=0.
+		start=spot
+		angle=heading
 	if posts and posts.parked.has(style) and next_post_ride()==style:
 		start=posts.parked[style].global_position
 		angle=PI
@@ -865,10 +903,10 @@ func test_drive(style:String)->bool:
 		child.queue_free()
 	var ride=Motor.new().build(style,Color(spec[6]),spec[0])
 	vehicle.add_child(ride)
-	if spec[1]==0:ride.mount(main.life._person(37,false,ed.world.city.player))
+	if Motor.carries_rider(style):ride.mount(main.life._person(37,false,ed.world.city.player))
 	current=start
 	var deck=ed.avenues.height_at(Vector2(start.x,start.z))
-	current.y=deck if deck!=null else start.y
+	current.y=deck if deck!=null and ride.mode!="dive" else start.y
 	heading=angle
 	vehicle.transform=Transform3D(Basis(Vector3.UP,heading),current)
 	return true
@@ -886,6 +924,13 @@ func vehicle_action():
 		if car:drive_car(car)
 		else:ed.message.emit("Move closer to a parked vehicle.","info")
 	elif mode=="Drive":
+		var ride=vehicle.get_node_or_null("AvalonMotor") if vehicle else null
+		if ride and ride.frontier and ride.mode in ["fly","jet","balloon"] and alt>.5:
+			ed.message.emit("Land first: hold C.","info")
+			return
+		if ride and ride.frontier and ride.mode=="dive" and depth>.3:
+			ed.message.emit("Surface first: hold Space.","info")
+			return
 		if absf(speed)>1.5:
 			ed.message.emit("Stop to get out.","info")
 			pad.pulse(.32,.12)
@@ -903,7 +948,10 @@ func vehicle_action():
 			if not blocked:
 				exit_point=p
 				break
-		if exit_point==current:return
+		if exit_point==current:
+			if ride and ride.frontier:ed.message.emit("Pull up beside dry land to get out.","info")
+			return
+		if ride and ride.frontier:exit_point.y=ed.world.terrain.height_at(Vector2(exit_point.x,exit_point.z))
 		if is_instance_valid(parked) and shift.is_empty():
 			var rotation_offset:=PI if parked.size.z>parked.size.x else PI*.5
 			ed.world.set_object_transform(parked.uid,Transform3D(Basis(Vector3.UP,facing+rotation_offset)*Basis.from_scale(parked.scale),current))
@@ -1248,17 +1296,34 @@ func _move(dt: float) -> void:
 	x=clampf(x+stick.x,-1.,1.)
 	var model=vehicle.get_node_or_null("AvalonMotor") if drive and vehicle else null
 	var fuel_free:bool=model!=null and model.fuel_free
+	var kind:String=model.mode if model else "road"
+	var air:=kind in ["fly","jet","balloon"]
+	var vertical:=0.
+	if drive and (air or kind=="dive"):
+		vertical=float(Input.is_key_pressed(KEY_SPACE) or pad.held.has(JOY_BUTTON_DPAD_UP))-float(Input.is_physical_key_pressed(KEY_C) or Input.is_key_pressed(KEY_CTRL) or pad.held.has(JOY_BUTTON_DPAD_DOWN))
+	var afloat:bool=drive and ed.world.water.has_water_cell(Vector2(current.x,current.z))
 	if drive:
 		var gas:=pad.trigger(JOY_AXIS_TRIGGER_RIGHT)
 		var brake:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 		z=clampf(z+gas-brake,-1.,1.)
 		if not fuel_free and ed.world.city.get("citizen",false) and ed.world.city.player.get("fuel",100.)<=0:z=0.
-		var handbrake:bool=(pad.modern and main.story_pad.stopping) or pad.handbrake() or Input.is_key_pressed(KEY_SPACE)
+		var handbrake:bool=(pad.modern and main.story_pad.stopping) or pad.handbrake() or (Input.is_key_pressed(KEY_SPACE) and not (air or kind=="dive"))
 		if not fuel_free and z<0 and speed>14 and main.soundscape.available("backfire",2300):main.soundscape.play("Motors_Exhaust_Pop",current)
 		var grip:=.72 if season==3 else lerpf(1.,.83,float(ed.world.water.setting("rain")))
 		var heavy:bool=shift.get("duty","") in ["Delivery","City bus"]
 		if model and model.length_m>5.6:heavy=true
-		next+=handling.step(self,dt,x,z,handbrake,grip,heavy,model.spec[4] if model and shift.is_empty() else 0.,model.spec[3][0]-model.spec[3][-1] if model and model.rider else 0.)
+		var top:float=model.spec[4] if model and shift.is_empty() else 0.
+		match kind:
+			"fly":if alt<.35:top=minf(top,30.)
+			"jet":if alt<.35:top=4.
+			"balloon":
+				if alt<.5:z=0.
+				grip*=.3
+			"hover":grip*=.35
+			"amphibious":if afloat:top=9.
+			"dive":grip*=.6
+		var base:float=model.spec[3][0]-model.spec[3][-1] if model and model.rider and model.spec[3].size()>1 else 0.
+		next+=handling.step(self,dt,x,z,handbrake,grip,heavy,top,base)
 		basis=Basis(Vector3.UP,heading)
 	else:
 		z=clampf(z-stick.y,-1.,1.)
@@ -1318,7 +1383,52 @@ func _move(dt: float) -> void:
 		if posts and (p.distance_squared_to(Heron.PORT)<4900 or p.distance_squared_to(Heron.BASE)<42000):
 			for building in get_tree().get_nodes_in_group("breakable_sites"):
 				if building.is_visible_in_tree() and building.world_aabb().grow(.87).has_point(next):clear=false
-		if clear and tether.drive_clear(self,next) and (road or not ed.world.water.has_water_cell(p)) and main.ops.walkable(next) and not main.ops.crossing_stop(next,(next-current).normalized()):
+		var lenient:=false
+		if model and model.frontier:
+			var water=ed.world.water
+			var wet:bool=water.has_water_cell(p)
+			var surface:float=water.level_at(p) if wet else -INF
+			match kind:
+				"fly","jet","balloon":
+					if kind=="balloon":
+						climb=move_toward(climb,vertical*3.,dt*(1.6 if vertical!=0 else .5))
+						model.burn=move_toward(model.burn,1. if vertical>0 else 0.,dt*4.)
+					else:
+						climb=vertical*(8. if kind=="fly" else 6.)
+						model.burn=maxf(vertical,0.)
+					var ceiling:float={"fly":160.,"jet":70.,"balloon":320.}[kind]
+					alt=clampf(alt+climb*dt,1.2 if wet else 0.,ceiling)
+					if alt<=0.:climb=maxf(climb,0.)
+					model.airborne=alt>.35
+					next.y=maxf(next.y,surface)+alt
+					if model.airborne:
+						lenient=true
+						clear=area.has_point(p)
+						for obj in ed.world.query_aabb(AABB(Vector3(next.x-.8,-200,next.z-.8),Vector3(1.6,4000,1.6))):
+							if obj.layer=="structure" and obj.visible and next.y<obj.world_aabb().end.y+.4:clear=false
+				"dive":
+					if not wet:clear=false
+					else:
+						var bed:float=water.bed_y(p)
+						# The seabed rising ahead like a wall: stop rather than jump up it.
+						if bed+.05>current.y+1.2:clear=false
+						# Dives faster the deeper the water (a 300 m trench should not take minutes).
+						var rate:=2.5+clampf(depth*.08,0.,10.)
+						depth=clampf(depth-vertical*rate*dt,0.,maxf(0.,surface-bed-2.6))
+						# Settles on the bed where the water is too shallow to submerge.
+						next.y=maxf(surface-1.25-depth,bed+.05)
+						lenient=true
+				"hover":
+					if wet:
+						next.y=maxf(next.y,surface)
+						lenient=true
+				"amphibious":
+					if wet and not road:
+						next.y=surface-.45
+						lenient=true
+				"walk":
+					if wet and water.water_depth(p)<1.8:lenient=true
+		if clear and tether.drive_clear(self,next) and (road or lenient or not ed.world.water.has_water_cell(p)) and (lenient or (main.ops.walkable(next) and not main.ops.crossing_stop(next,(next-current).normalized()))):
 			if not fuel_free and ed.world.city.get("citizen",false):
 				var motor=ed.world.city.player
 				motor.fuel=maxf(0.,motor.get("fuel",100.)-current.distance_to(next)/200.)
@@ -1328,6 +1438,7 @@ func _move(dt: float) -> void:
 			if absf(speed)>3.:pad.pulse(.65,.2)
 			speed=0.
 			velocity=Vector3.ZERO
+			if model and model.frontier and (air or kind=="dive"):current.y=lerpf(current.y,next.y,clampf(dt*6.,0.,1.))
 	elif room and room_kind=="Landmark":
 		current=fitout.walk(current,next,self)
 		fitout.camera_update(self)

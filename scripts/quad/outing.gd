@@ -35,6 +35,29 @@ static func page(p):
 	p.action("Dizzy World   /   Theme park",start.bind(p,"dizzy",0,0))
 	p.action("Four Surcharges   /   Billa Billa Resort",start.bind(p,"billa",0,0))
 	if p.cam.ed.world.city.get("avalon",false):
+		p.note("OVERDUE ISLAND    /    Extinction Pending Safari",true)
+		p.action("Overdue Island   /   Dinosaurs, safari & towers",start.bind(p,"isle",0,0))
+		var overdue=p.main.life.trade.player().get("overdue",{})
+		for row in load("res://scripts/quad/parks/isle.gd").EXPEDITIONS:
+			var state="Done" if row[0] in overdue.get("done",[]) else "Under way" if overdue.get("active","")==row[0] else "$%d"%row[3]
+			p.note("%s   •   %s   •   %s"%[row[1],row[2],state])
+	if p.cam.ed.world.city.get("avalon",false):
+		p.note("LITTLE ELSEWHERE    /    Resettlement Quarter",true)
+		p.action("Little Elsewhere   /   Residents, shops & errands",start.bind(p,"elsewhere",0,0))
+		var quarter=p.main.life.trade.player().get("elsewhere",{})
+		for row in load("res://scripts/quad/parks/elsewhere.gd").ERRANDS:
+			var state="Done" if row[0] in quarter.get("done",[]) else "Under way" if quarter.get("active","")==row[0] else "$%d"%row[3]
+			p.note("%s   •   %s   •   %s"%[row[1],row[2],state])
+		p.note("CHANNEL 3½    /    Public access television",true)
+		p.action("Channel 3½   /   Host a show",start.bind(p,"tv",0,0))
+		var channel=p.main.life.trade.player().get("channel",{})
+		if channel.get("aired",0)>0:p.note("%d shows aired   •   best audience %d viewers"%[int(channel.aired),int(channel.get("best",0))])
+		p.note("HAPPY RETURNS    /    Amusement park, closed 1963",true)
+		p.action("Happy Returns   /   Ghosts, rides & investigations",start.bind(p,"haunt",0,0))
+		var haunt=p.main.life.trade.player().get("haunt",{})
+		for row in load("res://scripts/quad/parks/haunt.gd").CASES:
+			p.note("%s   •   %s"%[row[1],"Closed" if row[0] in haunt.get("done",[]) else "$%d"%row[3]])
+	if p.cam.ed.world.city.get("avalon",false):
 		p.note("WILDLIFE    /    City trails",true)
 		for key in Sites.WILD:p.action(Sites.TITLE[key],start.bind(p,key,0,0))
 		var logbook=p.main.life.trade.player().get("wildlife_log",{})
@@ -61,12 +84,13 @@ static func start(p,mode,n,goal):
 	if p.trip or p.cam.mode!="Walk" or p.cam.activity or (mode!="comics" and p.cam.room):
 		p.change("Start on foot.")
 		return
-	if mode in Sites.WILD:
+	if mode in Sites.WILD or mode in Sites.VENUES:
 		if not p.cam.ed.world.city.get("avalon",false) or p.expeditions.cave:return
 		p.close()
 		var gate=Sites.gate(mode)
-		p.cam.current=Vector3(gate.x,.12,gate.y)
-		p.cam.heading=PI/2 if mode=="zoo" else PI if mode=="coast" else 0.
+		var ground=Sites.isle_ground(gate) if mode=="isle" else null
+		p.cam.current=Vector3(gate.x,ground if ground!=null else .12,gate.y)
+		p.cam.heading=PI/2 if mode in ["zoo","haunt"] else PI if mode in ["coast","isle","elsewhere"] else 0.
 		p.cam.velocity=Vector3.ZERO
 		p.cam.parkour.reset()
 		p.cam.pad.reset()

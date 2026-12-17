@@ -54,7 +54,7 @@ func run():
 				await snap(visitor,place,Vector3(128,101,356),Vector3(-51,0,140),"forest")
 			"zoo":
 				check(place.pens.size()==30 and place.residents.size()==60,"Resident pairs")
-				check(Animal.rigs.size()==44,"Blender rigs")
+				check(Animal.rigs.size()==61,"Blender rigs (44 wildlife + 9 Overdue Island dinosaurs + 8 Little Elsewhere residents)")
 				check(atlas.gps.plot(stops[0]),"Route to keeper station")
 				await snap(visitor,place,Vector3(142,111,157),Vector3.ZERO,"zoo")
 				for i in place.pens.size():

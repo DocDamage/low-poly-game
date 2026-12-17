@@ -5,6 +5,7 @@ const FleetSpecs=preload("res://scripts/world/fleet_specs.gd")
 const Heron=preload("res://scripts/leisure/heron.gd")
 const Rentals=preload("res://scripts/leisure/rental_fleet.gd")
 const Fleet=FleetSpecs.DATA
+const Frontier=preload("res://scripts/world/frontier_specs.gd")
 var hud
 var trip
 var main
@@ -301,8 +302,13 @@ func open(tab="Home"):
 			note("Choose a temporary ride on the nearest road. Exit to return it.")
 			for model in Fleet:
 				action("%s   /   %s"%[model,FleetSpecs.TYPES[model]],borrow.bind(model))
+			note("FRONTIER MOTORS    /    AIR, SEA, LEGS & HOME",true)
+			note("Flying: Space climbs, C descends. Submarine: starts on the nearest deep water.")
+			for model in Frontier.DATA:
+				action("%s   /   %s"%[model,Frontier.TYPES[model]],borrow.bind(model))
 		"Garage":
-			if city.get("avalon",false):action("Test drive   /   %d vehicles"%Fleet.size(),open.bind("Fleet"))
+			if city.get("avalon",false):action("Test drive   /   %d vehicles"%(Fleet.size()+Frontier.DATA.size()),open.bind("Fleet"))
+			if city.get("avalon",false):action("Frontier Motors   /   Fly, dive, walk & float",open.bind("Fleet"))
 			note("Fuel %d%%"%p.get("fuel",100.))
 			action("Paint or buy car",panel.bind(2))
 			action("Rear mirror • "+("On" if p.get("mirror",true) else "Off"),func():p.mirror=not p.get("mirror",true);open(page))

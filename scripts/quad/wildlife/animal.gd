@@ -4,21 +4,39 @@ static var data={}
 static var rigs={}
 static var meshes={}
 static func library():
-	if not data:data=JSON.parse_string(FileAccess.get_file_as_string("res://data/locations/Wildlife.json"))
+	if not data:
+		data=JSON.parse_string(FileAccess.get_file_as_string("res://data/locations/Wildlife.json"))
+		# Overdue Island's dinosaurs share the joints and gait clips (tools/blender/prehistoric.py).
+		var isle=JSON.parse_string(FileAccess.get_file_as_string("res://data/locations/Prehistoric.json"))
+		data.animals.merge(isle.animals)
+		data.dinos=isle.dinos
+		data.isle=isle
+		# Little Elsewhere's residents use the same joints and clips (tools/blender/elsewhere.py).
+		var quarter=JSON.parse_string(FileAccess.get_file_as_string("res://data/locations/Elsewhere.json"))
+		data.animals.merge(quarter.animals)
+		data.aliens=quarter.aliens
+		data.elsewhere=quarter
 	return data
+static var venues={}
+## Footprints and marks for the walkable venues that are not wildlife (Channel 3½ has no residents).
+static func venue_layout(id):
+	if id=="elsewhere":return library().elsewhere
+	if not venues.has(id):venues[id]=JSON.parse_string(FileAccess.get_file_as_string("res://data/locations/"+{"tv":"PublicAccess","haunt":"HappyReturns"}[id]+".json"))
+	return venues[id]
 static func prepare():
 	if rigs:return
-	var source=load("res://data/locations/Wildlife.glb").instantiate()
-	for obj in source.get_children():
-		if not obj is MeshInstance3D:continue
-		var key=str(obj.name)
-		if key.ends_with("Body"):
-			for part in obj.find_children("*","MeshInstance3D",true,false):part.owner=obj
-			var packed=PackedScene.new()
-			packed.pack(obj)
-			rigs[key.trim_suffix("Body")]=packed
-		else:meshes[key]=obj.mesh
-	source.free()
+	for path in ["res://data/locations/Wildlife.glb","res://data/locations/Dinosaurs.glb","res://data/locations/Aliens.glb"]:
+		var source=load(path).instantiate()
+		for obj in source.get_children():
+			if not obj is MeshInstance3D:continue
+			var key=str(obj.name)
+			if key.ends_with("Body"):
+				for part in obj.find_children("*","MeshInstance3D",true,false):part.owner=obj
+				var packed=PackedScene.new()
+				packed.pack(obj)
+				rigs[key.trim_suffix("Body")]=packed
+			else:meshes[key]=obj.mesh
+		source.free()
 static func prop(parent,key,pos):
 	var obj=MeshInstance3D.new()
 	obj.mesh=meshes[key]
@@ -89,8 +107,11 @@ func pose(action,dt,rate=1.):
 	var squat=.46 if rest else 0.
 	var gain=1.-exp(-dt*6.)
 	var amplitude=.5 if species in ["Hippo","Rhino","Elephant","Tortoise"] else 1.
+	var dino=data.get("dinos",{}).get(species,data.get("aliens",{}).get(species))
+	if dino:amplitude=float(dino.amp)
 	body.position.y=lerpf(body.position.y,hip*(1.-squat+a[2]*.48-.28*a[0]*a[0]*amplitude),gain)
 	var reach=a[10]
+	if dino:reach*=float(dino.reach)
 	if feeding and action=="graze":
 		reach*=.67 if spec[2] else .12 if spec[3] else .42
 	if species=="Elephant":reach*=.3

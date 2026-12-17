@@ -98,6 +98,9 @@ def waterways(world, original):
     stream = io.BytesIO()
     mask.save(stream, format="PNG")
     world["water"].update(span=SPAN, depth=52, mask=base64.b64encode(stream.getvalue()).decode())
+    # The charted seabed follows the mask: run tools/bathymetry/avalon_bathymetry.py afterwards.
+    world["water"].pop("bathymetry", None)
+    world["water"].pop("bed_max", None)
     return mask
 
 
