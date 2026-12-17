@@ -46,6 +46,7 @@ var effect := ""
 var effect_left := 0.0
 
 var belts: Array[ShaderMaterial] = []
+var goo_mat: ShaderMaterial
 var goods: Array[float] = []
 var ring: Dictionary
 var line: Dictionary
@@ -95,6 +96,11 @@ func _ready() -> void:
 	parts.erase("COL_Factory")
 	parts.Glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	parts.You_Sit.visible = false
+	var goo_shader: Shader = load("res://goo.gdshader")
+	goo_mat = ShaderMaterial.new()
+	goo_mat.shader = goo_shader
+	parts.Goo.material_override = goo_mat
+	parts.Goo.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_light()
 	line = _track(data.ride.pts, false)
 	tram = _track(data.tram.pts, true)
@@ -540,7 +546,7 @@ func _golden(me: Vector3) -> void:
 			continue
 		var p := point(data.golden[i].at)
 		var mid := me + Vector3.UP * .9 * size
-		if p.distance_to(mid) < .6 + .6 * size:
+		if p.distance_to(mid) < .85 + .6 * size:
 			found[i] = true
 			parts[data.golden[i].node].visible = false
 			_burst(p)
@@ -663,6 +669,8 @@ func _process(real: float) -> void:
 func _machines(dt: float) -> void:
 	for m in belts:
 		m.set_shader_parameter("clock", clock)
+	if goo_mat:
+		goo_mat.set_shader_parameter("clock", clock)
 	for k in data.stamps.size():
 		parts[data.stamps[k].node].position.y = stamp_height(k)
 	for k in 2:
@@ -707,10 +715,10 @@ func _machines(dt: float) -> void:
 		jelly_kick[k] = move_toward(jelly_kick[k], 0.0, dt * .7)
 		var w := sin(clock * 16.0) * .34 * jelly_kick[k] + .03 * sin(clock * 2.0 + k)
 		parts[data.jelly[k].node].scale = Vector3(1.0 - w * .5, 1.0 + w, 1.0 - w * .5)
-	shutter_y = move_toward(shutter_y, 2.3 if shutter_open else 0.0, dt * 1.2)
+	shutter_y = move_toward(shutter_y, 3.45 if shutter_open else 0.0, dt * 2.8)
 	parts.Shutter.position.y = shutter_y
-	parts.Shutter.scale.y = 1.0 - shutter_y / 2.6
-	shutter_shape.disabled = shutter_y > 1.9
+	parts.Shutter.scale.y = maxf(0.05, 1.0 - shutter_y / 3.65)
+	shutter_shape.disabled = shutter_y > 2.6
 	parts.Button.position.y = rest.Button.origin.y - button_down * .13
 
 

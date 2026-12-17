@@ -106,9 +106,12 @@ def wall(a, b, h, left, right, holes=(), m=None, m2=None, dado=None, t=.3):
             c = a + u * x
             (m or shell).box(c.x, c.y, (z0 + z1) / 2, .14, t + .12, z1 - z0, WHITE, tilt_z=ang)
         c = a + u * (p + q) / 2
-        for z in ((z0, z1) if z0 > .1 else (z1,)):
-            (m or shell).box(c.x, c.y, z, q - p + .28, t + .14, .14, WHITE, tilt_z=ang)
+        for z in ((z0 - .05, z1 + .05) if z0 > .1 else (z1,)):
+            (m or shell).box(c.x, c.y, z, q - p + .28, t + .18, .14, WHITE, tilt_z=ang)
         if z0 > .1:
+            # Avalon window mullions & protruding outer sill
+            (m or shell).box(c.x, c.y, (z0 + z1) / 2, .08, t + .04, z1 - z0, WHITE, tilt_z=ang)
+            (m or shell).box(c.x, c.y, (z0 + z1) / 2, q - p, t + .04, .08, WHITE, tilt_z=ang)
             glass.box(c.x, c.y, (z0 + z1) / 2, q - p, .05, z1 - z0, GLASS, tilt_z=ang)
             hard(c.x, c.y, (z0 + z1) / 2, q - p, t, z1 - z0, ang)
 
@@ -156,11 +159,25 @@ def build_shell():
     wall((-10, 0), (-10, 9), L, CREAMY, CREAMY, [(2.4, 6.4, 0, 3.4)], m=low, dado=ROSE)
     wall((10, 0), (10, 9), L, CREAMY, CREAMY, [(2.4, 6.4, 0, 3.4)], m=low, dado=ROSE)
     wall((-6, 38), (-6, 50), H, "f7dde4", WHITE, [(5.2, 9.4, 0, 3.7)], m=lab, dado=None)
-    # roofs, kept apart so they can be lifted off
+    # roofs, kept apart so they can be lifted off (including skylight opening over the Experiment Lab)
     roof.box(0, 4.35, L + .15, 56.6, 9.3, .3, FRAME)
-    roof.box(-17, 44.15, L + .15, 22.6, 12.3, .3, FRAME)
-    for m, x, y, w, d, c in ((low, 0, 4.5, 55.4, 8.7, "fbf3e2"), (lab, -17, 44, 21.6, 11.8, WHITE)):
+    for rx, ry, rw, rd in ((-24.5, 44.15, 7.6, 12.3), (-9.0, 44.15, 6.6, 12.3), (-16.5, 39.6, 8.6, 3.2), (-16.5, 48.7, 8.6, 3.2)):
+        roof.box(rx, ry, L + .15, rw, rd, .3, FRAME)
+    glass.box(-16.5, 44.15, L + .15, 8.6, 6.2, .06, GLASS)
+    for kx in (-19.0, -16.5, -14.0):
+        roof.box(kx, 44.15, L + .18, .16, 6.2, .22, WHITE)
+    for m, x, y, w, d, c in ((low, 0, 4.5, 55.4, 8.7, "fbf3e2"),):
         m.box(x, y, L - .03, w, d, .05, c)
+    for m, x, y, w, d, c in ((lab, -24.3, 44.0, 7.0, 11.8, WHITE), (lab, -9.2, 44.0, 6.0, 11.8, WHITE),
+                             (lab, -16.5, 39.6, 8.4, 3.0, WHITE), (lab, -16.5, 48.7, 8.4, 3.0, WHITE)):
+        m.box(x, y, L - .03, w, d, .05, c)
+    # Avalon roofline cornice & corner quoins
+    for x0, x1, y, z, w_face in ((-28.2, 28.2, -.22, L, 56.6),):
+        shell.box(0, y, z - .14, w_face, .22, .18, WHITE)
+        shell.box(0, y, z + .14, w_face + .2, .32, .16, ROSE)
+    for cx, cy, z_top in ((-27.95, 0.05, L), (27.95, 0.05, L), (-27.95, 8.95, H), (27.95, 8.95, H), (-27.95, 49.95, L), (27.95, 49.95, H)):
+        for k in range(int((z_top - .3) / .55)):
+            shell.box(cx, cy, .32 + k * .55, .36 if k % 2 else .46, .36 if k % 2 else .46, .48, WHITE if k % 2 else CREAMY)
     hard(0, 4.5, L + .15, 56, 9, .3)
     hard(-17, 44, L + .15, 22, 12, .3)
     for x0, x1, ya, yb in ((-28.3, 28.3, 8.8, 38.15), (-6.3, 28.3, 38.15, 50.3)):
@@ -493,14 +510,18 @@ def build_machines():
         a, b = k * tau / 20, (k + 1) * tau / 20
         for r0, r1, z0, z1, c in ((3.1, 3.8, .6, 2.0, ROSE), (3.8, 3.8, 2.0, 4.3, PINK if k % 4 < 2 else WHITE), (3.8, 4.0, 4.3, 4.4, SUN), (4.0, 4.0, 4.4, 4.7, SUN), (4.0, 3.6, 4.7, 4.7, SUN), (3.6, 3.6, 4.7, 3.4, "f7dde4")):
             tri(hall, [(x + r0 * cos(a), y + r0 * sin(a), z0), (x + r0 * cos(b), y + r0 * sin(b), z0), (x + r1 * cos(b), y + r1 * sin(b), z1), (x + r1 * cos(a), y + r1 * sin(a), z1)], c)
-    hall.lathe([(0, 2.4, 2.4, y, x), (.7, 3.15, 3.15, y, x)], DARK, 16)
+    hall.lathe([(0, 2.4, 2.4, y, x), (.7, 3.15, 3.15, y, x), (2.4, 3.55, 3.55, y, x)], DARK, 16)
+    for k in range(18):
+        a = k * 2.1
+        r = .7 + 2.4 * ((k % 6) / 6.0)
+        hall.ball(x + r * cos(a), y + r * sin(a), 3.35 + .08 * (k % 3), .26, (WHITE, CHERRY, SUN, MINT)[k % 4], 7, 5)
     for a in (0, pi / 4):
         hard(x, y, 2.35, 6.9, 6.9, 4.7, a)
     m = Builder()
-    m.lathe([(0, 3.6, 3.6), (.02, 3.6, 3.6)], ROSE, 20)
-    for k in range(3):
-        m.strand([(.4 * j * cos(k * tau / 3 + j * .42), .4 * j * sin(k * tau / 3 + j * .42), .03, .05 + .02 * j) for j in range(1, 9)], (WHITE, PINK, "fbe3ea")[k], 5)
-    S.add(m, "Goo", (x, y, 3.92))
+    rings = [[(r * cos(t * tau / 24), r * sin(t * tau / 24), .02 * sin(r * 2.4 - t * .5)) for t in range(24)] for r in (.3, 1.0, 1.8, 2.7, 3.56)]
+    m.surface(rings, ROSE, closed=True, caps=False)
+    m.lathe([(0, .3, .3), (.01, .3, .3)], ROSE, 16)
+    S.add(m, "Goo", (x, y, 3.92), see_through=(ROSE, .72))
     m = Builder()
     m.rod((0, 0, 0), (0, 0, 6.3), .18, "c3c9cc", 8)
     for s in (-1, 1):
@@ -663,9 +684,9 @@ def build_low():
     block(low, 0, 7.6, 0, 5.2, .9, 1.1, ROSE, .08)            # desk
     low.box(0, 7.6, 1.13, 5.5, 1.2, .08, WHITE)
     worker(0, 8.45, 180, WAVE, ROSE, "porkpie")
-    low.cbox(0, 8.78, 3.1, 7.2, .12, 1.3, TEALS, .04)
-    signs.text("FACTORY TOURS", 0, 8.7, 3.3, .62, WHITE, "-y")
-    signs.text("HOP ON. HOLD ON.", 0, 8.7, 2.75, .3, SUN, "-y")
+    low.cbox(0, 8.78, 3.72, 7.2, .12, 1.25, TEALS, .04)
+    signs.text("FACTORY TOURS", 0, 8.7, 3.95, .62, WHITE, "-y")
+    signs.text("HOP ON. HOLD ON.", 0, 8.7, 3.38, .3, SUN, "-y")
     for k in range(4):                                       # portraits of great sweets
         x = (-5.4, -4.2, 4.2, 5.4)[k]
         low.cbox(x, 8.8, 2.1, .9, .08, 1.1, GOLD, .03)
@@ -808,28 +829,28 @@ def build_lab():
     signs.text("MICE ONLY", X + .13, 40.0, 1.1, .22, WHITE, "+x")
     for k in range(5):
         lab.box(-27.0 + k * .35, 41.2, .06 + .03 * k, .2, .2, .12 + .06 * k, CANDY[k])
-    golden(1, (-26.8, 39.6, .45), "shrink", .55)
-    # heavy button and the shutter it opens
+    golden(1, (-26.3, 40.0, .38), "shrink", .55)
+    # heavy button and the tall Big-People shutter it opens (3.6m tall so grown Big Chew visitors fit cleanly!)
     lab.lathe([(0, 1.1, 1.1, 40.6, -11.4), (.08, 1.1, 1.1, 40.6, -11.4)], DARK, 16)
     m = Builder()
     m.lathe([(0, .85, .85), (.16, .85, .85), (.2, .78, .78)], CHERRY, 16)
     S.add(m, "Button", (-11.4, 40.6, .08))
     LAY["button"] = [-11.4, 40.6]
-    lab.cbox(-11.4, 38.25, 2.4, 2.8, .1, .7, SUN, .03)
-    signs.text("BIG PEOPLE ONLY", -11.4, 38.33, 2.4, .28, INK, "+y")
+    lab.cbox(-11.4, 38.25, 3.75, 2.8, .1, .7, SUN, .03)
+    signs.text("BIG PEOPLE ONLY", -11.4, 38.33, 3.75, .28, INK, "+y")
     X, Y1 = -8.9, 41.8
-    for y0, y1, z0, z1 in ((38.15, 38.8, 0, 3.0), (41.2, Y1, 0, 3.0), (38.8, 41.2, 2.5, 3.0)):
+    for y0, y1, z0, z1 in ((38.15, 38.8, 0, 4.1), (41.2, Y1, 0, 4.1), (38.8, 41.2, 3.6, 4.1)):
         lab.box(X, (y0 + y1) / 2, (z0 + z1) / 2, .2, y1 - y0, z1 - z0, LILAC)
         hard(X, (y0 + y1) / 2, (z0 + z1) / 2, .2, y1 - y0, z1 - z0)
-    lab.box(-7.5, Y1, 1.5, 2.9, .2, 3.0, LILAC)
-    hard(-7.5, Y1, 1.5, 2.9, .2, 3.0)
-    lab.box(-7.5, 39.95, 3.05, 3.0, 3.9, .12, WHITE)
+    lab.box(-7.5, Y1, 2.05, 2.9, .2, 4.1, LILAC)
+    hard(-7.5, Y1, 2.05, 2.9, .2, 4.1)
+    lab.box(-7.5, 39.95, 4.15, 3.0, 3.9, .12, WHITE)
     m = Builder()
-    for k in range(6):
-        m.box(0, 0, .21 + k * .42, .12, 2.4, .38, (WHITE, ROSE)[k % 2])
+    for k in range(8):
+        m.box(0, 0, .22 + k * .44, .12, 2.4, .40, (WHITE, ROSE)[k % 2])
     S.add(m, "Shutter", (X, 40.0, 0))
-    LAY["shutter"] = dict(at=[X, 40.0], size=[2.4, 2.5])
-    golden(2, (-7.4, 40.0, 1.2), "grow", 1.0)
+    LAY["shutter"] = dict(at=[X, 40.0], size=[2.4, 3.6])
+    golden(2, (-7.4, 40.0, 1.35), "grow", 1.0)
 
 
 def golden(k, at, kind, size):
