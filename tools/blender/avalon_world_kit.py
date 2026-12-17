@@ -551,17 +551,18 @@ def add_ashlar_relief(m: Builder, x0, y0, x1, y1, z0, z1, normal_dir="-y", col=S
         m.box(x0 + dx * t + nx, y0 + dy * t + ny, bz, 0.68 if k % 2 == 0 else 0.92, 0.14, 0.34, col, tilt_z=ang)
 
 
-def add_wainscot_and_tile_floor(m: Builder, cx, cy, z0, w, d, c1=CREAM, c2=SLATE, wainscot=NAVY, rail=TEAK):
+def add_wainscot_and_tile_floor(m: Builder, cx, cy, z0, w, d, c1=CREAM, c2=SLATE, wainscot=NAVY, rail=TEAK, include_floor=True):
     """Checkered Avalon floor + rich interior wainscoting dado rail around perimeter walls."""
-    nx = max(4, int(w / 1.0))
-    ny = max(4, int(d / 1.0))
-    tw, td = (w - 0.45) / nx, (d - 0.45) / ny
-    for i in range(nx):
-        for j in range(ny):
-            col_t = c1 if (i + j) % 2 == 0 else c2
-            tx = cx - (w - 0.45) * 0.5 + (i + 0.5) * tw
-            ty = cy - (d - 0.45) * 0.5 + (j + 0.5) * td
-            m.box(tx, ty, z0 + 0.015, tw - 0.02, td - 0.02, 0.03, col_t)
+    if include_floor:
+        nx = max(4, int(w / 1.0))
+        ny = max(4, int(d / 1.0))
+        tw, td = (w - 0.45) / nx, (d - 0.45) / ny
+        for i in range(nx):
+            for j in range(ny):
+                col_t = c1 if (i + j) % 2 == 0 else c2
+                tx = cx - (w - 0.45) * 0.5 + (i + 0.5) * tw
+                ty = cy - (d - 0.45) * 0.5 + (j + 0.5) * td
+                m.box(tx, ty, z0 + 0.015, tw - 0.02, td - 0.02, 0.03, col_t)
     # Interior dado wainscot + oak chair rail (set 0.14 inside walls)
     iw, id_ = w - 0.48, d - 0.48
     for sx in (-iw * 0.5, iw * 0.5):

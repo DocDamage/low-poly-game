@@ -1,9 +1,9 @@
 """Avalon-style Colossus Quarry: Open-Pit Terraces, Excavators, Underground Mining, Crushers & Conveyors (Blender 5.3).
 
-Styled to match WorldBuilder's Avalon terrain, foliage & Story/1928 industrial palette:
-stratified limestone/ochre quarry benches, pine-fringed rim meadow, solid earth haul ramps,
-floodlight & safety bollards, diesel fuel station, checkered wainscoting service interiors,
-cutaway Underground Drift & Hoist Shaft, animated Crusher Drums & Overland Conveyors.
+Matched to WorldBuilder's Avalon craft & industrial benchmarks: banded limestone/ochre quarry benches,
+pine-fringed rim meadow, scree talus boulders, rotary blast-hole drill rig, wheel loader, weighbridge
+truck scale & boom gate, spare tire/cable yard, diesel depot, checkered wainscoting service bay & control booth,
+cutaway Underground Drift & Hoist Shaft, animated Crusher Drums, Overland Conveyors & live crew.
 
 Exports:
   ColossusQuarry_Pit_Crushers_Mines.blend
@@ -12,6 +12,7 @@ Renders:
   quarry_overview.png
   quarry_crusher_and_conveyors.png
   quarry_underground_and_pit.png
+  quarry_pit_eyelevel.png
 """
 
 import math
@@ -35,10 +36,15 @@ from avalon_world_kit import (
     OLIVE, ORANGE, PALE, PANTS, PLUM, RED, ROOFGREEN, RUST, RUST_RED,
     SAFELIGHT, SAGE, SAIL, SAND, SEAL, SKIN, SLATE, SNOW, STEEL, STONE, STRAW,
     TEAK, TEAL, TIRE, TRIM, WATER_DEEP, WATER_SURFACE, Builder, Piece,
-    add_ashlar_relief, add_avalon_lamp, add_bunting_strand, add_pine_tree,
-    add_slatted_counter, add_wainscot_and_tile_floor, avalon_paint,
-    build_cornice, build_ocean_sheet, build_signboard_3d, clean_export_glb,
-    family, fresh, furn_barrel, furn_desk_and_chair, wall_pierced,
+    add_ashlar_relief, add_avalon_lamp, add_pine_tree, add_slatted_counter,
+    add_wainscot_and_tile_floor, avalon_paint, build_cornice,
+    build_ocean_sheet, build_signboard_3d, clean_export_glb, family, fresh,
+    furn_barrel, furn_desk_and_chair, furn_staircase, wall_pierced,
+)
+from avalon_interior_kit import (
+    add_bordered_rug, add_packed_bookcase, add_pendant_saucer_lamp,
+    add_potted_plant, add_sofa_with_pillows, add_wall_painting,
+    place_cast_crowd_figures,
 )
 from build_quarry_machinery_cast import (
     CYAN_GLOW, build_bucket_wheel_excavator, build_haul_truck,
@@ -49,19 +55,18 @@ HERE = wk.kit.HERE = HERE_DIR
 
 
 def build_open_pit_terraces(coll):
-    """Stratified 4-tier open-pit mine plunging Z=+10.5 down to Z=0.0 w/ solid haul ramps, pines & Sump Water."""
+    """Stratified 4-tier open-pit mine + solid haul ramps + Weighbridge + Fuel/Tire/Explosives Yards + Sump Water."""
     p = Piece("Quarry_OpenPit_Terraces", coll)
     m = p.m
 
-    # Stratified Outer Rim Decks (`Z = 10.5`) w/ split North Rim framing Underground Drift (-18.2..+0.2)!
-    m.box(29.5,   2.0, 5.25, 23.0, 72.0, 10.5, CANVAS)  # East Industrial Limestone Platform
-    m.box(-8.0,  32.0, 5.25, 56.0, 12.0, 10.5, PALE)    # Far North Rim Deck
-    m.box(-27.0, 23.0, 5.25, 17.6,  6.0, 10.5, STONE)   # NW Rim beside Cave
-    m.box(  9.2, 23.0, 5.25, 18.0,  6.0, 10.5, CANVAS)  # NE Rim beside Cave
-    m.box(-31.0, -2.0, 5.25, 10.0, 64.0, 10.5, SAND)    # West Rim Escarpment
-    m.box(-6.0, -27.0, 5.25, 60.0, 14.0, 10.5, CANVAS)  # South Rim Wall
+    # Outer Rim Decks (`Z = 10.5`) split cleanly around North Underground Drift (`x=-18.2..+0.2`)
+    m.box(29.5,   2.0, 5.25, 23.0, 72.0, 10.5, CANVAS)
+    m.box(-8.0,  32.0, 5.25, 56.0, 12.0, 10.5, PALE)
+    m.box(-27.0, 23.0, 5.25, 17.6,  6.0, 10.5, STONE)
+    m.box(  9.2, 23.0, 5.25, 18.0,  6.0, 10.5, CANVAS)
+    m.box(-31.0, -2.0, 5.25, 10.0, 64.0, 10.5, SAND)
+    m.box(-6.0, -27.0, 5.25, 60.0, 14.0, 10.5, CANVAS)
 
-    # Verdant Avalon Rim Meadow (`LAWN`) & Granite Outcrops on Un-Mined Outer Perimeter!
     m.box(-33.5, -2.0, 10.55, 5.5, 64.0, 0.14, LAWN)
     m.box( -6.0, -30.5, 10.55, 68.0, 6.8, 0.14, LAWN)
     m.box(-27.0, 34.0, 10.55, 16.0, 7.5, 0.14, LAWN)
@@ -69,21 +74,48 @@ def build_open_pit_terraces(coll):
     for ptx, pty, sc in ((-33.5, -22.0, 1.25), (-33.5, -8.0, 1.1), (-33.0, 10.0, 1.3), (-33.0, 24.0, 1.15),
                          (-22.0, -31.5, 1.2), (-6.0, -31.5, 1.05), (10.0, -31.0, 1.3), (36.0, 28.0, 1.2)):
         add_pine_tree(m, ptx, pty, 10.6, scale=sc)
-    # Hazard Rim Berm Boulders & Safety Guard Bollards along South & West Pit Drop-Offs!
+
     for bx_r in range(-22, 16, 4):
         m.box(bx_r, -20.2, 10.85, 0.35, 0.35, 0.72, MARIGOLD if (bx_r // 4) % 2 == 0 else INK)
     for by_r in range(-18, 18, 4):
         m.box(-25.8, by_r, 10.85, 0.35, 0.35, 0.72, MARIGOLD if (by_r // 4) % 2 == 0 else INK)
 
-    # Twin Diesel Fuel Storage Tanks & Quarry Floodlight Towers on South-West Rim
-    for fy_t in (-24.5, -26.8):
+    # South Rim Quarry Operations: Twin Fuel Tanks + Giant Tire Stack + Cable Spools + Weighbridge Truck Scale!
+    for fy_t in (-24.2, -26.8):
         m.lathe([(10.6, 1.05, 1.05, fy_t, -22.0), (13.2, 1.05, 1.05, fy_t, -22.0)], RUST_RED, 12)
         m.box(-22.0, fy_t, 13.3, 1.4, 1.4, 0.18, MARIGOLD)
+    # Spare Giant Quarry Tire Yard & Cable Reels (`x=-11..-5, y=-24.5, Z=10.5`)
+    for tx_s, tz_s in ((-11.5, 10.95), (-9.2, 10.95), (-10.4, 11.75)):
+        m.lathe([(tz_s - 0.35, 0.95, 0.95, -24.5, tx_s), (tz_s + 0.35, 0.95, 0.95, -24.5, tx_s)], TIRE, 12)
+        m.disc(tx_s, -24.5, tz_s, 0.45, 0.74, MARIGOLD, "z", 8)
+    for crx in (-5.5, -3.5):
+        m.disc(crx, -24.5, 11.35, 0.85, 0.95, TEAK, "x", 10)
+        m.disc(crx, -24.5, 11.35, 0.58, 0.70, CHROME, "x", 10)
+
+    # Weighbridge Truck Scale Platform + Scalehouse Gate & Boom Barrier (`x=+6.5, y=-24.0, Z=10.5`)
+    m.box(6.5, -24.0, 10.62, 8.2, 3.8, 0.24, STEEL)
+    m.box(6.5, -24.0, 10.76, 7.6, 3.2, 0.06, COAL)
+    m.box(6.5, -26.8, 12.0, 3.6, 2.6, 2.9, PALE)
+    m.box(6.5, -26.8, 13.55, 4.0, 3.0, 0.24, ROOFGREEN)
+    m.box(6.5, -25.48, 12.2, 2.2, 0.06, 0.95, CLEAR_GLASS)
+    m.cbox(2.2, -23.8, 11.3, 0.45, 0.45, 1.5, MARIGOLD, 0.02)
+    m.box(4.2, -23.8, 11.85, 4.0, 0.10, 0.12, RED)  # boom barrier arm
+    build_signboard_3d(p, "WEIGHBRIDGE 248 T", 6.5, -25.45, 13.2, 4.4, h=0.48, bg=NAVY, trim=MARIGOLD, ink=CYAN_GLOW, facing="-y")
+
+    # Blasted Bench Equipment: Rotary Blast-Hole Drill Rig on Tier 1 West Bench (`-23.5, 4.0, 7.0`)!
+    dx_b, dy_b, dz_b = -23.5, 4.0, 7.0
+    m.cbox(dx_b, dy_b, dz_b + 0.45, 0.75, 3.4, 0.75, COAL, 0.12)
+    m.cbox(dx_b - 1.5, dy_b, dz_b + 0.45, 0.75, 3.4, 0.75, COAL, 0.12)
+    m.cbox(dx_b - 0.75, dy_b, dz_b + 1.35, 2.2, 3.2, 1.2, MARIGOLD, 0.05)
+    m.box(dx_b - 0.75, dy_b + 1.4, dz_b + 4.8, 0.85, 0.65, 6.4, STEEL)
+    m.rod((dx_b - 0.75, dy_b + 1.8, dz_b + 0.1), (dx_b - 0.75, dy_b + 1.8, dz_b + 8.0), 0.11, CHROME, 8)
+    m.ball(dx_b - 0.75, dy_b + 1.8, dz_b + 8.1, 0.18, FIRE_GLOW, 6, 4)
+
     for flx, fly in ((-25.0, -19.5), (17.5, -19.5), (17.5, 19.5)):
         m.rod((flx, fly, 10.5), (flx, fly, 17.5), 0.14, STEEL, 8)
         m.box(flx, fly, 17.6, 1.2, 0.45, 0.55, LAMPGLOW)
 
-    # Tier 1 Bench (Z = 7.0) — banded OCHRE/SAND strata w/ ashlar rock relief!
+    # Stratified Quarry Benches + Ashlar Rock Faces
     m.box(15.5,  0.0, 3.5, 5.0, 40.0, 7.0, OCHRE)
     m.box(-23.5, 0.0, 3.5, 5.0, 40.0, 7.0, OCHRE)
     m.box(-4.0, -18.0, 3.5, 38.0, 4.5, 7.0, OCHRE)
@@ -92,14 +124,12 @@ def build_open_pit_terraces(coll):
     add_ashlar_relief(m, -18.0, -15.8, 12.0, -15.8, 3.8, 6.6, "+y", CANVAS)
     add_ashlar_relief(m,  13.2, -14.0, 13.2,  14.0, 3.8, 6.6, "-x", CANVAS)
 
-    # Tier 2 Bench (Z = 3.5) — warm pale limestone BEDDING (`BEACH`)!
     m.box(11.0,  0.0, 1.75, 4.5, 32.0, 3.5, BEACH)
     m.box(-19.0, 0.0, 1.75, 4.5, 32.0, 3.5, BEACH)
     m.box(-4.0, -14.0, 1.75, 30.0, 4.0, 3.5, BEACH)
     m.box(-19.8, 14.0, 1.75, 3.2,  4.0, 3.5, BEACH)
     m.box(  6.8, 14.0, 1.75, 13.2, 4.0, 3.5, BEACH)
 
-    # Deep Pit Floor (Z = 0.0) + Sump Water Basin (`WATER_DEEP` bed)
     m.box(-4.0, 0.0, -0.35, 30.0, 26.0, 0.70, SEAL)
     sx, sy = 4.0, -7.5
     m.box(sx, sy, -0.25, 8.6, 7.4, 0.15, WATER_DEEP)
@@ -108,7 +138,6 @@ def build_open_pit_terraces(coll):
     m.cbox(sx - 3.6, sy, 0.55, 1.5, 1.3, 0.9, RUST_RED, 0.04)
     m.rod((sx - 3.6, sy, 0.85), (sx - 2.0, sy, -0.10), 0.12, STEEL, 8)
 
-    # SOLID Sloped Earth & Gravel Haul Road Switchback Ramps (never thin open stairs!)
     def add_haul_ramp(rx, y0, z0, y1, z1, rw, col_r):
         steps = 12
         dy = (y1 - y0) / steps
@@ -117,17 +146,23 @@ def build_open_pit_terraces(coll):
             yc = y0 + (k + 0.5) * dy
             zt = z0 + (k + 1) * dz
             m.box(rx, yc, zt * 0.5, rw, abs(dy) + 0.15, zt, col_r)
-        # Safety earth berm along pit-facing edge of ramp
-        ang_r = atan2(z1 - z0, abs(y1 - y0))
-        L_r = math.hypot(y1 - y0, z1 - z0)
-        m.box(rx + rw * 0.45, (y0 + y1) * 0.5, (z0 + z1) * 0.5 + 0.25, 0.35, L_r, 0.45, STONE,
-              tilt_x=-ang_r if y1 > y0 else ang_r)
 
     add_haul_ramp(-16.5, -10.5, 0.0,  8.0,  3.5, 3.8, BEACH)
     add_haul_ramp(-21.5,   8.0, 3.5, -12.0, 7.0, 3.8, OCHRE)
     add_haul_ramp(-27.0, -14.0, 7.0,  14.0, 10.5, 4.0, CANVAS)
 
-    for ox, oy, sz in ((-9.5, -4.5, 1.1), (-7.0, 3.5, 0.9), (-11.0, 5.2, 1.25), (1.5, -1.5, 0.85)):
+    # Front-End Articulated Quarry Wheel Loader working near Drift Portal (`x=-5.2, y=6.5, Z=0.0`)
+    wx_l, wy_l = -5.2, 6.2
+    m.cbox(wx_l, wy_l, 0.95, 1.85, 3.2, 0.95, MARIGOLD, 0.05)
+    m.box(wx_l, wy_l - 0.5, 1.95, 1.35, 1.45, 1.25, COAL)
+    m.box(wx_l, wy_l + 0.24, 2.0, 1.15, 0.06, 0.85, CLEAR_GLASS)
+    m.cbox(wx_l, wy_l + 2.25, 0.55, 2.25, 1.05, 0.85, COAL, 0.06)
+    for tx_w in (-1.05, 1.05):
+        for ty_w in (-1.05, 1.05):
+            m.disc(wx_l + tx_w, wy_l + ty_w, 0.62, 0.62, 0.42, TIRE, "x", 10)
+
+    # Scree Talus Boulders & Pit Floor Rock Piles
+    for ox, oy, sz in ((-9.5, -4.5, 1.1), (-7.0, 3.5, 0.9), (-11.0, 5.2, 1.25), (1.5, -1.5, 0.85), (9.5, -11.5, 1.4)):
         m.cbox(ox, oy, sz * 0.4, sz * 1.2, sz, sz * 0.8, STONE, 0.18)
 
     ob = p.done()
@@ -161,6 +196,8 @@ def build_underground_mine_and_hoist(coll):
         m.box(cx, ry, 4.05, 17.2, 0.35, 0.35, TEAK)
         m.ball(-16.9, ry, 3.3, 0.14, LAMPGLOW, 6, 4)
         m.ball( -1.1, ry, 3.3, 0.14, LAMPGLOW, 6, 4)
+    # Continuous ventilation air-duct conduit pipe suspended along East rib!
+    m.rod((-1.1, cy0, 2.8), (-1.1, cy1, 2.8), 0.22, STEEL, 10)
 
     for ox, oy, oz, col_v in ((-17.6, 17.0, 1.8, AMBER), (-17.5, 20.5, 2.3, CYAN_GLOW),
                               (-12.5, 24.7, 2.1, AMBER), (-5.5,  24.7, 1.7, CYAN_GLOW)):
@@ -199,7 +236,7 @@ def build_underground_mine_and_hoist(coll):
 
 
 def build_crushers_conveyors_and_bay(coll):
-    """Primary Gyratory Crusher w/ Animated Drums, Conveyors, Stockpiles & Checkered Service Bay."""
+    """Primary Gyratory Crusher, Dust Cyclone Silo, Conveyors, Stockpiles & Brimming Checkered Service Bay."""
     made = []
 
     cx, cy, cz = 22.5, -2.0, 10.5
@@ -209,11 +246,18 @@ def build_crushers_conveyors_and_bay(coll):
     for lx in (cx - 3.6, cx + 3.6):
         for ly in (cy - 3.6, cy + 3.6):
             m.box(lx, ly, cz + 2.8, 0.55, 0.55, 5.6, STEEL)
+    # Cross-bracing & Crusher Maintenance Stairway on North side
+    m.rod((cx - 3.6, cy - 3.6, cz + 0.5), (cx + 3.6, cy - 3.6, cz + 5.0), 0.10, STEEL, 6)
+    m.rod((cx + 3.6, cy - 3.6, cz + 0.5), (cx - 3.6, cy - 3.6, cz + 5.0), 0.10, STEEL, 6)
+    furn_staircase(m, (28.5, -6.2), (28.5, -2.2), cz, cz + 2.85, width=1.15, col_step=STEEL, col_rail=MARIGOLD)
     m.box(cx - 2.6, cy, cz + 4.4, 0.55, 5.2, 2.8, MARIGOLD)
     m.box(cx + 2.6, cy, cz + 4.4, 0.55, 5.2, 2.8, MARIGOLD)
     m.box(cx, cy - 2.6, cz + 4.4, 5.2, 0.55, 2.8, MARIGOLD)
     m.box(cx, cy + 2.6, cz + 4.4, 5.2, 0.55, 2.8, MARIGOLD)
     m.box(cx, cy, cz + 2.4, 4.8, 4.8, 1.2, COAL)
+    # Cylindrical Dust Cyclone Hopper Silo next to Screen House (`26.8, +6.5, cz`)
+    m.lathe([(cz + 1.5, 0.25, 0.25, 6.5, 26.8), (cz + 4.0, 1.35, 1.35, 6.5, 26.8), (cz + 6.5, 1.35, 1.35, 6.5, 26.8)], STEEL, 12)
+    m.cone(26.8, 6.5, cz + 6.5, 1.45, 0.15, 0.9, NAVY, n=12)
     build_signboard_3d(pc, "COLOSSUS CRUSHER #1", cx, cy - 3.4, cz + 5.8, 5.8, h=0.58,
                        bg=NAVY, trim=MARIGOLD, ink=CREAM, facing="-y")
 
@@ -227,6 +271,7 @@ def build_crushers_conveyors_and_bay(coll):
     wall_pierced(m, (bx + 2.2, by - 2.2), (bx + 2.2, by + 2.2), bz, 3.0, 0.18, PALE, [], trim_col=COAL)
     wall_pierced(m, (bx + 2.2, by + 2.2), (bx - 2.2, by + 2.2), bz, 3.0, 0.18, PALE, [], trim_col=COAL)
     furn_desk_and_chair(m, bx - 0.6, by, bz + 0.05, col_desk=INK, has_monitor=True, rot_z=pi * 0.5)
+    add_pendant_saucer_lamp(mr, bx, by, bz + 2.95, drop=0.65, r=0.38)
     mr.box(bx, by, bz + 3.1, 4.8, 4.8, 0.22, COAL)
 
     ob_c = pc.done(); ro_c = rpc.done(); ro_c.parent = ob_c
@@ -312,8 +357,14 @@ def build_crushers_conveyors_and_bay(coll):
                  [{"kind": "window", "s": 0.0, "w": 2.8, "z0": 1.0, "z1": 2.6}], trim_col=MARIGOLD, glass_col=CLEAR_GLASS)
     wall_pierced(m, (bx + hl, by + hw), (bx - hl, by + hw), bz + 0.16, bh - 0.16, 0.24, SLATE, [], trim_col=MARIGOLD)
     wall_pierced(m, (bx - hl, by + hw), (bx - hl, by - hw), bz + 0.16, bh - 0.16, 0.24, SLATE, [], trim_col=MARIGOLD)
+    # Brimming Interior: Slatted Parts Counter, Safety Manual Bookcase, Welding Barrels, Tool Chest, Bench & Blueprints!
     add_slatted_counter(m, bx + 2.8, by - 1.2, bz + 0.19, length=2.8, col_body=NAVY, col_slat=TEAK, col_top=CREAM)
+    add_packed_bookcase(m, bx + 0.2, by + hw - 0.55, bz + 0.19, w=2.0, h=2.1, rot_z=0.0)
+    add_wall_painting(m, bx + 3.4, by + hw - 0.25, bz + 2.8, facing="-y", accent=MARIGOLD)
+    m.cbox(bx - 1.8, by + 2.0, bz + 0.65, 1.8, 0.85, 0.95, RED, 0.03)  # mechanics snap-on tool chest
     mr.box(bx, by, bz + 4.2, bl - 0.8, 0.55, 0.45, MARIGOLD)
+    add_pendant_saucer_lamp(mr, bx - 2.4, by, bz + bh - 0.1, drop=0.85, r=0.48)
+    add_pendant_saucer_lamp(mr, bx + 2.4, by, bz + bh - 0.1, drop=0.85, r=0.48)
     furn_desk_and_chair(m, bx + 3.4, by + 2.0, bz + 0.19, col_desk=INK, has_monitor=True, rot_z=0.0)
     furn_barrel(m, bx - 4.2, by + 2.4, bz + 0.19, r=0.35, h=0.92, col=RED)
     furn_barrel(m, bx - 3.2, by + 2.4, bz + 0.19, r=0.35, h=0.92, col=TEAL)
@@ -327,8 +378,16 @@ def build_crushers_conveyors_and_bay(coll):
 
     made.append(build_bucket_wheel_excavator(coll, "Pit_BucketWheel_Excavator", pos=(-12.5, -2.5, 0.0), rot_z=radians(-35)))
     made.append(build_hydraulic_excavator(coll, "Pit_Feeder_Excavator", pos=(0.5, 4.0, 0.0), rot_z=radians(-85)))
-    ht = build_haul_truck(coll, "Rim_Dump_HaulTruck", pos=(22.5, -10.5, 10.5), rot_z=radians(15))
-    made.append(ht)
+    made.append(build_haul_truck(coll, "Rim_Dump_HaulTruck", pos=(22.5, -10.5, 10.5), rot_z=radians(15)))
+
+    # Populate Mine Crew at Crusher Booth, Underground Tunnel, Weighbridge & Service Bay!
+    place_cast_crowd_figures(coll, [
+        (28.5, -2.0, cz + 2.85, -pi * 0.5, False),  # Crusher operator inside glass booth
+        (-4.5, 20.5, 0.08, 0.0, False),             # Underground driller beside jumbo
+        (-7.6, 12.0, 0.08, pi, False),              # Underground miner at rail cart
+        ( 6.5, -22.2, 10.78, pi, False),            # Weighbridge safety inspector
+        (bx + 2.8, by - 0.5, bz + 0.19, 0.0, False),# Mechanics lead at parts counter
+    ], tag="Quarry_Live_Crew")
     return made
 
 
@@ -358,6 +417,7 @@ def main():
         stage(sun=(48, 0, 145), strength=3.1, sky="b9d0de", sky_strength=0.80)
         shoot("quarry_overview.png", (8.0, -64.0, 52.0), (4.0, 4.0, 6.0), 26, (1600, 860))
         shoot("quarry_crusher_and_conveyors.png", (38.0, -32.0, 28.0), (20.0, 4.0, 10.5), 28, (1600, 860))
+        shoot("quarry_pit_eyelevel.png", (2.0, -13.0, 4.2), (-6.0, 6.5, 2.2), 26, (1600, 860))
         for ob in bpy.data.objects:
             if ob.name.endswith("_Roof"):
                 ob.hide_render = True

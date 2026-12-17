@@ -1,8 +1,8 @@
 """Avalon-style Horizon Observatory: Working Telescopes, Research Stations, Mountain Cable Cars & Mysterious Space Signals (Blender 5.3).
 
-Styled after WorldBuilder's SnowMountain & ScienceMuseum landmarks: faceted alpine crags &
-snow-capped mountain flanks with evergreen pines, classical Roofgreen gable pediments, multi-globe
-Avalon lamps, checkered wainscoting interiors, animated cable cars & steerable telescope dome.
+Matched to WorldBuilder's SnowMountain & ScienceMuseum landmarks: craggy stepped alpine slopes with
+snow drifts, timber snow fences, solar panel farm, geodesic dome & Great Equatorial Refractor,
+orrery model, packed waveform & spectroscopy labs, lattice cable cars w/ riders & space signal anomaly.
 
 Exports:
   HorizonObservatory_Summit_Station.blend
@@ -11,6 +11,7 @@ Renders:
   observatory_overview.png
   observatory_cablecar_and_telescopes.png
   observatory_interiors_cutaway.png
+  observatory_lab_eyelevel.png
 """
 
 import math
@@ -40,6 +41,11 @@ from avalon_world_kit import (
     build_signboard_3d, clean_export_glb, family, fresh, furn_desk_and_chair,
     wall_pierced,
 )
+from avalon_interior_kit import (
+    add_bordered_rug, add_packed_bookcase, add_pendant_saucer_lamp,
+    add_potted_plant, add_sofa_with_pillows, add_wall_painting,
+    place_cast_crowd_figures,
+)
 from build_observatory_cast import CYAN_GLOW
 
 HERE = wk.kit.HERE = HERE_DIR
@@ -52,47 +58,77 @@ def cable_z(y):
 
 
 def build_mountain_and_tarn(coll):
-    """Sculpted faceted alpine granite ridge w/ north jagged peaks, pine trees, stone walks & glacier tarn."""
+    """Craggy layered alpine ridge w/ jagged rock buttresses, snow fences, solar array, weather mast & glacier tarn."""
     p = Piece("Obs_Mountain_Terrain", coll)
     m = p.m
 
-    # Lush Alpine Valley Foothills (`LAWN`) & curved road apron
-    m.box(2.0, -4.0, -1.2, 84.0, 78.0, 2.4, LAWN)
+    # Valley LAWN Meadow + Gravel Plaza + Pine Woods
+    m.box(2.0, -4.0, -1.2, 86.0, 82.0, 2.4, LAWN)
     m.box(2.0, -24.5, -0.05, 58.0, 16.0, 0.22, PALE)
 
-    # Faceted Sloped Mountain Slope 1: Valley -> Mid-Slope Plateau (`Z = 0 -> 5.2`)
+    # Tier 1 -> Mid-Slope Plateau (`Z = 0 -> 5.2`) w/ craggy projecting rock buttresses!
     m.surface([
-        [(-32.0, -19.5, 0.0), (36.0, -19.5, 0.0), (36.0, 22.0, 0.0), (-32.0, 22.0, 0.0)],
-        [(-27.0, -14.0, 5.2), (31.0, -14.0, 5.2), (31.0, 21.0, 5.2), (-27.0, 21.0, 5.2)],
+        [(-32.0, -19.5, 0.0), (36.0, -19.5, 0.0), (36.0, 24.0, 0.0), (-32.0, 24.0, 0.0)],
+        [(-27.0, -14.0, 5.2), (31.0, -14.0, 5.2), (31.0, 23.0, 5.2), (-27.0, 23.0, 5.2)],
     ], STONE, closed=True)
     m.box(2.0, -5.0, 5.16, 56.0, 17.5, 0.18, SNOW)
-    m.box(10.0, -5.5, 5.24, 18.0, 11.5, 0.08, PALE)  # Mid-slope transit stone plaza!
+    m.box(10.0, -5.5, 5.24, 18.0, 11.5, 0.08, PALE)
 
-    # Faceted Sloped Mountain Slope 2: Mid-Slope -> Summit Observatory Mesa (`Z = 5.2 -> 12.0`)
+    # Tier 2 -> Summit Observatory Mesa (`Z = 5.2 -> 12.0`)
     m.surface([
-        [(-27.0, -0.5, 5.2), (31.0, -0.5, 5.2), (31.0, 24.0, 5.2), (-27.0, 24.0, 5.2)],
-        [(-24.0,  3.2, 12.0), (28.0, 3.2, 12.0), (28.0, 23.0, 12.0), (-24.0, 23.0, 12.0)],
+        [(-27.0, -0.5, 5.2), (31.0, -0.5, 5.2), (31.0, 25.0, 5.2), (-27.0, 25.0, 5.2)],
+        [(-24.0,  3.2, 12.0), (28.0, 3.2, 12.0), (28.0, 24.0, 12.0), (-24.0, 24.0, 12.0)],
     ], SLATE, closed=True)
-    m.box(2.0, 13.0, 11.96, 51.0, 19.5, 0.18, SNOW)
-    # Summit Courtyard Flagstone Plaza linking Gondola Terminal -> Great Dome -> Decoding Lab -> Radio Dish!
+    m.box(2.0, 13.5, 11.96, 51.0, 20.5, 0.18, SNOW)
     m.box(4.5, 11.5, 12.04, 42.0, 14.0, 0.08, PALE)
 
-    # Backdrop Alpine Granite Peaks Rising North of Summit (`y=27.5..28.5`, clear BEHIND all buildings y<=18.2!)
-    for px, py, w_p, h_p in ((-18.0, 26.5, 6.8, 8.8), (-4.0, 27.8, 7.6, 11.2),
-                             (12.0, 27.5, 7.2, 9.6), (25.0, 26.0, 6.4, 8.0)):
-        m.cone(px, py, 11.8, w_p, 0.8, h_p, STONE, n=7)
-        m.cone(px, py, 11.8 + h_p * 0.55, w_p * 0.48, 0.35, h_p * 0.48, SNOW, n=7)
+    # Clustered Multi-Facet Craggy Ridge Outcrops & Jagged Rock Talus along cliffs & North Backdrop (`y=27..30`)
+    for rx, ry, rz, rw, rd, rh, rcol in (
+        (-21.0, -14.5, 2.2, 5.8, 3.2, 4.4, STONE), (-7.0, -14.2, 2.4, 4.8, 3.0, 4.8, SLATE),
+        (17.5, -14.5, 2.3, 6.4, 3.4, 4.5, STONE), (25.0, -14.0, 2.1, 4.6, 2.8, 4.2, SLATE),
+        (-20.0,  1.5, 8.2, 5.2, 3.0, 6.4, SLATE), ( 7.5,  1.6, 8.4, 4.8, 2.8, 6.2, STONE),
+        (22.5,   1.8, 8.5, 6.2, 3.2, 6.6, SLATE),
+    ):
+        m.cbox(rx, ry, rz, rw, rd, rh, rcol, 0.35)
+        m.cbox(rx + 1.2, ry - 0.6, rz - 1.2, rw * 0.55, rd * 0.65, rh * 0.6, STONE, 0.25)
 
-    # Evergreen Pine Forests (`add_pine_tree`) along Valley, Mid-Slope Flanks & Rim Edges
+    # Irregular Layered Alpine Ridges Rising North of Summit (`y=26.5..30.5`, clear behind all domes!)
+    for px, py, w_p, h_p, col_r in (
+        (-22.0, 27.5, 7.8, 8.5, SLATE), (-14.5, 28.5, 6.5, 10.2, STONE), (-5.5, 29.0, 9.2, 12.6, SLATE),
+        ( 4.0,  28.2, 7.2, 9.4, STONE), (13.5, 29.0, 8.6, 11.4, SLATE), (24.0, 27.5, 7.5, 9.0, STONE),
+    ):
+        m.cone(px, py, 11.8, w_p, 1.1, h_p, col_r, n=6)
+        m.cone(px, py, 11.8 + h_p * 0.52, w_p * 0.52, 0.45, h_p * 0.50, SNOW, n=6)
+
+    # Timber Alpine Safety Snow Fences along Mid-Slope & Summit Cliff Rims
+    for fx_row, fy_row, fz_row, count_f in ((-1.5, -13.6, 5.25, 14), (-1.5, 3.5, 12.05, 16)):
+        for k in range(count_f):
+            fx = fx_row - count_f + k * 2.2
+            if abs(fx - 2.0) < 2.4 or abs(fx + 14.0) < 3.5:
+                continue
+            m.box(fx, fy_row, fz_row + 0.45, 0.14, 0.14, 0.90, TEAK)
+            m.box(fx + 1.1, fy_row, fz_row + 0.65, 2.2, 0.08, 0.14, TEAK)
+
+    # Mid-Plateau Solar Panel Array (`x=-4.5, y=-6.0, Z=5.2`) + Auxiliary Geodesic Astrograph (`x=-5.5, y=-1.5`)
+    for spx in (-6.5, -3.5, -0.5):
+        for spy in (-8.5, -5.8):
+            m.rod((spx, spy, 5.2), (spx, spy, 6.0), 0.07, STEEL, 6)
+            m.box(spx, spy, 6.1, 2.2, 1.4, 0.10, NAVY, tilt_x=radians(28))
+            m.box(spx, spy, 6.16, 2.0, 1.2, 0.03, CLEAR_GLASS, tilt_x=radians(28))
+    # Secondary Mini Geodesic Dome + Weather Station Anemometer Mast (Mid-Slope East x=22.0, y=-5.5)
+    m.lathe([(5.2, 2.4, 2.4, -5.5, 22.0), (6.6, 2.3, 2.3, -5.5, 22.0)], PALE, 10)
+    m.cone(22.0, -5.5, 6.6, 2.4, 0.5, 1.8, ROOFGREEN, n=10)
+    m.rod((25.8, -4.5, 5.2), (25.8, -4.5, 10.2), 0.08, CHROME, 6)
+    m.ball(25.8, -4.5, 10.3, 0.18, LAMPGLOW, 6, 4)
+
     for ptx, pty, ptz, sc in (
         (-25.0, -24.0, 0.0, 1.35), (-22.0, -18.5, 0.0, 1.15), (25.0, -22.0, 0.0, 1.40),
         (28.0, -17.0, 0.0, 1.25), (3.0, -27.5, 0.0, 1.15), (-6.5, -26.5, 0.0, 1.20),
-        (-23.5, -9.5, 5.2, 1.10), (22.5, -10.5, 5.2, 1.15), (25.5, -3.0, 5.2, 1.0),
+        (-23.5, -9.5, 5.2, 1.10), (22.5, -10.5, 5.2, 1.15), (25.5, -2.0, 5.2, 1.0),
         (-21.5,  6.5, 12.0, 0.95), (26.5, 5.0, 12.0, 0.90),
     ):
         add_pine_tree(m, ptx, pty, ptz, scale=sc)
 
-    # Solid Stepped Granite Stairways w/ Warm Timber & Gold Railings (Valley -> Mid -> Summit)
     for x_s, y0, z0, y1, z1, n_st in ((1.5, -19.5, 0.0, -13.8, 5.26, 14), (2.5, -0.5, 5.2, 3.4, 12.06, 16)):
         dy = (y1 - y0) / n_st
         dz = (z1 - z0) / n_st
@@ -106,14 +142,12 @@ def build_mountain_and_tarn(coll):
             m.rod((rx, y0, z0), (rx, y0, z0 + 0.9), 0.06, INK, 6)
             m.rod((rx, y1, z1), (rx, y1, z1 + 0.9), 0.06, INK, 6)
 
-    # Ornate 3-Globe Avalon Lamps + Science Banners along Summit Promenade!
     for lx_l in (-7.8, 5.0, 17.5):
         add_avalon_lamp(m, lx_l, 7.2, 12.08, h=3.4, post_col=INK)
-    for bx_f, fcol, lbl in ((-6.2, MARIGOLD, "OPTICS"), (5.8, TEAL, "SIGNAL"), (17.2, RED, "ARRAY")):
+    for bx_f, fcol in ((-6.2, MARIGOLD), (5.8, TEAL), (17.2, RED)):
         m.rod((bx_f, 5.6, 12.08), (bx_f, 5.6, 15.2), 0.045, INK, 6)
         m.box(bx_f + 0.35, 5.6, 14.3, 0.65, 0.04, 1.4, fcol)
 
-    # Glacier Tarn Pond Basin (Valley East at +14.0, -23.0) w/ shoreline stones & reeds
     tx, ty = 14.0, -23.0
     m.lathe([(-0.8, 4.6, 4.6, ty, tx), (-0.45, 4.6, 4.6, ty, tx)], WATER_DEEP, 14)
     for k in range(14):
@@ -138,7 +172,7 @@ def build_mountain_and_tarn(coll):
 
 
 def build_cable_car_system(coll):
-    """Valley Station, Summit Station, support pylons, taut haul cables & 2 animated glTF gondolas."""
+    """Cross-braced alpine lift pylons, boarding stations, haul cables & animated gondolas."""
     p = Piece("Obs_CableCar_Line", coll)
     m = p.m
     lx = -14.0
@@ -162,8 +196,11 @@ def build_cable_car_system(coll):
     for py, z_gnd in ((-10.5, 5.2), (1.5, 5.2)):
         zc = cable_z(py)
         h_py = zc - z_gnd
+        m.box(lx, py, z_gnd + 0.35, 2.8, 1.8, 0.70, STONE)  # concrete footing pad
         for sx in (-0.85, 0.85):
             m.box(lx + sx, py, z_gnd + h_py * 0.5, 0.32, 0.42, h_py, STEEL)
+        m.rod((lx - 0.85, py, z_gnd + 0.6), (lx + 0.85, py, zc - 0.5), 0.08, STEEL, 6)
+        m.rod((lx + 0.85, py, z_gnd + 0.6), (lx - 0.85, py, zc - 0.5), 0.08, STEEL, 6)
         m.box(lx, py, zc - 0.15, 3.6, 0.55, 0.35, MARIGOLD)
         for track_x in (lx - 1.3, lx + 1.3):
             m.disc(track_x, py, zc, 0.32, 0.16, CHROME, "x", 10)
@@ -189,6 +226,7 @@ def build_cable_car_system(coll):
         gb.cbox(0.0, 0.0, -1.42, 1.85, 2.25, 0.18, trim_c, 0.04)
         gb.cbox(0.0, 0.0, -3.22, 1.85, 2.25, 0.18, CREAM, 0.04)
         gb.box(0.0,  0.0, -2.75, 1.80, 2.20, 0.78, trim_c)
+        gb.box(-0.55, 0.0, -2.70, 0.40, 1.8, 0.12, TEAK)  # cabin bench
         for cx_p in (-0.84, 0.84):
             for cy_p in (-1.04, 1.04):
                 gb.box(cx_p, cy_p, -2.22, 0.12, 0.12, 1.55, COAL)
@@ -207,7 +245,7 @@ def build_cable_car_system(coll):
 
 
 def build_great_observatory_dome(coll):
-    """Walkable hollow Summit Rotunda (checkered marble floor) + Revolving Dome + Equatorial Telescope."""
+    """Packed Great Equatorial Observatory Rotunda w/ Star Bookcases, Console & Animating Dome + Telescope."""
     cx, cy, cz = -2.0, 13.5, 12.0
     p = Piece("Obs_Main_Observatory", coll)
     rp = Piece("Obs_Main_Observatory_Roof", coll)
@@ -216,7 +254,6 @@ def build_great_observatory_dome(coll):
     n_seg = 8
     r_w = 4.6
     m.lathe([(cz, r_w + 0.35, r_w + 0.35, cy, cx), (cz + 0.18, r_w + 0.35, r_w + 0.35, cy, cx)], STONE, 16)
-    # Checkered marble rotunda floor (`PALE` / `SLATE` inside!)
     for gx in range(-3, 4):
         for gy in range(-3, 4):
             if math.hypot(gx, gy) <= 3.1:
@@ -235,8 +272,12 @@ def build_great_observatory_dome(coll):
                      trim_col=STONE, mul_col=TEAK, glass_col=CLEAR_GLASS)
 
     m.lathe([(cz + 0.18, 1.05, 1.05, cy, cx), (cz + 2.35, 0.72, 0.72, cy, cx)], STONE, 12)
-    furn_desk_and_chair(m, cx - 2.3, cy - 1.4, cz + 0.21, col_desk=TEAK, has_monitor=True, rot_z=0.5)
-    furn_desk_and_chair(m, cx + 2.3, cy - 1.4, cz + 0.21, col_desk=NAVY, has_monitor=True, rot_z=-0.5)
+    furn_desk_and_chair(m, cx - 2.4, cy - 1.4, cz + 0.21, col_desk=TEAK, has_monitor=True, rot_z=0.5)
+    furn_desk_and_chair(m, cx + 2.4, cy - 1.4, cz + 0.21, col_desk=NAVY, has_monitor=True, rot_z=-0.5)
+    add_packed_bookcase(m, cx - 1.6, cy + 3.4, cz + 0.21, w=1.7, h=2.0, rot_z=0.0)
+    add_packed_bookcase(m, cx + 1.6, cy + 3.4, cz + 0.21, w=1.7, h=2.0, rot_z=0.0)
+    add_potted_plant(m, cx - 3.0, cy + 1.4, cz + 0.21, scale=0.85)
+    add_wall_painting(m, cx, cy + 4.1, cz + 3.0, facing="-y", accent=NAVY)
     build_signboard_3d(p, "HORIZON GREAT REFRACTOR", cx, cy - r_w - 0.1, cz + 3.85, 5.2, h=0.52,
                        bg=NAVY, trim=GOLD, ink=CREAM, facing="-y")
 
@@ -302,10 +343,9 @@ def build_great_observatory_dome(coll):
 
 
 def build_research_stations_and_signals(coll):
-    """Classical Roofgreen-Gable Summit Lab + Solar Transit Station + Deep-Space Dish + Space Signal Anomaly."""
+    """Packed Astrophysics Decoding Lab + Solar Transit Station + Deep-Space Dish + Space Signal Anomaly."""
     made = []
 
-    # 1. SUMMIT ASTROPHYSICS & SIGNAL DECODING LAB (Story quoins, checkered floor, Roofgreen gable!)
     pl = Piece("Obs_Astrophysics_Lab", coll)
     rpl = Piece("Obs_Astrophysics_Lab_Roof", coll)
     m, mr = pl.m, rpl.m
@@ -327,13 +367,25 @@ def build_research_stations_and_signals(coll):
     build_quoins(m, lx, ly, ll, lw, lz + 0.16, lh - 0.16, col1=TEAL, col2=INK)
     add_flower_box(m, lx + 1.8, ly - hw, lz + 0.85, w=2.0, facing="-y")
 
-    add_slatted_counter(m, lx - 2.0, ly - 1.2, lz + 0.19, length=2.8, col_body=NAVY, col_slat=TEAK, col_top=CREAM)
-    m.cbox(lx, ly + 0.4, lz + 0.65, 2.2, 1.4, 0.88, COAL, 0.04)
-    m.box(lx, ly + 0.4, lz + 1.12, 1.8, 1.0, 0.04, CYAN_GLOW)
-    m.ball(lx, ly + 0.4, lz + 1.42, 0.22, LAMPGLOW, 8, 5)
-    m.box(lx + 2.8, ly + 2.2, lz + 1.25, 2.2, 0.75, 2.2, COAL)
-    m.box(lx + 2.8, ly + 1.82, lz + 1.45, 1.75, 0.04, 0.9, CYAN_GLOW)
-    furn_desk_and_chair(m, lx - 2.2, ly + 2.2, lz + 0.19, col_desk=TEAK, has_monitor=True, rot_z=0.0)
+    # Packed Story Science Interior: Checkered Carpet, Brass Orrery Holo-Table, Spectrometer Rack, Bookcase, Sofa, Plants!
+    add_bordered_rug(m, lx, ly, lz + 0.19, w=3.8, d=2.8, col=NAVY, trim=CYAN_GLOW)
+    add_slatted_counter(m, lx - 2.2, ly - 1.4, lz + 0.19, length=2.6, col_body=NAVY, col_slat=TEAK, col_top=CREAM)
+    m.cbox(lx, ly + 0.2, lz + 0.65, 2.2, 1.4, 0.88, COAL, 0.04)  # Holographic galaxy/orrery table
+    m.box(lx, ly + 0.2, lz + 1.12, 1.8, 1.0, 0.04, CYAN_GLOW)
+    m.ball(lx, ly + 0.2, lz + 1.45, 0.24, LAMPGLOW, 8, 5)
+    m.lathe([(lz + 1.40, 0.68, 0.68, ly + 0.2, lx), (lz + 1.44, 0.68, 0.68, ly + 0.2, lx)], GOLD, 12)
+    m.box(lx + 2.8, ly + 2.4, lz + 1.25, 2.4, 0.75, 2.2, COAL)  # spectrometer waveform bank
+    m.box(lx + 2.8, ly + 2.01, lz + 1.55, 1.9, 0.04, 1.05, CYAN_GLOW)
+    furn_desk_and_chair(m, lx - 2.4, ly + 2.2, lz + 0.19, col_desk=TEAK, has_monitor=True, rot_z=0.0)
+    add_packed_bookcase(m, lx - 0.2, ly + hw - 0.55, lz + 0.19, w=1.8, h=2.1, rot_z=0.0)
+    add_sofa_with_pillows(m, lx + 2.6, ly - 1.8, lz + 0.19, wd=1.7, col=NAVY, pillow=AMBER, rot_z=pi * 0.5)
+    add_potted_plant(m, lx - 3.6, ly + 2.8, lz + 0.19, scale=0.88)
+    add_wall_painting(m, lx + 2.2, ly + hw - 0.25, lz + 2.4, facing="-y", accent=PLASMA_PURPLE)
+    for ry_r in (-3.2, -1.0, 1.2, 3.2):
+        mr.box(lx, ly + ry_r, lz + lh - 0.06, ll - 0.3, 0.18, 0.22, TEAK)
+    add_pendant_saucer_lamp(mr, lx - 1.8, ly, lz + lh - 0.1, drop=0.85, r=0.48)
+    add_pendant_saucer_lamp(mr, lx + 1.8, ly, lz + lh - 0.1, drop=0.85, r=0.48)
+
     build_signboard_3d(pl, "SIGNAL DECODING LAB", lx, ly - hw - 0.14, lz + 3.4, 5.4, h=0.52,
                        bg=NAVY, trim=GOLD, ink=CREAM, facing="-y")
     build_cornice(mr, lx, ly, lz + lh + 0.06, ll + 0.2, lw + 0.2, col=STONE, cap_col=INK)
@@ -346,7 +398,6 @@ def build_research_stations_and_signals(coll):
     avalon_paint(family(ob_l), tag="AstroLab", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, PLASMA_PURPLE, FIRE_GLOW))
     made.append(ob_l)
 
-    # 2. MID-SLOPE SOLAR & MERIDIAN TRANSIT STATION (`Obs_Transit_Station` at cx=+10.0, cy=-4.5, Z=5.2)
     pt = Piece("Obs_Transit_Station", coll)
     rpt = Piece("Obs_Transit_Station_Roof", coll)
     m, mr = pt.m, rpt.m
@@ -367,9 +418,14 @@ def build_research_stations_and_signals(coll):
     build_quoins(m, tx, ty, tl, tw, tz + 0.16, th - 0.16, col1=TEAK, col2=INK)
     add_flower_box(m, tx + 1.6, ty - thw, tz + 0.85, w=1.8, facing="-y")
 
-    m.lathe([(tz + 0.18, 0.65, 0.65, ty, tx), (tz + 1.55, 0.45, 0.45, ty, tx)], STONE, 10)
+    add_bordered_rug(m, tx, ty, tz + 0.19, w=3.2, d=2.6, col=IRONGREEN, trim=GOLD)
+    m.lathe([(tz + 0.19, 0.65, 0.65, ty, tx), (tz + 1.55, 0.45, 0.45, ty, tx)], STONE, 10)
     m.box(tx, ty, tz + 1.85, 0.35, 2.2, 0.35, GOLD, tilt_x=radians(42))
-    furn_desk_and_chair(m, tx - 2.0, ty + 1.6, tz + 0.18, col_desk=TEAK, has_monitor=True, rot_z=0.0)
+    furn_desk_and_chair(m, tx - 2.2, ty + 1.6, tz + 0.19, col_desk=TEAK, has_monitor=True, rot_z=0.0)
+    add_packed_bookcase(m, tx + 2.4, ty + thw - 0.55, tz + 0.19, w=1.6, h=2.0, rot_z=0.0)
+    add_potted_plant(m, tx - 3.0, ty - 2.2, tz + 0.19, scale=0.82)
+    add_pendant_saucer_lamp(mr, tx, ty, tz + th - 0.1, drop=0.85, r=0.48)
+
     build_signboard_3d(pt, "SOLAR TRANSIT STATION", tx, ty - thw - 0.14, tz + 3.1, 5.2, h=0.48,
                        bg=NAVY, trim=GOLD, ink=CREAM, facing="-y")
     build_cornice(mr, tx, ty, tz + th + 0.06, tl + 0.2, tw + 0.2, col=TEAK, cap_col=INK)
@@ -378,7 +434,6 @@ def build_research_stations_and_signals(coll):
     avalon_paint(family(ob_t), tag="TransitStation", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW,))
     made.append(ob_t)
 
-    # 3. DEEP-SPACE RADIO TELESCOPE ARRAY
     rx, ry, rz = 23.0, 11.5, 12.0
     pb = Piece("Obs_RadioDish_Pedestal", coll)
     m = pb.m
@@ -408,7 +463,6 @@ def build_research_stations_and_signals(coll):
         dish.keyframe_insert(data_path="rotation_euler", frame=fr)
     made.append(dish)
 
-    # 4. MYSTERIOUS SIGNALS FROM SPACE
     sb = Builder()
     sb.cone(0.0, 0.0, 0.0, 0.95, 0.02, 1.35, PLASMA_PURPLE, n=6)
     sb.cone(0.0, 0.0, 0.0, 0.95, 0.02, -1.35, CYAN_GLOW, n=6)
@@ -433,7 +487,17 @@ def build_research_stations_and_signals(coll):
         sig.rotation_euler = (0.0, 0.0, rz_s)
         sig.keyframe_insert(data_path="location", frame=fr)
         sig.keyframe_insert(data_path="rotation_euler", frame=fr)
-    made.extend([sig])
+    made.append(sig)
+
+    # Populate Astronomers, Signal Analysts & Visitors across Summit Plaza & Inside Labs!
+    place_cast_crowd_figures(coll, [
+        (lx - 2.2, ly - 0.6, lz + 0.19, 0.0, False),  # Analyst standing inside Signal Lab
+        (lx + 1.8, ly - 1.2, lz + 0.19, 1.8, False),  # Astrophysicist at spectrometer
+        (-3.4, 13.5, 12.21, 0.4, False),              # Observer inside Great Refractor
+        (-1.2, 7.6,  12.08, pi, False),               # Tourists looking at Summit Plaza
+        ( 4.2, 8.2,  12.08, -2.5, False),
+        ( 9.5, -6.5,  5.28, pi, False),               # Tech outside Solar Transit Station
+    ], tag="Observatory_Crowd")
     return made
 
 
@@ -464,6 +528,7 @@ def main():
         stage(sun=(48, 0, 145), strength=3.1, sky="8aa8c8", sky_strength=0.80)
         shoot("observatory_overview.png", (4.0, -68.0, 38.0), (3.0, -1.0, 7.5), 26, (1600, 860))
         shoot("observatory_cablecar_and_telescopes.png", (-24.0, -36.0, 22.0), (-4.0, 6.0, 12.0), 28, (1600, 860))
+        shoot("observatory_lab_eyelevel.png", (9.8, 6.5, 13.8), (11.5, 16.0, 13.6), 26, (1600, 860))
         for ob in bpy.data.objects:
             if ob.name.endswith("_Roof") or ob.name == "Obs_Dome_Turret":
                 ob.hide_render = True
