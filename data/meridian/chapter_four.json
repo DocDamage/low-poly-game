@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M16",
+    "chapter": 4,
+    "title": "Descent (30m)",
+    "previous": "M15",
+    "next": "M17",
+    "state": "RELAY_KNOWN, platform names; Anwar first case.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Relay",
+        "task": "Compare the evidence at Relay",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Anwar",
+        "line": "Light first. We aren't changing the hour.",
+        "id": "M16_O01",
+        "line_id": "M16_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Sump",
+        "task": "Compare the evidence at Sump",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "We need a walkway, not another mystery.",
+        "id": "M16_O02",
+        "line_id": "M16_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Platform 7",
+        "task": "Preserve platform and roster reference",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "These names are people, not an inventory.",
+        "id": "M16_O03",
+        "line_id": "M16_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Concourse safety and technical evidence."
+  },
+  {
+    "id": "M17",
+    "chapter": 4,
+    "title": "The Lost Mail Car (35m)",
+    "previous": "M16",
+    "next": "X07",
+    "state": "Dead Letters dives 1/2 imported, PROOF_WRECK, corroborates sixty.",
+    "objectives": [
+      {
+        "kind": "dive",
+        "location": "West River Shore",
+        "task": "Choose a source or response at West River Shore",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nell",
+        "line": "Check the markers one by one, then surface.",
+        "id": "M17_O01",
+        "line_id": "M17_O01_L001"
+      },
+      {
+        "kind": "dive",
+        "location": "East Shore",
+        "task": "Choose a source or response at East Shore",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Sal",
+        "line": "The wreck contradicts the paper. That's a fact we can measure.",
+        "id": "M17_O02",
+        "line_id": "M17_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Wharf",
+        "task": "Compare the evidence at Wharf",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Bo",
+        "line": "The hooks are the same. The documents should be as well.",
+        "id": "M17_O03",
+        "line_id": "M17_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Existing once-only salvage reward only if actually completed."
+  },
+  {
+    "id": "X07",
+    "chapter": 4,
+    "title": "The Ridge Survey (45m, after M17)",
+    "previous": "M17",
+    "next": "M18",
+    "state": "NATURAL_ANCHOR_PROOF, evidence bonus. Explains separation of natural overlap and private exploit in M38.",
+    "objectives": [
+      {
+        "kind": "navigate",
+        "location": "East Rock",
+        "task": "Choose a source or response at East Rock",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ida",
+        "line": "Trust the chart. We don't need to visit the whole mountain.",
+        "id": "X07_O01",
+        "line_id": "X07_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "East Rock",
+        "task": "Compare the evidence at East Rock",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nell",
+        "line": "Somebody found the mark before Meridian arrived.",
+        "id": "X07_O02",
+        "line_id": "X07_O02_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Quad",
+        "task": "File the corroborated survey",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The machine exploits the interval. It isn't the interval.",
+        "id": "X07_O03",
+        "line_id": "X07_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Natural anchor evidence."
+  },
+  {
+    "id": "M18",
+    "chapter": 4,
+    "title": "The Four Chambers (40m, R4)",
+    "previous": "X07",
+    "next": "M19",
+    "state": "PROOF_CONTINUITY_1, R4 route, cave exit acknowledged. Esc returns safely; progress saved.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "East Rock",
+        "task": "File independent survey approach",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "We'll use the route the chart can verify.",
+        "id": "M18_O01",
+        "line_id": "M18_O01_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Old Quarry",
+        "task": "Choose a source or response at Old Quarry",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "Hold onto the marked route. The chamber isn't going anywhere.",
+        "id": "M18_O02",
+        "line_id": "M18_O02_L001"
+      },
+      {
+        "kind": "inspect/navigate",
+        "location": "Depot",
+        "task": "File the seal and car comparison",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "A private seal on an old railway. That needs explaining.",
+        "id": "M18_O03",
+        "line_id": "M18_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Field proof, no duplicate Dead Letters reward."
+  },
+  {
+    "id": "M19",
+    "chapter": 4,
+    "title": "The Train That Waited (35m)",
+    "previous": "M18",
+    "next": "X08",
+    "state": "TRAIN_READY, VALE_BOND evidence, original 1928 gate preparations.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Depot",
+        "task": "Compare the evidence at Depot",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Gus",
+        "line": "Nothing fits if you force it. Let the bench do the work.",
+        "id": "M19_O01",
+        "line_id": "M19_O01_L001"
+      },
+      {
+        "kind": "train",
+        "location": "Union",
+        "task": "Choose a source or response at Union",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Otis",
+        "line": "White line. Brake gently. Leave room for the people.",
+        "id": "M19_O02",
+        "line_id": "M19_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Depot",
+        "task": "Preserve the ticket comparison",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "Someone paid for this before we knew where it was.",
+        "id": "M19_O03",
+        "line_id": "M19_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Rail operation unlocked, evidence."
+  },
+  {
+    "id": "X08",
+    "chapter": 4,
+    "title": "The Night Shift (45m, after M19)",
+    "previous": "M19",
+    "next": "M20",
+    "state": "WORKER_LEDGER, crew support, recurring supplier contract. Corroborates modern fraud, establishes crew readiness.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Ironworks",
+        "task": "Sign the matching work order",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Bo",
+        "line": "One spare, one inspection, one receipt.",
+        "id": "X08_O01",
+        "line_id": "X08_O01_L001"
+      },
+      {
+        "kind": "drive",
+        "location": "Wharf",
+        "task": "Choose a source or response at Wharf",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Anwar",
+        "line": "Don't race the trucks. The crew's waiting, not timing you.",
+        "id": "X08_O02",
+        "line_id": "X08_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Depot",
+        "task": "Keep the consented crew ledger",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "Let's pay for the thing that actually happened.",
+        "id": "X08_O03",
+        "line_id": "X08_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Regular contractor/delivery pay, no duplication."
+  },
+  {
+    "id": "M20",
+    "chapter": 4,
+    "title": "The Meridian Room (40m)",
+    "previous": "X08",
+    "next": "M21",
+    "state": "CONSPIRACY_REVEALED, three evidence pillars acquired, next phase unlock; first public proof strength.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Compare the evidence at Council",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ward",
+        "line": "You see the records. I see residents who need a future.",
+        "id": "M20_O01",
+        "line_id": "M20_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Stacks",
+        "task": "Choose a source or response at Stacks",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Vale",
+        "line": "I paid for the rail. I didn't authorize replacing land records.",
+        "id": "M20_O02",
+        "line_id": "M20_O02_L001"
+      },
+      {
+        "kind": "escort",
+        "location": "Green",
+        "task": "Confirm the documented clear exit",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "Let's finish the argument when everyone is outside.",
+        "id": "M20_O03",
+        "line_id": "M20_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Public proof opportunity, no instant conviction."
+  }
+]

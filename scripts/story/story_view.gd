@@ -24,6 +24,10 @@ var saved_fov
 var cut_time=0.
 var actor_time=0.
 var face
+var dialogue_camera:Camera3D
+var camera_origin:Vector3
+var camera_target:=Vector3(0,1.49,0)
+var camera_motion:=true
 var overlay
 var callback
 var mode=""
@@ -103,15 +107,34 @@ func tick(dt):
 			if not phone.movie.visible or movie.advance(dt):end_opening()
 		if mode=="talk" and is_instance_valid(face):
 			actor_time+=dt
+			if is_instance_valid(dialogue_camera) and camera_motion:
+				var blend:=smoothstep(0.,3.5,actor_time)
+				dialogue_camera.position=camera_origin.lerp(camera_origin+Vector3(.07,0,.12),blend)
+				dialogue_camera.look_at(camera_target)
 			face.head.rotation.x=sin(actor_time*6)*.075
 			face.head.rotation.z=sin(actor_time*2)*.065
 			face.perform("reach",fmod(actor_time/3,1.),0.)
 		return
 	if not panel.visible:return
+	if story.meridian.foreground() and story.activities.target_place()=="":
+		var objective=story.meridian.current()
+		heading.text=story.meridian.heading()
+		goal.text="Afterword — open Story for ongoing activities." if objective.is_empty() else objective.task
+		var work=story.meridian.work_goal()
+		if work!="":goal.text=work
+		var at:Vector3=story.destination()
+		tracker.text=cam.pad.prompt("Q  •  Investigate   P  •  Phone")
+		if story.driving:
+			goal.text=cam.pad.prompt("W / S power • Space brake • Stop at both gold lines")
+			tracker.text="%s • %+.1f m"%[["Sump","Platform 7"][story.stop],cam.current.z-at.z]
+		elif at.is_finite():tracker.text=story.meridian.place()+"  •  %d m  /  "%cam.current.distance_to(at)+tracker.text
+		toast.visible=story.duration>0
+		toast.text=story.popup
+		return
 	var b=story.beat()
 	heading.text=("%02d   /   "%[d.chapter+1] if not d.end else "AFTERWORD   /   ")+Book.TITLES[d.chapter]
 	if story.past():heading.text+="   ·   1928"
-	goal.text=b.task if not d.end else {"green":"The Green is protected","vale":"Vale Homes","mayor":"Your civic quarter"}[d.future]
+	goal.text=b.task if not d.end else {"green":"The Green is protected","vale":"Vale Homes","mayor":"Your civic quarter"}.get(d.future,"Afterword")
 	var at=story.destination()
 	if story.side!="":goal.text="Follow up   /   "+(story.contact if story.contact!="" else story.side)
 	elif story.activities.target_place()!="":
@@ -177,6 +200,7 @@ func close_scene():
 	phone.movie=null
 	hud.ed.rig.camera.fov=saved_fov
 	hud.ed.rig.camera.global_transform=saved_camera
+	dialogue_camera=null
 	mode=""
 	if cam.mode!="":Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
@@ -224,7 +248,7 @@ func end_opening():
 	if not replay:title("01    /    "+Book.TITLES[0])
 
 # Portraits and the glass plate use the same character rig and wardrobe as the street.
-func render_actor(parent,who,plate=false):
+func render_actor(parent,who,plate=false,framing="conversation"):
 	var container=SubViewportContainer.new()
 	parent.add_child(container)
 	container.custom_minimum_size=Vector2(286,198) if plate else Vector2(184,188)
@@ -252,6 +276,23 @@ func render_actor(parent,who,plate=false):
 	camera.position=Vector3(0,1.53,-1.12)
 	camera.look_at(Vector3(0,1.49,0))
 	camera.fov=43.
+	if not plate:
+		dialogue_camera=camera
+		camera_target=Vector3(0,1.49,0)
+		match framing:
+			"reveal":
+				camera.position=Vector3(-.20,1.53,-1.23)
+				camera.fov=38.
+			"decision":
+				camera.position=Vector3(.27,1.42,-1.85)
+				camera_target=Vector3(0,1.30,0)
+				camera.fov=43.
+			"historical":
+				camera.position=Vector3(-.13,1.46,-1.66)
+				camera_target=Vector3(0,1.36,0)
+				env.background_color=Color("6d5840")
+		camera.look_at(camera_target)
+		camera_origin=camera.position
 	if plate:
 		subject.queue_free()
 		subject=story.main.life._person(37,false,story.state().appearance)
@@ -292,7 +333,7 @@ func photograph(parent=hud):
 	photo.rotation=-.045
 	if parent==hud:photo_time=4.
 
-func dialogue(who,words,choices,fn):
+func dialogue(who,words,choices,fn,show_plate=false,framing="conversation"):
 	start_scene("talk")
 	callback=fn
 	actor_time=0.
@@ -300,12 +341,12 @@ func dialogue(who,words,choices,fn):
 	var center=CenterContainer.new()
 	overlay.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	center.offset_top=hud.size.y*.33
+	center.offset_top=hud.size.y*(.10 if show_plate else .33)
 	var body=box(center,"0f2430f9","69b4a5",18)
 	var row=HBoxContainer.new()
 	body.add_child(row)
 	row.add_theme_constant_override("separation",22)
-	face=render_actor(row,who)
+	face=render_actor(row,who,false,framing)
 	var content=VBoxContainer.new()
 	row.add_child(content)
 	content.add_theme_constant_override("separation",10)
@@ -313,6 +354,7 @@ func dialogue(who,words,choices,fn):
 	var speech=label(content,words,19,"ffeed7")
 	speech.custom_minimum_size.x=clampf(hud.size.x*.47,360,650)
 	speech.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	if show_plate:plate_card(content)
 	buttons=HFlowContainer.new()
 	content.add_child(buttons)
 	buttons.custom_minimum_size.x=speech.custom_minimum_size.x
@@ -346,3 +388,20 @@ func credits(ending):
 	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nTess, Sal, Dex, Anwar, Nia, Pearl, Cal and Bea\nExtended opening   /   Start Over     •     Short cut   /   Bach, BWV 847\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
 	hud.button(stack,"Continue free play",close_scene,true)
 
+
+func meridian_credits(line: String, civic: String):
+	start_scene("credits")
+	rectangle(overlay,"06151ddf")
+	var center=CenterContainer.new()
+	overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var stack=VBoxContainer.new()
+	center.add_child(stack)
+	stack.add_theme_constant_override("separation",20)
+	label(stack,"NEW AVALON   /   THE LAST TRAIN",32,"87e8cd")
+	var words=label(stack,line,22,"fff0d7")
+	words.custom_minimum_size.x=minf(hud.size.x*.8,650)
+	words.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label(stack,civic,18,"ffcc87")
+	label(stack,"With "+story.player().get("name","Alex")+", June, Ruth, Lena, Frankie, Eddie, Nia and the people of New Avalon",16,"b8d2d9").autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hud.button(stack,"Continue to afterword",close_scene,true)

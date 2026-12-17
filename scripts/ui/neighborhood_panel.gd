@@ -7,6 +7,9 @@ var page:=0
 var elapsed:=0.0
 const Landmarks=preload("res://scripts/world/landmarks.gd")
 const Venues=preload("res://scripts/world/venues.gd")
+const Social=preload("res://scripts/meridian/resident_social.gd")
+const Programs=preload("res://scripts/meridian/city_programs.gd")
+const MeridianCity=preload("res://scripts/meridian/city_state.gd")
 const Resident=preload("res://scripts/world/resident.gd")
 var portrait:Node3D
 var scroll:=ScrollContainer.new()
@@ -354,19 +357,22 @@ func conversation(index:int) -> void:
 			if id>=0 and id<life.residents.size():
 				hud.button(rows,group.capitalize()+"  •  "+life.residents[id].title,conversation.bind(id))
 	if life.w.city.get("citizen",false):
-		var trust=int(p.get("trust",0))
-		note(("Friend" if trust>=2 else ("Rival" if trust<0 else "Neighbor"))+" • Trust "+str(trust))
-		for topic in ["Help out","Argue","Ask on a date"]:
-			if topic=="Ask on a date" and (p.age<18 or trust<3 or p.spouse>=0):continue
-			hud.button(rows,topic,func():
-				if p.get("last_chat",-1)==life.w.city.day:return
-				p.last_chat=life.w.city.day
-				p.trust=trust+(-1 if topic=="Argue" else 1)
-				if topic=="Ask on a date":p.dating=true
-				life.trade.player().needs.Social=100
-				life.trade.remember(p,topic+" • Day "+str(p.last_chat+1))
-				hud.ed.history.mark_dirty()
-				conversation(index))
+		note(Social.standing(p)+" • Trust "+str(p.get("trust",0)))
+		var last: Dictionary=p.get("last_conversation",{})
+		if not last.is_empty():note("“"+last.reply+"”")
+		if int(p.get("last_chat",-1))>=int(life.w.city.day):
+			note("You've spoken today. Try again tomorrow.")
+		else:
+			for topic in Social.options(p):
+				hud.button(rows,topic,func():
+					var result:=Social.talk(p,topic,int(life.w.city.day))
+					if result.is_empty():return
+					life.trade.player().needs.Social=100
+					life.trade.remember(p,topic+" • "+result.reply+" • Day "+str(int(life.w.city.day)+1))
+					if topic=="Help out" and life.w.city.get("avalon",false):
+						Programs.credit(MeridianCity.state(life.w.city),"social:help",p.title,int(life.w.city.day))
+					hud.ed.history.mark_dirty()
+					conversation(index))
 	for subject in ["Ask about work","Invite to the festival"]:
 		hud.button(rows,subject,func():
 			var reply:String="I'm looking for work." if p.work=="" else "I go to "+city.title(life.w.get_object(p.work))+"."
@@ -377,6 +383,11 @@ func conversation(index:int) -> void:
 			life.trade.remember(p,"You spoke • "+reply)
 			hud.ed.history.mark_dirty()
 			conversation(index))
+	for id in p.get("neighbor_bonds",{}):
+		var other:=int(id)
+		if other<0 or other>=life.residents.size():continue
+		var score:int=p.neighbor_bonds[id].score
+		note("%s • %s"%[life.residents[other].title,"Friend" if score>=2 else ("Rival" if score<=-2 else "Acquaintance")])
 	for category in p.get("purchases",{}):note("%s • %d visits"%[category,p.purchases[category]])
 	for memory in p.history:note(memory)
 

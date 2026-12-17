@@ -72,6 +72,7 @@ static func _migrate(d: Dictionary) -> Dictionary:
 	if not d.has("objects"):
 		d["objects"] = []
 	preload("res://scripts/world/avalon_layout.gd").upgrade(d)
+	preload("res://scripts/world/nightlife_layout.gd").place(d,ResourceLoader.exists("res://scenes/landmarks/Mile.res"))
 	return d
 
 

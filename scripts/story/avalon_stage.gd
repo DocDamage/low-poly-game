@@ -15,6 +15,7 @@ var crossing_light
 var lamps=[]
 var swapped={}
 var walkers=[]
+var period_locals=[]
 var clock=0.
 var stamp=""
 var occupied=[]
@@ -132,6 +133,15 @@ func setup(owner_story):
 			var walker=actor("Ruth" if i else "Otis",period)
 			clothe(walker)
 			walkers.append([walker,Book.MAP[row[0]]+Vector3(0,0,2*i),i*3.])
+	# Additional local pedestrians use existing resident rigs and period hats.
+	# They never replace story cast or modern census identities.
+	for i in 6:
+		var site:Vector3=Book.MAP[["Old Town","Print works","Pier","Depot","Bell Street","Union"][i]]
+		var worker=life._person(510+i,false,{"outfit":i%3,"Coat":["68534b","766b4e","43564c"][i%3]})
+		period.add_child(worker)
+		worker.set_process(false)
+		clothe(worker)
+		period_locals.append([worker,site+Vector3(2.8,0,-1.8),i*2.7])
 	bell=group(period,Vector3(0,720,0))
 	Art.place(bell,"Lobby")
 	signpost(bell,"BELL   •   7",Vector3(0,2.8,-4.88),.024)
@@ -195,7 +205,7 @@ func update_works():
 		Art.place(works,"Spur").position=Book.MAP.Depot
 		signpost(works,"07   •   OPEN",Book.MAP.Union+Vector3(0,3,-2))
 	if d.future=="":return
-	var label={"green":"THE COMMON   •   EST. 1928","vale":"VALE HOMES","mayor":"CIVIC QUARTER"}[d.future]
+	var label={"green":"THE COMMON   •   EST. 1928","vale":"ACCOUNTABLE DEVELOPMENT","mayor":"CIVIC QUARTER","shadow":"FREIGHT OVERSIGHT","trustee":"EMERGENCY TRUSTEESHIP"}.get(d.future,"COUNCIL NOTICE")
 	var board=signpost(works,label,Book.MAP.Green+Vector3(-1,3,-5),.012)
 	board.rotation.y=PI*.5
 
@@ -262,6 +272,11 @@ func tick(dt):
 			row[0].position=row[1]+Vector3(sin(t)*5,0,0)
 			row[0].rotation.y=PI*.5 if cos(t)<0 else -PI*.5
 			row[0].pose(clock*6,absf(cos(t)))
+		for row in period_locals:
+			var t=clock*.17+row[2]
+			row[0].position=row[1]+Vector3(sin(t)*3.0,0,cos(t)*.7)
+			row[0].rotation.y=PI*.5 if cos(t)<0 else -PI*.5
+			row[0].pose(clock*5,absf(cos(t))*.8)
 	gate.rotation.z=move_toward(gate.rotation.z,0. if old else -PI*.48,dt*1.35)
 	crossing_light.visible=old and fmod(clock,.78)<.42
 	tram.visible=old or d.get("rail",false)
@@ -291,15 +306,21 @@ func tick(dt):
 	goat.position=Book.MAP.Grocer+Vector3(6.*sin(clock*.35),.12,-.6)
 	goat.rotation.y=-PI*.5 if cos(clock*.35)>0 else PI*.5
 	goat.visible=not cam.room and cam.current.distance_to(goat.position)<90.
+	var pilot=story.meridian.foreground()
+	var pilot_active=pilot and story.activities.target_place()==""
+	var pilot_subject=story.meridian.subject() if pilot_active else ""
+	var pilot_target=story.meridian.target() if pilot_active else Vector3.INF
 	for who in cast:
 		var n=cast[who]
 		var spot=Book.address(who,hour)
-		var meeting=on_case and lead.who==who and lead.place in Book.MAP
+		var meeting=on_case and lead.who==who and lead.place in Book.MAP and not pilot
+		var pilot_meeting=pilot_active and pilot_subject==who and pilot_target.is_finite()
 		if meeting:spot=lead.place
 		var i=Book.PEOPLE.keys().find(who)
 		var hosting=visit==who and cam.room and cam.room_uid==story.player().Homes
 		var pos=cam.room.position+Vector3(-1,0,2.7) if hosting else Book.MAP[spot]+Vector3((i%3-1)*1.7,0,1.4+(i%2)*.8)
-		if meeting and not hosting:pos=Book.MAP[spot]+Vector3(0,0,1.2)
+		if pilot_meeting and not hosting:pos=pilot_target+Vector3(0,0,1.2)
+		elif meeting and not hosting:pos=Book.MAP[spot]+Vector3(0,0,1.2)
 		elif spot=="Fairhaven" and not hosting:pos.x+=4.
 		n.visible=hosting or (story.ui.mode!="intro" and not cam.room and story.zone=="" and cam.current.distance_to(pos)<110)
 		if not n.visible:continue
@@ -308,8 +329,8 @@ func tick(dt):
 		n.rotation.y=atan2(n.position.x-cam.current.x,n.position.z-cam.current.z)
 		n.pose(clock*4,.22*absf(cos(phase)) if not hosting else 0.)
 		var action={"June":"wave","Ruth":"photo","Wren":"water","Nell":"fish","Ivo":"fish","Lena":"photo","Otis":"wave","Sal":"wave","Cal":"photo","Bea":"wave","Dex":"photo"}.get(who,"reach")
-		if meeting or fmod(clock*.26+i*.15,4.)<1.:n.perform(action,fmod(clock*.26+i*.15,1.),.2)
-	visitor.visible=cam.room_uid=="pier_sushi" and story.beat().id=="service"
+		if meeting or pilot_meeting or fmod(clock*.26+i*.15,4.)<1.:n.perform(action,fmod(clock*.26+i*.15,1.),.2)
+	visitor.visible=cam.room_uid=="pier_sushi" and (story.beat().id=="service" or (story.meridian.foreground() and story.meridian.current().get("id","")=="M05_O01"))
 	if visitor.visible:visitor.position=cam.room.position+Vector3(1.2,0,2.6)
 	update_works()
 

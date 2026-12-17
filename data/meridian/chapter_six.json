@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M26",
+    "chapter": 6,
+    "title": "Number Seven (30m)",
+    "previous": "M25",
+    "next": "X11",
+    "state": "PASSENGER_ROSTER, VALE_SR_SEEN. No rescue finished yet.",
+    "objectives": [
+      {
+        "kind": "navigate",
+        "location": "Union",
+        "task": "Confirm Victor Senior's instruction",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Victor Sr.",
+        "line": "The route is closed for a reason. Don't change that.",
+        "id": "M26_O01",
+        "line_id": "M26_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Depot",
+        "task": "Compare the evidence at Depot",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Otis",
+        "line": "Let them wait inside the safe markers.",
+        "id": "M26_O02",
+        "line_id": "M26_O02_L001"
+      },
+      {
+        "kind": "talk/escort",
+        "location": "Union",
+        "task": "Choose a source or response at Union",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "We keep the people before the paperwork.",
+        "id": "M26_O03",
+        "line_id": "M26_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Roster, period route."
+  },
+  {
+    "id": "X11",
+    "chapter": 6,
+    "title": "Four Seats on Number Seven (45m, after M26)",
+    "previous": "M26",
+    "next": "M27",
+    "state": "PASSENGER_STORIES, four callbacks, roster context.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "location": "Union",
+        "task": "Review four volunteered roster entries",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Margaret",
+        "line": "I can wait. I just need to know someone knows I'm here.",
+        "id": "X11_O01",
+        "line_id": "X11_O01_L001"
+      },
+      {
+        "kind": "job",
+        "location": "Pier",
+        "task": "Review supplies and waiting route",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Sam",
+        "line": "If you see the cook, tell her I'm keeping my seat.",
+        "id": "X11_O02",
+        "line_id": "X11_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Print works",
+        "task": "Preserve the four approved accounts",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I'll remember your names when the clock doesn't.",
+        "id": "X11_O03",
+        "line_id": "X11_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Four scripted callbacks for rescue/epilogue."
+  },
+  {
+    "id": "M27",
+    "chapter": 6,
+    "title": "A Name in Lead (35m, R6)",
+    "previous": "X11",
+    "next": "M28",
+    "state": "PRINT_CHOICE warning/names, archival consequence. Pearl case.",
+    "objectives": [
+      {
+        "kind": "puzzle",
+        "location": "Print works",
+        "task": "Verify the dated packet",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Pearl",
+        "line": "The warning's correct. The names are correct. Choose the space on the page.",
+        "id": "M27_O01",
+        "line_id": "M27_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Print works",
+        "task": "Choose a source or response at Print works",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "What doesn't get printed can still be preserved.",
+        "id": "M27_O02",
+        "line_id": "M27_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Old Town",
+        "task": "Seal the alternate packet",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "We'll need both versions when we get back.",
+        "id": "M27_O03",
+        "line_id": "M27_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Print proof and downstream news variation."
+  },
+  {
+    "id": "M28",
+    "chapter": 6,
+    "title": "The Kitchen Before Eddie (40m)",
+    "previous": "M27",
+    "next": "M29",
+    "state": "ORIGINAL_TRUST_SIGNED, ADA_FARE, market future anchors. Present Eddie inherits promise.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Pier",
+        "task": "Review the kitchen supplier record",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Cook",
+        "line": "I can make a home for a table if I can keep the door.",
+        "id": "M28_O01",
+        "line_id": "M28_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Pier",
+        "task": "Compare the evidence at Pier",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ada",
+        "line": "One dollar. A small price for a long obligation.",
+        "id": "M28_O02",
+        "line_id": "M28_O02_L001"
+      },
+      {
+        "kind": "choice/inspect",
+        "location": "Old Town",
+        "task": "Sign verified trust record",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "It belongs to the people who have to live here.",
+        "id": "M28_O03",
+        "line_id": "M28_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Historical title anchor."
+  },
+  {
+    "id": "M29",
+    "chapter": 6,
+    "title": "Exposure Seven (35m)",
+    "previous": "M28",
+    "next": "X12",
+    "state": "PHOTO_CREATED, RUTH_ANCHOR, June/Ruth trust.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Print works",
+        "task": "Read letter and check the plate date",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Keep your hand steady. It's a photograph, not a confession.",
+        "id": "M29_O01",
+        "line_id": "M29_O01_L001"
+      },
+      {
+        "kind": "photo",
+        "location": "Pier",
+        "task": "Compare the existing seven plate",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I know this picture. Now I know why I'm in it.",
+        "id": "M29_O02",
+        "line_id": "M29_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Print works",
+        "task": "Choose a source or response at Print works",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Tell her I didn't forget the address.",
+        "id": "M29_O03",
+        "line_id": "M29_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Photo and relationship anchor."
+  },
+  {
+    "id": "X12",
+    "chapter": 6,
+    "title": "Letters for Tomorrow (45m, after M29)",
+    "previous": "M29",
+    "next": "M30",
+    "state": "LETTER_ORIGIN, PUBLIC_SUMMARY_OR_PRIVATE_COPY; proof bonus only.",
+    "objectives": [
+      {
+        "kind": "puzzle",
+        "location": "Old Town",
+        "task": "Approve sealed origin record",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Pearl",
+        "line": "One copy for the door. One for the future.",
+        "id": "X12_O01",
+        "line_id": "X12_O01_L001"
+      },
+      {
+        "kind": "job",
+        "location": "Union",
+        "task": "Confirm the period mail receipt",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Keep the names sealed unless they asked otherwise.",
+        "id": "X12_O02",
+        "line_id": "X12_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Print works",
+        "task": "Choose a source or response at Print works",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The promises survive even when the names stay private.",
+        "id": "X12_O03",
+        "line_id": "X12_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Historical corroboration."
+  },
+  {
+    "id": "M30",
+    "chapter": 6,
+    "title": "The Broken Bridge (40m)",
+    "previous": "X12",
+    "next": "M31",
+    "state": "HISTORY_VISITED, STABILITY_KNOWLEDGE, new print reading, full return. Ending still ahead.",
+    "objectives": [
+      {
+        "kind": "puzzle",
+        "location": "Crossing",
+        "task": "Compare the evidence at Crossing",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Victor Sr.",
+        "line": "Keep the lamps on. The other circuit can wait.",
+        "id": "M30_O01",
+        "line_id": "M30_O01_L001"
+      },
+      {
+        "kind": "escort/train",
+        "location": "Union",
+        "task": "Return to present-day Union",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Take the paper. We'll be here when you have the route.",
+        "id": "M30_O02",
+        "line_id": "M30_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Stacks",
+        "task": "File the corroborated historic reading",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "It arrived wet, but the date's still legible.",
+        "id": "M30_O03",
+        "line_id": "M30_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Historical transit complete."
+  }
+]

@@ -78,7 +78,7 @@ func setup(skip:Callable):
 	title.add_theme_constant_override("outline_size",0)
 	chrome.shader=CHROME
 	title.material=chrome
-	story=lettering("SOMEWHERE BETWEEN HERE AND TOMORROW",CYAN,.52,2)
+	story=lettering("EVERY RECORD TELLS A STORY",CYAN,.52,2)
 	place=lettering("",CREAM,.65,2)
 	place.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
 	speaker=lettering("",CYAN,.72,2)
@@ -173,7 +173,7 @@ func animate(id:String, t:float, seconds:float):
 	if id in ["skim","shore","brake","goat","vote","wheel","curb","title"]:neon=.96
 	elif memory:neon=0.
 	var tracking:=-.15
-	if id in ["brake","wheel"]:tracking=lerpf(-.15,1.15,smoothstep(0.,.53,seconds))
+	if id in ["brake","wheel","signal"]:tracking=lerpf(-.15,1.15,smoothstep(0.,.53,seconds))
 	grade.set_shader_parameter("seconds",seconds)
 	grade.set_shader_parameter("tape_position",tracking)
 	grade.set_shader_parameter("neon",neon)

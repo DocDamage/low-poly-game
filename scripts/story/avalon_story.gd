@@ -42,9 +42,11 @@ var popup=""
 var duration=0.
 var last_error=""
 var ready_for_calls=0.
+var meridian=preload("res://scripts/meridian/pilot.gd").new()
 
 func setup(owner_phone):
 	phone=owner_phone
+	meridian.setup(self)
 	hud=phone.hud
 	main=phone.main
 	cam=phone.cam
@@ -61,7 +63,7 @@ func player():return main.life.trade.player()
 func state():return city().get("story",{})
 func active():return city().get("citizen",false) and city().get("avalon",false) and city().has("story") and city().get("story_enabled",true)
 func trade():return main.life.trade
-func past():return state().get("era",0)==1928 or overlapping()
+func past():return (meridian.main_story() and int(meridian.data().era)==1928) or state().get("era",0)==1928 or overlapping()
 func overlapping():
 	return state().get("dawn",-1)==city().get("day",0) and cam.hour>=7. and cam.hour<7.75
 
@@ -76,6 +78,7 @@ func begin():
 		p.Homes=Book.HOME
 		p.lease=p.Homes
 	city().story={"chapter":0,"index":0,"era":0,"evidence":[],"notes":"","bonds":{},"choices":{},"favor":{},"mysteries":[],"bays":[],"buildings":[],"future":"","belong":"","end":false,"votes":0,"messages":[],"photos":[],"calls":[],"intro":false}
+	city().story.story_revision="meridian"
 	city().story.appearance=preload("res://scripts/world/resident.gd").appearance(p)
 	cam.hour=7.
 	city().hour=7.
@@ -93,8 +96,10 @@ func bind_world():
 	d.chapter=int(d.chapter)
 	d.index=int(d.index)
 	d.era=int(d.era)
-	chapter=Book.script_for(d.chapter)
-	Book.Cases.restore_index(d,chapter)
+	if meridian.adopt():sync_meridian_chapter()
+	else:
+		chapter=Book.script_for(d.chapter)
+		Book.Cases.restore_index(d,chapter)
 	stage=preload("res://scripts/story/avalon_stage.gd").new()
 	hud.ed.add_child(stage)
 	stage.setup(self)
@@ -121,7 +126,25 @@ func cue():
 	var sound=main.soundscape
 	if sound.music.stream:sound.music.seek(Book.SCORE[int(state().chapter)])
 
+func sync_meridian_chapter():
+	if not meridian.main_story():return
+	var d=state()
+	var objective=meridian.current()
+	var new_index=clampi(int(objective.get("chapter",8))-1,0,7)
+	var changed=int(d.chapter)!=new_index or chapter.is_empty()
+	d.chapter=new_index
+	d.index=0
+	d.lead_id=objective.get("id","MERIDIAN_END")
+	if changed:
+		chapter=Book.script_for(new_index)
+		if stage:cue()
+
 func beat():
+	if meridian.main_story():
+		var objective=meridian.current()
+		if objective.is_empty():return {"id":"","place":"*","task":"Afterword","who":"","line":"","options":[]}
+		var scene=meridian.row()
+		return {"id":objective.id,"place":meridian.place(),"task":objective.task,"who":meridian.subject(),"line":scene[2],"options":scene[3]}
 	if not active() or chapter.is_empty() or state().end:return {"id":"","place":"*","task":"Free play","who":"","line":"","options":[]}
 	return Book.Cases.resolve(chapter[state().index],state().choices)
 
@@ -194,7 +217,7 @@ func dirty(boundary=false):
 func save_slot():
 	if not active() or not stage or not state().intro:return false
 	var d=state()
-	d.lead_id=chapter[d.index].id
+	d.lead_id=meridian.current().get("id","MERIDIAN_END") if meridian.main_story() else chapter[d.index].id
 	var pos=cam.current
 	if driving:pos=Book.MAP.Union
 	elif cam.mode not in ["Walk","Drive"]:pos=WBUtil.arr_to_vec3(d.get("resume",{}).get("pos",[-1492,0,-6]))
@@ -227,8 +250,12 @@ func opening_done(replay):
 	cam.foot_camera(0.,Basis(Vector3.UP,PI),cam.current,false,false)
 	var d=state()
 	d.intro=true
+	meridian.adopt()
+	sync_meridian_chapter()
 	d.photos=["Pier 7  /  July 1928"]
-	d.evidence.append("An old print • That’s me at the pier in 1928. I’ve never been there.")
+	var clue="An old print • That’s me at the pier in 1928. Frankie returned it on my instructions."
+	if clue not in d.evidence:d.evidence.append(clue)
+	d.opening_revision=preload("res://scripts/story/meridian_opening_cut.gd").VERSION
 	d.first_pay=shifts()
 	send("June","Keys are in your pocket. Come see me out front.")
 	dirty(true)
@@ -252,7 +279,7 @@ func crossed_seven(previous,elapsed):
 	var d=state()
 	var today=int(city().day)
 	if floori((previous+elapsed-7.)/24.)<=floori((previous-7.)/24.):return
-	if d.era==1928 or d.get("dawn",-1)==today:return
+	if d.era==1928 or (meridian.main_story() and int(meridian.data().era)==1928) or d.get("dawn",-1)==today:return
 	if today%3!=1 and beat().id not in ["radio","missing","bells","ledger"] and d.belong!="bridge":return
 	if cam.hour>=7. and cam.hour<7.75:
 		d.dawn=today
@@ -272,6 +299,7 @@ func wait_dawn():
 	phone.close()
 
 func wrong_era():
+	if meridian.main_story():return false
 	var d=state()
 	if d.end:return false
 	var required=1928 if d.chapter==5 or beat().id in ["rescue","engineer","now"] else 0
@@ -280,6 +308,9 @@ func wrong_era():
 func destination():
 	if not active():return Vector3.INF
 	if driving:return Vector3(0,650,-[103,176][stop])
+	if meridian.foreground():
+		var active_activity=activities.target_place()
+		return Book.MAP[active_activity] if active_activity!="" else meridian.target()
 	if contact!="":side=Book.address(contact,cam.hour)
 	if side!="":return Book.MAP[side]
 	var activity=activities.target_place()
@@ -306,6 +337,9 @@ func near(place,r=9.):
 
 func event(id):
 	if not active():return
+	if meridian.foreground():
+		meridian.event(id)
+		return
 	var d=state()
 	match id:
 		"catch":
@@ -376,7 +410,8 @@ func move_special(dt):
 				driving=false
 				state().rail=true
 				exit_zone()
-				interact()
+				if meridian.foreground():meridian.event("train")
+				else:interact()
 		return true
 	cam.tick_look(dt)
 	var old=cam.current
@@ -393,6 +428,10 @@ func move_special(dt):
 
 func interact():
 	if not active() or phone.movie or driving:return
+	if meridian.foreground():
+		if activities.target_place()!="":activities.interact()
+		else:meridian.interact()
+		return
 	if side=="" and activities.target_place()!="":
 		activities.interact()
 		return
@@ -661,6 +700,19 @@ func finish(choice):
 	ui.credits(p.ending)
 	save_slot()
 
+func complete_meridian(result: Dictionary, line: String):
+	var d=state()
+	if not meridian.main_story() or d.end:return
+	d.end=true
+	d.future=result.civic
+	d.belong=result.personal
+	d.dawn=-1
+	player().ending=line
+	news("New Avalon • "+preload("res://scripts/meridian/endings.gd").LABELS[result.civic])
+	dirty(true)
+	save_slot()
+	ui.meridian_credits(line,preload("res://scripts/meridian/endings.gd").LABELS[result.civic])
+
 func _process(dt):
 	if not active():
 		if stage:unbind()
@@ -672,6 +724,7 @@ func _process(dt):
 		zone=""
 		driving=false
 	if zone=="hotel" and not past():exit_zone()
+	meridian.tick()
 	stage.tick(dt)
 	ui.tick(dt)
 	if state().intro and not state().end and main.life.running and not cam.paused and not is_instance_valid(hud.start_screen) and ui.mode!="intro" and not (ui.session and ui.session.paused):
@@ -684,7 +737,7 @@ func _process(dt):
 	if cam.mode=="Drive" and not phone.visible and ready_for_calls<=0 and not d.calls.is_empty() and not d.has("ring"):
 		d.ring=d.calls.pop_front()
 		notify("Incoming call  •  "+d.ring+"  /  P → Messages")
-	if d.end and cam.mode=="Drive" and not overlapping() and d.get("news_day",-1)!=city().day:
+	if d.end and not meridian.main_story() and cam.mode=="Drive" and not overlapping() and d.get("news_day",-1)!=city().day:
 		main.soundscape.radio.story_report("bridge" if d.belong=="bridge" else d.future)
 		d.news_day=city().day
 	if delay>=0:delay=maxf(0.,delay-dt)

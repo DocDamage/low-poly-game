@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M31",
+    "chapter": 7,
+    "title": "The Wrong Rain (25m)",
+    "previous": "M30",
+    "next": "X13",
+    "state": "WEATHER_WARNING, Dead Letters dive 3, PROOF_IDENTITY_1. Weather case begins physical response.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Lake",
+        "task": "Record the current city weather state",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Cal",
+        "line": "The rain is real. The extra chime is a different problem.",
+        "id": "M31_O01",
+        "line_id": "M31_O01_L001"
+      },
+      {
+        "kind": "dive/inspect",
+        "location": "Lake Sterling Shore",
+        "task": "Choose a source or response at Lake Sterling Shore",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nell",
+        "line": "Once the storm starts, we're staying out of the water.",
+        "id": "M31_O02",
+        "line_id": "M31_O02_L001"
+      },
+      {
+        "kind": "photo",
+        "location": "Council",
+        "task": "Issue cautious preparedness notice",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ida",
+        "line": "We can prepare without pretending we know everything.",
+        "id": "M31_O03",
+        "line_id": "M31_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Weather warning and final optional dive proof."
+  },
+  {
+    "id": "X13",
+    "chapter": 7,
+    "title": "Safe Haven (45m, after M31)",
+    "previous": "M31",
+    "next": "M32",
+    "state": "HABITAT_READY, visitor safety, optional Field Notes records untouched.",
+    "objectives": [
+      {
+        "kind": "choice",
+        "location": "Stillwater Sanctuary",
+        "task": "Review the protected site plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Keeper",
+        "line": "Visitors belong on the path, not in the paddock.",
+        "id": "X13_O01",
+        "line_id": "X13_O01_L001"
+      },
+      {
+        "kind": "job",
+        "location": "Stillwater Sanctuary",
+        "task": "File staff handoff and closure plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "We'll work from the gate. The keeper handles the animals.",
+        "id": "X13_O02",
+        "line_id": "X13_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Tern Point",
+        "task": "Log the visitor route review",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Cal",
+        "line": "The field note matters. It doesn't have to be a rare sighting.",
+        "id": "X13_O03",
+        "line_id": "X13_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Wildlife supervisor support; optional sighting saved through actual Field Notes."
+  },
+  {
+    "id": "M32",
+    "chapter": 7,
+    "title": "Keep People Moving (30m, R7)",
+    "previous": "X13",
+    "next": "M33",
+    "state": "RESCUED_RESIDENTS, R7, equitable vs restricted aid. Each route different crew and destination; common safe shelter outcome.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Cab rank",
+        "task": "File mutual aid route",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Tess",
+        "line": "Take the marked road. We'll call if it changes.",
+        "id": "M32_O01",
+        "line_id": "M32_O01_L001"
+      },
+      {
+        "kind": "escort/job",
+        "location": "Wharf",
+        "task": "Choose a source or response at Wharf",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "Nobody gets skipped because they're not on a donor's list.",
+        "id": "M32_O02",
+        "line_id": "M32_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Westbrook",
+        "task": "Choose a source or response at Westbrook",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "They're warm and dry. Now what still needs doing?",
+        "id": "M32_O03",
+        "line_id": "M32_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Existing rescue/contract rewards, equitable aid support."
+  },
+  {
+    "id": "M33",
+    "chapter": 7,
+    "title": "Above the Waterline (30m)",
+    "previous": "M32",
+    "next": "X14",
+    "state": "ROUTE_MAP, civilian rescue capacity bonus; no skill gate based on personal aircraft.",
+    "objectives": [
+      {
+        "kind": "choice",
+        "location": "Regional airport",
+        "task": "Use ground route review",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Cal",
+        "line": "A safe ground picture is just as useful.",
+        "id": "M33_O01",
+        "line_id": "M33_O01_L001"
+      },
+      {
+        "kind": "photo/navigate",
+        "location": "Crossing",
+        "task": "File three documented route observations",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Remy",
+        "line": "Don't turn the map into a stunt video.",
+        "id": "M33_O02",
+        "line_id": "M33_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Submit the emergency route plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "Use the roads marked open. Check before you dispatch.",
+        "id": "M33_O03",
+        "line_id": "M33_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Safe transport route and capacity."
+  },
+  {
+    "id": "X14",
+    "chapter": 7,
+    "title": "First Light After the Storm (45m, after M33)",
+    "previous": "M33",
+    "next": "M34",
+    "state": "EARLY_REPAIRS, retained repair ledger, civic crew support, no requirement for full disaster overhaul.",
+    "objectives": [
+      {
+        "kind": "choice/job",
+        "location": "Ironworks",
+        "task": "Review real recovery docket or certified report",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Repair lead",
+        "line": "Don't enter the footprint. We can meet you outside.",
+        "id": "X14_O01",
+        "line_id": "X14_O01_L001"
+      },
+      {
+        "kind": "build/job",
+        "location": "Wharf",
+        "task": "Choose a source or response at Wharf",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "Write down who's warm now, not what looks good in a photo.",
+        "id": "X14_O02",
+        "line_id": "X14_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Westbrook",
+        "task": "Acknowledge repair and supply ledger",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "One small thing works again.",
+        "id": "X14_O03",
+        "line_id": "X14_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Regular contract reward once, civic support."
+  },
+  {
+    "id": "M34",
+    "chapter": 7,
+    "title": "Your Own Voice (30m)",
+    "previous": "X14",
+    "next": "M35",
+    "state": "IDENTITY_RECOVERED, LAST_PASSENGER_KNOWN; personal memory choice. No alternate background forced onto player appearance.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Record shop",
+        "task": "Compare voice and bell records",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Sol",
+        "line": "It isn't a guess. The two recordings agree.",
+        "id": "M34_O01",
+        "line_id": "M34_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Stacks",
+        "task": "Confirm investigator papers and missing return",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "June",
+        "line": "You knew what was wrong with the bridge before you came here.",
+        "id": "M34_O02",
+        "line_id": "M34_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Fairhaven",
+        "task": "Choose a source or response at Fairhaven",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I can tell the truth without selling every piece of it.",
+        "id": "M34_O03",
+        "line_id": "M34_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Full fixed background recall."
+  },
+  {
+    "id": "M35",
+    "chapter": 7,
+    "title": "The Sixty (35m)",
+    "previous": "M34",
+    "next": "M36",
+    "state": "PASSENGERS_SAFE=60, VICTOR_SR_SAFE, VALE_NOTE, TRUST_CLAUSE_MATURE. P still last responsible passenger; Ward can no longer claim occupancy fiction, but her replacement machinery remains.",
+    "objectives": [
+      {
+        "kind": "train/puzzle",
+        "location": "Union",
+        "task": "Cross to the verified 1928 station",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Anwar",
+        "line": "We're opening the safe route, not the clock circuit.",
+        "id": "M35_O01",
+        "line_id": "M35_O01_L001"
+      },
+      {
+        "kind": "escort",
+        "location": "Union",
+        "task": "Confirm sixty on the safety manifest",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Count again. We don't leave someone because the list looks complete.",
+        "id": "M35_O02",
+        "line_id": "M35_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Union",
+        "task": "Return to the present with the note",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Vale",
+        "line": "He was holding the door. I wish I'd understood that earlier.",
+        "id": "M35_O03",
+        "line_id": "M35_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "60 released, trust condition."
+  }
+]

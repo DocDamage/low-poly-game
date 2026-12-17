@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M21",
+    "chapter": 5,
+    "title": "Room Zero (25m)",
+    "previous": "M20",
+    "next": "X09",
+    "state": "HOUSING_1, Nia case decision, privacy. No photographing vulnerable people without consent.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Westbrook",
+        "task": "Compare the evidence at Westbrook",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "Room zero has a bed. Start counting there.",
+        "id": "M21_O01",
+        "line_id": "M21_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Row houses",
+        "task": "Choose a source or response at Row houses",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Mrs Soto",
+        "line": "I need a room, not everybody knowing what happened.",
+        "id": "M21_O02",
+        "line_id": "M21_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Council",
+        "task": "Validate the documented occupied count",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Vale",
+        "line": "The number was wrong. That is on the plan, not the people.",
+        "id": "M21_O03",
+        "line_id": "M21_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Housing proof, resident trust."
+  },
+  {
+    "id": "X09",
+    "chapter": 5,
+    "title": "Every Name on the List (45m, after M21)",
+    "previous": "M21",
+    "next": "M22",
+    "state": "NEIGHBORHOOD_SAMPLE, genuine housing consent, extra electorate connection for M37.",
+    "objectives": [
+      {
+        "kind": "choice",
+        "location": "Fairhaven",
+        "task": "Review Fairhaven aggregate",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Tess",
+        "line": "Ask first, then offer a lift.",
+        "id": "X09_O01",
+        "line_id": "X09_O01_L001"
+      },
+      {
+        "kind": "drive/talk",
+        "location": "Westbrook",
+        "task": "Review Westbrook aggregate",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Volunteer",
+        "line": "I can't stay for the game, but here's my statement.",
+        "id": "X09_O02",
+        "line_id": "X09_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Council",
+        "task": "Submit both district samples",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "Now we can argue about a number that's real.",
+        "id": "X09_O03",
+        "line_id": "X09_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Community network/civic corroboration."
+  },
+  {
+    "id": "M22",
+    "chapter": 5,
+    "title": "Who Gets the Shore? (30m, R5)",
+    "previous": "X09",
+    "next": "M23",
+    "state": "BOND_LEDGER and R5; optional certified accounting vs independent leverage.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Stacks",
+        "task": "File independent bond archive copy",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "Same signature. Two different years.",
+        "id": "M22_O01",
+        "line_id": "M22_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Depot",
+        "task": "Compare the evidence at Depot",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The debt belongs to a person, not a legend.",
+        "id": "M22_O02",
+        "line_id": "M22_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Stacks",
+        "task": "Choose a source or response at Stacks",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I want a record someone else can check.",
+        "id": "M22_O03",
+        "line_id": "M22_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Independent procurement proof."
+  },
+  {
+    "id": "M23",
+    "chapter": 5,
+    "title": "The People Who Pay (30m)",
+    "previous": "M22",
+    "next": "M24",
+    "state": "FERN_SECURED, MARKET_PLAN, ally endorsements. Criminal support does not automatically erase affordable-housing protections.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "location": "Fern",
+        "task": "Review the permitted trader signatures",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Kit",
+        "line": "The thank-you at the bottom feels like an insult.",
+        "id": "M23_O01",
+        "line_id": "M23_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Council",
+        "task": "Choose a source or response at Council",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ada",
+        "line": "Put the cost on paper. Don't sell a promise twice.",
+        "id": "M23_O02",
+        "line_id": "M23_O02_L001"
+      },
+      {
+        "kind": "job",
+        "location": "Exchange",
+        "task": "Choose a source or response at Exchange",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Wren",
+        "line": "A repaired shop is only useful when somebody can afford it.",
+        "id": "M23_O03",
+        "line_id": "M23_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Tenant/market endorsement and documented cost."
+  },
+  {
+    "id": "M24",
+    "chapter": 5,
+    "title": "A Good Dry Roof (35m)",
+    "previous": "M23",
+    "next": "X10",
+    "state": "HOUSING_DELIVERED, REAL_BUDGET, Wren/Nia endorsements, construction records and recurring businesses. Nia case phases update idempotently.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Westbrook",
+        "task": "Approve the viable shelter plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "The roof's there. We need heat and doors.",
+        "id": "M24_O01",
+        "line_id": "M24_O01_L001"
+      },
+      {
+        "kind": "choice/job",
+        "location": "Ironworks",
+        "task": "Choose a source or response at Ironworks",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Gus",
+        "line": "One makes noise this week. The other takes longer.",
+        "id": "M24_O02",
+        "line_id": "M24_O02_L001"
+      },
+      {
+        "kind": "build/inspect",
+        "location": "Westbrook",
+        "task": "File inspected housing and budget review",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The work's only done when the room works.",
+        "id": "M24_O03",
+        "line_id": "M24_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Existing construction costs/lot effects, Wren/Nia endorsements."
+  },
+  {
+    "id": "X10",
+    "chapter": 5,
+    "title": "A Benefit for Room Zero (45m, after M24)",
+    "previous": "M24",
+    "next": "M25",
+    "state": "BENEFIT_COMPLETE, volunteer network, no forced money payment. M37 endorsements/aid context.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Lyric",
+        "task": "Choose a source or response at Lyric",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Remy",
+        "line": "The light goes on before the doors open.",
+        "id": "X10_O01",
+        "line_id": "X10_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Council",
+        "task": "Choose a source or response at Council",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "Every contribution pays for a roof, not a campaign poster.",
+        "id": "X10_O02",
+        "line_id": "X10_O02_L001"
+      },
+      {
+        "kind": "outing/talk",
+        "location": "Lyric",
+        "task": "Acknowledge the benefit records",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Bea",
+        "line": "We can announce the work without announcing people's names.",
+        "id": "X10_O03",
+        "line_id": "X10_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "Civic volunteer network, no money required."
+  },
+  {
+    "id": "M25",
+    "chapter": 5,
+    "title": "The Offer (30m)",
+    "previous": "X10",
+    "next": "M26",
+    "state": "POLITICAL_INTENT, EARTH_GRAPH; 1928 transit unlocked.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Separate housing obligations from Meridian",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Vale",
+        "line": "I wanted my father back, not a different city.",
+        "id": "M25_O01",
+        "line_id": "M25_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Council",
+        "task": "Choose a source or response at Council",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "No deal that puts the machine in somebody else's hands.",
+        "id": "M25_O02",
+        "line_id": "M25_O02_L001"
+      },
+      {
+        "kind": "train",
+        "location": "Union",
+        "task": "Cross to the 1928 station",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "Take your name with you. The platform will still be there.",
+        "id": "M25_O03",
+        "line_id": "M25_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Meridian. Retry native activities without duplicating rewards.",
+    "reward": "1928 chapter unlocked."
+  }
+]
