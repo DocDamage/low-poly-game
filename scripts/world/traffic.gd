@@ -576,6 +576,15 @@ func campus_visit(a,hour):
 	return hour>=start and hour<start+4.
 
 func _destination(a: Dictionary, hour: float) -> String:
+	# Residents shelter from severe weather rather than travelling to optional
+	# festivals or entertainment. Essential appointments/work retain routes.
+	if w.city.get("avalon",false) and trade.storm:
+		if hour>=7. and hour<17. and a.work!="" and not a.child and w.get_object(a.work) and venue(w.get_object(a.work)) in ["Hospital","Police","Fire station"]:return a.work
+		return a.home
+	if w.city.get("avalon",false) and int(w.city.get("day",0))%7==6 and hour>=12 and hour<16 and not a.child and a.index%5==0 and a.profile.cash>=8:
+		for id in attractions:
+			var stadium=w.get_object(id)
+			if stadium and stadium.visible and stadium.asset_id=="@site/Landmark/Bowl":return id
 	if campus_visit(a,hour):return "avalon_Quad"
 	if calls and a.has("profile"):
 		var service=calls.appointment(a,hour)
@@ -588,7 +597,7 @@ func _destination(a: Dictionary, hour: float) -> String:
 		return a.home
 	if hour>=15 and hour<19 and not attractions.is_empty():
 		var site:String=attractions[(a.index+Landmarks.month(w.city))%attractions.size()]
-		var event:=Landmarks.active(w.city,site)
+		var event:=Landmarks.active(w.city,site,str(w.get_object(site).asset_id).trim_prefix(Landmarks.PREFIX))
 		if site!=a.work and a.profile.cash>=(8 if event else 4) and a.index%(3 if event else 12)==0:return site
 	if hour>=17 and hour<20 and not parks.is_empty() and a.profile.get("invited","-")==get_tree().current_scene.hud.season_event:return parks[0]
 	if a.child and hour < 15 and a.work!="":
@@ -696,7 +705,7 @@ func _arrive(a: Dictionary) -> void:
 	if a.destination in attractions:
 		var paid:=Landmarks.ticket(self,a.destination,a.profile)
 		if paid:
-			a.activity="At "+Landmarks.spec(o.asset_id).event if Landmarks.active(w.city,o.uid) else "Visiting "+title(o)
+			a.activity="At "+Landmarks.spec(o.asset_id).event if Landmarks.active(w.city,o.uid,str(o.asset_id).trim_prefix(Landmarks.PREFIX)) else "Visiting "+title(o)
 			trade.remember(a.profile,a.activity)
 		else:a.activity="Outside "+title(o)
 		if a.ped:

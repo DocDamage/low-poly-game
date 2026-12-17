@@ -32,7 +32,7 @@ class View:
 	var speaker=""
 	var choices=[]
 	var photos=0
-	func dialogue(who,_words,options,callback,_show_plate=false):
+	func dialogue(who,_words,options,callback,_show_plate=false,_framing="conversation"):
 		speaker=who
 		choices=options
 		cb=callback

@@ -1,5 +1,12 @@
 extends Control
 ## Draw in a common logical canvas so the same instruments work in windowed and full-screen modes.
+const REEF_FACTS=[
+	"Blue tang • grazes algae and helps maintain reef habitat.",
+	"Sea turtle • breathes air and must return to the surface.",
+	"Lionfish • venomous spines deter many predators.",
+	"Shark • a cartilage skeleton is lighter than bone.",
+	"Parrotfish • grazes reef surfaces; some species produce sand."
+]
 const Habitat=preload("res://scripts/world/living_exhibits.gd")
 var exhibit_view:SubViewport
 var exhibits:Array=[]
@@ -237,6 +244,9 @@ func finish():
 	var player:Dictionary=cam.main.life.trade.player()
 	var book:Dictionary=player.get_or_add("activities",{})
 	book[key]=int(book.get(key,0))+1
+	var city: Dictionary=cam.ed.world.city
+	if city.get("avalon",false):
+		preload("res://scripts/meridian/city_programs.gd").activity(preload("res://scripts/meridian/city_state.gd").state(city),key,int(city.get("day",0)))
 	if mode=="art":player.get_or_add("curated",{})[key]=chosen.duplicate()
 	cam.room_action=title+" completed"
 	cam.main.life.trade.log_event(cam.room_action,cam.room_uid)
@@ -397,6 +407,7 @@ func activate():
 			for i in 5:
 				if i not in chosen and fish(i).distance_to(MID+pan)<60:
 					chosen.append(i)
+					feedback=REEF_FACTS[i]
 					if chosen.size()==5:finish()
 					return
 			feedback="Aim for an animal without a green ring"
@@ -689,5 +700,5 @@ func _draw():
 	words(cam.pad.words("X RESTART") if controller else "R   RESTART",104,46,16,DIM)
 	words(caption,560,542,21,GOLD)
 	words(help,560,585,18)
-	words(((cam.pad.words("✓  Activity recorded   •   B return") if controller else "✓  Activity recorded   •   X return") if solved else feedback),560,621,17,TEAL)
+	words(((cam.pad.words("✓  Activity recorded   •   B return") if controller else "✓  Activity recorded   •   X return") if solved and not (mode=="reef" and feedback!="") else feedback),560,621,17,TEAL)
 

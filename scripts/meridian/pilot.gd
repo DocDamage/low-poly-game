@@ -10,6 +10,16 @@ var story
 var progression=Progression.new()
 var contacts=Contacts.new()
 var ledger_open=false
+# Fictional inscriptions at already-staged 1928 facades. These are optional
+# field notes, not mission evidence or new buildings.
+const PERIOD_NOTES={
+	"Bell Street":"Bell Rooms • Residents' names are recorded on brass keys. The night clerk keeps the register by the desk.",
+	"Old Town":"The Penny Post • The counter publishes local notices and accepts letters for the next morning's dispatch.",
+	"Pier":"Customs • The waterfront ledger records arrivals, crates and crew signatures before the bell.",
+	"Union":"Union Baggage • Departure boards and luggage tags identify the station, rather than a modern phone map.",
+	"Print works":"Avalon Record • Compositors prepare the evening news by hand; errors are corrected in the next issue.",
+	"Depot":"Express Mail • Post sacks travel with a signed route ledger and the conductor's schedule."
+}
 
 func setup(owner) -> void:
 	story = owner
@@ -115,6 +125,7 @@ func show() -> void:
 	if int(d.era)==0:
 		phone.action("Cast • friendships and relationships",phone.open.bind("Cast"))
 		phone.action("Historical anchors",phone.open.bind("Mysteries"))
+	if int(d.era)==1928:show_period_notes()
 	var objective := current()
 	phone.note("%d / %d objectives completed" % [d.completed.size(),Campaign.objectives().size()])
 	if objective.is_empty():
@@ -216,7 +227,8 @@ func interact() -> void:
 			_:
 				story.ui.dialogue(scene[1],words,options,answer.bind(objective.id),true)
 				return
-	story.ui.dialogue(scene[1],words,options,answer.bind(objective.id))
+	var framing="historical" if int(data().era)==1928 else ("decision" if options.size()>1 else "reveal")
+	story.ui.dialogue(scene[1],words,options,answer.bind(objective.id),false,framing)
 
 func inspect(index: int, expected: int) -> void:
 	if not foreground() or current().get("id","")!="M01_O01" or int(data().inspection)!=expected or index!=0:return
@@ -283,6 +295,7 @@ func show_afterword() -> void:
 	if e.commit.personal=="bridge" and near_union():
 		phone.action("Visit the supervised historical corridor" if int(data().era)==0 else "Return to present-day Union",bridge_trip)
 	if int(data().era)==1928:return
+	phone.action("Afterword • ongoing assignments",phone.open.bind("Afterword"))
 	phone.action("Continue city occupations and contacts",phone.open.bind("Career contacts"))
 	phone.action("Recovery and civic follow-up",phone.open.bind("Recovery"))
 	phone.action("Destinations and recurring activities",phone.open.bind("Destination calendar"))
@@ -300,4 +313,28 @@ func bridge_trip() -> void:
 
 func toggle_ledger() -> void:
 	ledger_open=not ledger_open
+	story.phone.open("Story")
+
+func show_period_notes() -> void:
+	var phone=story.phone
+	var visited: Dictionary=data().get_or_add("period_notes",{})
+	phone.note("1928 • Historical fieldbook (%d / %d)"%[visited.size(),PERIOD_NOTES.size()],true)
+	for site in PERIOD_NOTES:
+		if visited.has(site):phone.note(PERIOD_NOTES[site])
+		elif near_period_note(site):phone.action("Read period notice • "+site,read_period_note.bind(site))
+		else:phone.note(site+" • Visit in person")
+
+func near_period_note(site: String) -> bool:
+	if not foreground() or int(data().era)!=1928 or story.zone!="" or story.cam.mode!="Walk" or story.cam.room or not PERIOD_NOTES.has(site):return false
+	var at: Vector3=Book.MAP[site]
+	var pos: Vector3=story.cam.current
+	return Vector2(at.x-pos.x,at.z-pos.z).length()<12. and absf(at.y-pos.y)<15.
+
+func read_period_note(site: String) -> void:
+	if not near_period_note(site):return
+	var visited: Dictionary=data().get_or_add("period_notes",{})
+	if visited.has(site):return
+	visited[site]=PERIOD_NOTES[site]
+	story.notify("Historical fieldbook • "+site)
+	story.dirty()
 	story.phone.open("Story")

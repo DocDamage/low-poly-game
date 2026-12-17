@@ -1,5 +1,8 @@
 extends RefCounted
-## Deterministic offscreen professional football. No 3D stadium or football control claims.
+## Deterministic professional football with optional Harbor Kings game plans.
+## The same official results drive standings, statistics and championships.
+const Programs=preload("res://scripts/meridian/city_programs.gd")
+const TACTICS=["Balanced","Air attack","Ground control","Aggressive"]
 const TEAMS = ["Harbor Kings","Granite City Foundry","Ashport Breakers","Cedar Valley Stags","Lakebridge Ospreys","Iron Bay Riveters","Fairpoint Foxes","Northgate Comets"]
 const DAYS_PER_SEASON = 112
 const KICKOFF = 13
@@ -37,7 +40,7 @@ static func drive(rng: RandomNumberGenerator, rating: int, defense: int) -> Dict
 	var points := 7 if roll>=68 else (3 if roll>=48 else 0)
 	return {"points":points,"yards":yards,"pass_yards":int(yards*.62),"rush_yards":yards-int(yards*.62),"turnover":roll<12}
 
-static func match_result(season: int, week: int, index: int, pair: Array, playoff: bool) -> Dictionary:
+static func match_result(season: int, week: int, index: int, pair: Array, playoff: bool, plans: Dictionary={}) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed=71173+season*17011+week*127+index*13+int(pair[0])*19+int(pair[1])
 	var strength=[82,81,78,75,80,77,74,79]
@@ -49,6 +52,24 @@ static func match_result(season: int, week: int, index: int, pair: Array, playof
 	for n in 24:
 		var side:=n%2
 		var d:=drive(rng,strength[pair[side]]+(2 if side==0 else 0),strength[pair[1-side]])
+		if side==harbor_side:
+			var tactic: String=plans.get(str(int(n/6)),"Balanced")
+			# Adjust the existing drive, never add a second score or team.
+			var roll:=posmod(season*31+week*17+n*53+index*23,100)
+			match tactic:
+				"Air attack":
+					d.pass_yards=int(d.yards*.82)
+					d.rush_yards=d.yards-d.pass_yards
+					if roll<15:d.points=0;d.turnover=true
+					elif roll>80 and not d.turnover:d.points=7
+				"Ground control":
+					d.rush_yards=int(d.yards*.73)
+					d.pass_yards=d.yards-d.rush_yards
+					if d.turnover and roll<50:d.turnover=false
+					if d.points==0 and not d.turnover and roll>=70:d.points=3
+				"Aggressive":
+					if roll<23:d.points=0;d.turnover=true
+					elif roll>=72 and not d.turnover:d.points=7
 		scores[side]+=d.points
 		for key in ["yards","pass_yards","rush_yards"]:stats[side][key]+=d[key]
 		stats[side].turnovers+=int(d.turnover)
@@ -113,7 +134,11 @@ static func advance(sim: Dictionary, day: int, hour: float) -> Array:
 		for i in games.size():
 			var key: String="%d:%d"%[week,i]
 			if season.results.has(key):continue
-			var match_data:=match_result(number,week,i,games[i],week>=14)
+			var plans: Dictionary=season.get("plans",{}).get(key,{})
+			var match_data:=match_result(number,week,i,games[i],week>=14,plans)
+			if not plans.is_empty() and 0 in games[i]:
+				Programs.credit(sim,"football:managed",str(number)+":"+key,date)
+			match_data["plans"]=plans.duplicate()
 			season.results[key]=match_data
 			if week==15:season.champion=match_data.winner
 			if 0 in games[i] or week==15:
@@ -166,3 +191,38 @@ static func season_players(season: Dictionary) -> Dictionary:
 			var row: Dictionary=totals.get_or_add(jersey,{})
 			for stat in stats:row[stat]=int(row.get(stat,0))+int(stats[stat])
 	return totals
+
+## Plans may be edited before their quarter begins, never after its deadline.
+## The date/clock come from the single city simulation, not wall time.
+static func harbor_fixture(season: Dictionary, week: int) -> int:
+	var games:=week_games(season,week)
+	for i in games.size():
+		if 0 in games[i]:return i
+	return -1
+
+static func quarter_start(q: int) -> float:
+	return KICKOFF+q*.75
+
+static func plan(sim: Dictionary, day: int, hour: float, quarter: int, tactic: String) -> bool:
+	if quarter<0 or quarter>=4 or tactic not in TACTICS:return false
+	var number:=int(day/DAYS_PER_SEASON)
+	var week:=int((day%DAYS_PER_SEASON)/7)
+	var league:=state(sim)
+	var season: Dictionary=league.seasons.get_or_add(str(number),new_season(number))
+	var i:=harbor_fixture(season,week)
+	if i<0:return false
+	var key: String="%d:%d"%[week,i]
+	if season.results.has(key) or (day%7==6 and hour>=quarter_start(quarter)):return false
+	season.get_or_add("plans",{}).get_or_add(key,{})[str(quarter)]=tactic
+	return true
+
+static func live_drives(season: Dictionary, day: int, hour: float) -> Array:
+	var week:=int((day%DAYS_PER_SEASON)/7)
+	var i:=harbor_fixture(season,week)
+	if i<0:return []
+	var key: String="%d:%d"%[week,i]
+	if season.results.has(key):return season.results[key].drives
+	if day%7!=6 or hour<KICKOFF:return []
+	var pair: Array=week_games(season,week)[i]
+	var result:=match_result(int(season.number),week,i,pair,week>=14,season.get("plans",{}).get(key,{}))
+	return result.drives.slice(0,clampi(int((hour-KICKOFF)*8),0,24))

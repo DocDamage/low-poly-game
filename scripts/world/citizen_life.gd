@@ -74,6 +74,11 @@ static func advance(main,hours:float):
 		var messages:=MeridianCity.tick(city,int(city.day),main.cinema.hour)
 		var observed:=MeridianCity.observe_weather(MeridianCity.state(city),int(city.day),float(main.editor.world.water.setting("rain")),t.storm)
 		if observed!="":messages.append(observed)
+		var ops=main.ops
+		if is_instance_valid(ops):
+			var emergency:=MeridianCity.storm_response(MeridianCity.state(city),int(city.day),t.storm,ops.records.get("auto",false) and ops.incident.is_empty() and not ops.sites.is_empty())
+			if emergency!="":ops.emergency(emergency)
+			if emergency!="":main.editor.history.mark_dirty()
 		for message in messages:t.log_event(message)
 		if not messages.is_empty():main.editor.history.mark_dirty()
 	if city.has("story"):main.hud.phone.tale.crossed_seven(previous,hours)

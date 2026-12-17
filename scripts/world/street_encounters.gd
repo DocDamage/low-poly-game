@@ -147,7 +147,7 @@ func _passing_pair() -> Array:
 		for b in nearby:
 			var gap:float = a.node.position.distance_to(b.node.position)
 			if gap < 1.1 or gap > 2.6:continue
-			var familiar:bool = a.profile.get("friend",-1) == b.index or a.profile.get("last_neighbor","") == b.title
+			var familiar:bool = a.profile.get("friend",-1) == b.index or a.profile.get("last_neighbor","") == b.title or a.profile.get("neighbor_bonds",{}).has(str(b.index))
 			var sociable:bool = a.profile.trait == "Outgoing" or b.profile.trait == "Outgoing" or a.profile.social < 35
 			if familiar or sociable:return [a,b]
 		nearby.append(a)
@@ -252,10 +252,13 @@ func _settle() -> void:
 		var person:Dictionary = meeting.pair[i]
 		var other:String = meeting.pair[1-i].title
 		var p:Dictionary = person.profile
+		var other_index: int=meeting.pair[1-i].index
+		if person.index<3000 and other_index<3000:
+			preload("res://scripts/meridian/resident_social.gd").neighbor(p,other_index,meeting.friendly or meeting.helped,int(city.day))
 		p.last_neighbor = other
 		p.social = minf(100.,p.social + (14. if meeting.friendly else 4.))
 		if meeting.helped:
-			if _trust(p,description.memory):earned = true
+			if _trust(p,description.memory,true):earned = true
 		else:
 			life.trade.remember(p,"Caught up with " + other if meeting.friendly else "Spoke with " + other)
 	if meeting.helped:
@@ -263,19 +266,19 @@ func _settle() -> void:
 		credit = _boost(8.,4.) if earned else "Already met today"
 	main.editor.history.mark_dirty()
 
-func _trust(p:Dictionary, memory:String) -> bool:
-	# Share the daily limit with the Neighbors panel.
-	if p.get("last_chat",-1) == city.day:return false
-	p.last_chat = city.day
-	p.trust = int(p.get("trust",0)) + 1
+func _trust(p:Dictionary, memory:String, helped:=false) -> bool:
+	var result:=preload("res://scripts/meridian/resident_social.gd").talk(p,"Help out" if helped else "Say hello",int(city.day))
+	if result.is_empty():return false
 	life.trade.remember(p,memory)
+	if helped and city.get("avalon",false):
+		preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(city),"social:help",p.title,int(city.day))
 	return true
 
 func _boost(social:float, mood:float) -> String:
 	var needs:Dictionary = life.trade.player().needs
 	needs.Social = minf(100.,needs.Social + social)
 	needs.Mood = minf(100.,needs.Mood + mood)
-	return "Trust +1   •   Social and mood refreshed"
+	return "Conversation recorded   •   Social and mood refreshed"
 
 func _eligible(a:Dictionary) -> bool:
 	if not a.get("ped",false) or not a.has("profile") or a.get("child",true) or a.get("dwell",0.) > 0.:return false

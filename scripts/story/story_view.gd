@@ -24,6 +24,10 @@ var saved_fov
 var cut_time=0.
 var actor_time=0.
 var face
+var dialogue_camera:Camera3D
+var camera_origin:Vector3
+var camera_target:=Vector3(0,1.49,0)
+var camera_motion:=true
 var overlay
 var callback
 var mode=""
@@ -103,6 +107,10 @@ func tick(dt):
 			if not phone.movie.visible or movie.advance(dt):end_opening()
 		if mode=="talk" and is_instance_valid(face):
 			actor_time+=dt
+			if is_instance_valid(dialogue_camera) and camera_motion:
+				var blend:=smoothstep(0.,3.5,actor_time)
+				dialogue_camera.position=camera_origin.lerp(camera_origin+Vector3(.07,0,.12),blend)
+				dialogue_camera.look_at(camera_target)
 			face.head.rotation.x=sin(actor_time*6)*.075
 			face.head.rotation.z=sin(actor_time*2)*.065
 			face.perform("reach",fmod(actor_time/3,1.),0.)
@@ -192,6 +200,7 @@ func close_scene():
 	phone.movie=null
 	hud.ed.rig.camera.fov=saved_fov
 	hud.ed.rig.camera.global_transform=saved_camera
+	dialogue_camera=null
 	mode=""
 	if cam.mode!="":Input.mouse_mode=Input.MOUSE_MODE_CAPTURED
 
@@ -239,7 +248,7 @@ func end_opening():
 	if not replay:title("01    /    "+Book.TITLES[0])
 
 # Portraits and the glass plate use the same character rig and wardrobe as the street.
-func render_actor(parent,who,plate=false):
+func render_actor(parent,who,plate=false,framing="conversation"):
 	var container=SubViewportContainer.new()
 	parent.add_child(container)
 	container.custom_minimum_size=Vector2(286,198) if plate else Vector2(184,188)
@@ -267,6 +276,23 @@ func render_actor(parent,who,plate=false):
 	camera.position=Vector3(0,1.53,-1.12)
 	camera.look_at(Vector3(0,1.49,0))
 	camera.fov=43.
+	if not plate:
+		dialogue_camera=camera
+		camera_target=Vector3(0,1.49,0)
+		match framing:
+			"reveal":
+				camera.position=Vector3(-.20,1.53,-1.23)
+				camera.fov=38.
+			"decision":
+				camera.position=Vector3(.27,1.42,-1.85)
+				camera_target=Vector3(0,1.30,0)
+				camera.fov=43.
+			"historical":
+				camera.position=Vector3(-.13,1.46,-1.66)
+				camera_target=Vector3(0,1.36,0)
+				env.background_color=Color("6d5840")
+		camera.look_at(camera_target)
+		camera_origin=camera.position
 	if plate:
 		subject.queue_free()
 		subject=story.main.life._person(37,false,story.state().appearance)
@@ -307,7 +333,7 @@ func photograph(parent=hud):
 	photo.rotation=-.045
 	if parent==hud:photo_time=4.
 
-func dialogue(who,words,choices,fn,show_plate=false):
+func dialogue(who,words,choices,fn,show_plate=false,framing="conversation"):
 	start_scene("talk")
 	callback=fn
 	actor_time=0.
@@ -320,7 +346,7 @@ func dialogue(who,words,choices,fn,show_plate=false):
 	var row=HBoxContainer.new()
 	body.add_child(row)
 	row.add_theme_constant_override("separation",22)
-	face=render_actor(row,who)
+	face=render_actor(row,who,false,framing)
 	var content=VBoxContainer.new()
 	row.add_child(content)
 	content.add_theme_constant_override("separation",10)

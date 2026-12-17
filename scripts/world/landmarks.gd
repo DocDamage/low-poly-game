@@ -65,13 +65,15 @@ static func month(city:Dictionary) -> int:
 	var s:Dictionary=city.get("economy",{})
 	return int(s.month if s.get("active",false) else city.get("calendar",0))
 
-static func active(city:Dictionary,uid:String) -> bool:
+static func active(city:Dictionary,uid:String,key: String="") -> bool:
+	if city.get("avalon",false) and key=="Bowl" and int(city.get("day",0))%7==6:return true
 	if uid=="avalon_Lyric" and int(city.get("day",0))%7==4:return true
 	return record(city,uid).event_month==month(city)
 
 static func ticket(life,uid:String,wallet:Dictionary) -> bool:
 	var city:Dictionary=life.w.city
-	var fee:=8 if active(city,uid) else 4
+	var site=life.w.get_object(uid)
+	var fee:=8 if active(city,uid,str(site.asset_id).trim_prefix(PREFIX) if site else "") else 4
 	var s:Dictionary=city.get("economy",{})
 	if s.get("active",false):
 		if wallet.get("cash",0)<fee:return false

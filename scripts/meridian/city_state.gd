@@ -1,6 +1,8 @@
 extends RefCounted
 ## New additive world records. Existing neighborhood, municipal budget, jobs,
 ## calendar, emergency operation and news systems remain authoritative.
+const Paths=preload("res://scripts/meridian/career_paths.gd")
+const Programs=preload("res://scripts/meridian/city_programs.gd")
 const Football=preload("res://scripts/meridian/football.gd")
 const RESIDENTS="res://data/meridian/residents.json"
 static var directory: Array=[]
@@ -56,6 +58,7 @@ static func job(sim: Dictionary, job_name: String, rank: int, wage: int, day: in
 	row.shifts=rank
 	row.earnings=int(row.earnings)+wage
 	row.grade=1+mini(5,int(row.shifts)/3)
+	Programs.credit(sim,"job:"+job_name,job_name,day)
 	add_event(sim,"shift:%s:%d"%[job_name,rank],day,"%s completed • grade %d"%[job_name,row.grade])
 	var contract: Dictionary=sim.contract
 	if contract.get("job","")==job_name and rank>int(contract.get("baseline",rank)):
@@ -63,15 +66,18 @@ static func job(sim: Dictionary, job_name: String, rank: int, wage: int, day: in
 		var progress: Dictionary=sim.route_progress.get_or_add(route,{"completed":0,"reputation":0,"cancelled":0})
 		progress.completed+=1
 		progress.reputation+=1
+		Programs.credit(sim,"contract",str(contract.id),day)
 		add_event(sim,"contract:"+str(contract.id),day,"%s contact contract complete • reputation %d"%[route,progress.reputation])
+		var case_id:=Paths.complete(sim,contract,day)
+		if case_id!="":add_event(sim,"conduct:"+case_id,day,"Disputed contract referred for review")
 		sim.contract={}
 
-static func start_contract(sim: Dictionary, route: String, job_name: String, rank: int, day: int) -> bool:
+static func start_contract(sim: Dictionary, route: String, job_name: String, rank: int, day: int, conduct: String="ordinary") -> bool:
 	if not sim.contract.is_empty() or job_name not in ROUTES.get(route,[]):return false
 	# Affiliation is an earned narrative contact, not an inferred morality rating.
-	if route not in [sim.affiliation,"independent"]:return false
+	if route not in [sim.affiliation,"independent"] or not Paths.available(sim,route,conduct):return false
 	sim.contract_serial=int(sim.contract_serial)+1
-	sim.contract={"id":sim.contract_serial,"route":route,"job":job_name,"baseline":rank,"day":day}
+	sim.contract={"id":sim.contract_serial,"route":route,"job":job_name,"baseline":rank,"day":day,"conduct":conduct}
 	return true
 
 static func cancel_contract(sim: Dictionary, day: int) -> bool:
@@ -146,6 +152,7 @@ static func tick(city: Dictionary, day: int, hour: float) -> Array:
 	if minute==int(sim.last_minute):return []
 	sim.last_minute=minute
 	var notices:=Football.advance(sim,day,hour)
+	Paths.advance(sim,day)
 	for key in sim.repairs:
 		var row: Dictionary=sim.repairs[key]
 		if row.phase=="work_scheduled" and day>=int(row.ready_day):
@@ -176,3 +183,10 @@ static func commit_governance(sim: Dictionary,result: Dictionary) -> bool:
 	sim.district_consequences.get_or_add("Citywide",{})["governance"]=result.civic
 	add_event(sim,"governance:initial",int(result.day),"Council ratifies "+result.civic+" • follow-up work remains open")
 	return true
+
+static func storm_response(sim: Dictionary, day: int, storm: bool, eligible: bool) -> String:
+	if not storm or not eligible:return ""
+	var month:=int(day/28)
+	if int(sim.get("storm_response_month",-1))>=month:return ""
+	sim.storm_response_month=month
+	return "Flash flood" if month%2 else "Burst main"

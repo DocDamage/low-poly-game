@@ -145,7 +145,7 @@ func open(tab="Home"):
 			if tab=="Newspaper" and edition<0:edition=int(city.day)
 			apps.show(tab)
 			if tab=="Election" and not tale.state().end:return
-	if city.get("avalon",false) and tab in ["City pulse","Resident directory","Recovery","Football","Destination calendar","Career contacts"]:
+	if city.get("avalon",false) and tab in ["City pulse","Resident directory","Recovery","Football","Destination calendar","Career contacts","Afterword","Game plan"]:
 		meridian_city_page.open_page(tab)
 		return
 	match tab:

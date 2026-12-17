@@ -211,5 +211,8 @@ func step(dt,eye):
 		if fitted:s[0].global_transform=Transform3D(Basis.IDENTITY,s[5])
 	if work<96.:return false
 	complete_phase()
+	if is_instance_valid(obj) and world.city.get("avalon",false):
+		preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(world.city),"physical_rebuild",address,int(world.city.get("day",0)))
+		parent.cam.ed.history.mark_dirty()
 	finish()
 	return true
