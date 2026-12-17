@@ -2,7 +2,7 @@
 
 A low-poly city game and world editor built with Godot 4.7.2 and Blender. Play the eight-chapter investigation in **[Story](Launch%20Story.cmd)** or explore freely in **[Citizen](Launch%20New%20Avalon.cmd)**. Both modes use the same city layout and activities. A fresh checkout requires local assets. See [Source checkout](#source-checkout).
 
-[Player guide](docs/NEW_AVALON.md) · [Controller layout](docs/NEW_AVALON.md#story-controller) · [World Builder manual](docs/WORLD_BUILDER.md) · [Blender artwork](docs/AVALON_ART.md)
+[Player guide](docs/NEW_AVALON.md) · [Controller layout](docs/NEW_AVALON.md#story-controller) · [World Builder manual](docs/WORLD_BUILDER.md) · [Blender artwork](docs/AVALON_ART.md) · [Themed Blender packs](docs/BLENDER_PACKS.md)
 
 ## Find a venue
 
@@ -49,7 +49,7 @@ Grind lines and coping are authored at Kickturn. Street skating uses the city’
 
 - `scripts/quad/sites.gd` defines venue locations, gates and surfaces. `districts.gd` streams the exteriors. `outing.gd` handles activity controls and the shared clock.
 - `scripts/quad/` groups gameplay under `campus/`, `community/`, `parks/`, `skating/`, `sports/` and `wildlife/`. Map and GPS code lives in `scripts/navigation/`.
-- `tools/blender/` contains the Blender build scripts. Exported scenery and animation data live in `data/locations/`.
+- `tools/blender/` contains the Blender build scripts (including 11 themed packs documented in [Blender packs](docs/BLENDER_PACKS.md)). Exported scenery and animation data live in `data/locations/`.
 - `tests/test_districts.gd` covers the city entrances, GPS pins, live rides and street skating. Run `godot --path . --script tests/test_districts.gd` with the local game assets. Append `-- --story-test` to exercise Story mode. Use a separate Godot user profile for integration tests.
 
 ## New Avalon Expeditions

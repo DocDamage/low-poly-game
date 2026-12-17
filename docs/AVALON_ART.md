@@ -32,3 +32,7 @@ Run `tests/test_avalon_roads.gd` to check the imported geometry and connectivity
 ## Wildlife assets
 
 Run `blender -b --factory-startup --python-exit-code 1 -P tools/blender/wildlife.py` and then `godot --headless --import`. Back up hand edits first. `Wildlife.glb` contains a mesh library with articulated animal hierarchies. `Wildlife.json` carries fixed Blender placements, exhibit bounds and sampled channels for 11 motion profiles. The runtime applies those channels to species-specific joints and uses instancing for repeated scenery. The local `Locations/Wildlife.blend` also contains linked habitat layouts for inspection. Edit the build scripts to make reproducible placement changes.
+
+## Additional Themed Asset Packs
+
+Eleven standalone themed low-poly packs (sports, law enforcement, marina, music industry, disasters, city life, Boston Aquarium, The Meadows Music Theatre, Gillette Stadium, NASA Space Center w/ working animated SLS rocket, and Area 51 w/ working underground bunker & elevator) live in categorized subfolders under `tools/blender/`. See the complete script, export, animation, and prop reference in [WorldBuilder Themed Blender Asset Packs](BLENDER_PACKS.md).
