@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cbrocx0rw0h2c"
+
+[deps]
+
+files=["res://Music/Sections.duration.translation", "res://Music/Sections.section.translation", "res://Music/Sections.work.translation", "res://Music/Sections.transposition.translation", "res://Music/Sections.frame.translation"]
+
+source_file="res://Music/Sections.csv"
+dest_files=["res://Music/Sections.duration.translation", "res://Music/Sections.section.translation", "res://Music/Sections.work.translation", "res://Music/Sections.transposition.translation", "res://Music/Sections.frame.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

@@ -1,0 +1,328 @@
+CITY AUDIO   /   RECORDING CREDITS
+
+Look up each source_keys entry from Catalog.csv below. Composite mixes list every layer.
+Original source declarations follow. CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+The restaurant recording is listed as public domain. No original game code is included.
+
+air_brake_0    air_brakes_loud_fade_out.wav (rabbydaw) · https://freesound.org/s/504865/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_airport_0    Newark airport outside.wav (dncnbwrs)  ·  https://freesound.org/s/369508/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_birds_0    GoldenGatePark_Birds.mp3 (Andron827) — CC0 1.0 — https://freesound.org/people/Andron827/sounds/142938/
+amb_city_0    11 minutes of city sounds (LookIMadeAThing)  ·  https://freesound.org/s/250270/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_city_far_0    Downtown LA, Little Tokyo, late night semi distant traffic.wav (janbezouska) · https://freesound.org/s/330427/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_crickets_0    AMBIENCE NIGHT FIELD CRICKET 01.wav (sengjinn) — CC0 1.0 — https://freesound.org/people/sengjinn/sounds/175020/
+amb_crowd_0    Shopping Street Ambience (florianreichelt) — CC0 1.0 — https://freesound.org/people/florianreichelt/sounds/451734/
+amb_fountain_0    fountain (martats) — CC0 1.0 — https://freesound.org/people/martats/sounds/156969/
+amb_freeway_0    Hwy 134 in Burbank (Binaural).wav (courter) · https://freesound.org/s/448092/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_gale_0    Strong wind blowing in the plain in Anatolia (Turkey) (felix.blume) — CC0 1.0 — https://freesound.org/people/felix.blume/sounds/167684/
+amb_leaves_0    Leaves Rustling in Wind - Zoom H6.wav (lunchmoney) — CC0 1.0 — https://freesound.org/people/lunchmoney/sounds/378725/
+amb_playground_0    Kids Playing (brunoboselli) — CC0 1.0 — https://freesound.org/people/brunoboselli/sounds/469613/
+amb_port_0    Distant harbour noise in a windy night, Hamburg Landungsbrücken (Pfannkuchn) — CC0 1.0 — https://freesound.org/people/Pfannkuchn/sounds/342878/
+amb_rain_car_0    Hard Rain on Car Roof.wav (eRobb4)  ·  https://freesound.org/s/344460/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_rain_heavy_0    Heavy Rain Sound - Inu Etc.mp3 (inuetc)  ·  https://freesound.org/s/507902/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_rain_roof_0    Rain falling on a metal roof - 96 kHz / 24 Bit (GregorQuendel) — CC0 1.0 — https://freesound.org/people/GregorQuendel/sounds/239939/
+amb_river_0    Stream River Water Up Close (jackthemurray) — CC0 1.0 — https://freesound.org/people/jackthemurray/sounds/433589/
+amb_sea_far_0    11ft waves breaking on sandy beach in the distance from the top of the cliff (chris_dagorne)  ·  https://freesound.org/s/426074/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+amb_surf_0    Big waves hit land.wav (straget) — CC0 1.0 — https://freesound.org/people/straget/sounds/412308/
+applause    Theatre Applause.wav · makosan · https://freesound.org/s/135191/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+backfire_0    BACKFIRE.ogg (CeebFrack)  ·  https://freesound.org/people/CeebFrack/sounds/105351/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+ball_dribble_0    basketball ext dribble bounce hard surface.flac (kyles)  ·  https://freesound.org/s/453757/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+ball_dribble_1    basketball ext dribble bounce hard surface.flac (kyles)  ·  https://freesound.org/s/453757/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+ball_dribble_2    basketball ext dribble bounce hard surface.flac (kyles)  ·  https://freesound.org/s/453757/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+bark_big_1    Dog Bark (aunrea)  ·  https://freesound.org/s/495658/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+bark_small_2    Pomeranian Small Dog Barking.mp3 (yunjish)  ·  https://freesound.org/s/608732/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+beep    Traffic Light Beep.wav · mincedbeats · https://freesound.org/s/593968/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+beep-2    pedestrian-crossing · nolan.creative · https://freesound.org/s/789818/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bell-2    Old Church Bell (no noise) · igroglaz · https://freesound.org/s/633208/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bell-deep    TollBell.wav · daytripper · https://freesound.org/s/73678/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+big_thump    Ben Burnes • Toolbox Rummaging (Sept 2021) • Big Thump.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Big%20Thump.wav
+bike-bell    Classic Bike Bell, Single Ding 3 · manofham · https://freesound.org/s/701044/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bike-bell-2    Bicycle_Bell_from_BikeKitchen_Augsburg_09.wav · geraldfiebig · https://freesound.org/s/323129/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bin-lorry    Garbage truck compacting garbage · rodrigocswm · https://freesound.org/s/449437/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bin-lorry-2    Garbage Truck Picking up Trash.wav · thepodcastdoctor · https://freesound.org/s/489346/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bird    Bird Noise - 6.wav · SpaceJoe · https://freesound.org/s/507264/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bird-2    Bird 06.wav · LilMati · https://freesound.org/s/519109/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+birds    kvgarlic · CC0 · https://freesound.org/s/156826/ · https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+birds-dawn    Dawn Chorus Birdsong by squashy555 | CC0 1.0 | https://freesound.org/people/squashy555/sounds/573080/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/birds-dawn.mp3
+boat-horn-2    Staten Island Ferry Horn.mp3 · nathanvladimirovich · https://freesound.org/s/261846/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+boat-pass    tug boat.wav · piwilliwillski · https://freesound.org/s/579311/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+boat-pass-2    boat ship barge chinese throaty pass slow interesting start.flac · kyles · https://freesound.org/s/637213/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bridge-bell    Railroad crossing bell - Albi-madeleine · Sadiquecat · https://freesound.org/s/753073/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bus-pass    PassingBus1.wav · PetKos · https://freesound.org/s/657457/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bus-pass-2    Bus_4 · nhandnguyen · https://freesound.org/s/771307/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+bus_door_0    bus_door_opening and closing at bus stop .wav (13FPanska_Sychra_Petr) — CC0 1.0 — https://freesound.org/people/13FPanska_Sychra_Petr/sounds/379373/
+bus_door_1    bus_door_opening and closing at bus stop .wav (13FPanska_Sychra_Petr) — CC0 1.0 — https://freesound.org/people/13FPanska_Sychra_Petr/sounds/379373/
+bus_door_2    bus door (zombiechick) — CC0 1.0 — https://freesound.org/people/zombiechick/sounds/380320/
+bus_hiss_0    bus coach ext pull up brake air release idle.wav (kyles) · https://freesound.org/s/454420/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+bus_hiss_1    bus coach ext pull up brake air release idle.wav (kyles) — CC0 1.0 — https://freesound.org/people/kyles/sounds/454420/
+bus_hiss_2    air brake sound effect (okpato123) — CC0 1.0 — https://freesound.org/people/okpato123/sounds/801435/
+button_push_1    Ben Burnes • Keyboard Sounds (Mar 2021) • Button - Push 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Keyboard%20Sounds%20%28Mar%202021%29/Button%20-%20Push%201.wav
+button_push_3    Ben Burnes • Keyboard Sounds (Mar 2021) • Button - Push 3.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Keyboard%20Sounds%20%28Mar%202021%29/Button%20-%20Push%203.wav
+cable_coiler_1    Ben Burnes • Smol Mechanisms (May 2021) • Cable Coiler 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Cable%20Coiler%201.wav
+camera-shutter    Camera Shutter Click · Kodack · https://freesound.org/s/271010/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+camera-shutter-2    Contarex camera shutter.wav · Tonik1105 · https://freesound.org/s/520684/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+car    Joseph Sardin · CC0 · BigSoundBank 0966 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+car_alarm_2    230707 Car alarm horn honks, roof, EM272s Toronto (TRP)  ·  https://freesound.org/people/TRP/sounds/717865/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_door_0    car door close.wav (monotraum) — CC0 1.0 — https://freesound.org/people/monotraum/sounds/208695/
+car_door_1    car_door_closed.aif (Heigh-hoo)  ·  https://freesound.org/s/9876/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_door_2    car door close.wav (ninebilly)  ·  https://freesound.org/s/173009/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_door_open_0    opening_Car_door.wav (rnl) — CC0 1.0 — https://freesound.org/people/rnl/sounds/335102/
+car_pass_0    Car passing by.wav (hinzebeat) · https://freesound.org/s/171447/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_pass_1    One car passing by (JPBILLINGSLEYJR) · https://freesound.org/s/465397/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_pass_2    Car Passing (Johnnyfarmer) — CC0 1.0 — https://freesound.org/people/Johnnyfarmer/sounds/209767/
+car_pass_3    PassingCar01.wav (Pingel) — CC0 1.0 — https://freesound.org/people/Pingel/sounds/3179/
+car_pass_wet_0    Passing Car (Wet road) (Breviceps) · https://freesound.org/s/462862/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+car_roll_0    car_idle_ext_loop.wav (AndrewAlexander) — CC0 1.0 — https://freesound.org/people/AndrewAlexander/sounds/369054/
+cave-natural    Drops in the small cave by Selector | CC0 1.0 | https://freesound.org/people/Selector/sounds/402929/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/cave-natural.mp3
+click_button_1    Ben Burnes • Smol Mechanisms (May 2021) • Click Button 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Click%20Button%201.wav
+coffee-shop    Restaurant Ambiance (stephan) — Public domain — https://soundbible.com/1664-Restaurant-Ambiance.html
+construction_0    Jack Hammer breaking up concrete (short burst) (thomaspettigrew) · https://freesound.org/s/273697/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+construction_1    Jack Hammer breaking up concrete (short burst) (thomaspettigrew) · https://freesound.org/s/273697/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+construction_2    hammering 2.wav (cognito perceptu) · https://freesound.org/s/17012/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+coyote_0    coyote barks and howls (dkaufman)  ·  https://freesound.org/s/256533/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+coyote_2    coyotes howling (SamsterBirdies)  ·  https://freesound.org/s/640060/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+crane_3    backing up beep.wav (C-V) — CC0 1.0 — https://freesound.org/people/C-V/sounds/523413/
+crickets-close    cricket by FunkApache | CC0 1.0 | https://freesound.org/people/FunkApache/sounds/393389/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/crickets-close.mp3
+crickets-night    AMBIENCE NIGHT FIELD CRICKET 01.wav by sengjinn | CC0 1.0 | https://freesound.org/people/sengjinn/sounds/175020/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/crickets-night.mp3
+crowd    Indoor adult murmur, large group.wav · SpliceSound · https://freesound.org/s/260123/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+crowd-roar    Crowd cheer 2.wav · deleted_user_2104797 · https://freesound.org/s/346689/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+crows    Crows and other birds · Breviceps · https://freesound.org/s/515290/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+crows-2    Raven.mp3 · Bidone · https://freesound.org/s/66763/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+default_dig_choppy.1    CC0 · Sheyvan https://freesound.org/s/476113/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_dig_choppy.2    CC0 · Sheyvan https://freesound.org/s/476113/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_dig_choppy.3    CC0 · Sheyvan https://freesound.org/s/476113/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_dig_snappy    CC0 · blukotek https://freesound.org/s/251660/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_dug_metal.1    CC0 · qubodup https://opengameart.org/users/qubodup · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_dug_metal.2    CC0 · qubodup https://opengameart.org/users/qubodup · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_furnace_active    CC0 · iankath https://freesound.org/s/173991/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_gravel_dig.1    CC0 · lolamadeus https://freesound.org/s/179341/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_gravel_dig.2    CC0 · lolamadeus https://freesound.org/s/179341/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_gravel_dug.1    CC0 · lolamadeus https://freesound.org/s/179341/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_gravel_dug.2    CC0 · lolamadeus https://freesound.org/s/179341/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_gravel_dug.3    CC0 · lolamadeus https://freesound.org/s/179341/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_place_node_metal.1    CC0 · Ogrebane https://opengameart.org/content/wood-and-metal-sound-effects-volume-2 · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_place_node_metal.2    CC0 · Ogrebane https://opengameart.org/content/wood-and-metal-sound-effects-volume-2 · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_sand_footstep.1    CC0 · worthahep88 https://freesound.org/s/319224/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_sand_footstep.2    CC0 · worthahep88 https://freesound.org/s/319224/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_sand_footstep.3    CC0 · worthahep88 https://freesound.org/s/319224/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_snow_footstep.1    CC0 · Ryding https://freesound.org/s/94337/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_snow_footstep.2    CC0 · Ryding https://freesound.org/s/94337/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+default_snow_footstep.3    CC0 · Ryding https://freesound.org/s/94337/ · https://github.com/luanti-org/minetest_game/blob/master/mods/default/README.md
+departure    Diesel bus pulling away, Oaxaca (pnwheeler) — CC0 1.0 — https://freesound.org/people/pnwheeler/sounds/831721/
+diesel    Joseph Sardin · CC0 · BigSoundBank 1145 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+diesel_idle_0    Bus Engine Idling (bikesnbassboi) · https://freesound.org/s/540398/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+dog_0    Angry big dog barking - Far [d15].wav (v23) — CC0 1.0 — https://freesound.org/people/v23/sounds/440865/
+drill-2    Electric Drill · stomachache · https://freesound.org/s/262213/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+ducks    Ducks quacking · JoMungus · https://freesound.org/s/717648/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+ducks-2    Duck Pond Sounds 3.wav · lolamadeus · https://freesound.org/s/179343/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fine_felt_tip_lines    Ben Burnes • Books, Paper, Writing (Jan 2021) • Fine Felt Tip Lines.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Books,%20Paper,%20Writing%20%28Jan%202021%29/Fine%20Felt%20Tip%20Lines.wav
+fire-crackling    crackling_fire_021012.wav by moxobna | CC0 1.0 | https://freesound.org/people/moxobna/sounds/145774/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/fire-crackling.mp3
+fire-forest    campfire in a forest at night.wav by Duophonic | CC0 1.0 | https://freesound.org/people/Duophonic/sounds/248303/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/fire-forest.mp3
+fireworks    Whistle and Explosion Single_Firework · Rudmer_Rotteveel · https://freesound.org/s/336008/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fireworks-2    single firework.wav · johnnyguitar01 · https://freesound.org/s/422079/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fireworks-3    Fireworks in foreground · MilanKovanda · https://freesound.org/s/455462/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+flare-roar    gas_boiler_running_01.wav · xdrav · https://freesound.org/s/112842/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+footstep_asphalt_0    footsteps shoes walk road asphalt hard.flac (kyles)  ·  https://freesound.org/s/637556/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_asphalt_1    footsteps shoes walk road asphalt hard.flac (kyles)  ·  https://freesound.org/s/637556/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_asphalt_2    footsteps shoes walk road asphalt hard.flac (kyles)  ·  https://freesound.org/s/637556/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_concrete_0    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_concrete_1    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_concrete_2    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_heels_0    concrete_female_heels.wav (LOVEBURD)  ·  https://freesound.org/s/343390/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_heels_1    concrete_female_heels.wav (LOVEBURD)  ·  https://freesound.org/s/343390/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_heels_2    concrete_female_heels.wav (LOVEBURD)  ·  https://freesound.org/s/343390/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_metal_0    Footsteps On Metal (IENBA)  ·  https://freesound.org/s/834029/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_metal_1    Footsteps On Metal (IENBA)  ·  https://freesound.org/s/834029/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+footstep_metal_2    Footsteps On Metal (IENBA)  ·  https://freesound.org/s/834029/  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+freight_engine_0    Freight train passes Phelan, startles Canadian geese (Extemporalist, Wikimedia Commons) · https://commons.wikimedia.org/wiki/File:Freight_train_passes_Phelan,_startles_Canadian_geese.flac · CC0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+freight_horn_0    Nathan M5 (HarveyHenkelmann, Wikimedia Commons)  ·  https://commons.wikimedia.org/wiki/File:Nathan_M5.ogg  ·  CC0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+freight_horn_blast_0    Nathan M5 (HarveyHenkelmann, Wikimedia Commons) — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Nathan_M5.ogg
+freight_roll_0    Freight train passes Phelan, startles Canadian geese (Extemporalist, Wikimedia Commons) · https://commons.wikimedia.org/wiki/File:Freight_train_passes_Phelan,_startles_Canadian_geese.flac · CC0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+front-door    door_close · wjtaylor · https://freesound.org/s/266682/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+front-door-2    Door shut · TiesWijnen · https://freesound.org/s/455541/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fx-hiss    Slips air release v1 · mcpable · https://freesound.org/s/131934/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fx-joint    S33-12 Train wheels clicking ; isolated sweetener.wav · craigsmith · https://freesound.org/s/675299/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+fx-stopbell    bell ding 1.wav · 5ro4 · https://freesound.org/s/611113/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+garden     SpliceSound  ·  [Indoor adult murmur, couple](https://freesound.org/people/SpliceSound/sounds/260124/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+gateClose     douglasbruce@look.ca  ·  [Transport truck roll up door open - close](https://freesound.org/people/douglasbruce%40look.ca/sounds/403715/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+gateOpen     douglasbruce@look.ca  ·  [Transport truck roll up door open - close](https://freesound.org/people/douglasbruce%40look.ca/sounds/403715/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+generator_0    Generator Loop (YCbCr), "low frequency motor sound"  ·  https://opengameart.org/content/generator-loop  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+glass_breaking_01    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_glass_breaking_01.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+glass_breaking_06    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_glass_breaking_06.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+glass_falling_02    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_glass_falling_02.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+good_thunk    Ben Burnes • Toolbox Rummaging (Sept 2021) • Good Thunk.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Good%20Thunk.wav
+gull_0    Gull.wav (nigelcoop) — CC0 1.0 — https://freesound.org/people/nigelcoop/sounds/73497/
+gull_1    Seagulls_short.wav (Lydmakeren) — CC0 1.0 — https://freesound.org/people/Lydmakeren/sounds/510917/
+gull_3    Seagull on beach (squashy555) — CC0 1.0 — https://freesound.org/people/squashy555/sounds/353416/
+gust    gust of wind.wav · Tony B kksm · https://freesound.org/s/80937/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+gust-2    wind_gust_short_sqeeeek.wav · sqeeeek · https://freesound.org/s/381853/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+hammer_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+hammer_02    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+hammer_03    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+hammer_04    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+hardcover_tap_2    Ben Burnes • Books, Paper, Writing (Jan 2021) • Hardcover Tap 2.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Books,%20Paper,%20Writing%20%28Jan%202021%29/Hardcover%20Tap%202.wav
+heli    Joseph Sardin · CC0 · BigSoundBank 0264 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+heli-over    Helicopter Flyby / Pass · mil0001 · https://freesound.org/s/241190/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+hit_concrete_0    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+hit_concrete_1    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+hit_concrete_2    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+hit_dirt_0    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+hit_dirt_1    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+hit_dirt_2    Impact Sounds (Kenney)  ·  https://kenney.nl/assets/impact-sounds  ·  CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+horn-3    Car_horn_long.wav · deleted_user_2104797 · https://freesound.org/s/164627/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+horn_far_0    car horn.wav (keweldog) — CC0 1.0 — https://freesound.org/people/keweldog/sounds/182474/
+horn_far_1    Car Honking (MicktheMicGuy) — CC0 1.0 — https://freesound.org/people/MicktheMicGuy/sounds/434878/
+horn_far_2    Car horn beep beep two beeps honk honk (AmishRob) — CC0 1.0 — https://freesound.org/people/AmishRob/sounds/423990/
+horn_far_3    05 Horn.wav (15HPanska_Ruttner_Jan) — CC0 1.0 — https://freesound.org/people/15HPanska_Ruttner_Jan/sounds/461679/
+horn_far_4    Car Horn Honk.wav (DeVern) — CC0 1.0 — https://freesound.org/people/DeVern/sounds/349922/
+industry    Machinery Hum.wav · Soapuel · https://freesound.org/s/489440/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+jet-takeoff    Boeing 777 takeoff.wav · Sonicwave32 · https://freesound.org/s/433581/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+lawnmower    LawnMower_Idle_Close · KieranKeegan · https://freesound.org/s/431477/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+lift-ding    Elevator Bell · NachtmahrTV · https://freesound.org/s/556700/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+lock_open_01    rubberduck • 100-cc0-sfx-2 • sfx100v2_lock_open_01.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+loop_construction_site    rubberduck • 100-cc0-sfx-2 • sfx100v2_loop_construction_site.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+loop_machine_01    rubberduck • 100-cc0-sfx-2 • sfx100v2_loop_machine_01.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+loop_machine_02    rubberduck • 100-cc0-sfx-2 • sfx100v2_loop_machine_02.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+loop_machine_04    rubberduck • 100-cc0-sfx-2 • sfx100v2_loop_machine_04.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+lunch     Splifffy  ·  [Outdoor cafe in university](https://freesound.org/people/Splifffy/sounds/260945/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+market    Street Market in Sri Lanka (florianreichelt) — CC0 1.0 — https://freesound.org/s/423449/
+mech_pencil_click_1    Ben Burnes • Books, Paper, Writing (Jan 2021) • Mech Pencil Click 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Books,%20Paper,%20Writing%20%28Jan%202021%29/Mech%20Pencil%20Click%201.wav
+metal-clank    Anvil Hit 2 · michorvath · https://freesound.org/s/270588/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+metal_falling_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+metal_falling_02    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+metal_hinge_2    Ben Burnes • Toolbox Rummaging (Sept 2021) • Metal Hinge 2.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Metal%20Hinge%202.wav
+metal_hit_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+metal_hit_02    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+metal_sheet_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+metal_slam_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+mud_01    rubberduck • 25-CC0-mud-sfx • mud_01.ogg • CC0 1.0 • https://opengameart.org/content/25-cc0-mud-sfx
+mud_06    rubberduck • 25-CC0-mud-sfx • mud_06.ogg • CC0 1.0 • https://opengameart.org/content/25-cc0-mud-sfx
+mud_17    rubberduck • 25-CC0-mud-sfx • mud_17.ogg • CC0 1.0 • https://opengameart.org/content/25-cc0-mud-sfx
+ocean-gentle    Beach Waves 04.wav by DylanTheFish | CC0 1.0 | https://freesound.org/people/DylanTheFish/sounds/463250/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/ocean-gentle.mp3
+owl    Owl Hoot · Breviceps · https://freesound.org/s/465697/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+owl-2    owl.wav · Anthousai · https://freesound.org/s/398734/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+parcel     j1987  ·  [cardboardbox.wav](https://freesound.org/people/j1987/sounds/95561/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+pass-bike    bicycle-pedal.wav · gerfaut83 · https://freesound.org/s/185633/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pass-bike-2    BIKE - 1 · SamuelGremaud · https://freesound.org/s/458862/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pass-lorry    PassingTruck1.wav · JuhaniSankari · https://freesound.org/s/663368/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pass-lorry-2    BG SaSc Old Truck Pass By.wav · Profispiesser · https://freesound.org/s/583278/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pass-moped    Small Motorbike Passing By · IENBA · https://freesound.org/s/828204/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pass-moped-2    Scooter drive by .wav · nickpursehouse · https://freesound.org/s/509522/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pigeons    pigeon.wav · squashy555 · https://freesound.org/s/319512/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pigeons-2    Pigeons flying · mcmikai · https://freesound.org/s/532180/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+pipe_wrench_1    Ben Burnes • Smol Mechanisms (May 2021) • Pipe Wrench 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Pipe%20Wrench%201.wav
+pipe_wrench_2    Ben Burnes • Smol Mechanisms (May 2021) • Pipe Wrench 2.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Pipe%20Wrench%202.wav
+plane-over    Small-Jet-Flyover.wav · rickbuzzin · https://freesound.org/s/131315/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+plane-over-2    AIRPLANE FLYOVER.mp3 · tubbers · https://freesound.org/s/211870/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+port    MarinePileDriver_sel.wav · Sailor55 · https://freesound.org/s/222037/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+port-2    Steel chain hard clicking · ani_music · https://freesound.org/s/167916/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+prop    Joseph Sardin · CC0 · BigSoundBank 3004 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+pull_tape_2    Ben Burnes • Toolbox Rummaging (Sept 2021) • Pull Tape 2.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Pull%20Tape%202.wav
+pump_01    rubberduck • 30-cc0-sfx-loops • pump_01.ogg • CC0 1.0 • https://opengameart.org/content/30-cc0-sfx-loops
+pump_02    rubberduck • 30-cc0-sfx-loops • pump_02.ogg • CC0 1.0 • https://opengameart.org/content/30-cc0-sfx-loops
+rail_bell_0    Level crossing Belgium 2022 (Bert76, Wikimedia Commons) — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Level_crossing_Belgium_2022.ogg
+rail_horn_0    Xtrapolis 100 horn sound audio (MrActiniuM, Wikimedia Commons) — CC0 1.0 — https://commons.wikimedia.org/wiki/File:Xtrapolis_100_horn_sound_audio.wav
+rain-heavy    Q.K. · CC0 · https://freesound.org/s/56311/ · https://github.com/graphoflife/meditation-sounds/blob/main/CREDITS.md
+rain-light    Rain light 2 (rural) · jmbphilmes · https://freesound.org/s/200273/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+ratchet_harsh_1    Ben Burnes • Smol Mechanisms (May 2021) • Ratchet Harsh 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Ratchet%20Harsh%201.wav
+ratchet_muted_1    Ben Burnes • Smol Mechanisms (May 2021) • Ratchet Muted 1.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Smol%20Mechanisms%20%28May%202021%29/Ratchet%20Muted%201.wav
+reverse-beep    Back Up BEEP Only · Bon_Vivant_Pictures · https://freesound.org/s/449081/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+revolving-door    24-golpe puerta giratoria.wav · Tomycatts · https://freesound.org/s/429312/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+revolving-door-2    AutomaticDoor.wav · ArnyDnD · https://freesound.org/s/232957/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+riffle_pages_3    Ben Burnes • Books, Paper, Writing (Jan 2021) • Riffle Pages 3.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Books,%20Paper,%20Writing%20%28Jan%202021%29/Riffle%20Pages%203.wav
+rigging    shipyard7 · timsc · https://freesound.org/s/179903/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+rigging-2    Seagulls and Rigging Sounds · timsc · https://freesound.org/s/179908/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+river-babbling    Murmuring Stream by borralbi | CC0 1.0 | https://freesound.org/people/borralbi/sounds/337614/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/river-babbling.mp3
+river-flowing    River in Icelandic nature (ambience, 5 minutes) by askeseverin | CC0 1.0 | https://freesound.org/people/askeseverin/sounds/376202/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/river-flowing.mp3
+rock_breaking_01    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_breaking_01.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_breaking_02    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_breaking_02.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_breaking_03    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_breaking_03.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_falling_01    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_falling_01.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_falling_03    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_falling_03.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_falling_05    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_falling_05.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_falling_09    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_falling_09.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rock_hit_01    rubberduck • 75-cc0-breaking-falling-hit-sfx • bfh1_rock_hit_01.ogg • CC0 1.0 • https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+rolling    rubberduck • 30-cc0-sfx-loops • rolling.ogg • CC0 1.0 • https://opengameart.org/content/30-cc0-sfx-loops
+rotor_loop_0    cop helicopter flying (Atilio_Sanchez), a real police helicopter overhead — CC0 1.0 — https://freesound.org/people/Atilio_Sanchez/sounds/721300/
+saw    rubberduck • 30-cc0-sfx-loops • saw.ogg • CC0 1.0 • https://opengameart.org/content/30-cc0-sfx-loops
+school    School children playing in Oaxaca (mycompasstv) — CC0 1.0 — https://freesound.org/people/mycompasstv/sounds/213350/
+school-bell    School bell.wav · deleted_user_7020630 · https://freesound.org/s/378394/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+shake_nail_box_3    Ben Burnes • Toolbox Rummaging (Sept 2021) • Shake Nail Box 3.wav • CC0 1.0 • https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds/blob/main/bb%20-%20Toolbox%20Rummaging%20%28Sept%202021%29/Shake%20Nail%20Box%203.wav
+ship_horn_0    ship horn.wav (monotraum) — CC0 1.0 — https://freesound.org/people/monotraum/sounds/208714/
+ship_horn_1    Ship Horn.mp3 (Grotelue) — CC0 1.0 — https://freesound.org/people/Grotelue/sounds/64601/
+ship_horn_2    Ship Horn - Fog Horn - Cruise Ship Grand Princess (coalcon) — CC0 1.0 — https://freesound.org/people/coalcon/sounds/636075/
+shop_bell_0    shop_door_bell.wav (3bagbrew) — CC0 1.0 — https://freesound.org/people/3bagbrew/sounds/57743/
+shop_bell_1    Shop door bell.wav (775noise) — CC0 1.0 — https://freesound.org/people/775noise/sounds/494565/
+shutter     nicola_ariutti  ·  [Electric roller shutter](https://freesound.org/people/nicola_ariutti/sounds/335364/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+siren    Police Car Siren in Traffic · hyderpotter · https://freesound.org/s/268809/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-2    Police siren · sofialomba · https://freesound.org/s/469411/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-ambulance    Ambulance siren · sofialomba · https://freesound.org/s/469412/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-ambulance-2    Ambulance Siren · LanDub · https://freesound.org/s/184623/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-fire    German fire engine · Breviceps · https://freesound.org/s/465700/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-fire-2    Parisian fire truck siren · Mxsmanic · https://freesound.org/s/139324/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-fire-loop    Fire Truck Siren · contramundum · https://freesound.org/s/315758/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren-loop    Police Car Siren in Traffic · hyderpotter · https://freesound.org/s/268809/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+siren_far_0    Distant Ambulance Siren (brunoboselli) · https://freesound.org/s/469363/ · CC0 1.0 · https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+siren_far_1    200829 Sirens, distant, ambulence, police, urban echoes roof, stops 9am.flac (TRP) — CC0 1.0 — https://freesound.org/people/TRP/sounds/568814/
+skid    Joseph Sardin · CC0 · BigSoundBank 2371 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+stadium    Crowd Cheer (FoolBoyMedia) — CC0 1.0 — https://freesound.org/s/397434/
+station-hall    EustonStation_ST.wav · habbis92 · https://freesound.org/s/256626/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+steam-vent    Steam.wav · sniperous · https://freesound.org/s/365071/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+steam-vent-2    Steam.wav · SukritSen · https://freesound.org/s/398077/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+stones_01    rubberduck • 100-cc0-sfx-2 • sfx100v2_stones_01.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+stones_02    rubberduck • 100-cc0-sfx-2 • sfx100v2_stones_02.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+stones_03    rubberduck • 100-cc0-sfx-2 • sfx100v2_stones_03.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+storm-downpour    Thunder and rain during the night in the Amazonian Rainforest by felix.blume | CC0 1.0 | https://freesound.org/people/felix.blume/sounds/410078/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/storm-downpour.mp3
+storm-thunder    Rain and thunder in Thailand by felix.blume | CC0 1.0 | https://freesound.org/people/felix.blume/sounds/447510/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/storm-thunder.mp3
+stream    gluckose · CC0 · https://freesound.org/s/333987/ · https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+switch_01    rubberduck • 100-cc0-sfx-2 • sfx100v2_switch_01.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+switch_02    rubberduck • 100-cc0-sfx-2 • sfx100v2_switch_02.ogg • CC0 1.0 • https://opengameart.org/content/100-cc0-sfx-2
+talk-3    Medium Crowd Walla · IENBA · https://freesound.org/s/867051/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+thunder-1    Thunderstorm by regosss | CC0 1.0 | https://freesound.org/people/regosss/sounds/238295/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/thunder-1.mp3
+thunder-2    regosss · CC0 · https://freesound.org/s/238295/ · https://github.com/graphoflife/meditation-sounds/blob/main/CREDITS.md
+thunder-5    Heavy Thunder Strike - no Rain - QUADRO.wav by BlueDelta | CC0 1.0 | https://freesound.org/people/BlueDelta/sounds/446753/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/thunder-5.mp3
+thunder-6    Thunder Clap OWB KY 441x16.wav by Dave Welsh | CC0 1.0 | https://freesound.org/people/Dave%20Welsh/sounds/194364/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/thunder-6.mp3
+till    Cash Register Purchase · Zott820 · https://freesound.org/s/209578/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+tools_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+tractor    Joseph Sardin · CC0 · BigSoundBank 0949 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+traffic    Traffic medium city dry road xy 120 degrees recording.wav · nickpursehouse · https://freesound.org/s/110309/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+train-pass    Train Pass By.wav · GreekIrish · https://freesound.org/s/254778/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+train-pass-2    not_in_service.aif · Heigh-hoo · https://freesound.org/s/81208/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+truck    Joseph Sardin · CC0 · BigSoundBank 1443 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+tube-arrive    northern-arrive.wav · gadzooks · https://freesound.org/s/348852/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+tube-arrive-2    Subway train arrive · Black_River_Phonogram · https://freesound.org/s/416998/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+tube-hall    Underground Train Station Ambience · florianreichelt · https://freesound.org/s/451720/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+v8    Joseph Sardin · CC0 · BigSoundBank 0534 · https://github.com/crspytopgn/openmcm2/blob/main/tools/make_vehicle_sounds.py
+veh-boat    Marine diesel engine · AugustSandberg · https://freesound.org/s/264864/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-bus    bus_interior_highway.WAV · ivolipa · https://freesound.org/s/264409/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-car    In Car Driving.aif · RutgerMuller · https://freesound.org/s/50910/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-metro    Inside London Underground Train · JoeDinesSound · https://freesound.org/s/341264/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-plane    Mono 737 cabin noise at 10k feet.wav · itinerantmonk108 · https://freesound.org/s/585510/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-train    Riding Train interior recording · gecop · https://freesound.org/s/525058/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+veh-truck    Driving - truck interior - ambience.wav · jodybruchon · https://freesound.org/s/433871/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+water    Water lapping on lake Pukaki,South Island,New Zealand.mp3 · laughatlantic · https://freesound.org/s/528067/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+waterfall    Þingvellir waterfall hard 2.wav by dikolson | CC0 1.0 | https://freesound.org/people/dikolson/sounds/130231/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/waterfall.mp3
+whistle    Referee whistle blow, gymnasium.wav · SpliceSound · https://freesound.org/s/218318/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+wind    felix.blume · CC0 · https://freesound.org/s/217506/ · https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md
+wind-howling    Howling Wind Ambience by DBlover | CC0 1.0 | https://freesound.org/people/DBlover/sounds/405601/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/wind-howling.mp3
+wind-trees    wind in the trees by deleted Freesound user | CC0 1.0 | https://freesound.org/people/deleted_user_229898/sounds/150174/ | excerpt via https://github.com/graphoflife/meditation-sounds/blob/main/sounds/wind-trees.mp3
+wood_breaking_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+wood_falling_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+wood_falling_02    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+wood_hammer_01    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+wood_hammer_02    rubberduck · CC0 · https://opengameart.org/content/100-cc0-metal-and-wood-sfx
+wrapping     vhschool2019  ·  [Paper Bag Crinkle](https://freesound.org/people/vhschool2019/sounds/716928/)  · CC0 · https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+zone-civic    musee.Victoria.Londres_grand.escalier.wav · cediez · https://freesound.org/s/219462/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-civic-2    musee.Victoria.Londres_hall.entree.wav · cediez · https://freesound.org/s/219461/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-ind    Industrial ambience · Lewente · https://freesound.org/s/393398/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-ind-2    Large Warehouse/Factory Ambience.wav · fimrod · https://freesound.org/s/278987/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-off    Empty Office Ambience · simonjeffery13 · https://freesound.org/s/750799/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-res    Quiet Neighborhood Ambience (light wind, no people) · ahriik · https://freesound.org/s/481964/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+zone-res-2    Residential street - mid day - Israel suburbs.wav · khenshom · https://freesound.org/s/481079/ · CC0 · https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+
+Collections and edits
+https://github.com/ashalluf/rando-game/blob/main/docs/ASSETS.md
+https://github.com/reneodlt/civitas/blob/main/packages/client/src/audio/CREDITS.md
+https://github.com/AlanFnz/threejs-city-simulation/blob/main/src/audio/recordings/CREDITS.md
+https://github.com/lavenderdotpet/CC0-Public-Domain-Sounds
+https://github.com/rafaelmardojai/blanket/blob/master/SOUNDS_LICENSING.md (wind and bird edits by Porrumentzio)
+https://github.com/graphoflife/meditation-sounds/blob/main/CREDITS.md

@@ -1,0 +1,41 @@
+MORNING TO MIDNIGHT
+32-minute continuous game music loop · stereo · 48 kHz
+
+Suggested credit for your game
+Morning to Midnight — adaptations of Erik Satie's Gymnopédies Nos. 1–3
+and J. S. Bach's preludes BWV 846 and BWV 1007.
+Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0.
+https://archive.org/details/SalamanderGrandPianoV3
+https://creativecommons.org/licenses/by/3.0/
+Piano samples via Tone.js, transposed, filtered, enveloped and mixed.
+https://github.com/Tonejs/audio/tree/master/salamander
+
+Keep the piano attribution and license link with your game's audio credits.
+The other instrument colors are modeled sounds. No third-party performance
+of these works was used. The titles in Sections.csv describe this adaptation.
+
+Score sources
+The cycle arranges public-domain works using CC0 transcriptions from
+the Mutopia Project. The 10 sections use the five works twice in different
+settings. Tempo, rubato, dynamics, timbre, voicing and transposition vary.
+The arrangements use piano, harp-like plucked sounds, mellow electric keys
+and a sustained ensemble texture.
+
+Erik Satie — Gymnopédies 1, 2 and 3.
+First printed in 1888 (1 and 3) and 1895 (2). The transcriptions maintained
+by Evin Robertson follow facsimiles of the original music.
+https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_1
+https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_2
+https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/SatieE/gymnopedie_3
+
+J. S. Bach — Prelude in C major, The Well-Tempered Clavier I, BWV 846.
+Published historical reference: Bach-Gesellschaft, vol. 14, Leipzig, 1866.
+The CC0 transcription maintained by Tobias Erbsland does not identify a
+specific reference print. The composition dates from the 1722 collection.
+https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV846/wtk1-prelude1
+
+J. S. Bach — Prelude from Cello Suite No. 1 in G major, BWV 1007.
+Andreas Scherer transcription, Schirmer 1916 source.
+https://github.com/MutopiaProject/MutopiaProject/tree/master/ftp/BachJS/BWV1007/bwv1007/bwv1007-lys
+
+Transcription terms: https://creativecommons.org/publicdomain/zero/1.0/

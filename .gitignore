@@ -133,3 +133,18 @@
 !/tools/blender/AvalonAttractions/docs/*.json
 !/tools/blender/AvalonAttractions/godot/project.godot
 !/tools/blender/AvalonAttractions/godot/*.tscn
+
+# Game data, openly licensed audio and imported scene meshes (all files under 50 MB).
+# Credits: CityAudio*/Sources.txt (CC0 / public domain), Music/Music_Credits.txt (CC BY 3.0 samples).
+!/data/**
+!/Music/
+!/Music/**
+!/CityAudio/
+!/CityAudio/**
+!/CityAudio_B/
+!/CityAudio_B/**
+!/CityAudio_C/
+!/CityAudio_C/**
+!/scenes/**
+**/.godot/
+**/__pycache__/
