@@ -7,6 +7,7 @@ const TAKES={
 	"rent":["june", 5.1], "lost":["lost", 3.5], "driver":["driver", 2.7],
 	"denial":["denial", 2.8], "again":["again", 3.4], "print":["print", 5.9]
 }
+var active_takes:Dictionary=TAKES
 var score:=AudioStreamPlayer.new()
 var speech:=AudioStreamPlayer.new()
 var radio
@@ -33,7 +34,7 @@ func position(fallback:float) -> float:
 	var audio_time=score.get_playback_position()+AudioServer.get_time_since_last_mix()-latency
 	return maxf(0.,audio_time)
 
-func start(station, cuts:Array,track:AudioStream=null):
+func start(station, cuts:Array,track:AudioStream=null,voice_cues:Dictionary={}):
 	radio=station
 	add_child(score)
 	add_child(speech)
@@ -41,7 +42,8 @@ func start(station, cuts:Array,track:AudioStream=null):
 	speech.bus="Radio"
 	speech.volume_db=-3.
 	for cut in cuts:duration+=cut.seconds
-	for pair in TAKES.values():
+	active_takes=voice_cues if not voice_cues.is_empty() else TAKES
+	for pair in active_takes.values():
 		var take=clip(pair[0])
 		if take:
 			if take.get_length()>pair[1]+.03:push_warning("Opening take too long for its cue: "+pair[0])
@@ -49,7 +51,7 @@ func start(station, cuts:Array,track:AudioStream=null):
 	follow_audio=track!=null and DisplayServer.get_name()!="headless"
 	if follow_audio:latency=AudioServer.get_output_latency()
 	score.stream=track if track else clip("score")
-	if not score.stream:score.stream=clip("bwv847")
+	if not score.stream and voice_cues.is_empty():score.stream=clip("bwv847")
 	radio.stop_story()
 	radio.opening_mix=score.stream!=null
 	if score.stream and radio.preference!="off":
@@ -57,10 +59,10 @@ func start(station, cuts:Array,track:AudioStream=null):
 		score.play()
 
 func cue(id:String,offset:float):
-	if not TAKES.has(id):return
+	if not active_takes.has(id):return
 	speech.stop()
 	speech.volume_db=-3.
-	var pair=TAKES[id]
+	var pair=active_takes[id]
 	played=pair[0]
 	window=pair[1]-offset
 	if radio.preference=="off" or not takes.has(played):return
@@ -79,7 +81,7 @@ func advance(dt:float):
 	duck=move_toward(duck,1. if speech.playing else 0.,dt*(11. if speech.playing else 2.6))
 	if score.playing:
 		score.volume_linear=db_to_linear(-9.-duck*7.)
-		if duration<60.:score.volume_linear*=smoothstep(0.,.85,duration-time)
+		if not follow_audio:score.volume_linear*=smoothstep(0.,.85,duration-time)
 
 func stop_players():
 	speech.stop()

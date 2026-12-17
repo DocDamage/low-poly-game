@@ -155,6 +155,9 @@ func tick(cam,dt):
 	if remaining>0:hint=shown
 
 func record(key,task):
+	var city: Dictionary=host.hud.ed.world.city
+	if city.get("avalon",false):
+		preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(city),"wildlife",str(key),int(city.get("day",0)),true)
 	sightings[key]=[task,host.cam.hour,area]
 	host.hud.ed.history.mark_dirty()
 	if host.tale.active():host.tale.dirty()

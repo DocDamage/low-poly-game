@@ -27,8 +27,10 @@ var rear
 var mirror_screen
 var last_status=""
 var edition=-1
+var meridian_city_page=preload("res://scripts/meridian/city_page.gd").new()
 
 func setup(parent):
+	meridian_city_page.setup(self)
 	hud=parent
 	main=hud.m
 	cam=main.cinema
@@ -88,6 +90,8 @@ func open(tab="Home"):
 	var city=hud.ed.world.city
 	if not city.get("citizen",false) or movie:return
 	expeditions.sync()
+	if tale.meridian.foreground() and int(tale.meridian.data().era)==1928 and tab not in ["Story","Journal","Casebook","GPS","Meridian"]:
+		tab="Story"
 	if expeditions.cave and tab not in ["Expeditions","Cave survey","Dive log","B-Sides"]:tab="Expeditions"
 	if tab!="Expeditions":expeditions.field_choice={}
 	if tab=="Creator":
@@ -122,6 +126,15 @@ func open(tab="Home"):
 		expeditions.app.show(tab)
 		return
 	if tale.active():
+		if tale.meridian.foreground() and tab=="Cast":
+			tale.meridian.contacts.show_roster()
+			return
+		if tale.meridian.foreground() and tab=="Mysteries":
+			tale.meridian.contacts.show_anchors()
+			return
+		if tale.meridian.foreground() and tab in ["Meridian","Story","Journal","Archive","Build","Person","Casebook","Election"]:
+			tale.meridian.show()
+			return
 		if tab=="Activities":
 			tale.activities.show_page()
 			return
@@ -132,6 +145,9 @@ func open(tab="Home"):
 			if tab=="Newspaper" and edition<0:edition=int(city.day)
 			apps.show(tab)
 			if tab=="Election" and not tale.state().end:return
+	if city.get("avalon",false) and tab in ["City pulse","Resident directory","Recovery","Football","Destination calendar","Career contacts","Afterword","Game plan","Football practice","Music career","Continuing story"]:
+		meridian_city_page.open_page(tab)
+		return
 	match tab:
 		"Golden Receipt":preload("res://scripts/quad/community/board.gd").page(self)
 		"Tackle":preload("res://scripts/quad/sports/tackle.gd").page(self)
@@ -162,6 +178,7 @@ func open(tab="Home"):
 			action("Field trips    /    Parks, resort, campus & sports",open.bind("Field trips"))
 			if tale.active():action("The Golden Receipt   /   Optional case",open.bind("Golden Receipt"))
 			if tale.active():action("Radio",open.bind("Radio"))
+			if city.get("avalon",false):action("City pulse • League, residents and recovery",open.bind("City pulse"))
 			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)
 			for name in ["Current","Stores","Nightlife","Contractors","Messages","Banking","GPS","Rides","Tow","Creator","Jobs","Inventory","Apartment","Pets","Newspaper","Story","Election","Garage","Decorate"]:

@@ -1,0 +1,29 @@
+extends RefCounted
+## Location-bound conversations and clue comparisons. No invented resource IDs.
+## Use Book's navigation anchors and the original Regent landmark, Harbor Park via Sites.gate.
+## Each row: place, scheduled meeting cast, evidence prompt, options, correct option (-1 = consequential choice), proof IDs.
+const SCENES = {
+	"M01_O01": ["Fairhaven","June","Three things turn up together: a brass key, a rent receipt in your chosen name, and the dated photograph. The spare key fits this apartment. Which item identifies the impossible date?",["The photograph, dated July 1928","The current rent receipt","The brass door key"],0,["HOME_KEY","PROFILE_MAIL","PHOTO"]],
+	"M01_O02": ["Grocer","Alma","Two delivery entries, the same address and the same brass 7. I can give you a copy of the entry without the customer's name. Or you can file the signed copy with permission.",["Keep an anonymous copy","Request the signed copy with consent"],-1,["CASE7","DELIVERY_LOG"]],
+	"M01_O03": ["Fairhaven","June","You can't remember the rental, but you're standing outside your own front door. What are you telling me?",["Tell June about the photograph","Keep the photograph private"],-1,["PHOTO_PRESERVED"]],
+	"M02_O01": ["Cab rank","Tess","Work pays actual money here. Pick an assignment; accept the offer and complete the shift through Jobs. I won't count looking at a job listing as working.",["Taxi","Delivery","Retail","Restaurant"],-1,["JOB_SELECTED"]],
+	"M02_O02": ["Cab rank","Tess","Your genuine completed shift is recorded. Keep the receipt: one of the punch holes is damaged.",["Continue"],0,["PAID_SHIFT","PAY_RECEIPT"]],
+	"M02_O03": ["Union","Otis","The receipt is punched with six clean teeth and one ragged one. This old time clock is missing the same tooth. What matches?",["The damaged seventh punch","The driver's name","The ticket colour"],0,["CLOCK_PUNCH"]],
+	"X01_O01": ["Harbor Park","Frankie","My daughter wanted a day out, not another detective story. Watch the court, take a break, or go play at Harbor Park through Field trips. Which outing did you choose?",["Watch the court from the entrance","Spend time at Harbor Park"],-1,["OUTING_VISITED"]],
+	"X01_O02": ["Harbor Park","Frankie","The staff consented to a duplicate admission receipt from lost property. It has the right day, but the previous hour is printed twice. May I keep the duplicate?",["Keep the dated duplicate","Log the duplicate without personal details"],-1,["ADMISSION_RECORD"]],
+	"X01_O03": ["Cab rank","Frankie","Same queue. Same kid. Same bloody song on the radio. I drove the fare once, then the dispatcher called it again. Keep the receipt.",["Listen and thank him"],-1,["FIRST_SATURDAY_RECEIPT"]],
+	"M03_O01": ["Courtyard","Kit","This chalk grid shows a turn that isn't on your map. It joins the row houses to the cab rank; everything else matches. Mark the missing section.",["The missing turn toward the cab rank","The waterfront pier","The airport runway"],0,["RIDE_MAP"]],
+	"M03_O02": ["Row houses","Tess","The dispatch call post flashes twice briefly, then once held. Say the three-part sequence back. Take your time.",["Short • short • long","Long • short • long","Short • long • short"],0,["DISPATCH_SIGNAL"]],
+	"M03_O03": ["Cab rank","Tess","I've reviewed your route between the courtyard and cab rank. We can publish the route without names or keep dispatch calls private.",["Approve the public ride board","Approve the private call route"],-1,["RIDE_NETWORK"]],
+	"M04_O01": ["Print works","Pearl","Count the holes, not the story. Six frames show the same quay, then the seventh shows the dated print. Which frame is our comparison?",["Frame seven","Frame one","A blank negative"],0,["FRAME_MATCH"]],
+	"M04_O02": ["Pier","Ivo","From the public pier you can compare the rail with the ferry in the postcard. The printed corner shows a nick in the same rail. What can you independently verify?",["The rail scar and ferry silhouette","The photographer's private address","An exact identity from the boat colour"],0,["PIER_MATCH"]],
+	"M04_O03": ["Stacks","Lena","A matching frame and an independent physical comparison. That's a record I can defend. A single weird photograph isn't proof.",["Submit both observations"],-1,["PHOTO_AUTH"]],
+	"X02_O01": ["Regent Grand Hotel","Lena","The concierge released a duplicate client invoice, not the guest register. Your chosen name matches the permitted client code. Which copy will you take?",["Authorized redacted invoice","Authorized original with consent"],-1,["CLIENT_INVOICE"]],
+	"X02_O02": ["Motor Row","Gus","The coupe's invoice uses the same client code as the hotel slip. The mileage doesn't match either receipt. What corroborates the first record?",["The matching client code on a separate service invoice","The paint colour","A guess at the driver's name"],0,["SERVICE_INVOICE"]],
+	"X02_O03": ["Stacks","Lena","The public professional directory matches both client invoices. Independent infrastructure claims investigator. That's a job, not somebody else's identity.",["Keep the public listing"],-1,["INVESTIGATOR_BACKGROUND_CONFIRMED"]],
+	"M05_O01": ["Eddie’s","Eddie","Help my actual business first. Three served orders or two catches sold to me. Your normal pay is yours, and that woman at table seven can wait.",["Check the completed work"],-1,["RESTAURANT_HELP"]],
+	"M05_O02": ["Pier","Ruth","Keep the negative somewhere somebody else can't buy. If we miss the overlap, June can arrange another conversation. The old deed is still the next lead.",["Preserve the warning"],-1,["DEED_LEAD"]],
+	"M05_O03": ["Council","Nia","Holt offered you an audit contract. Mercer has a freight connection. Or you can work independently. It's your decision, not your moral score.",["Legitimate • Holt","Street • Mercer","Independent"],-1,["R1"]]
+}
+static func row(id: String) -> Array:
+	return SCENES.get(id, [])

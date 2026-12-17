@@ -345,7 +345,14 @@ func interact(use=false):
 			if use:play_next()
 		elif deck==0 and absf(p.x)<5.5 and absf(p.z)<5.5:
 			response="Stop dancing" if dancing else "Dance"
-			if use:dancing=not dancing
+			if use:
+				dancing=not dancing
+				if dancing and not bar and is_instance_valid(music) and music.playing:
+					var city: Dictionary=cam.ed.world.city
+					if city.get("avalon",false):
+						if preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(city),"music",cam.room_uid,int(city.get("day",0)),true):
+							cam.main.life.trade.log_event("Joined the dance floor • "+title,cam.room_uid)
+							cam.ed.history.mark_dirty()
 		else:
 			response="Bar NW • Restrooms NE • Lift SE" if storeys==3 else ("Pool west • Darts east" if bar else "Dance floor • DJ north")
 		return title+"  /  L"+str(deck+1)+"  •  "+response

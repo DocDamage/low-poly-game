@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M11",
+    "chapter": 3,
+    "title": "Seven on the Dial (25m)",
+    "previous": "M10",
+    "next": "X05",
+    "state": "PROOF_SIGNAL_1, OVERLAP_LESSON. Dex case continuation portable.",
+    "objectives": [
+      {
+        "kind": "puzzle",
+        "location": "Frequency / record shop",
+        "task": "Compare Sol’s recorded signal pattern",
+        "success": "Recorded signal pattern identified",
+        "speaker": "Sol",
+        "line": "Find the phrase first. Then find the interruption.",
+        "id": "M11_O01",
+        "line_id": "M11_O01_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Water tower / Dixwell",
+        "task": "Use a genuine overlap window or review the archived recording",
+        "success": "Live overlap or archive provenance recorded",
+        "speaker": "Dex",
+        "line": "Same sound. Different address. That's not a remix.",
+        "id": "M11_O02",
+        "line_id": "M11_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Signal record / optional Afterglow",
+        "task": "Compare station call with existing clock and cabinet date",
+        "success": "PROOF_SIGNAL_1",
+        "speaker": "P",
+        "line": "Number Seven has been late for a long time.",
+        "id": "M11_O03",
+        "line_id": "M11_O03_L001"
+      }
+    ],
+    "recovery": "Return during a live overlap or take the permitted archive comparison; both sources remain distinguishable.",
+    "reward": "Signal lead and clock tutorial."
+  },
+  {
+    "id": "X05",
+    "chapter": 3,
+    "title": "Lights on Neon Mile (45m, after M11)",
+    "previous": "M11",
+    "next": "M12",
+    "state": "VISUAL_REPEAT, REMY_TRUST; distinct recording introduced for M12 and frame evidence for M14.",
+    "objectives": [
+      {
+        "kind": "outing",
+        "location": "The Neon Pearl",
+        "task": "Complete the native light-show activity and review the technician's cue sheet",
+        "success": "New actual venue activity and comparison, or labeled archive review if venue unavailable",
+        "speaker": "Dex",
+        "line": "The light show repeated before the music did.",
+        "id": "X05_O01",
+        "line_id": "X05_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Mirage Mile",
+        "task": "Complete the street performance activity, then identify the repeated frame and pulse",
+        "success": "New native venue activity and independent visual comparison, or labeled archive review",
+        "speaker": "Mira",
+        "line": "The street band kept playing when the signal jumped.",
+        "id": "X05_O02",
+        "line_id": "X05_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Royal Flush Club",
+        "task": "Complete the suit-matching activity and review the permitted crew roster",
+        "success": "New native venue activity and redacted debrief, or labeled archive review",
+        "speaker": "Dex",
+        "line": "The staff can confirm the timestamp without revealing the customers.",
+        "id": "X05_O03",
+        "line_id": "X05_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Venue relationship and additional independent clue."
+  },
+  {
+    "id": "M12",
+    "chapter": 3,
+    "title": "The Night Shift Signal (30m, R3)",
+    "previous": "X05",
+    "next": "M13",
+    "state": "PROOF_SIGNAL_2, R3; concert expansion can later stage live band night as optional variant.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Lyric/Frequency OR Undertow",
+        "task": "Choose a signed soundcheck, paid crew delivery, or technician record",
+        "success": "Route-specific record saved",
+        "speaker": "Remy",
+        "line": "The first copy is ordinary. Listen to the second.",
+        "id": "M12_O01",
+        "line_id": "M12_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Lucky Succulent",
+        "task": "Plan the desert revue, then compare the timing phrase",
+        "success": "New native venue activity and phrase match, or labeled archive review",
+        "speaker": "Sol",
+        "line": "Two short calls, one held. The revue has the same timing.",
+        "id": "M12_O02",
+        "line_id": "M12_O02_L001"
+      },
+      {
+        "kind": "escort/talk",
+        "location": "Paradice Palace",
+        "task": "Complete the free reel timing activity; choose the permitted technical log disclosure",
+        "success": "New native venue activity and second signal proof, or labeled archive review",
+        "speaker": "Bea",
+        "line": "The equipment log is what we need. No one has to wager.",
+        "id": "M12_O03",
+        "line_id": "M12_O03_L001"
+      }
+    ],
+    "recovery": "Change the route in Meridian before filing if an assigned job is unavailable. Choices from earlier missions stay saved.",
+    "reward": "Audio evidence and optional valid venue reward once."
+  },
+  {
+    "id": "M13",
+    "chapter": 3,
+    "title": "Mrs Bell's Fare (30m)",
+    "previous": "M12",
+    "next": "X06",
+    "state": "FARE_TOKEN, BELL_ACCESS.",
+    "objectives": [
+      {
+        "kind": "drive",
+        "location": "Cab rank / Bell Street",
+        "task": "Book Mrs Bell and complete her real taxi fare",
+        "success": "Taxi fare event and new paid rank required",
+        "speaker": "Mrs Bell",
+        "line": "A little farther, dear. That's the door I remember.",
+        "id": "M13_O01",
+        "line_id": "M13_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Vacant hotel entrance",
+        "task": "Compare brass token and two-short-one-long signal",
+        "success": "BELL_ACCESS",
+        "speaker": "P",
+        "line": "This isn't the street that was on the map.",
+        "id": "M13_O02",
+        "line_id": "M13_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Bell lobby",
+        "task": "Meet Ruth at Bell Street and get permission to return",
+        "success": "Street meeting, permission and token comparison saved",
+        "speaker": "Ruth",
+        "line": "You aren't the first person to ask me what year it is.",
+        "id": "M13_O03",
+        "line_id": "M13_O03_L001"
+      }
+    ],
+    "recovery": "Return to Cab rank and rebook if the shift is cancelled. A normal Taxi shift without Mrs Bell does not count.",
+    "reward": "Brass fare, hotel access."
+  },
+  {
+    "id": "X06",
+    "chapter": 3,
+    "title": "Somebody Else's Yesterday (40m, after M13)",
+    "previous": "M13",
+    "next": "M14",
+    "state": "WITNESS_CONTINUITY, FRANKIE_TRUST, JUNE_TRUST; later M39 changes if promise kept.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Westville Open Studios / print works",
+        "task": "Compare resident's volunteered portrait and archive photo",
+        "success": "two copies with privacy flags",
+        "speaker": "Artist",
+        "line": "The same kitchen, but the window doesn't match.",
+        "id": "X06_O01",
+        "line_id": "X06_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Fairhaven",
+        "task": "Ask June about the tea tin and promise privacy",
+        "success": "Memory and privacy promise recorded",
+        "speaker": "June",
+        "line": "Memory isn't a lease somebody can cancel.",
+        "id": "X06_O02",
+        "line_id": "X06_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Cab rank",
+        "task": "Listen to Frankie and archive only consented memory",
+        "success": "FRANKIE_TRUST",
+        "speaker": "Frankie",
+        "line": "I don't need a headline. I need my daughter to know me.",
+        "id": "X06_O03",
+        "line_id": "X06_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Optional relationship scene with M39 callback."
+  },
+  {
+    "id": "M14",
+    "chapter": 3,
+    "title": "The Empty House (35m)",
+    "previous": "X06",
+    "next": "M15",
+    "state": "PROOF_HOUSING_1; resident protection; optional Dex legacy case.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Westville / Dwight",
+        "task": "Review occupied-room, work notice and archive comparison",
+        "success": "Contradiction recorded",
+        "speaker": "Dex",
+        "line": "It was a kitchen in the recording, not a number in a ledger.",
+        "id": "M14_O01",
+        "line_id": "M14_O01_L001"
+      },
+      {
+        "kind": "photo/talk",
+        "location": "Public street / print shop",
+        "task": "Choose consented redacted testimony or anonymity",
+        "success": "Housing privacy choice recorded",
+        "speaker": "Resident",
+        "line": "Count the room. Don't put my address on a poster.",
+        "id": "M14_O02",
+        "line_id": "M14_O02_L001"
+      },
+      {
+        "kind": "phone",
+        "location": "Current news",
+        "task": "Compare Ward’s public statement and request review",
+        "success": "Housing discrepancy filed",
+        "speaker": "P",
+        "line": "We can prove the notice is wrong without publishing the family.",
+        "id": "M14_O03",
+        "line_id": "M14_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Housing corroboration and casebook hook."
+  },
+  {
+    "id": "M15",
+    "chapter": 3,
+    "title": "The Door They Forgot (30m)",
+    "previous": "M14",
+    "next": "M16",
+    "state": "PROOF_ARCHIVE, CONCOURSE_OPEN. All route variants reconverge at Union.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Crossing",
+        "task": "Compare Otis’s seven-chime recording",
+        "success": "Sequence identified",
+        "speaker": "Otis",
+        "line": "Don't touch the clock. Just listen to the bell.",
+        "id": "M15_O01",
+        "line_id": "M15_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Signal box and Stacks",
+        "task": "Solve the real switchboard to corroborate the two printed editions",
+        "success": "Native switchboard solved",
+        "speaker": "Lena",
+        "line": "One paper has a railway. The other has a blank.",
+        "id": "M15_O02",
+        "line_id": "M15_O02_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Union",
+        "task": "Enter the original Concourse from Union",
+        "success": "Real underground entry with save checkpoint",
+        "speaker": "P",
+        "line": "The route never entirely went away.",
+        "id": "M15_O03",
+        "line_id": "M15_O03_L001"
+      }
+    ],
+    "recovery": "Restart the switchboard if needed. At the chapter boundary, return to Union from the Meridian page or press Q.",
+    "reward": "Access to tunnel and chapter transition."
+  }
+]

@@ -1,0 +1,28 @@
+extends RefCounted
+## Location-bound authored scenes, including explicitly documented review alternatives.
+const SCENES = {
+	"M21_O01": ["Westbrook", "Nia", "The plan says nobody lives in Room Zero. The bread order says twenty-four breakfasts. People do not vanish because a spreadsheet loses a row.", ["Compare occupied rooms with the order", "Accept the vacant-room declaration", "Photograph occupants without permission"], 0, ["HOUSING_1"]],
+	"M21_O02": ["Row houses", "June", "The residents want their claim counted. They can authorize a named statement or submit an anonymous occupancy count. The second is just as real.", ["Keep the claim anonymous", "Request approved signed statement"], -1, ["ROOM_ZERO_CONSENT"]],
+	"M21_O03": ["Council", "Nia", "Both housing proposals use the same wrong occupancy figure. Correct it before discussing who runs the place.", ["Validate the documented occupied count"], 0, ["HOUSING_VALIDATED"]],
+	"X09_O01": ["Fairhaven", "June", "Fairhaven has supplied an anonymous occupancy sample. Compare it with Westbrook's signed aggregate, not the names of the families.", ["Review Fairhaven aggregate"], 0, ["FAIRHAVEN_SAMPLE"]],
+	"X09_O02": ["Westbrook", "Nia", "This is our volunteered count. Frankie can carry the record to Council; nobody needs to leave their home to be counted.", ["Review Westbrook aggregate"], 0, ["WESTBROOK_SAMPLE"]],
+	"X09_O03": ["Council", "Nia", "The two independent samples agree about occupied units. Use that count for the budget review, not a convenient zero.", ["Submit both district samples"], 0, ["NEIGHBORHOOD_SAMPLE"]],
+	"M22_O01": ["Stacks", "Lena", "The public title archive lists the bond on the same lot as the repair invoice. Keep the page number; it is the thing that survives an argument.", ["File independent bond archive copy"], 0, ["BOND_SOURCE"]],
+	"M22_O02": ["Depot", "Anwar", "V.V. appears on the rail-joint order and the account. An initial alone proves very little. Which matching identifier makes this useful?", ["Both V.V. records carry lot 07", "The age of the paper", "The signature looks wealthy"], 0, ["BOND_LEDGER"]],
+	"M22_O03": ["Stacks", "Lena", "We can seal the documentary copy or submit a certified redaction. The signature can be reviewed without releasing private addresses.", ["Keep independent sealed copy", "Permit certified redacted review"], -1, ["BOND_PROVENANCE"]],
+	"M23_O01": ["Fern", "Kit", "Three traders signed the closure review. We want the shop open and the tenants protected. A different owner shouldn't mean a different set of rights.", ["Review the permitted trader signatures"], 0, ["FERN_SECURED"]],
+	"M23_O02": ["Council", "Nia", "Choose a voluntary tenant guarantee, a public guarantee, or Mercer's repayable proposal. Get the terms in writing before a single dollar changes hands.", ["Tenant signature guarantee", "Lawful public guarantee", "Mercer repayable contract proposal"], -1, ["TENANT_PLAN"]],
+	"M23_O03": ["Exchange", "Ada", "Reclaimed stock or a contractor may work. Either way, the market's plan must include supplies, safety and an accountable receipt.", ["Approve reclaimed stock plan", "Approve contractor review"], -1, ["MARKET_PLAN"]],
+	"M24_O01": ["Westbrook", "Nia", "Check the documented room and utility access before assigning anyone a space. Temporary shelter has to be usable, not an attractive drawing.", ["Approve the viable shelter plan"], 0, ["SAFE_HOUSING_PLAN"]],
+	"M24_O02": ["Ironworks", "Bo", "A salvage boiler can serve a temporary plan sooner; a grant-funded replacement takes longer. Both need a verified inspection. Which proposal do you prefer?", ["Salvage after inspection", "Schedule grant replacement"], -1, ["SUPPLY_PLAN"]],
+	"M24_O03": ["Westbrook", "Nia", "Here are the existing room inspection and cost records. These support the housing plan. The crew still has work to do. Nobody gets a key before the inspection is signed.", ["File inspected housing and budget review"], 0, ["HOUSING_DELIVERED", "REAL_BUDGET"]],
+	"X10_O01": ["Lyric", "Mira", "The benefit needs equipment, volunteers and a receipt. Bring a genuine Delivery receipt if you worked a shift, or the permitted setup record.", ["Verify my new paid delivery", "Review approved equipment record"], -1, ["BENEFIT_SETUP"]],
+	"X10_O02": ["Council", "Nia", "Free admission with voluntary transparent donations, or a disclosed sponsor agreement. No automatic payment and no locked door on a hungry neighbor.", ["Free entry / voluntary donations", "Disclosed sponsorship terms"], -1, ["BENEFIT_POLICY"]],
+	"X10_O03": ["Lyric", "Bea", "The organizer supplied an approved accounting summary and the volunteers cleared the venue. Thank the crew, not just the name on the banner.", ["Acknowledge the benefit records"], 0, ["BENEFIT_COMPLETE"]],
+	"M25_O01": ["Council", "Vale", "My father told me housing was a promise. Ward told me continuity was an investment. The promise and the machine were never the same thing.", ["Separate housing obligations from Meridian"], 0, ["EARTH_GRAPH"]],
+	"M25_O02": ["Council", "Vale", "If you want my name on an agreement, decide now. Safeguards, a tenant trust, public administration, or independent caucus. I don't get to buy your vote.", ["Negotiate signed safeguards", "Organize the public trust", "Accept accountable public budget", "Independent caucus"], -1, ["POLITICAL_INTENT"]],
+	"M25_O03": ["Union", "Lena", "The fixed crossing is stable enough for a documented visit to the original station. Bring the name card and leave the modern disputes on this side.", ["Cross to the 1928 station"], 0, ["TRANSIT_AUTHORIZED"]]
+}
+
+static func row(id: String) -> Array:
+	return SCENES.get(id,[])

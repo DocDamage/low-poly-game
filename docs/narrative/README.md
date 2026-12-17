@@ -1,7 +1,13 @@
+> Runtime integration: [New Avalon main Story integration](MAIN_STORY_INTEGRATION.md). The narrative package is now being implemented as the default Story, not a separate campaign.
+
 # New Avalon — The Meridian Conspiracy | production narrative package
 Revision 2 • December 16, 2026 • Godot 4.7.2 • Design and production specification (not executable game content).
 
 Serious cinematic story with adult humor and themes, time travel embedded within a wider civic conspiracy, fully customizable adult protagonist with fixed professional history, criminal/legitimate/independent routes, major consequences, scripted relationships, multiple civic and personal endings, life after the story. No imposed duration cap: 56 mission families in 8 chapters (40 backbone plus 16 expansions), starting planning estimate 31h20m, not a production limit. The world comes before the clock.
+
+## Runtime pilot
+
+[Chapter One implementation pilot and local acceptance checklist](IMPLEMENTATION_PILOT.md).
 
 ## Where to start
 | Area | Source of truth |

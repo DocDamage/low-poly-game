@@ -193,6 +193,11 @@ func result(score:int,summary:String,won:bool):
 	if done or closing:return
 	done=true
 	fx.stop()
+	if won and current_id in ["ski","cruise","launch"]:
+		var city: Dictionary=story.hud.ed.world.city
+		if city.get("avalon",false):
+			preload("res://scripts/meridian/city_programs.gd").credit(preload("res://scripts/meridian/city_state.gd").state(city),"marine",current_id,int(city.get("day",0)),true)
+			story.dirty()
 	if rental:
 		result_panel=modal("RETURN TO BASE",summary,"",false)
 		return

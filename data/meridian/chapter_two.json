@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M06",
+    "chapter": 2,
+    "title": "The Weight of Water (25m)",
+    "previous": "M05",
+    "next": "X03",
+    "state": "PROOF_PHYSICAL_1; Sal case advances. New interactive marina extension can later expand this mission, but current Wharf/Jetty/Ferry is sufficient.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Wharf / Long Wharf",
+        "task": "Complete the real crane challenge or a paid fisheries delivery",
+        "success": "Four loads landed or a real paid fish delivery",
+        "speaker": "Sal",
+        "line": "Look at the beam before the invoice.",
+        "id": "M06_O01",
+        "line_id": "M06_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Pier / tide gauge",
+        "task": "Compare repair claim with physical pier and water mark",
+        "success": "independent field mark recorded",
+        "speaker": "Nell",
+        "line": "The tide hasn't signed a single contract.",
+        "id": "M06_O02",
+        "line_id": "M06_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Eddie's",
+        "task": "Confirm supplier delivery and document procurement anomaly",
+        "success": "PROOF_PHYSICAL_1",
+        "speaker": "Eddie",
+        "line": "If the fish get here, somebody did the real work.",
+        "id": "M06_O03",
+        "line_id": "M06_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Existing job pay; Sal field corroboration."
+  },
+  {
+    "id": "X03",
+    "chapter": 2,
+    "title": "The Coast Isn't Lying (40m, after M06)",
+    "previous": "M06",
+    "next": "M07",
+    "state": "INDEPENDENT_TIDE, additional physical/signal corroboration.",
+    "objectives": [
+      {
+        "kind": "outing",
+        "location": "Billa Billa Paddle & Pay / Pearl Lab",
+        "task": "Review the three certified Billa Billa shoreline readings",
+        "success": "Certified review recorded, not a kayak excursion",
+        "speaker": "Nell",
+        "line": "Stay inside the marked route; the shore measurements count too.",
+        "id": "X03_O01",
+        "line_id": "X03_O01_L001"
+      },
+      {
+        "kind": "photo",
+        "location": "Tern Point / Juniper",
+        "task": "Visit Tern Point and log a coastline observation",
+        "success": "Location-bound observation logged",
+        "speaker": "Sal",
+        "line": "We aren't waiting for a rare bird to agree.",
+        "id": "X03_O02",
+        "line_id": "X03_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Cal's weather contact",
+        "task": "Compare Billa and municipal tide times",
+        "success": "INDEPENDENT_TIDE",
+        "speaker": "Cal",
+        "line": "Same tide, different timestamp. That's an instrument problem or a record problem.",
+        "id": "X03_O03",
+        "line_id": "X03_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Pearl Lab existing optional reward only when earned, signal corroboration."
+  },
+  {
+    "id": "M07",
+    "chapter": 2,
+    "title": "Two Routes to One Invoice (30m, R2)",
+    "previous": "X03",
+    "next": "X04",
+    "state": "see authored scene choices; preserve preceding flags",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Exchange/Council OR Mill River freight",
+        "task": "Choose an audit, witnessed fisheries delivery, or public record route",
+        "success": "Route-specific record verified",
+        "speaker": "P",
+        "line": "A claim and a crate should describe the same thing.",
+        "id": "M07_O01",
+        "line_id": "M07_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Worker / Ada",
+        "task": "Ask worker consent to public attribution or private verification",
+        "success": "consent recorded, independent corroboration retained",
+        "speaker": "Worker",
+        "line": "Use the figures. Leave my address out of it.",
+        "id": "M07_O02",
+        "line_id": "M07_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Chosen route contact",
+        "task": "Compare owner numbers and duplicate lot signature",
+        "success": "PROCUREMENT and R2",
+        "speaker": "P",
+        "line": "One lot, two owners. We need both readings.",
+        "id": "M07_O03",
+        "line_id": "M07_O03_L001"
+      }
+    ],
+    "recovery": "Change the route in Meridian before filing if an assigned job is unavailable. Choices from earlier missions stay saved.",
+    "reward": "Regular paid job or lawful contract per route; independent proof."
+  },
+  {
+    "id": "X04",
+    "chapter": 2,
+    "title": "The Van That Came Twice (45m, after M07)",
+    "previous": "M07",
+    "next": "M08",
+    "state": "REPEATED_DELIVERY, EXTRA_PROCUREMENT_SOURCE, Iris contact reason; alternate evidence survives if witness privacy chosen.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Grand Avenue/Mill River OR Long Wharf",
+        "task": "Complete a real paid delivery shift and review two dispatch receipts",
+        "success": "New paid Delivery rank recorded",
+        "speaker": "Driver",
+        "line": "I was sent to the same door twice. I only unloaded once.",
+        "id": "X04_O01",
+        "line_id": "X04_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Neutral cafe / crew stop",
+        "task": "Recommend direct worker reimbursement or a crew aid fund",
+        "success": "Recommendation recorded without changing player funds",
+        "speaker": "P",
+        "line": "Someone did work that shouldn't be invisible.",
+        "id": "X04_O02",
+        "line_id": "X04_O02_L001"
+      },
+      {
+        "kind": "phone",
+        "location": "Room 309 contact",
+        "task": "Compare client code and source contact invitation",
+        "success": "REPEATED_DELIVERY and Iris contact received",
+        "speaker": "Iris",
+        "line": "I can show you the list. Don't put my name on it yet.",
+        "id": "X04_O03",
+        "line_id": "X04_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Crew trust and extra procurement evidence."
+  },
+  {
+    "id": "M08",
+    "chapter": 2,
+    "title": "The Brass Postmark (30m)",
+    "previous": "X04",
+    "next": "M09",
+    "state": "import DEAD_LETTERS dive 0 if completed; POSTMARK; optional bird observation.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "New Haven Green bandstand",
+        "task": "Open or review the Dead Letters postbag",
+        "success": "Native opened record or clearly labeled archive review",
+        "speaker": "Lena",
+        "line": "If you've already read it, bring the log. No need to open another bag.",
+        "id": "M08_O01",
+        "line_id": "M08_O01_L001"
+      },
+      {
+        "kind": "dive",
+        "location": "Lake Wintergreen",
+        "task": "Verify a recovered postmark or review the certified shore copy",
+        "success": "Distinct dive or review provenance",
+        "speaker": "Nell",
+        "line": "Come back to the surface before your air gets low.",
+        "id": "M08_O02",
+        "line_id": "M08_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Shore/wharf",
+        "task": "Compare survey mark to pier plans",
+        "success": "POSTMARK with provenance",
+        "speaker": "P",
+        "line": "The water kept a record nobody filed.",
+        "id": "M08_O03",
+        "line_id": "M08_O03_L001"
+      }
+    ],
+    "recovery": "Use Expeditions to recover the postbag/postmark, or the explicitly labeled accessible review when offered.",
+    "reward": "Existing salvage payout only through existing system."
+  },
+  {
+    "id": "M09",
+    "chapter": 2,
+    "title": "The Source at 309 (35m)",
+    "previous": "M08",
+    "next": "M10",
+    "state": "ROOM309, SOURCE_CONTACT, Iris protected/disclosed. No death softlock; later evidence fallback.",
+    "objectives": [
+      {
+        "kind": "navigate",
+        "location": "Paradise Hotel / Brass Key",
+        "task": "Meet Lena with Iris’s authorized statement at the verified hotel entrance",
+        "success": "Authorized statement reviewed",
+        "speaker": "Iris",
+        "line": "Keep the door clear. We need somewhere we can leave.",
+        "id": "M09_O01",
+        "line_id": "M09_O01_L001"
+      },
+      {
+        "kind": "escort",
+        "location": "Hotel stair/fire escape route",
+        "task": "Confirm Iris’s safe check-in through Dex",
+        "success": "Check-in message acknowledged; no staged escort",
+        "speaker": "P",
+        "line": "Don't rush. The stairs still lead outside.",
+        "id": "M09_O02",
+        "line_id": "M09_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Cab / neutral public stop",
+        "task": "Choose sealed identity or approved signed disclosure",
+        "success": "Source consent and map record stored",
+        "speaker": "Iris",
+        "line": "I will choose what goes on the record.",
+        "id": "M09_O03",
+        "line_id": "M09_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Trust and source evidence; fee-free escape ride."
+  },
+  {
+    "id": "M10",
+    "chapter": 2,
+    "title": "One Dollar (30m)",
+    "previous": "M09",
+    "next": "M11",
+    "state": "PROOF_DEED, TRUST_CLAUSE; Eddie privacy/public. Ch3 time gate available.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Wharf / Eddie's",
+        "task": "Review the authorized deed transcript at Eddie’s",
+        "success": "Deed copy reviewed without duplicating an item",
+        "speaker": "Eddie",
+        "line": "The box belongs to the kitchen. The promise belongs to everybody.",
+        "id": "M10_O01",
+        "line_id": "M10_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Quad / Kline of Inquiry",
+        "task": "Compare the technician’s UV transcription with the surviving deed",
+        "success": "Erased clause identified through accessible comparison",
+        "speaker": "Ida",
+        "line": "The erased letters are still visible here.",
+        "id": "M10_O02",
+        "line_id": "M10_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Stacks / Eddie's",
+        "task": "Keep Eddie’s copy sealed or release approved redacted transcript",
+        "success": "Deed review and privacy choice stored",
+        "speaker": "Lena",
+        "line": "We can preserve a copy without selling the story.",
+        "id": "M10_O03",
+        "line_id": "M10_O03_L001"
+      }
+    ],
+    "recovery": "Return to the marked location or retry the comparison. Real jobs and activities can be retried through their existing apps; no duplicate payout.",
+    "reward": "Deed anchor; kitchen trust."
+  }
+]

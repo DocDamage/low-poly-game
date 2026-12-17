@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M01",
+    "chapter": 1,
+    "title": "The Other Key (20m)",
+    "previous": "INTRO",
+    "next": "M02",
+    "state": "evidence PHOTO, CASE7; trust_June via honesty, never required to complete.",
+    "objectives": [
+      {
+        "kind": "photo/inspect",
+        "location": "Fairhaven apartment",
+        "task": "Inspect key, profile mail and photograph",
+        "success": "three highlighted clues logged",
+        "speaker": "June",
+        "line": "Keep the key. You live here until you decide otherwise.",
+        "id": "M01_O01",
+        "line_id": "M01_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Grocer/row houses",
+        "task": "Ask clerk about the duplicate delivery and inspect brass seven",
+        "success": "consented delivery log or anonymous copy and CASE7",
+        "speaker": "Alma",
+        "line": "Two deliveries, one account. That's all the book says.",
+        "id": "M01_O02",
+        "line_id": "M01_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "June's apartment",
+        "task": "Choose tell June the truth or keep the photograph private",
+        "success": "choice confirmed and photo preserved",
+        "speaker": "June",
+        "line": "You don't have to tell me everything to have somewhere to sleep.",
+        "id": "M01_O03",
+        "line_id": "M01_O03_L001"
+      }
+    ],
+    "recovery": "Recover apartment clue at door if lost; retry conversation without losing key.",
+    "reward": "Lease tutorial and photo evidence; no fee."
+  },
+  {
+    "id": "M02",
+    "chapter": 1,
+    "title": "An Honest Day (25m)",
+    "previous": "M01",
+    "next": "X01",
+    "state": "CLOCK_PUNCH; legitimate_job tag; no lifestyle lock. First earned money is not gated behind success on a timed bonus.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Cab rank",
+        "task": "Choose actual taxi, delivery, grocery or Eddie service shift",
+        "success": "valid job accepted and normal shift payout",
+        "speaker": "Tess",
+        "line": "Choose something you can finish. We can worry about a career tomorrow.",
+        "id": "M02_O01",
+        "line_id": "M02_O01_L001"
+      },
+      {
+        "kind": "vehicle/job",
+        "location": "Chosen workplace",
+        "task": "Complete one shift or an accessible standard shift alternative",
+        "success": "shift completion event and receipt",
+        "speaker": "Frankie",
+        "line": "That's work. You turned up and somebody got what they needed.",
+        "id": "M02_O02",
+        "line_id": "M02_O02_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Union terminal",
+        "task": "Compare pay punch with Otis's damaged punch",
+        "success": "CLOCK_PUNCH logged",
+        "speaker": "Otis",
+        "line": "That missing tooth's older than the timetable.",
+        "id": "M02_O03",
+        "line_id": "M02_O03_L001"
+      }
+    ],
+    "recovery": "Abort or missed shift rebooks with dispatcher; bonus scores are optional.",
+    "reward": "Existing shift payout once; first transit contact."
+  },
+  {
+    "id": "X01",
+    "chapter": 1,
+    "title": "The First Saturday (35m, after M02)",
+    "previous": "M02",
+    "next": "M03",
+    "state": "FIRST_SATURDAY_RECEIPT, found-family bond, destination memory. Later M34 references chosen venue.",
+    "objectives": [
+      {
+        "kind": "outing",
+        "location": "Dizzy World / Harbor Park / Kickturn",
+        "task": "Choose family outing and participate or observe",
+        "success": "venue session or spectator interaction complete",
+        "speaker": "Tess",
+        "line": "A day off is still a day if we don't win anything.",
+        "id": "X01_O01",
+        "line_id": "X01_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Venue lost property / exit",
+        "task": "Request receipt from willing staff",
+        "success": "dated admission record logged",
+        "speaker": "Worker",
+        "line": "I've got the date on the stub, not a name on the queue.",
+        "id": "X01_O02",
+        "line_id": "X01_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Cab rank",
+        "task": "Hear Frankie's repeated-queue story",
+        "success": "FIRST_SATURDAY_RECEIPT and bond stored",
+        "speaker": "Frankie",
+        "line": "Nobody wants their good afternoon to be a recording.",
+        "id": "X01_O03",
+        "line_id": "X01_O03_L001"
+      }
+    ],
+    "recovery": "If venue missing, use verified Harbor Park gathering; no ride or score requirement.",
+    "reward": "Shared outing cost covered, first Saturday clue."
+  },
+  {
+    "id": "M03",
+    "chapter": 1,
+    "title": "Cab Zero (25m)",
+    "previous": "X01",
+    "next": "M04",
+    "state": "RIDE_NETWORK public/private; optional original Tess case advances if conditions match, no double reward.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Courtyard/row houses",
+        "task": "Compare chalk drawing and missing street from Kit",
+        "success": "ride network map assembled",
+        "speaker": "Kit",
+        "line": "This square wasn't empty yesterday. I drew the door myself.",
+        "id": "M03_O01",
+        "line_id": "M03_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Fairhaven call post",
+        "task": "Repeat light pattern and find overlapping bookings",
+        "success": "existing signal challenge solved with hint option",
+        "speaker": "Tess",
+        "line": "Two short pickups and a long wait. That's my morning.",
+        "id": "M03_O02",
+        "line_id": "M03_O02_L001"
+      },
+      {
+        "kind": "drive/talk",
+        "location": "Cab rank and safe corner",
+        "task": "Complete one safe ride or route approval then choose public ride board or private calls",
+        "success": "RIDE_NETWORK recorded",
+        "speaker": "Frankie",
+        "line": "Four minutes late is still too late for breakfast.",
+        "id": "M03_O03",
+        "line_id": "M03_O03_L001"
+      }
+    ],
+    "recovery": "Rebook if stalled; replay pattern at own speed.",
+    "reward": "Casebook Tess state via official completion only, mobility network."
+  },
+  {
+    "id": "M04",
+    "chapter": 1,
+    "title": "The Missing Frame (25m)",
+    "previous": "M03",
+    "next": "X02",
+    "state": "PHOTO_AUTH, PIER_MATCH. Optional B-Sides photography integrates, not required.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Print works / Stacks",
+        "task": "Compare seventh frame and paper record",
+        "success": "photo metadata matched",
+        "speaker": "Pearl",
+        "line": "Count the holes, not the story someone wrote on the envelope.",
+        "id": "M04_O01",
+        "line_id": "M04_O01_L001"
+      },
+      {
+        "kind": "photo",
+        "location": "Pier / ferry",
+        "task": "Use existing postcard interaction to match rail scar and ferry silhouette",
+        "success": "photo match or assisted observation",
+        "speaker": "Ivo",
+        "line": "The rail's still there. The shed and my lunch are not.",
+        "id": "M04_O02",
+        "line_id": "M04_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Lena near library",
+        "task": "Submit two independent observations",
+        "success": "PHOTO_AUTH and PIER_MATCH",
+        "speaker": "Lena",
+        "line": "Two objects agree. Now we can ask why.",
+        "id": "M04_O03",
+        "line_id": "M04_O03_L001"
+      }
+    ],
+    "recovery": "Photo assist or direct marker inspection if aim unavailable; no rare weather wait.",
+    "reward": "Photo album evidence and archive access."
+  },
+  {
+    "id": "X02",
+    "chapter": 1,
+    "title": "A Job With Your Name On It (40m, after M04)",
+    "previous": "M04",
+    "next": "M05",
+    "state": "INVESTIGATOR_BACKGROUND_CONFIRMED, CLIENT_CODE (not full evidence).",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Regent Grand Hotel",
+        "task": "Request a duplicate invoice with consent",
+        "success": "client code and chosen-name match",
+        "speaker": "Concierge",
+        "line": "The guest signed the repair slip. I can show you your own record.",
+        "id": "X02_O01",
+        "line_id": "X02_O01_L001"
+      },
+      {
+        "kind": "inspect",
+        "location": "Motor Row workshop",
+        "task": "Compare coupe service invoice with earlier map",
+        "success": "independent corroboration",
+        "speaker": "Gus",
+        "line": "I remember the coupe because you complained about a perfectly good brake.",
+        "id": "X02_O02",
+        "line_id": "X02_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Stacks / public terminal",
+        "task": "Recover occupational background from permitted insurer listing",
+        "success": "INVESTIGATOR_BACKGROUND_CONFIRMED",
+        "speaker": "Lena",
+        "line": "Being an investigator is something you know. What you found is a different question.",
+        "id": "X02_O03",
+        "line_id": "X02_O03_L001"
+      }
+    ],
+    "recovery": "If hotel interior unavailable use authorized outside meeting; no private guest data.",
+    "reward": "Background proof; not full memory reveal."
+  },
+  {
+    "id": "M05",
+    "chapter": 1,
+    "title": "A Place at Table Seven (25m)",
+    "previous": "X02",
+    "next": "M06",
+    "state": "ROUTE_R1; first career board; optional branch menu opens; no forced violent act.",
+    "objectives": [
+      {
+        "kind": "job",
+        "location": "Eddie's",
+        "task": "Serve three orders or provide two catches via existing shift",
+        "success": "restaurant help recorded",
+        "speaker": "Eddie",
+        "line": "Perfect. A meal people can eat, and a question I can answer.",
+        "id": "M05_O01",
+        "line_id": "M05_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Table seven / pier",
+        "task": "Meet Ruth during short overlap, accept warning",
+        "success": "deed lead logged",
+        "speaker": "Ruth",
+        "line": "Keep the negative somewhere somebody else can't buy.",
+        "id": "M05_O02",
+        "line_id": "M05_O02_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Council contact / Side B / phone",
+        "task": "Choose Holt, Mercer or independent",
+        "success": "R1 committed",
+        "speaker": "P",
+        "line": "I'll decide who I work with. Not who owns me.",
+        "id": "M05_O03",
+        "line_id": "M05_O03_L001"
+      }
+    ],
+    "recovery": "Rebook the table; always provide independent affiliation.",
+    "reward": "Open career board; regular shift reward if earned."
+  }
+]
