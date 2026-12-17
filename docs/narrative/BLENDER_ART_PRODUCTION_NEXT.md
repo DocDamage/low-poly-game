@@ -1,6 +1,6 @@
 # New Avalon — next pass: Blender art production
 
-**Priority agreed with Doc:** the next development pass must produce actual missing 3D art in Blender and integrate it into the original Godot project. The preceding gameplay/Story pass did not create new Blender art. Do not describe generated code, a scheduled event, a directory record, a text roster, or a reference image as an animated art asset.
+**Updated priority agreed with Doc:** most artwork has already been made by Doc and will be added to the repository. Inventory and integrate those actual assets first. Only create genuinely missing art in Blender after verifying the uploaded library; do not duplicate or overwrite Doc's artwork. The preceding gameplay/Story pass did not create new Blender art. Do not describe generated code, a scheduled event, a directory record, a text roster, or a reference image as an animated art asset.
 
 ## Production rule
 

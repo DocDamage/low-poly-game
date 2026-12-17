@@ -2,11 +2,22 @@ extends SceneTree
 ## Exercise actual pilot callbacks using test doubles for existing game services.
 ## These are test-only; no scene/assets are substituted in production.
 const Pilot=preload("res://scripts/meridian/pilot.gd")
+const Nightlife=preload("res://scripts/meridian/nightlife.gd")
 const Book=preload("res://scripts/story/avalon_book.gd")
 
 class World:
+	var objects={}
 	func ground_y(_p):return 0.
-	func get_object(_id):return null
+	func get_object(id):return objects.get(id)
+class Venue:
+	var uid=""
+	var asset_id=""
+	var visible=true
+	var missing=false
+	var position=Vector3(1374,0,-343)
+	var basis=Basis.IDENTITY
+	var size=Vector3(52,20,134)
+	var scale=Vector3.ONE
 class Editor:
 	var world=World.new()
 class Hud:
@@ -87,6 +98,12 @@ func _initialize():
 	var story=Story.new()
 	var pilot=Pilot.new()
 	pilot.setup(story)
+	for spec in Nightlife.STOPS.values():
+		var venue=Venue.new()
+		venue.uid=Nightlife.uid(spec[0])
+		venue.asset_id="@site/Landmark/"+spec[0]
+		story.hud.ed.world.objects[venue.uid]=venue
+		Nightlife.credit(story.p,venue.uid,spec[0],venue.asset_id)
 	check(not pilot.foreground(),"before Story initialization")
 	check(pilot.adopt() and pilot.foreground(),"default main Story adopted automatically")
 	story.cam.current=Vector3(9999,0,9999)
@@ -164,6 +181,24 @@ func _initialize():
 			pilot.interact()
 			story.ui.cb.call(1)
 			check(pilot.data().provenance.M11_O02=="native_overlap","real overlap verified")
+		elif Nightlife.STOPS.has(objective.id):
+			var venue=Nightlife.venue(story.hud.ed.world,objective.id)
+			check(pilot.place()==Nightlife.STOPS[objective.id][1] and not pilot.near(),"real venue entry required")
+			story.cam.room=RefCounted.new()
+			story.cam.room_uid="some_other_venue"
+			check(not pilot.near(),"wrong room disallowed")
+			story.cam.room_uid=venue.uid
+			check(pilot.near(),"correct room recognized")
+			pilot.tick()
+			pilot.interact()
+			story.ui.cb.call(maxi(0,int(scene[4])))
+			check(pilot.current().id==objective.id,"old native completion cannot advance")
+			Nightlife.credit(story.p,venue.uid,Nightlife.STOPS[objective.id][0],venue.asset_id)
+			pilot.interact()
+			story.ui.cb.call(maxi(0,int(scene[4])))
+			check(pilot.data().provenance[objective.id]=="native_venue:"+venue.uid,"fresh actual venue receipt accepted")
+			story.cam.room=null
+			story.cam.room_uid=""
 		elif objective.id=="M13_O01":
 			pilot.progression.book_fare()
 			check(story.cam.shift.get("story",false),"native taxi requested")

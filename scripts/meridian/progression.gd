@@ -1,5 +1,6 @@
 extends RefCounted
 ## Bridge real activity/shift/expedition state to chapters 2–3; no payouts here.
+const Nightlife=preload("res://scripts/meridian/nightlife.gd")
 const Later=preload("res://scripts/meridian/later_progression.gd")
 const Endings=preload("res://scripts/meridian/endings.gd")
 const City=preload("res://scripts/meridian/city_state.gd")
@@ -42,6 +43,7 @@ func job(id: String) -> String:
 func prepare() -> void:
 	var d: Dictionary=pilot.data()
 	var id: String=pilot.current().get("id","")
+	Nightlife.prepare(d,pilot.story.player(),id,pilot.story.hud.ed.world)
 	var duty:=job(id)
 	if duty!="" and d.work.get("objective","")!=id:
 		Campaign.start_work(d,pilot.story.player(),duty)
@@ -58,6 +60,13 @@ func recovered() -> bool:
 
 func goal() -> String:
 	var id: String=pilot.current().get("id","")
+	var stop:=Nightlife.stop(id)
+	if not stop.is_empty():
+		var site=Nightlife.venue(pilot.story.hud.ed.world,id)
+		if not site:return "Venue unavailable • review the authorized archive in Neon Mile."
+		if not Nightlife.ready(pilot.data(),pilot.story.player(),id,site.uid):
+			return "Enter "+stop[1]+" and finish "+stop[2]+" using its native attraction controls."
+		return "Activity verified • investigate inside "+stop[1]+"."
 	match id:
 		"M06_O01":return "Land four loads in the real crane OR finish a paid fisheries delivery."
 		"M07_O01":
@@ -146,6 +155,7 @@ func tick() -> void:
 func intercept() -> bool:
 	var id: String=pilot.current().get("id","")
 	if id=="M08_O01" and not has_expeditions():return false
+	if not Nightlife.stop(id).is_empty():return false
 	if goal()!="" and id not in ["M08_O01","M13_O01"] and (id not in ROUTE_OBJECTIVES or route(id)=="street"):
 		pilot.story.phone.open("Story")
 		return true
@@ -157,6 +167,14 @@ func intercept() -> bool:
 func answer(id: String, index: int, choice: String) -> bool:
 	var s=pilot.story
 	var d: Dictionary=pilot.data()
+	if not Nightlife.stop(id).is_empty():
+		if not pilot.near():return true
+		var site=Nightlife.venue(s.hud.ed.world,id)
+		if site and not Nightlife.ready(d,s.player(),id,site.uid):
+			s.notify("Complete the actual attraction first.")
+			return true
+		pilot.finish(id,choice,index,"native_venue:"+site.uid if site else "archived_venue_review")
+		return true
 	if id=="M13_O01":
 		book_fare()
 		return true

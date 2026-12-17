@@ -55,8 +55,11 @@ First act establishes the mystery; middle act introduces the real city and peopl
 | 01:22.12–01:29.06 | city — Motor Row |
 | 01:29.06–01:35.90 | city — Union |
 | 01:35.90–01:42.50 | signal |
-| 01:42.50–01:49.75 | city — Neon Mile |
-| 01:49.75–01:59.50 | city — Neon Mile / placed Regent when available |
+| 01:42.50–01:46.05 | city — The Neon Pearl, sphere and exterior display |
+| 01:46.05–01:49.75 | city — Mirage Mile, light canopy |
+| 01:49.75–01:53.00 | city — Royal Flush Club |
+| 01:53.00–01:56.25 | city — Lucky Succulent |
+| 01:56.25–01:59.50 | city — Paradice Palace |
 | 01:59.50–02:07.20 | city — Lyric / placed Lyric when available |
 | 02:07.20–02:18.20 | city — Exchange |
 | 02:18.20–02:27.95 | skim |

@@ -11,7 +11,7 @@ import subprocess
 import tempfile
 
 FILES = [
-    "scripts/meridian/campaign.gd", "scripts/meridian/chapter_one.gd",
+    "scripts/meridian/nightlife.gd", "scripts/world/nightlife_layout.gd", "scripts/meridian/campaign.gd", "scripts/meridian/chapter_one.gd",
     "scripts/meridian/pilot.gd", "scripts/meridian/scenes.gd",
     "scripts/meridian/chapter_two.gd", "scripts/meridian/chapter_three.gd",
     "scripts/meridian/chapter_four.gd", "scripts/meridian/chapter_five.gd",
@@ -32,7 +32,7 @@ FILES = [
     "scripts/story/cases_east.gd", "scripts/quad/sites.gd",
     "scripts/quad/wildlife/animal.gd", "data/meridian/chapter_one.json",
     "data/meridian/residents.json", "data/meridian/harbor_kings.json",
-    "tests/test_meridian.gd", "tests/test_meridian_adapter.gd", "tests/test_city_expansion.gd", "tests/test_city_production.gd",
+    "tests/test_nightlife.gd", "tests/test_meridian.gd", "tests/test_meridian_adapter.gd", "tests/test_city_expansion.gd", "tests/test_city_production.gd",
 ]
 
 def main():
@@ -51,7 +51,7 @@ def main():
             '[rendering]\nrenderer/rendering_method="gl_compatibility"\n',
             encoding="utf-8",
         )
-        for script in ("test_meridian.gd", "test_meridian_adapter.gd", "test_city_expansion.gd", "test_city_production.gd"):
+        for script in ("test_meridian.gd", "test_meridian_adapter.gd", "test_city_expansion.gd", "test_city_production.gd", "test_nightlife.gd"):
             subprocess.run(
                 [args.godot, "--headless", "--path", str(harness),
                  "--script", "res://tests/" + script],

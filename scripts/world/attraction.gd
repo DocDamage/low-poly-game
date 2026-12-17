@@ -244,6 +244,9 @@ func finish():
 	var player:Dictionary=cam.main.life.trade.player()
 	var book:Dictionary=player.get_or_add("activities",{})
 	book[key]=int(book.get(key,0))+1
+	var venue=cam.ed.world.get_object(cam.room_uid) if cam.room else null
+	if venue and venue.visible and not venue.missing:
+		preload("res://scripts/meridian/nightlife.gd").credit(player,venue.uid,key,venue.asset_id)
 	var city: Dictionary=cam.ed.world.city
 	if city.get("avalon",false):
 		var sim:=preload("res://scripts/meridian/city_state.gd").state(city)

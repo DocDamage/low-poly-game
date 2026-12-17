@@ -42,8 +42,8 @@ const LONG=[
 	[30.30,"rent"],[37.35,"cake"],[41.20,"lost"],
 	[47.80,"city","Fairhaven"],[55.88,"city","Grocer"],[61.50,"city","Courtyard"],
 	[68.10,"city","East Bend"],[75.10,"city","Cab rank"],[82.12,"city","Motor Row"],
-	[89.06,"city","Union"],[95.90,"signal"],[102.50,"city","Neon Mile"],
-	[109.75,"city","Neon Mile","Regent"],[119.50,"city","Lyric","Lyric"],
+	[89.06,"city","Union"],[95.90,"signal"],[102.50,"city","Neon Mile","Pearl"],[106.05,"city","Neon Mile","Mile"],
+	[109.75,"city","Neon Mile","Flush"],[113.00,"city","Neon Mile","Cactus"],[116.25,"city","Neon Mile","Dice"],[119.50,"city","Lyric","Lyric"],
 	[127.20,"city","Exchange"],[138.20,"skim"],[147.95,"city","Wharf"],
 	[158.48,"city","Ferry"],[168.58,"city","Jetty"],[178.80,"city","Regional airport"],
 	[189.60,"city","East Ridge"],[196.42,"city","Westbrook"],[206.26,"city","Lake"],
@@ -76,8 +76,8 @@ static func long_cut() -> Array:
 				row.erase("line");row.erase("who");row.erase("take")
 				row.place=cue[2]+" • New Avalon"
 		if cue.size()>3:row.landmark=cue[3]
-		if i>9 and i<37 and cue.size()>2 and CAMEOS.has(cue[2]) and cue.size()==3:row.cameo=CAMEOS[cue[2]]
-		if i>9 and i<37:
+		if float(cue[0])>=55.88 and float(cue[0])<306.0 and cue.size()>2 and CAMEOS.has(cue[2]) and cue.size()==3:row.cameo=CAMEOS[cue[2]]
+		if float(cue[0])>=55.88 and float(cue[0])<306.0:
 			row.erase("line");row.erase("who");row.erase("take")
 		result.append(row)
 	return result

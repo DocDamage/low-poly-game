@@ -4,6 +4,7 @@ const Contacts=preload("res://scripts/meridian/contacts.gd")
 const Endings=preload("res://scripts/meridian/endings.gd")
 const Scenes = preload("res://scripts/meridian/scenes.gd")
 const Progression = preload("res://scripts/meridian/progression.gd")
+const Nightlife=preload("res://scripts/meridian/nightlife.gd")
 const Book = preload("res://scripts/story/avalon_book.gd")
 const Sites = preload("res://scripts/quad/sites.gd")
 var story
@@ -52,7 +53,7 @@ func current() -> Dictionary:
 func row() -> Array:
 	var id: String=current().get("id", "")
 	if id=="M08_O01" and not progression.has_expeditions():return ["Green","Lena","The expedition sites are not available in this city build. Review the certified archive copy of the wet postbag instead; this does not mark Dead Letters opened.",["Review archived postbag copy"],0,["POSTBAG"]]
-	return progression.later.scene(id,Scenes.row(id,progression.route(id)))
+	return Nightlife.scene(story.hud.ed.world,id,progression.later.scene(id,Scenes.row(id,progression.route(id))))
 
 func subject() -> String:
 	if contacts.active():return contacts.subject()
@@ -69,6 +70,8 @@ func place() -> String:
 
 func target() -> Vector3:
 	var loc := place()
+	var site=Nightlife.venue(story.hud.ed.world,current().get("id","")) if not contacts.active() else null
+	if site and loc==raw_place():return Nightlife.front(site,story.hud.ed.world)
 	if loc in ["Harbor Park","Billa Billa","Tern Point","Stillwater Sanctuary"]:
 		var gate: Vector2 = Sites.gate({"Harbor Park":"hoops","Billa Billa":"billa","Tern Point":"coast","Stillwater Sanctuary":"reserve"}[loc])
 		return Vector3(gate.x, story.hud.ed.world.ground_y(gate), gate.y)
@@ -91,6 +94,8 @@ func target() -> Vector3:
 
 func near() -> bool:
 	var loc := place()
+	var site=Nightlife.venue(story.hud.ed.world,current().get("id","")) if not contacts.active() else null
+	if site and loc==raw_place():return story.cam.room!=null and story.cam.room_uid==site.uid and int(data().era)==0
 	if story.cam.room:
 		return story.cam.room_uid == Book.ROOMS.get(loc, "#")
 	var at := target()
