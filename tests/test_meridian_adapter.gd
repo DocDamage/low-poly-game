@@ -52,6 +52,7 @@ class Story:
 	var ui=View.new()
 	var activities=Activities.new()
 	var zone=""
+	var driving=false
 	var side=""
 	var contact=""
 	var last=""
@@ -65,6 +66,13 @@ class Story:
 	func overlapping():return cam.hour>=7. and cam.hour<7.75 and c.day==1
 	func start_trip():cam.shift={"duty":"Taxi","story":true}
 	func enter_zone(which):zone=which;cam.current=Book.MAP.Concourse
+	func outside(pos):zone="";cam.current=pos;cam.mode="Walk"
+	func sync_meridian_chapter():
+		var objective=preload("res://scripts/meridian/campaign.gd").current(d.meridian)
+		d.chapter=int(objective.get("chapter",8))-1
+		d.index=0
+	func begin_train():driving=true;enter_zone("tube")
+	func complete_meridian(result,_line):d.end=true;d.future=result.civic;d.belong=result.personal
 	func exit_zone():zone="";cam.current=Book.MAP.Union
 
 var failures=0
@@ -79,13 +87,12 @@ func _initialize():
 	var story=Story.new()
 	var pilot=Pilot.new()
 	pilot.setup(story)
-	check(not pilot.foreground(),"opt-in disabled")
-	pilot.toggle(true)
-	check(pilot.foreground(),"pilot activated")
+	check(not pilot.foreground(),"before Story initialization")
+	check(pilot.adopt() and pilot.foreground(),"default main Story adopted automatically")
 	story.cam.current=Vector3(9999,0,9999)
 	pilot.interact()
-	check(story.phone.page=="Meridian" and int(pilot.data().cursor)==0,"remote investigation refused")
-	for index in 63:
+	check(story.phone.page=="Story" and int(pilot.data().cursor)==0,"remote investigation refused")
+	for index in 168:
 		var objective=pilot.current()
 		check(not objective.is_empty(),"current objective exists")
 		if objective.id=="M07_O01":
@@ -94,10 +101,18 @@ func _initialize():
 		if objective.id=="M12_O01":
 			pilot.progression.select_route("law")
 			check(pilot.row()[0]=="Lyric","legitimate branch selects Lyric")
+		if objective.id=="M18_O01":pilot.progression.select_route("street")
+		if objective.id=="M22_O01":pilot.progression.select_route("law")
+		if objective.id=="M32_O01":pilot.progression.select_route("independent")
+		if objective.id=="M38_O01":pilot.progression.select_route("independent")
 		var scene=pilot.row()
 		check(Book.PEOPLE.has(scene[1]),"existing cast member "+str(scene[1]))
 		story.cam.current=pilot.target()
 		check(story.cam.current.is_finite(),"finite target "+objective.id)
+		if pilot.raw_place()!=pilot.place():
+			pilot.interact()
+			story.cam.current=pilot.target()
+			check(pilot.raw_place()==pilot.place(),"actual zone transition "+objective.id)
 		if objective.id=="M02_O02":
 			pilot.tick()
 			check(pilot.current().id=="M02_O02","paid shift gate")
@@ -162,6 +177,45 @@ func _initialize():
 			pilot.activity_result("switch",0,0)
 			check(pilot.current().id==objective.id,"failed switchboard blocked")
 			pilot.activity_result("switch",0,35)
+		elif objective.id=="M19_O02":
+			pilot.interact()
+			story.ui.cb.call(0)
+			check(story.driving and pilot.current().id==objective.id,"real train booking doesn't complete")
+			story.driving=false
+			story.exit_zone()
+			pilot.event("train")
+			check(pilot.data().provenance.M19_O02=="native_train","train event verified")
+		elif objective.id in ["M17_O01","M17_O02","M31_O02","X07_O01","M18_O02"]:
+			pilot.interact()
+			story.ui.cb.call(1)
+			check(pilot.current().id==objective.id,"no fake field record "+objective.id)
+			pilot.interact()
+			story.ui.cb.call(0)
+		elif objective.id in ["X08_O02","X10_O01","M32_O02","X14_O02"]:
+			pilot.tick()
+			pilot.interact()
+			story.ui.cb.call(0)
+			check(pilot.current().id==objective.id,"no stale delivery "+objective.id)
+			story.p.rank_by_job.Delivery=int(story.p.rank_by_job.Delivery)+1
+			pilot.interact()
+			story.ui.cb.call(0)
+		elif objective.id=="M35_O02":
+			for group in 3:
+				story.cam.current=pilot.target()
+				pilot.interact()
+				story.ui.cb.call(0)
+				check(pilot.data().finale.passengers_safe==(group+1)*20,"verified manifest group "+str(group))
+		elif objective.id=="M37_O02":
+			pilot.interact()
+			story.ui.cb.call(0)
+			check(pilot.data().finale.civic_intent=="green" and pilot.data().finale.commit.is_empty(),"provisional civic selection")
+		elif objective.id=="M40_O02":
+			pilot.interact()
+			story.ui.cb.call(3)
+			check(pilot.current().id==objective.id,"bridge gated by original anchors")
+			pilot.interact()
+			story.ui.cb.call(1)
+			check(pilot.data().finale.commit.personal=="present","final decision committed")
 		else:
 			if objective.id=="M01_O01":
 				pilot.interact()
@@ -184,20 +238,41 @@ func _initialize():
 				story.p.erase("offer")
 				pilot.tick()
 		check(int(pilot.data().cursor)==index+1,"objective advances once: "+objective.id)
-	check(pilot.current().is_empty() and pilot.data().affiliation=="law","pilot completed with selected path")
-	check(pilot.data().routes=={"R1":"independent","R2":"street","R3":"law"},"all affiliation choices preserved")
+	check(pilot.current().is_empty() and story.d.end,"integrated campaign and ending completed")
+	check(pilot.data().routes=={"R1":"independent","R2":"street","R3":"law","R4":"street","R5":"law","R6":"warning","R7":"independent","R8":"independent"},"all eight branches persisted")
 	check(pilot.data().privacy.worker=="sealed" and pilot.data().privacy.resident=="sealed","consent choices saved")
-	check(story.zone=="tube" and story.cam.current==Book.MAP.Concourse,"real Concourse checkpoint entered")
-	pilot.progression.exit_concourse()
-	check(story.zone=="" and story.cam.current==Book.MAP.Union,"return to street")
-	check(story.c.meridian_city.affiliation=="law","city affiliation persisted")
-	check(story.p.cash==100 and story.d.chapter==0 and story.d.index==0,"adapter does not fabricate money or move legacy story")
-	pilot.toggle(false)
-	check(not pilot.foreground(),"pause returns to legacy")
+	check(story.zone=="" and story.cam.current==Book.MAP.Union,"ending returns to original station")
+	check(story.c.meridian_city.governance.civic=="green","city governance applied exactly once")
+	check(story.p.cash==100 and story.d.chapter==7 and story.d.index==0,"main chapter advances without fabricated money")
+	check(pilot.foreground(),"afterword is same Story mode")
+	var cursor_before=int(pilot.data().cursor)
+	for anchor in ["Lake","Print works","Depot","Beach"]:
+		pilot.contacts.track("anchor",anchor)
+		story.cam.current=pilot.target()
+		pilot.interact()
+	check(pilot.data().finale.anchors.size()==4 and int(pilot.data().cursor)==cursor_before,"all four actual anchor visits do not replay campaign")
+	pilot.data().bonds.Mira=4
+	pilot.contacts.track("person","Mira")
+	check(pilot.contacts.place()==Book.address("Mira",story.cam.hour),"physical schedule contact uses original location")
+	story.cam.current=pilot.target()
+	pilot.interact()
+	story.ui.cb.call(2)
+	check(pilot.data().romance=="Mira","scripted consensual relationship")
+	pilot.contacts.track("person","Mira")
+	story.cam.current=pilot.target()
+	pilot.interact()
+	story.ui.cb.call(0)
+	check(pilot.data().bonds.Mira==4,"repeat same day doesn't farm trust")
+	story.c.day+=1
+	pilot.contacts.track("person","Mira")
+	story.cam.current=pilot.target()
+	pilot.interact()
+	story.ui.cb.call(2)
+	check(not pilot.data().has("romance"),"relationship can end without changing story")
 	var second=Story.new()
 	var branch=Pilot.new()
 	branch.setup(second)
-	branch.toggle(true)
+	branch.adopt()
 	# locate by stable ID, not implicit index
 	var objectives=preload("res://scripts/meridian/campaign.gd").objectives()
 	for i in objectives.size():

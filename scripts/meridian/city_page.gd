@@ -13,6 +13,8 @@ func open_page(tab: String) -> void:
 	match tab:
 		"City pulse":
 			phone.note("NEW AVALON • LIVING CITY",true)
+			if not sim.governance.is_empty():
+				phone.note("Ratified civic plan • "+preload("res://scripts/meridian/endings.gd").LABELS.get(sim.governance.civic,sim.governance.civic))
 			phone.note("Current weather: "+("Storm restrictions" if phone.main.life.trade.storm else ("Rain" if float(phone.hud.ed.world.water.setting("rain"))>.05 else "Normal conditions")))
 			phone.note("Seasonal calendar: "+(sim.festival if sim.festival!="" else "No scheduled festival today"))
 			phone.note("Affiliation: "+(sim.affiliation if sim.affiliation!="" else "Independent / undecided"))

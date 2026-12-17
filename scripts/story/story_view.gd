@@ -111,19 +111,22 @@ func tick(dt):
 	if story.meridian.foreground() and story.activities.target_place()=="":
 		var objective=story.meridian.current()
 		heading.text=story.meridian.heading()
-		goal.text="Chapter three complete — open Meridian in your phone." if objective.is_empty() else objective.task
+		goal.text="Afterword — open Story for ongoing activities." if objective.is_empty() else objective.task
 		var work=story.meridian.work_goal()
 		if work!="":goal.text=work
-		var at:Vector3=story.meridian.target()
+		var at:Vector3=story.destination()
 		tracker.text=cam.pad.prompt("Q  •  Investigate   P  •  Phone")
-		if at.is_finite():tracker.text=story.meridian.place()+"  •  %d m  /  "%cam.current.distance_to(at)+tracker.text
+		if story.driving:
+			goal.text=cam.pad.prompt("W / S power • Space brake • Stop at both gold lines")
+			tracker.text="%s • %+.1f m"%[["Sump","Platform 7"][story.stop],cam.current.z-at.z]
+		elif at.is_finite():tracker.text=story.meridian.place()+"  •  %d m  /  "%cam.current.distance_to(at)+tracker.text
 		toast.visible=story.duration>0
 		toast.text=story.popup
 		return
 	var b=story.beat()
 	heading.text=("%02d   /   "%[d.chapter+1] if not d.end else "AFTERWORD   /   ")+Book.TITLES[d.chapter]
 	if story.past():heading.text+="   ·   1928"
-	goal.text=b.task if not d.end else {"green":"The Green is protected","vale":"Vale Homes","mayor":"Your civic quarter"}[d.future]
+	goal.text=b.task if not d.end else {"green":"The Green is protected","vale":"Vale Homes","mayor":"Your civic quarter"}.get(d.future,"Afterword")
 	var at=story.destination()
 	if story.side!="":goal.text="Follow up   /   "+(story.contact if story.contact!="" else story.side)
 	elif story.activities.target_place()!="":
@@ -359,3 +362,20 @@ func credits(ending):
 	label(stack,"With "+story.player().get("name","Alex")+", June, Frankie, Eddie, Lena and Vale\nTess, Sal, Dex, Anwar, Nia, Pearl, Cal and Bea\nExtended opening   /   Start Over     •     Short cut   /   Bach, BWV 847\nMusic   /   Morning to Midnight  ·  Satie and Bach\nWorld and cast   /   Lowpoly World Builder",16,"b8d2d9")
 	hud.button(stack,"Continue free play",close_scene,true)
 
+
+func meridian_credits(line: String, civic: String):
+	start_scene("credits")
+	rectangle(overlay,"06151ddf")
+	var center=CenterContainer.new()
+	overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var stack=VBoxContainer.new()
+	center.add_child(stack)
+	stack.add_theme_constant_override("separation",20)
+	label(stack,"NEW AVALON   /   THE LAST TRAIN",32,"87e8cd")
+	var words=label(stack,line,22,"fff0d7")
+	words.custom_minimum_size.x=minf(hud.size.x*.8,650)
+	words.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	label(stack,civic,18,"ffcc87")
+	label(stack,"With "+story.player().get("name","Alex")+", June, Ruth, Lena, Frankie, Eddie, Nia and the people of New Avalon",16,"b8d2d9").autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+	hud.button(stack,"Continue to afterword",close_scene,true)

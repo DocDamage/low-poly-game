@@ -1,8 +1,9 @@
 extends RefCounted
 ## Persistent pilot state. Only this module advances the objective cursor.
 ## The original story state/legacy chapter index and player cash remain untouched.
-const PATHS = ["res://data/meridian/chapter_one.json", "res://data/meridian/chapter_two.json", "res://data/meridian/chapter_three.json"]
-const VERSION = 2
+const PATHS = ["res://data/meridian/chapter_one.json", "res://data/meridian/chapter_two.json", "res://data/meridian/chapter_three.json", "res://data/meridian/chapter_four.json", "res://data/meridian/chapter_five.json", "res://data/meridian/chapter_six.json", "res://data/meridian/chapter_seven.json", "res://data/meridian/chapter_eight.json"]
+const VERSION = 3
+const Endings=preload("res://scripts/meridian/endings.gd")
 static var catalog: Array = []
 static var flat: Array = []
 
@@ -44,8 +45,24 @@ static func state(story: Dictionary) -> Dictionary:
 	pilot.get_or_add("work", {})
 	pilot.get_or_add("affiliation", "")
 	pilot.get_or_add("journal", [])
+	pilot.get_or_add("era",0)
+	Endings.state(pilot)
 	if "M05_O03" in pilot.completed and not pilot.routes.has("R1") and pilot.affiliation!="":pilot.routes.R1=pilot.affiliation
 	return pilot
+
+static func adopt(story: Dictionary) -> bool:
+	if story.get("story_revision","")=="meridian":
+		state(story).enabled=true
+		return true
+	var existing: Dictionary=story.get("meridian",{})
+	var active_progress: bool=existing.get("enabled",false) or int(existing.get("cursor",0))>0
+	var unstarted: bool=int(story.get("chapter",0))==0 and int(story.get("index",0))==0 and int(story.get("era",0))==0 and not story.get("end",false)
+	if not active_progress and not unstarted:return false
+	story.story_revision="meridian"
+	state(story).enabled=true
+	for anchor in story.get("mysteries",[]):
+		if anchor in Endings.ANCHORS and anchor not in state(story).finale.anchors:state(story).finale.anchors.append(anchor)
+	return true
 
 static func current(pilot: Dictionary) -> Dictionary:
 	var list := objectives()

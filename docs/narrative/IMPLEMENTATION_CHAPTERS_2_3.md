@@ -1,4 +1,6 @@
 # Meridian implementation — chapters 2 and 3
+
+> **Superseded runtime instructions:** New Avalon now starts the revised investigation automatically through ordinary Story mode. See [MAIN_STORY_INTEGRATION.md](MAIN_STORY_INTEGRATION.md). This document describes an older test snapshot.
 2026-12-16 · Continues the opt-in phase-one branch, preserving the original eight-chapter game and its save index.
 
 ## What's implemented

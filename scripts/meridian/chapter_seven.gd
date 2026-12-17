@@ -1,0 +1,28 @@
+extends RefCounted
+## Location-bound authored scenes, including explicitly documented review alternatives.
+const SCENES = {
+	"M31_O01": ["Lake", "Cal", "Compare the current weather observation with the old repeat signal. The historical anomaly doesn't give us permission to invent a forecast. Use the observed conditions.", ["Record the current city weather state"], 0, ["WEATHER_WARNING"]],
+	"M31_O02": ["Lake Sterling Shore", "Nell", "If you recovered the Negative in Silver, use the completed dive log. Otherwise review the certified shore copy. Different source, same comparison.", ["Review certified shore copy", "Verify completed Negative in Silver dive"], -1, ["PROOF_IDENTITY_1"]],
+	"M31_O03": ["Council", "Nia", "We have a documented risk, not a guarantee of disaster. Keep the emergency route ready and the warning truthful.", ["Issue cautious preparedness notice"], 0, ["WEATHER_PLAN"]],
+	"X13_O01": ["Stillwater Sanctuary", "Wren", "The sanctuary has its own rules and live wildlife. Record the staff's permitted shelter plan without disturbing animals.", ["Review the protected site plan"], 0, ["HABITAT_PLAN"]],
+	"X13_O02": ["Stillwater Sanctuary", "Wren", "The staff received the supply plan and marked the visitor exit. If the route closes, nobody comes in until the staff say it's safe.", ["File staff handoff and closure plan"], 0, ["HABITAT_HANDOFF"]],
+	"X13_O03": ["Tern Point", "Wren", "Look from the public viewing area. Wildlife sightings are optional; the visitor route must stay clear regardless of what appears.", ["Log the visitor route review"], 0, ["HABITAT_READY"]],
+	"M32_O01": ["Cab rank", "Tess", "An independent neighbor network can help direct supplies. Authorized transport, freight crews and mutual aid can all serve the same documented shelter plan.", ["File mutual aid route"], 0, ["AID_ROUTE"]],
+	"M32_O02": ["Wharf", "Sal", "A real paid Delivery shift can support the response, or review a certified aid log. Choose how aid is allocated at the next meeting, not who gets left in the rain.", ["Verify a new paid supply delivery", "Review approved emergency supply log"], -1, ["RESCUE_SUPPLY"]],
+	"M32_O03": ["Westbrook", "Nia", "All shelters receive essential support. We can prioritize documented urgent needs fairly, or let sponsors put their requests first without denying basics. That choice belongs in the record.", ["Equitable urgent-need priority", "Sponsor priority for extras"], -1, ["RESCUED_RESIDENTS", "AID_POLICY"]],
+	"M33_O01": ["Regional airport", "Cal", "Flying is optional. In bad weather, a ground survey is the sensible answer. Review the safe route options before deciding.", ["Use ground route review"], 0, ["SURVEY_ROUTE"]],
+	"M33_O02": ["Crossing", "Otis", "The three route readings cover Union, the depot and the crossing. Three ground reports. Compare them before choosing the delivery route.", ["File three documented route observations"], 0, ["ROUTE_MAP"]],
+	"M33_O03": ["Council", "Nia", "The dispatch crew has the safe route plan. Dispatch will mark the real closures. Nobody is risking a busload of people for an optimistic report.", ["Submit the emergency route plan"], 0, ["CREW_GUIDANCE"]],
+	"X14_O01": ["Ironworks", "Bo", "Check the city recovery records or a certified repair plan. Choose the supplies or food that needs attention; an existing responder owns actual repair work.", ["Review real recovery docket or certified report"], 0, ["FIRST_REPAIR_PLAN"]],
+	"X14_O02": ["Wharf", "Sal", "A paid delivery supports real stock. If the route is sold out, the crew can provide a documented handoff instead. Never make up a repair wage.", ["Verify completed paid delivery", "Review authorized repair supply log"], -1, ["EARLY_REPAIRS"]],
+	"X14_O03": ["Westbrook", "Nia", "The crew sent ordinary status reports: available supplies and pending work. Until the roof is inspected, it stays on the list. Keep both distinctions clear.", ["Acknowledge repair and supply ledger"], 0, ["REPAIR_LEDGER"]],
+	"M34_O01": ["Record shop", "Sol", "The recording has your voice warning the train about the bridge. The submerged bell matches the archived signal. The voice is yours, regardless of appearance.", ["Compare voice and bell records"], 0, ["VOICE_AUTHENTICATED"]],
+	"M34_O02": ["Stacks", "Lena", "Your professional papers are here. An infrastructure investigator, with no recorded time of return. You were the last responsible passenger, not someone wearing a borrowed face.", ["Confirm investigator papers and missing return"], 0, ["IDENTITY_RECOVERED", "LAST_PASSENGER_KNOWN"]],
+	"M34_O03": ["Fairhaven", "June", "Your story is yours. A redacted verifiable account can help the hearing, or you can keep the memory private. I'll still make you tea.", ["Seal private memory", "Approve redacted account"], -1, ["MEMORY_CHOICE"]],
+	"M35_O01": ["Union", "Lena", "The verified crossing is available again. We know where the platform stops; we know where the bridge fails. This time the sixty have a route out.", ["Cross to the verified 1928 station"], 0, ["RESCUE_ROUTE"]],
+	"M35_O02": ["Union", "Otis", "The period manifest has sixty confirmations, including Victor Senior. Review all group counts against the original roster. Every group needs a signed arrival before the train can go.", ["Confirm sixty on the safety manifest"], 0, ["PASSENGERS_SAFE"]],
+	"M35_O03": ["Union", "Lena", "Victor Senior's note and the completed safety manifest are preserved. The trust has matured. Return to the present with the note; Ward's machine has no excuse left.", ["Return to the present with the note"], 0, ["VICTOR_SR_SAFE", "VALE_NOTE", "TRUST_CLAUSE_MATURE"]]
+}
+
+static func row(id: String) -> Array:
+	return SCENES.get(id,[])

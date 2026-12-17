@@ -1,14 +1,18 @@
 extends RefCounted
 ## Bridge real activity/shift/expedition state to chapters 2–3; no payouts here.
+const Later=preload("res://scripts/meridian/later_progression.gd")
+const Endings=preload("res://scripts/meridian/endings.gd")
 const City=preload("res://scripts/meridian/city_state.gd")
 const Campaign=preload("res://scripts/meridian/campaign.gd")
 const ROUTES=["law","street","independent"]
-const ROUTE_OBJECTIVES={"M07_O01":"R2","M12_O01":"R3"}
-const PRIVACY={"M07_O02":"worker","M09_O03":"source","M10_O03":"deed","M12_O03":"technical_log","M14_O02":"resident"}
+const ROUTE_OBJECTIVES={"M07_O01":"R2","M12_O01":"R3","M18_O01":"R4","M22_O01":"R5","M32_O01":"R7","M38_O01":"R8"}
+const PRIVACY={"M07_O02":"worker","M09_O03":"source","M10_O03":"deed","M12_O03":"technical_log","M14_O02":"resident","M21_O02":"room_zero","M22_O03":"bond","M26_O03":"manifest","M34_O03":"memory","M36_O02":"hearing"}
 var pilot
+var later=Later.new()
 
 func setup(owner) -> void:
 	pilot=owner
+	later.setup(owner)
 
 func route(id: String) -> String:
 	var d: Dictionary=pilot.data()
@@ -23,7 +27,7 @@ func select_route(value: String) -> void:
 	d.routes[ROUTE_OBJECTIVES[id]]=value
 	prepare()
 	pilot.story.dirty()
-	pilot.story.phone.open("Meridian")
+	pilot.story.phone.open("Story")
 
 func idle() -> bool:
 	var s=pilot.story
@@ -31,9 +35,9 @@ func idle() -> bool:
 
 func job(id: String) -> String:
 	if id in ["M06_O01","X04_O01"]:return "Delivery"
-	if id in ROUTE_OBJECTIVES and route(id)=="street":return "Delivery"
+	if id in ["M07_O01","M12_O01"] and route(id)=="street":return "Delivery"
 	if id=="M13_O01":return "Taxi"
-	return ""
+	return later.job(id)
 
 func prepare() -> void:
 	var d: Dictionary=pilot.data()
@@ -84,7 +88,8 @@ func show() -> void:
 			if pilot.near():phone.action("Book Mrs Bell's fare",book_fare)
 		"M15_O02":phone.action("Start existing switchboard",start_activity.bind("switch"))
 	if id=="M11_O02" and pilot.near() and not s.overlapping():phone.action("Wait for next overlap day (advances city time and needs)",wait_overlap)
-	if s.zone=="tube":phone.action("Return to Union street entrance",exit_concourse)
+	if s.zone=="tube" and not s.driving:phone.action("Return to Union street entrance",exit_concourse)
+	later.show(id)
 
 func start_activity(id: String) -> void:
 	if not pilot.foreground() or not idle():return
@@ -142,7 +147,7 @@ func intercept() -> bool:
 	var id: String=pilot.current().get("id","")
 	if id=="M08_O01" and not has_expeditions():return false
 	if goal()!="" and id not in ["M08_O01","M13_O01"] and (id not in ROUTE_OBJECTIVES or route(id)=="street"):
-		pilot.story.phone.open("Meridian")
+		pilot.story.phone.open("Story")
 		return true
 	if id=="M08_O01" and has_expeditions():
 		pilot.story.phone.open("Expeditions")
@@ -158,8 +163,8 @@ func answer(id: String, index: int, choice: String) -> bool:
 	if id=="M08_O01":
 		if not has_expeditions():pilot.finish(id,choice,index,"archived_postbag_review")
 		return true
-	if id in ["M06_O01","X04_O01","M15_O02"] or (id in ROUTE_OBJECTIVES and route(id)=="street"):
-		s.phone.open("Meridian")
+	if id in ["M06_O01","X04_O01","M15_O02"] or (id in ["M07_O01","M12_O01"] and route(id)=="street"):
+		s.phone.open("Story")
 		return true
 	if id=="M08_O02":
 		if index==1 and not recovered():
@@ -180,7 +185,7 @@ func answer(id: String, index: int, choice: String) -> bool:
 		s.enter_zone("tube")
 		pilot.finish(id,choice,index,"native_concourse")
 		return true
-	return false
+	return later.answer(id,index,choice)
 
 func record(id: String,index: int,source: String) -> void:
 	var d: Dictionary=pilot.data()
@@ -188,13 +193,15 @@ func record(id: String,index: int,source: String) -> void:
 		d.routes[ROUTE_OBJECTIVES[id]]=route(id)
 		d.affiliation=route(id)
 		pilot.story.city().get_or_add("meridian_city",{}).affiliation=d.affiliation
+		if d.affiliation=="street" and id not in ["M32_O01","M38_O01"]:Endings.state(d).mercer_active=true
 	if PRIVACY.has(id):d.privacy[PRIVACY[id]]="sealed" if index==0 else "approved_disclosure"
 	d.provenance[id]=source
+	later.record(id,index)
 	if id in ["M07_O03","X04_O02","M10_O03","M14_O03"]:
 		City.file_review(City.state(pilot.story.city()),id,d.privacy,int(pilot.story.city().get("day",0)),index)
 
 func exit_concourse() -> void:
-	if pilot.story.zone=="tube" and pilot.current().is_empty():
+	if pilot.story.zone=="tube" and not pilot.story.driving:
 		pilot.story.exit_zone()
 		pilot.story.dirty(true)
-		pilot.story.phone.open("Meridian")
+		pilot.story.phone.open("Story")

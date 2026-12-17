@@ -195,7 +195,7 @@ func update_works():
 		Art.place(works,"Spur").position=Book.MAP.Depot
 		signpost(works,"07   •   OPEN",Book.MAP.Union+Vector3(0,3,-2))
 	if d.future=="":return
-	var label={"green":"THE COMMON   •   EST. 1928","vale":"VALE HOMES","mayor":"CIVIC QUARTER"}[d.future]
+	var label={"green":"THE COMMON   •   EST. 1928","vale":"ACCOUNTABLE DEVELOPMENT","mayor":"CIVIC QUARTER","shadow":"FREIGHT OVERSIGHT","trustee":"EMERGENCY TRUSTEESHIP"}.get(d.future,"COUNCIL NOTICE")
 	var board=signpost(works,label,Book.MAP.Green+Vector3(-1,3,-5),.012)
 	board.rotation.y=PI*.5
 

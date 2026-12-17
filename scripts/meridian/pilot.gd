@@ -1,21 +1,32 @@
 extends RefCounted
 const Campaign = preload("res://scripts/meridian/campaign.gd")
+const Contacts=preload("res://scripts/meridian/contacts.gd")
+const Endings=preload("res://scripts/meridian/endings.gd")
 const Scenes = preload("res://scripts/meridian/scenes.gd")
 const Progression = preload("res://scripts/meridian/progression.gd")
 const Book = preload("res://scripts/story/avalon_book.gd")
 const Sites = preload("res://scripts/quad/sites.gd")
 var story
 var progression=Progression.new()
+var contacts=Contacts.new()
+var ledger_open=false
 
 func setup(owner) -> void:
 	story = owner
 	progression.setup(self)
+	contacts.setup(self)
 
 func data() -> Dictionary:
 	return Campaign.state(story.state())
 
+func adopt() -> bool:
+	return Campaign.adopt(story.state())
+
+func main_story() -> bool:
+	return story.active() and story.state().get("story_revision","")=="meridian"
+
 func available() -> bool:
-	return story.active() and story.state().get("intro", false) and story.state().get("era", 0) == 0 and not story.state().get("end", false) and int(story.state().get("chapter", 0)) == 0
+	return main_story() and story.state().get("intro",false)
 
 func foreground() -> bool:
 	return available() and story.state().get("meridian", {}).get("enabled", false)
@@ -26,20 +37,25 @@ func current() -> Dictionary:
 func row() -> Array:
 	var id: String=current().get("id", "")
 	if id=="M08_O01" and not progression.has_expeditions():return ["Green","Lena","The expedition sites are not available in this city build. Review the certified archive copy of the wet postbag instead; this does not mark Dead Letters opened.",["Review archived postbag copy"],0,["POSTBAG"]]
-	return Scenes.row(id,progression.route(id))
+	return progression.later.scene(id,Scenes.row(id,progression.route(id)))
 
 func subject() -> String:
+	if contacts.active():return contacts.subject()
 	var scene := row()
 	return scene[1] if not scene.is_empty() else ""
 
-func place() -> String:
+func raw_place() -> String:
 	var scene := row()
 	return scene[0] if not scene.is_empty() else ""
 
+func place() -> String:
+	if contacts.active():return contacts.place()
+	return progression.later.navigation_place(raw_place())
+
 func target() -> Vector3:
 	var loc := place()
-	if loc in ["Harbor Park","Billa Billa","Tern Point"]:
-		var gate: Vector2 = Sites.gate({"Harbor Park":"hoops","Billa Billa":"billa","Tern Point":"coast"}[loc])
+	if loc in ["Harbor Park","Billa Billa","Tern Point","Stillwater Sanctuary"]:
+		var gate: Vector2 = Sites.gate({"Harbor Park":"hoops","Billa Billa":"billa","Tern Point":"coast","Stillwater Sanctuary":"reserve"}[loc])
 		return Vector3(gate.x, story.hud.ed.world.ground_y(gate), gate.y)
 	if loc == "Regent Grand Hotel":
 		var regent = story.hud.ed.world.get_object("avalon_Regent")
@@ -49,12 +65,13 @@ func target() -> Vector3:
 			front.y = story.hud.ed.world.ground_y(Vector2(front.x, front.z))
 			return front
 		return Book.MAP["Neon Mile"]
-	if loc=="Wintergreen Shore":
-		var coords: Array=story.city().get("expedition_sites",{}).get("Lake Wintergreen Shore",[])
+	if loc in ["Wintergreen Shore","West River Shore","East Shore","Lake Sterling Shore","West Rock","East Rock","Old Quarry"]:
+		var key: String="Lake Wintergreen Shore" if loc=="Wintergreen Shore" else loc
+		var coords: Array=story.city().get("expedition_sites",{}).get(key,[])
 		if coords.size()>=2:
-			var point=Vector2(float(coords[0]),float(coords[1]))
+			var point=Vector2(float(coords[0]),float(coords[1])+(4.5 if loc in ["West Rock","East Rock","Old Quarry"] else 0.))
 			return Vector3(point.x,story.hud.ed.world.ground_y(point),point.y)
-		return Book.MAP["Lake"]
+		return Book.MAP[{"West Rock":"Westbrook","East Rock":"East Ridge","Old Quarry":"Ironworks","East Shore":"Beach"}.get(loc,"Lake")]
 	return Book.MAP.get(loc, Vector3.INF)
 
 func near() -> bool:
@@ -66,6 +83,7 @@ func near() -> bool:
 	return story.cam.mode in ["Walk", "Drive"] and at.is_finite() and Vector2(pos.x-at.x,pos.z-at.z).length() < 12. and absf(pos.y-at.y)<15. and (story.cam.mode!="Drive" or absf(story.cam.speed)<1.5)
 
 func work_goal() -> String:
+	if contacts.active():return "Visit "+(contacts.subject() if contacts.subject()!="" else "historical anchor")+" at "+contacts.place()
 	match current().get("id", ""):
 		"M02_O01":
 			if data().work.has("job"):return "Accept the "+str(data().work.job)+" offer in Jobs."
@@ -76,27 +94,36 @@ func work_goal() -> String:
 	return progression.goal()
 
 func heading() -> String:
-	return "MERIDIAN  /  CHAPTER %d"%int(current().get("chapter",3))
+	if contacts.active():return "NEW AVALON  /  "+("MYSTERIES" if contacts.subject()=="" else "CONTACTS")
+	if current().is_empty():return "NEW AVALON  /  AFTERWORD"
+	var n:=int(current().get("chapter",1))
+	return "%02d  /  %s%s"%[n,Book.TITLES[n-1],"   ·   1928" if int(data().era)==1928 else ""]
 
 func show() -> void:
 	var phone = story.phone
 	if not available():
-		phone.note("The Meridian campaign is available after the opening, in present-day Chapter 1. The original campaign is unchanged.")
+		phone.note("The updated main story begins automatically after the opening. Older, progressed legacy saves retain compatibility.")
 		return
 	var d := data()
 	phone.note(heading(),true)
-	if not d.enabled:
-		phone.note("Opt in to the first three chapters of the new investigation. The original story remains paused; your city, jobs, money and character are shared. Resume the original story at any time.")
-		phone.action("Resume Meridian" if int(d.cursor)>0 else "Start Meridian", toggle.bind(true))
+	if contacts.active():
+		phone.note("Tracked optional visit • "+place())
+		phone.action("Follow tracked visit",phone.close)
+		if near():phone.action("Interact here",interact)
+		phone.action("Return to main objective",contacts.clear)
 		return
+	if int(d.era)==0:
+		phone.action("Cast • friendships and relationships",phone.open.bind("Cast"))
+		phone.action("Historical anchors",phone.open.bind("Mysteries"))
 	var objective := current()
 	phone.note("%d / %d objectives completed" % [d.completed.size(),Campaign.objectives().size()])
 	if objective.is_empty():
-		phone.note("Chapter three complete. Investigation records and route choices preserved for Chapter Four.",true)
+		phone.note("Main story complete. Your city, relationships and decisions continue into the afterword.",true)
+		show_afterword()
 	else:
 		phone.note(objective.title,true)
 		phone.note(objective.task)
-		phone.note("Meet "+subject()+" • "+place())
+		phone.note("Meet "+subject()+" • "+place() if raw_place()==place() else "Approach "+place()+" to reach "+raw_place())
 		if not work_goal().is_empty():
 			phone.note(work_goal())
 			if int(objective.chapter)==1:phone.action("Open real Jobs",phone.open.bind("Jobs"))
@@ -113,17 +140,19 @@ func show() -> void:
 	if objective.is_empty():progression.show()
 	phone.note("Affiliation: "+str(d.affiliation if d.affiliation!="" else "Undecided"))
 	for route in d.routes:phone.note(route+" • "+str(d.routes[route]))
-	for who in d.bonds:phone.note("Relationship • %s: %d"%[who,d.bonds[who]])
-	for proof in d.evidence:
-		var record: Dictionary=d.evidence[proof]
-		phone.note("Evidence • "+str(proof)+" • "+str(d.provenance.get(record.objective,"chapter_one")))
-	phone.action("Pause Meridian / return to original story",toggle.bind(false))
+	phone.action("Hide case records" if ledger_open else "Open case records (%d)"%d.evidence.size(),toggle_ledger)
+	if ledger_open:
+		for who in d.bonds:phone.note("Relationship • %s: %d"%[who,d.bonds[who]])
+		for proof in d.evidence:
+			var record: Dictionary=d.evidence[proof]
+			phone.note("Evidence • "+str(proof)+" • "+str(d.provenance.get(record.objective,"chapter_one")))
+	
 
 func rebook(job: String) -> void:
 	if not foreground() or current().get("id","") not in ["M02_O01","M02_O02"] or not story.cam.shift.is_empty() or story.player().get("on_duty",false) or story.player().has("order"):return
 	if Campaign.paid(data(),story.player()):
 		tick()
-		story.phone.open("Meridian")
+		story.phone.open("Story")
 		return
 	Campaign.start_work(data(),story.player(),job)
 	story.player().offer=job
@@ -134,22 +163,11 @@ func visit_eddie() -> void:
 	story.phone.close()
 	story.hud.neighborhood.visit("pier_sushi")
 
-func toggle(on: bool) -> void:
-	if not available() or story.phone.movie or story.phone.trip or story.zone!="" or story.cam.activity or not story.cam.shift.is_empty() or story.activities.target_place()!="":
-		story.phone.change("Finish your active activity or shift first.")
-		return
-	data().enabled=on
-	# Clear only transient competing markers. Existing legacy case state is untouched.
-	story.side=""
-	story.contact=""
-	story.dirty()
-	story.phone.open("Meridian" if on else "Story")
-
 func minute() -> int:
 	return int(story.city().get("day",0))*1440+int(story.cam.hour*60)
 
 func tick() -> void:
-	if not foreground() or story.phone.movie: return
+	if not foreground() or story.phone.movie or contacts.active(): return
 	var d := data()
 	var id: String = current().get("id","")
 	if id=="M02_O01" and d.work.has("job") and story.player().get("career","")==d.work.job and not story.player().has("offer"):
@@ -162,6 +180,7 @@ func tick() -> void:
 
 func event(id: String) -> void:
 	if not foreground():return
+	if progression.later.event(id):return
 	if Campaign.record_activity(data(),id):story.dirty()
 
 func activity_result(id: String, score: float, prize: int) -> void:
@@ -169,18 +188,20 @@ func activity_result(id: String, score: float, prize: int) -> void:
 
 func interact() -> void:
 	if not foreground() or story.phone.movie or story.phone.trip or story.cam.activity:return
+	if contacts.interact():return
 	var objective := current()
 	if objective.is_empty() and story.zone=="tube":
 		progression.exit_concourse()
 		return
 	if objective.is_empty() or not near():
-		story.phone.open("Meridian")
+		story.phone.open("Story")
 		return
 	var scene := row()
 	if scene.is_empty():return
 	if objective.id in ["M02_O02","M05_O01"]:
-		story.phone.open("Meridian")
+		story.phone.open("Story")
 		return
+	if progression.later.approach():return
 	if progression.intercept():return
 	var words: String = scene[2]
 	var options: Array = scene[3]
@@ -204,7 +225,7 @@ func inspect(index: int, expected: int) -> void:
 	story.notify("Clue examined • %d / 3"%(expected+1))
 
 func answer(index: int, expected: String) -> void:
-	if not foreground() or current().get("id","")!=expected:return
+	if not foreground() or contacts.active() or current().get("id","")!=expected:return
 	var scene := row()
 	if expected=="M01_O01" and int(data().inspection)<2:return
 	if index<0 or index>=scene[3].size():return
@@ -224,6 +245,7 @@ func answer(index: int, expected: String) -> void:
 	if expected=="M05_O03":
 		d.affiliation=["law","street","independent"][index]
 		d.routes.R1=d.affiliation
+		Endings.state(d).mercer_active=d.affiliation=="street"
 		story.city().get_or_add("meridian_city",{}).affiliation=d.affiliation
 	finish(expected,str(scene[3][index]),index)
 
@@ -239,11 +261,43 @@ func finish(expected: String, choice: String, index: int, source: String="author
 	progression.prepare()
 	if current().get("id","")=="M05_O01":
 		Campaign.start_work(data(),story.player(),"Restaurant")
-	story.notify("Meridian • "+expected+" complete")
+	story.sync_meridian_chapter()
+	story.notify("Story • "+expected+" complete")
 	story.dirty(true)
 	if current().is_empty():
-		story.ui.title("MERIDIAN   /   CHAPTER THREE COMPLETE")
+		story.ui.title("NEW AVALON   /   THE AFTERWORD")
 	elif int(current().chapter)!=old_chapter:
 		story.ui.title(heading())
 	elif current().id.ends_with("_O01"):
 		story.ui.title(current().title.split(" (")[0])
+
+func show_afterword() -> void:
+	var e:=Endings.state(data())
+	if e.commit.is_empty():return
+	var phone=story.phone
+	phone.note(Endings.LABELS[e.commit.civic]+" • "+Endings.LABELS[e.commit.personal],true)
+	phone.note(Endings.EPILOGUES[e.commit.personal])
+	if e.commit.personal=="past":
+		phone.note("1928 historical corridor • modern city occupations remain outside this period epilogue.")
+		return
+	if e.commit.personal=="bridge" and near_union():
+		phone.action("Visit the supervised historical corridor" if int(data().era)==0 else "Return to present-day Union",bridge_trip)
+	if int(data().era)==1928:return
+	phone.action("Continue city occupations and contacts",phone.open.bind("Career contacts"))
+	phone.action("Recovery and civic follow-up",phone.open.bind("Recovery"))
+	phone.action("Destinations and recurring activities",phone.open.bind("Destination calendar"))
+	phone.action("City Pulse",phone.open.bind("City pulse"))
+
+func near_union() -> bool:
+	return story.zone=="" and story.cam.mode=="Walk" and story.cam.current.distance_to(Book.MAP.Union)<12.
+
+func bridge_trip() -> void:
+	var e:=Endings.state(data())
+	if not foreground() or e.commit.get("personal","")!="bridge" or not near_union() or not progression.idle():return
+	data().era=0 if int(data().era)==1928 else 1928
+	story.outside(Book.MAP.Union)
+	story.dirty(true)
+
+func toggle_ledger() -> void:
+	ledger_open=not ledger_open
+	story.phone.open("Story")

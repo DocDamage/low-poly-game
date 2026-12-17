@@ -90,6 +90,8 @@ func open(tab="Home"):
 	var city=hud.ed.world.city
 	if not city.get("citizen",false) or movie:return
 	expeditions.sync()
+	if tale.meridian.foreground() and int(tale.meridian.data().era)==1928 and tab not in ["Story","Journal","Casebook","GPS","Meridian"]:
+		tab="Story"
 	if expeditions.cave and tab not in ["Expeditions","Cave survey","Dive log","B-Sides"]:tab="Expeditions"
 	if tab!="Expeditions":expeditions.field_choice={}
 	if tab=="Creator":
@@ -124,7 +126,13 @@ func open(tab="Home"):
 		expeditions.app.show(tab)
 		return
 	if tale.active():
-		if tab=="Meridian" or (tale.meridian.foreground() and tab in ["Story","Journal","Cast","Mysteries","Archive","Build","Person","Casebook"]):
+		if tale.meridian.foreground() and tab=="Cast":
+			tale.meridian.contacts.show_roster()
+			return
+		if tale.meridian.foreground() and tab=="Mysteries":
+			tale.meridian.contacts.show_anchors()
+			return
+		if tale.meridian.foreground() and tab in ["Meridian","Story","Journal","Archive","Build","Person","Casebook","Election"]:
 			tale.meridian.show()
 			return
 		if tab=="Activities":
@@ -170,7 +178,6 @@ func open(tab="Home"):
 			action("Field trips    /    Parks, resort, campus & sports",open.bind("Field trips"))
 			if tale.active():action("The Golden Receipt   /   Optional case",open.bind("Golden Receipt"))
 			if tale.active():action("Radio",open.bind("Radio"))
-			if tale.active():action("Meridian • New investigation campaign",open.bind("Meridian"))
 			if city.get("avalon",false):action("City pulse • League, residents and recovery",open.bind("City pulse"))
 			if expeditions.enabled():action("Expeditions    /    Caves, dives & secrets",open.bind("Expeditions"))
 			rows.add_child(grid)

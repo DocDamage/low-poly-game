@@ -23,6 +23,7 @@ static func state(city: Dictionary) -> Dictionary:
 	sim.get_or_add("festival","")
 	sim.get_or_add("district_consequences",{})
 	sim.get_or_add("case_reviews",{})
+	sim.get_or_add("governance",{})
 	return sim
 
 static func add_event(sim: Dictionary, key: String, day: int, msg: String) -> bool:
@@ -168,3 +169,10 @@ static func tick(city: Dictionary, day: int, hour: float) -> Array:
 		if fest!="" and add_event(sim,"calendar:%d"%day,day,"Seasonal calendar • "+fest):
 			notices.append("Seasonal calendar • "+fest)
 	return notices
+
+static func commit_governance(sim: Dictionary,result: Dictionary) -> bool:
+	if not sim.governance.is_empty() or result.get("civic","") not in ["green","vale","mayor","shadow","trustee"]:return false
+	sim.governance=result.duplicate(true)
+	sim.district_consequences.get_or_add("Citywide",{})["governance"]=result.civic
+	add_event(sim,"governance:initial",int(result.day),"Council ratifies "+result.civic+" • follow-up work remains open")
+	return true

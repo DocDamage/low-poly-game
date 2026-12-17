@@ -1,3 +1,5 @@
+> Runtime integration: [New Avalon main Story integration](MAIN_STORY_INTEGRATION.md). The narrative package is now being implemented as the default Story, not a separate campaign.
+
 # New Avalon — The Meridian Conspiracy | production narrative package
 Revision 2 • December 16, 2026 • Godot 4.7.2 • Design and production specification (not executable game content).
 

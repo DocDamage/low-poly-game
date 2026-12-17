@@ -1,6 +1,7 @@
 extends SceneTree
 const Campaign=preload("res://scripts/meridian/campaign.gd")
 const Chapter=preload("res://scripts/meridian/scenes.gd")
+const Ending=preload("res://scripts/meridian/endings.gd")
 const City=preload("res://scripts/meridian/city_state.gd")
 const Football=preload("res://scripts/meridian/football.gd")
 
@@ -17,14 +18,18 @@ func _initialize() -> void:
 	var story={"chapter":0,"index":0,"evidence":["legacy"]}
 	var d:=Campaign.state(story)
 	var list:=Campaign.objectives()
-	check(list.size()==63,"63 objectives")
-	check(Campaign.missions().size()==21,"21 mission families")
+	check(list.size()==168,"168 objectives")
+	check(Campaign.missions().size()==56,"56 mission families")
 	check(list[20].chapter==1 and list[21].chapter==2 and list[42].chapter==3,"ordered chapter boundaries")
 	var old=Campaign.state({"meridian":{"version":1,"enabled":true,"cursor":21,"completed":list.slice(0,21).map(func(x):return x.id),"affiliation":"independent"}})
-	check(old.version==2 and Campaign.current(old).id=="M06_O01" and old.completed.size()==21,"old completed chapter continues without replay")
-	check(not Campaign.complete(d,"M01_O01","",[],"June",0,0),"opt-in required")
-	d.enabled=true
+	check(old.version==3 and Campaign.current(old).id=="M06_O01" and old.completed.size()==21,"old completed chapter continues without replay")
+	check(not Campaign.complete(d,"M01_O01","",[],"June",0,0),"cannot advance before Story initializes")
+	check(Campaign.adopt(story) and d.enabled and story.story_revision=="meridian","main Story initializes without opt-in")
 	check(not Campaign.complete(d,"M02_O01","",[],"June",0,0),"out of order blocked")
+	var legacy={"chapter":3,"index":4,"era":0,"evidence":["existing case"]}
+	check(not Campaign.adopt(legacy) and legacy.chapter==3 and legacy.index==4,"established legacy save preserved")
+	var old_pilot={"chapter":0,"index":0,"era":0,"meridian":{"version":2,"enabled":false,"cursor":63,"completed":list.slice(0,63).map(func(x):return x.id),"affiliation":"law"}}
+	check(Campaign.adopt(old_pilot) and old_pilot.meridian.enabled and Campaign.current(old_pilot.meridian).id=="M16_O01","paused pilot migrates into main Story at correct objective")
 	var player={"rank_by_job":{"Taxi":3,"Restaurant":0}}
 	for i in list.size():
 		var current:=Campaign.current(d)
@@ -48,9 +53,38 @@ func _initialize() -> void:
 		# WorldIO stores dictionaries as JSON. Exercise numeric roundtrip at every step.
 		story=JSON.parse_string(JSON.stringify(story))
 		d=Campaign.state(story)
-	check(Campaign.current(d).is_empty() and d.completed.size()==63,"three chapters finished")
+	check(Campaign.current(d).is_empty() and d.completed.size()==168,"eight chapters finished")
 	check(story.chapter==0 and story.index==0 and story.evidence==["legacy"],"legacy state untouched")
 	check(d.evidence.has("INVESTIGATOR_BACKGROUND_CONFIRMED") and d.evidence.has("R1"),"final proofs")
+	var finale:=Ending.state(d)
+	finale.passengers_safe=60
+	finale.stable=true
+	finale.meridian_off=true
+	finale.safeguards=true
+	finale.public_budget=true
+	finale.mercer_active=true
+	d.routes={"R2":"street","R3":"street","R4":"street"}
+	check(Ending.rating(d)==4,"four corroborated evidence categories")
+	for category in Ending.CATEGORIES:
+		check(Ending.reviewable(d,category),"reviewable "+category)
+	finale.selected=[]
+	check(Ending.rating(d)==0 and Ending.civic_lock(d,"green")!="" and Ending.civic_lock(d,"trustee")=="","trustee remains available with limited proof")
+	finale.selected=Ending.CATEGORIES.keys()
+	check(Ending.civic_lock(d,"shadow")=="","street eligible with active agreement")
+	finale.handoff="legal"
+	check(Ending.civic_lock(d,"shadow")!="","legal referral revokes street eligibility")
+	finale.handoff=""
+	check(Ending.personal_lock(d,"bridge")!="","bridge cannot bypass four anchors")
+	finale.anchors=Ending.ANCHORS.duplicate()
+	d.bonds.June=3
+	d.bonds.Ruth=3
+	check(Ending.personal_lock(d,"bridge")=="","earned bridge eligible")
+	for civic in Ending.CIVIC:
+		check(Ending.civic_lock(d,civic)=="","eligible configured civic "+civic)
+		for personal in Ending.PERSONAL:
+			var trial: Dictionary=d.duplicate(true)
+			check(Ending.select_civic(trial,civic) and Ending.select_personal(trial,personal) and Ending.commit(trial,3),"atomic combination "+civic+"/"+personal)
+			check(not Ending.commit(trial,4),"duplicate finale rejected")
 	var residents:=City.residents()
 	var districts={}
 	for person in residents:districts[person.district]=true

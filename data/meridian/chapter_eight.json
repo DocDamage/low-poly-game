@@ -1,0 +1,296 @@
+[
+  {
+    "id": "M36",
+    "chapter": 8,
+    "title": "Dead Air (25m)",
+    "previous": "M35",
+    "next": "X15",
+    "state": "EVIDENCE_RATING calculated, public support allocated; optional public/private Dead Letters outcome honored.",
+    "objectives": [
+      {
+        "kind": "puzzle",
+        "location": "Council",
+        "task": "Review and select evidence in the case file",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Bea",
+        "line": "A strong claim needs a record someone else can check.",
+        "id": "M36_O01",
+        "line_id": "M36_O01_L001"
+      },
+      {
+        "kind": "choice/talk",
+        "location": "Stacks",
+        "task": "Choose a source or response at Stacks",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The figures matter. The person's address doesn't belong on air.",
+        "id": "M36_O02",
+        "line_id": "M36_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Record the evidence rating and response",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Mira",
+        "line": "We'll publish what is supported, and say what isn't.",
+        "id": "M36_O03",
+        "line_id": "M36_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Civic rating; no false testimony."
+  },
+  {
+    "id": "X15",
+    "chapter": 8,
+    "title": "Witnesses, Not Pawns (40m, after M36)",
+    "previous": "M36",
+    "next": "M37",
+    "state": "WITNESS_REVIEW_COMPLETE, alliance changes, alternate evidence rating update. The vote later uses current eligibility.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Stacks",
+        "task": "Review witness permission and obligations",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Iris",
+        "line": "I can tell you what I saw. You can't decide what I said.",
+        "id": "X15_O01",
+        "line_id": "X15_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Wharf",
+        "task": "Choose a source or response at Wharf",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I won't hand anyone an unchecked version of the same power.",
+        "id": "X15_O02",
+        "line_id": "X15_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Recalculate the evidence review",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Holt",
+        "line": "A case can move forward without a promise about the verdict.",
+        "id": "X15_O03",
+        "line_id": "X15_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Eligibility updated; no forced betrayal."
+  },
+  {
+    "id": "M37",
+    "chapter": 8,
+    "title": "The Vote That Counts (20m)",
+    "previous": "X15",
+    "next": "M38",
+    "state": "PROVISIONAL_GOVERNANCE and choices, no world mutation until safe commit in M38/M40.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Green",
+        "task": "Review eligibility and proposals",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Wren",
+        "line": "The city has to have somewhere for people to meet.",
+        "id": "M37_O01",
+        "line_id": "M37_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Council",
+        "task": "Choose civic proposal in Story",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "What can the people hold us to tomorrow?",
+        "id": "M37_O02",
+        "line_id": "M37_O02_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Confirm provisional notice",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Nia",
+        "line": "A vote doesn't finish the roof.",
+        "id": "M37_O03",
+        "line_id": "M37_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Provisional political plan, no premature changes."
+  },
+  {
+    "id": "M38",
+    "chapter": 8,
+    "title": "Cut the Loop (35m, R8)",
+    "previous": "M37",
+    "next": "X16",
+    "state": "MERIDIAN_OFF, fate_Ward exposed/discredited/leverage/referral based evidence, STABILITY; Shadow path may be revoked if switched evidence handoff before ratification. Never let Ward retain unilateral control.",
+    "objectives": [
+      {
+        "kind": "branch",
+        "location": "Council",
+        "task": "File witnessed independent isolation plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ward",
+        "line": "Every record has a price. You already learned that.",
+        "id": "M38_O01",
+        "line_id": "M38_O01_L001"
+      },
+      {
+        "kind": "puzzle",
+        "location": "Relay",
+        "task": "Compare the evidence at Relay",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Anwar",
+        "line": "The lights stay on. The private authorization doesn't.",
+        "id": "M38_O02",
+        "line_id": "M38_O02_L001"
+      },
+      {
+        "kind": "choice/talk",
+        "location": "Union",
+        "task": "Choose a source or response at Union",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "The city doesn't need another person who can rewrite it.",
+        "id": "M38_O03",
+        "line_id": "M38_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Exploit disabled, final choices unlocked."
+  },
+  {
+    "id": "X16",
+    "chapter": 8,
+    "title": "The All-Clear (35m, after M38)",
+    "previous": "M38",
+    "next": "M39",
+    "state": "PASSENGER_CLOSURE, neighborhood reconciliation; legacy original M39–40 follows. No new temporal crisis after shutdown.",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Union",
+        "task": "Verify the arrival reports",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Otis",
+        "line": "The list agrees with the people. Finally.",
+        "id": "X16_O01",
+        "line_id": "X16_O01_L001"
+      },
+      {
+        "kind": "talk",
+        "location": "Council",
+        "task": "Choose a source or response at Council",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Victor Sr.",
+        "line": "Build something that stays built, Vic.",
+        "id": "X16_O02",
+        "line_id": "X16_O02_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Westbrook",
+        "task": "File ordinary status and closure report",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "Tomorrow somebody still has to open the shop.",
+        "id": "X16_O03",
+        "line_id": "X16_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Closure, postgame notices."
+  },
+  {
+    "id": "M39",
+    "chapter": 8,
+    "title": "A Last Meal (20m)",
+    "previous": "X16",
+    "next": "M40",
+    "state": "scripted relationship closure, postgame notices. No forced romance.",
+    "objectives": [
+      {
+        "kind": "talk",
+        "location": "Eddie’s",
+        "task": "Choose a source or response at Eddie’s",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Eddie",
+        "line": "The seat was a reservation all along.",
+        "id": "M39_O01",
+        "line_id": "M39_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Pier",
+        "task": "Choose a source or response at Pier",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Frankie",
+        "line": "For once, I'd like you to remember me tomorrow.",
+        "id": "M39_O02",
+        "line_id": "M39_O02_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Union",
+        "task": "Proceed to final station decision",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "June",
+        "line": "Tell Ruth I kept the kettle. Or tell her over tea.",
+        "id": "M39_O03",
+        "line_id": "M39_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "Farewell, unlock personal choices."
+  },
+  {
+    "id": "M40",
+    "chapter": 8,
+    "title": "Where You Belong (20m)",
+    "previous": "M39",
+    "next": "EPILOGUE",
+    "state": "see authored scene choices; preserve preceding flags",
+    "objectives": [
+      {
+        "kind": "inspect",
+        "location": "Union",
+        "task": "Review final transaction eligibility",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Lena",
+        "line": "No one gets to make this choice for you.",
+        "id": "M40_O01",
+        "line_id": "M40_O01_L001"
+      },
+      {
+        "kind": "choice",
+        "location": "Union",
+        "task": "Choose residence and ratify plan",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "P",
+        "line": "I know what I'm choosing this time.",
+        "id": "M40_O02",
+        "line_id": "M40_O02_L001"
+      },
+      {
+        "kind": "navigate",
+        "location": "Union",
+        "task": "Finish the epilogue",
+        "success": "Location-bound authored comparison or explicitly verified native event; provenance stored.",
+        "speaker": "Ruth",
+        "line": "Take the picture. Then go live in the part that isn't in it.",
+        "id": "M40_O03",
+        "line_id": "M40_O03_L001"
+      }
+    ],
+    "recovery": "Return to the actual marked location or use the certified comparison offered in Story. Retry native activities without duplicating rewards.",
+    "reward": "One-time governance consequences + epilogue/NG+."
+  }
+]
