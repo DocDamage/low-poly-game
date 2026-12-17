@@ -244,7 +244,7 @@ class Scene:
             b = mat.node_tree.nodes["Principled BSDF"]
             b.inputs["Base Color"].default_value = (*npcs.hex_to_linear(code), 1)
             b.inputs["Alpha"].default_value = alpha
-            b.inputs["Roughness"].default_value = .15
+            b.inputs["Roughness"].default_value = .07
             mat.surface_render_method = "BLENDED"
             me = self.made[n].data
             me.materials.clear()

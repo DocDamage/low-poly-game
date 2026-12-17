@@ -68,6 +68,7 @@
 !/tools/**/*.py
 !/tools/**/*.gd
 !/tools/**/*.gd.uid
+!/tools/**/*.gdshader
 !/tools/story_radio.ps1
 !/tools/blender/StreetSource/landmarks.json
 !/tools/blender/StreetSource/plans.json

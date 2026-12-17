@@ -27,10 +27,10 @@ from avalon_world_kit import (
     AMBER, BLACK, BRICK, CANVAS, CHROME, CLAY, CLEAR_GLASS, COAL, COPPER, CREAM,
     GLASS, GLOW, GOLD, ICE, INK, IRONGREEN, JUMPSUIT, LAMPGLOW, LEAF, MARIGOLD,
     MOSS, NAVY, OCHRE, OLIVE, ORANGE, PLUM, RED, RUST, RUST_RED, SAFELIGHT, SAGE, SAIL, SAND,
-    SEAL, SLATE, STEEL, STONE, TEAK, TEAL, TIRE, WATER_DEEP, WATER_MID,
+    SEAL, SLATE, STEEL, STONE, TEAK, TEAL, TIRE, WATER_DEEP, WATER_FOAM, WATER_MID, WATER_SURFACE,
     Builder, Piece, add_avalon_wheel, avalon_paint, build_awning_strip,
-    build_cornice, build_goosenecks, build_quoins, build_signboard_3d,
-    family, fresh, furn_bar_counter, furn_barrel, furn_bed, furn_desk_and_chair,
+    build_cornice, build_goosenecks, build_ocean_sheet, build_quoins, build_signboard_3d,
+    clean_export_glb, family, fresh, furn_bar_counter, furn_barrel, furn_bed, furn_desk_and_chair,
     furn_staircase, furn_table_and_stools, report, wall_pierced,
 )
 
@@ -196,9 +196,15 @@ def furnish_shantytown_interior(m: Builder, cx, cy, z0, L, Wd, kind="house", rot
 def build_water_and_walkways(coll):
     p = Piece("Shantytown_WaterAndWalkways", coll)
     m = p.m
-    # Smooth deep ocean lagoon + gentle shallow foam border (NO checker grid)
-    m.box(0.0, 0.0, -0.35, 52.0, 42.0, 0.65, WATER_DEEP)
-    m.box(0.0, 0.0, -0.02, 27.5, 22.5, 0.06, WATER_MID)
+    # Modeled ocean floor & organic oval sandy lagoon shoal visible through translucent water
+    m.box(0.0, 0.0, -1.45, 52.0, 42.0, 0.40, WATER_DEEP)
+    shoal_lo = [(cos(k * tau / 24) * 18.5, sin(k * tau / 24) * 14.5, -1.25) for k in range(24)]
+    shoal_hi = [(cos(k * tau / 24) * (14.2 + 0.9 * sin(k * 1.3)), sin(k * tau / 24) * (11.2 + 0.8 * cos(k * 1.1)), -0.88) for k in range(24)]
+    m.surface([shoal_lo, shoal_hi], SAND)
+    for rx, ry, rs in ((-10.5, -6.5, 1.4), (7.5, -7.2, 1.2), (-12.0, 7.8, 1.3), (10.5, 6.8, 1.5), (0.5, -9.8, 1.1)):
+        m.oval(rx, ry, -0.78, rs, rs * 0.85, 0.42, STONE, n=7, m=4)
+        for kx, ky in ((-0.4, 0.3), (0.3, -0.2)):
+            m.rod((rx + kx, ry + ky, -0.70), (rx + kx * 1.4, ry + ky * 1.2, -0.18), 0.07, MOSS, 5)
 
     # Avalon PierSeven-style Planked Pontoon Walkways + drum floats + railing gates
     walks = [
@@ -233,7 +239,7 @@ def build_water_and_walkways(coll):
         for t in (0.04, 0.96):
             px = ax + dx * t + nx * (width * 0.48)
             py = ay + dy * t + ny * (width * 0.48)
-            m.rod((px, py, -0.5), (px, py, 1.05), 0.10, TEAK, 8)
+            m.rod((px, py, -1.15), (px, py, 1.05), 0.10, TEAK, 8)
             m.rod((px, py, 1.05), (px, py, 2.55), 0.04, INK, 6)
             m.ball(px, py, 2.66, 0.14, LAMPGLOW, 8, 5)
 
@@ -258,6 +264,7 @@ def build_water_and_walkways(coll):
 
     ob = p.done()
     avalon_paint(family(ob), tag="WT")
+    build_ocean_sheet("Shantytown_WaterSheet", coll, 52.0, 42.0, z_water=-0.02, nx=32, ny=26, amp=0.026, tag="WS")
     return ob
 
 
@@ -417,7 +424,7 @@ def main():
     build_houseboats(c_boats)
     build_floating_shops(c_shops)
 
-    bpy.ops.export_scene.gltf(filepath=str(HERE / "FloatingShantytown_District.glb"), export_format="GLB", export_yup=True)
+    clean_export_glb(HERE / "FloatingShantytown_District.glb")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "FloatingShantytown_District.blend"), compress=True)
     print(f"Exported {HERE / 'FloatingShantytown_District.blend'} and .glb")

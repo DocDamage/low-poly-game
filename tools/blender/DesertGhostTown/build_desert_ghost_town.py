@@ -29,7 +29,7 @@ from avalon_world_kit import (
     SLATE, STEEL, STONE, STRAW, TEAK, TEAL, TIRE, Builder, Piece,
     add_avalon_wheel, add_fender_and_well, avalon_paint, build_awning_strip,
     build_cornice, build_goosenecks, build_quoins, build_signboard_3d,
-    family, fresh, furn_bar_counter, furn_barrel, furn_bed, furn_desk_and_chair,
+    clean_export_glb, family, fresh, furn_bar_counter, furn_barrel, furn_bed, furn_desk_and_chair,
     furn_staircase, furn_table_and_stools, wall_pierced,
 )
 
@@ -317,7 +317,7 @@ def main():
     build_street_and_saloons(c_st)
     build_mine_and_railroad(c_mn)
 
-    bpy.ops.export_scene.gltf(filepath=str(HERE / "DesertGhostTown_Town_Mine_Rail.glb"), export_format="GLB", export_yup=True)
+    clean_export_glb(HERE / "DesertGhostTown_Town_Mine_Rail.glb")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "DesertGhostTown_Town_Mine_Rail.blend"), compress=True)
     print(f"Exported {HERE / 'DesertGhostTown_Town_Mine_Rail.blend'} and .glb")

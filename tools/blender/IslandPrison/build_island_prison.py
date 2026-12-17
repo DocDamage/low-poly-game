@@ -27,8 +27,8 @@ from avalon_world_kit import (
     AMBER, BLACK, BRICK, CANVAS, CHROME, CLAY, CLEAR_GLASS, COAL, CREAM,
     GLASS, GLOW, GOLD, ICE, INK, JUMPSUIT, LAMPGLOW, MARIGOLD, NAVY, ORANGE,
     RED, SAFELIGHT, SAIL, SAND, SEAL, SLATE, STEEL, STONE, TEAK, TEAL, TIRE,
-    WATER_DEEP, WATER_MID, Builder, Piece, avalon_paint, build_cornice,
-    build_goosenecks, build_quoins, build_signboard_3d, family, fresh,
+    WATER_DEEP, WATER_FOAM, WATER_MID, WATER_SURFACE, Builder, Piece, avalon_paint, build_cornice,
+    build_goosenecks, build_ocean_sheet, build_quoins, build_signboard_3d, clean_export_glb, family, fresh,
     furn_bed, furn_desk_and_chair, furn_staircase, furn_table_and_stools,
     wall_pierced,
 )
@@ -94,25 +94,28 @@ def add_perimeter_wall(m: Builder, p0, p1, z0):
 
 def build_island_and_perimeter(coll):
     p = Piece("Prison_IslandAndPerimeter", coll); m = p.m
-    # Smooth ocean tray + concentric coastal basalt cliffs + yard asphalt (ZERO checker!)
-    m.box(0.0, 0.0, -0.35, 54.0, 48.0, 0.65, WATER_DEEP)
-    m.box(0.0, 0.0, -0.02, 40.0, 34.0, 0.08, WATER_MID)
+    # Modeled ocean floor & submerged coastal shelf beneath translucent water
+    m.box(0.0, 0.0, -1.75, 54.0, 48.0, 0.40, WATER_DEEP)
+    m.box(0.0, 0.0, -1.35, 42.0, 36.0, 0.36, SAND)
 
     rng = random.Random(305)
     rows = []
-    for rx, ry, z in ((19.2, 16.2, -0.2), (17.4, 14.4, 0.85), (15.8, 12.8, 1.56)):
+    for rx, ry, z in ((21.0, 18.0, -1.20), (19.2, 16.2, -0.2), (17.4, 14.4, 0.85), (15.8, 12.8, 1.56)):
         ring = []
         for k in range(18):
             a = k * tau / 18
             j = rng.uniform(0.94, 1.06) if z < 1.5 else 1.0
             ring.append((cos(a) * rx * j, sin(a) * ry * j, z))
         rows.append(ring)
-    m.surface([rows[0], rows[1]], COAL)
-    m.surface([rows[1], rows[2]], SLATE)
+    m.surface([rows[0], rows[1]], STONE)
+    m.surface([rows[1], rows[2]], COAL)
+    m.surface([rows[2], rows[3]], SLATE)
     m.box(0.0, 0.0, 1.56, 26.5, 21.5, 0.06, SEAL)
     for k in range(14):
         a = k * tau / 14
         m.oval(cos(a) * 18.2, sin(a) * 15.2, 0.35, 1.05, 0.85, 0.62, COAL, n=7, m=4)
+        m.oval(cos(a + 0.14) * 19.6, sin(a + 0.14) * 16.5, -0.35, 1.15, 0.90, 0.45, STONE, n=6, m=4)
+        m.oval(cos(a + 0.05) * 18.9, sin(a + 0.05) * 15.9, -0.01, 0.85, 0.55, 0.08, WATER_FOAM, n=6, m=3)
 
     z0 = 1.58
     add_perimeter_wall(m, (-12.5, -10.0), (12.5, -10.0), z0)
@@ -167,6 +170,7 @@ def build_island_and_perimeter(coll):
         m.disc(2.5, wy, z0 + 0.72, 0.18, 0.08, TIRE, "y", 10)
 
     ob = p.done(); avalon_paint(family(ob), tag="PrisonPerim")
+    build_ocean_sheet("Prison_WaterSheet", coll, 54.0, 48.0, z_water=-0.02, nx=32, ny=28, amp=0.030, tag="WS")
     return ob
 
 
@@ -304,7 +308,7 @@ def main():
     build_cellblock(c_cell)
     build_visitation_and_intake(c_visit)
 
-    bpy.ops.export_scene.gltf(filepath=str(HERE / "IslandPrison_Compound.glb"), export_format="GLB", export_yup=True)
+    clean_export_glb(HERE / "IslandPrison_Compound.glb")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "IslandPrison_Compound.blend"), compress=True)
     print(f"Exported {HERE / 'IslandPrison_Compound.blend'} and .glb")

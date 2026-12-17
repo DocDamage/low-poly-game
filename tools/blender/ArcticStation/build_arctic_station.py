@@ -27,7 +27,7 @@ from avalon_world_kit import (
     GLASS, GLOW, GOLD, ICE, INK, LAMPGLOW, LEAF, MARIGOLD, NAVY, OCHRE, ORANGE,
     RED, RUST, SAFELIGHT, SAIL, SAND, SEAL, SLATE, SNOW, STEEL, STONE, TEAK,
     TEAL, TIRE, Builder, Piece, add_avalon_wheel, avalon_paint, build_cornice,
-    build_goosenecks, build_quoins, build_signboard_3d, family, fresh, furn_bed,
+    build_goosenecks, build_quoins, build_signboard_3d, clean_export_glb, family, fresh, furn_bed,
     furn_desk_and_chair, furn_staircase, furn_table_and_stools, wall_pierced,
 )
 
@@ -245,7 +245,7 @@ def main():
     build_glacier_and_ice_caves(c_ice)
     build_skybridge_and_station(c_pod)
 
-    bpy.ops.export_scene.gltf(filepath=str(HERE / "ArcticStation_Base_And_IceCaves.glb"), export_format="GLB", export_yup=True)
+    clean_export_glb(HERE / "ArcticStation_Base_And_IceCaves.glb")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(HERE / "ArcticStation_Base_And_IceCaves.blend"), compress=True)
     print(f"Exported {HERE / 'ArcticStation_Base_And_IceCaves.blend'} and .glb")

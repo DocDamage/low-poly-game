@@ -39,12 +39,14 @@ ORANGE = "e25d24"
 JUMPSUIT = "e06422"
 WATER_DEEP = "174c69"
 WATER_MID = "226a87"
+WATER_SURFACE = "3b9db5"
+WATER_FOAM = "d9f5f8"
 
-TRANSLUCENT_HEXES = {CLEAR_GLASS, ICE}
+TRANSLUCENT_HEXES = {CLEAR_GLASS, ICE, WATER_SURFACE}
 
 
 def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
-    """Apply Avalon PBR materials (Roughness=0.83, emissives, and translucent glass panes)."""
+    """Apply Avalon PBR materials (Roughness=0.83, emissives, and translucent glass/ice/water)."""
     npcs.apply_preview_materials(
         [o for o in objs if o.type == "MESH"],
         palette or {},
@@ -52,6 +54,7 @@ def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
         emissive_hexes=tuple(emissive_hexes),
     )
     trans_lins = {tuple(round(c, 3) for c in npcs.hex_to_linear(h)) for h in TRANSLUCENT_HEXES}
+    water_lin = tuple(round(c, 3) for c in npcs.hex_to_linear(WATER_SURFACE))
     glow_lins = {
         tuple(round(c, 3) for c in npcs.hex_to_linear(GLOW)): 0.55,
         tuple(round(c, 3) for c in npcs.hex_to_linear(SAFELIGHT)): 0.45,
@@ -66,13 +69,57 @@ def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
         if "Specular IOR Level" in bsdf.inputs:
             bsdf.inputs["Specular IOR Level"].default_value = 0.25
         c_key = tuple(round(c, 3) for c in mat.diffuse_color[:3])
-        if c_key in trans_lins:
+        if c_key == water_lin:
+            bsdf.inputs["Roughness"].default_value = 0.06
+            bsdf.inputs["Alpha"].default_value = 0.66
+            if "Specular IOR Level" in bsdf.inputs:
+                bsdf.inputs["Specular IOR Level"].default_value = 0.55
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
+        elif c_key in trans_lins:
             bsdf.inputs["Roughness"].default_value = 0.14
             bsdf.inputs["Alpha"].default_value = 0.36
+            if hasattr(mat, "surface_render_method"):
+                mat.surface_render_method = "BLENDED"
         for gk, pwr in glow_lins.items():
             if all(abs(a - b) < 0.015 for a, b in zip(c_key, gk)):
                 bsdf.inputs["Emission Color"].default_value = (*mat.diffuse_color[:3], 1.0)
                 bsdf.inputs["Emission Strength"].default_value = pwr
+
+
+def clean_export_glb(filepath):
+    """Strip Wardrobe vertex-color layers from baked-material meshes before GLB export."""
+    for ob in bpy.data.objects:
+        if ob.type == "MESH" and ob.data and ob.data.materials:
+            while ob.data.color_attributes:
+                ob.data.color_attributes.remove(ob.data.color_attributes[0])
+    bpy.ops.export_scene.gltf(
+        filepath=str(filepath),
+        export_format="GLB",
+        export_yup=True,
+        export_vertex_color="NONE",
+        export_apply=False,
+    )
+
+
+def build_ocean_sheet(name, coll, w, d, z_water=-0.02, nx=28, ny=24, amp=0.028, tag="WS"):
+    """Build a translucent glossy undulating water surface over a modeled seabed."""
+    m = Builder()
+    rows = []
+    for j in range(ny + 1):
+        y = -d * 0.5 + d * (j / ny)
+        row = []
+        for i in range(nx + 1):
+            x = -w * 0.5 + w * (i / nx)
+            z = z_water + amp * (sin(x * 0.34 + 0.4 * cos(y * 0.25)) + 0.55 * cos(y * 0.42 - x * 0.18))
+            row.append((x, y, z))
+        rows.append(row)
+    m.surface(rows, WATER_SURFACE, closed=False, caps=False)
+    ob = m.build_mesh(name, coll)
+    for poly in ob.data.polygons:
+        poly.use_smooth = True
+    avalon_paint([ob], tag=tag)
+    return ob
 
 
 # ---------------------------------------------------------------------------
