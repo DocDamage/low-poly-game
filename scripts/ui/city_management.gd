@@ -38,6 +38,8 @@ var problem := Button.new()
 var focus_uid := ""
 var forecast := Label.new()
 const Civic = preload("res://scripts/world/civic.gd")
+const Region = preload("res://scripts/world/regional_industry.gd")
+var region := CheckBox.new()
 
 
 func setup(p_main) -> void:
@@ -60,6 +62,10 @@ func setup(p_main) -> void:
 	funding = Dialogs._spin(0, 150, 5, 100, "%")
 	Dialogs._row(v, "Income tax", tax)
 	Dialogs._row(v, "Service funding", funding)
+	region.text = "Supply from Ironridge and Titan"
+	region.tooltip_text = "Draw power and water from Titan Dam, build with Ironridge materials and commute to both."
+	region.toggled.connect(link_region)
+	v.add_child(region)
 	tax.value_changed.connect(func(value): policy("tax", value))
 	funding.value_changed.connect(func(value): policy("funding", value))
 	v.add_child(HSeparator.new())
@@ -199,6 +205,14 @@ func set_enabled(on: bool) -> void:
 	s.built = inventory()
 	w.city.economy = s
 	elapsed = 0
+	ed.history.mark_dirty()
+	refresh()
+
+
+func link_region(on: bool) -> void:
+	if sync or state().is_empty():
+		return
+	Region.link(state(), on)
 	ed.history.mark_dirty()
 	refresh()
 
@@ -392,6 +406,7 @@ func analyze() -> Dictionary:
 					served += home[1]
 					break
 		var capacity: float = main.ops.utility(key) * units[key] * CAPACITY[key] * funding_ratio * float(s.get("budget_"+key,100)) * 0.01
+		capacity+=Region.extra(s,key)
 		if key=="Power":capacity=maxf(0,capacity-grid_load)
 		supply_limit[key] = roundi(capacity)
 		served_homes[key]=served
@@ -423,6 +438,9 @@ func analyze() -> Dictionary:
 			workers += hires
 			distance += length * hires
 			trips += hires
+	var commuters := Region.staff(s)
+	jobs += commuters
+	workers += mini(commuters, maxi(0, roundi(residents * 0.6) - workers))
 	var traffic := clampf(
 		(
 			(float(life.average_queue) if residents>0 else 0.0)
@@ -477,7 +495,9 @@ func analyze() -> Dictionary:
 		var local := mini(demand, by_network.get(key, 0))
 		by_network[key] = by_network.get(key, 0) - local
 		imports += demand - local
-	var upkeep := imports * 5 + roundi(costs * funding_ratio + net.get_point_count() * 2 + beds * 1.5 + jobs)
+	var upkeep := imports * 5 + roundi(costs * funding_ratio + net.get_point_count() * 2 + beds * 1.5 + jobs - commuters)
+	for key in ["Power", "Water"]:
+		upkeep += Region.tariff(s, key, residents, supply_limit[key])
 	var income := roundi((workers * 420 + residents * 70) * float(s.get("tax", 12)) / 100.0 * utility * (0.75 + value * 0.5))
 	return {
 		"imports": imports, "goods": goods, "fish": fish,"catch_total":catch_total, "districts":districts, "grid_load":grid_load, "limits":supply_limit,
@@ -511,6 +531,8 @@ func month() -> void:
 			if opening and role(opening)=="Business":
 				life.trade.log_event(title(opening)+" opened",key)
 				main.soundscape.play("Interiors_Shop_Shutter",opening.position)
+	Region.collect(s)
+	construction -= Region.cover(s, construction)
 	s.built = built
 	var old_people := int(s.people)
 	var gap := int(stats.target) - old_people
@@ -617,6 +639,8 @@ func refresh() -> void:
 	sync = true
 	last_world = w.city
 	var s := state()
+	region.button_pressed = Region.linked(s)
+	region.visible = s.get("active", false) and Region.present()
 	if s.get("active",false) and not s.has("built"):
 		s.built=inventory()
 	enable.button_pressed = s.get("active", false)
@@ -635,7 +659,7 @@ func refresh() -> void:
 		info.text = "Creative mode\nBuild freely. Enable management to simulate residents and a monthly budget."
 	else:
 		stats = analyze()
-		var report := "Demand   Homes %d   Shops %d   Industry %d\n" % stats.rci
+		var report := "Demand   Homes %d   Shops %d   Industry %d\n" % stats.rci + Region.report(s)
 		for key in budgets:
 			budgets[key].set_value_no_signal(s.get("budget_"+key,100))
 			if key=="Power" and stats.grid_load:report+="Tech campus draw   %d power units\n"%stats.grid_load
