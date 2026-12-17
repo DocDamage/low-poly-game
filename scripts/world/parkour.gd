@@ -25,6 +25,8 @@ var jump_buffer := 0.
 var grace := 0.
 var detach := 0.
 var takeoff := 0.
+## Seconds of light gravity left (Gravity Optional's weightless latte, Little Elsewhere).
+var low_gravity := 0.
 
 func reset(at := Vector3.INF):
 	feet = at
@@ -75,6 +77,7 @@ func advance(dt: float, wish: Vector3, held: bool, sprint: bool):
 	for i in count:
 		var tick := dt / count
 		roll = maxf(0., roll - tick)
+		low_gravity = maxf(0., low_gravity - tick)
 		detach = maxf(0., detach - tick)
 		if state == "climb":
 			_climb(tick, wish, held, sprint)
@@ -91,6 +94,7 @@ func _step(dt: float, wish: Vector3, held: bool, sprint: bool):
 		takeoff = feet.y
 		var running_jump := sprint and velocity.length() > 5.
 		vertical = 6.15 if running_jump else 4.45
+		if low_gravity > 0.: vertical *= 1.2
 		if running_jump: velocity = (velocity * 1.23).limit_length(10.34)
 		state = "air"
 		roll = 0.
@@ -103,7 +107,7 @@ func _step(dt: float, wish: Vector3, held: bool, sprint: bool):
 		# Carry the run-up across the gap while steering in the air.
 		if sprint and speed > wish.length() and wish.dot(velocity) > 0.:
 			wish = wish.normalized() * speed
-		vertical = maxf(-26., vertical - GRAVITY * dt)
+		vertical = maxf(-26., vertical - GRAVITY * (.45 if low_gravity > 0. else 1.) * dt)
 	velocity = velocity.move_toward(wish, accel * dt)
 	var motion := velocity * dt
 	var next := feet + motion

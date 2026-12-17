@@ -3,10 +3,12 @@ extends RefCounted
 const WILD=["jungle","zoo","reserve","gardens","coast"]
 const EXTRA_BIRDS=[["gardens",-940,-770],["gardens",810,-820],["coast",870,1010],["coast",-1500,1154],["coast",-1890,1226]]
 const BOUNDS={"jungle":Vector2(490,300),"zoo":Vector2(150,139),"reserve":Vector2(410,300),"gardens":Vector2(14,9),"coast":Vector2(14,9)}
-const ORIGIN={"jungle":Vector2(-865,-1910),"zoo":Vector2(-1695,685),"reserve":Vector2(885,-1910),"gardens":Vector2(-600,-380),"coast":Vector2(480,921),"campus":Vector2(-860,115),"skate":Vector2(850,-404),"dizzy":Vector2(960,-118),"hoops":Vector2(574,-352),"golf":Vector2(-1100,870),"billa":Vector2(-995,1125)}
-const GATE={"jungle":Vector2(0,299),"zoo":Vector2(144,27),"reserve":Vector2(0,299),"gardens":Vector2(1,7),"coast":Vector2(0,-7),"campus":Vector2(0,214),"skate":Vector2(-57,94),"dizzy":Vector2(0,121),"hoops":Vector2(0,17),"golf":Vector2(0,21),"billa":Vector2(0,82)}
-const TITLE={"jungle":"Emerald Basin Jungle","zoo":"Canopy City Zoo","reserve":"Stillwater Sanctuary","gardens":"Juniper Bird Garden","coast":"Tern Point Seabird Watch","campus":"Fail University","skate":"Kickturn Skatepark","dizzy":"Dizzy World","hoops":"Harbor Park","golf":"Nine Bells","billa":"Four Surcharges • Billa Billa"}
-const TAGS={"jungle":"rainforest wildlife animals macaw","zoo":"wildlife animals exhibits keeper feeding","reserve":"wildlife endangered sanctuary elephant tiger","gardens":"wildlife birds feeders nests","coast":"wildlife sea birds pelicans gulls shore","campus":"students lectures library","skate":"skateboard pool bowl deck lab halfpipe","dizzy":"theme park rides coaster amusement mascots","hoops":"basketball court horse","golf":"golf links tee","billa":"resort beach kayak spa"}
+const ORIGIN={"jungle":Vector2(-865,-1910),"zoo":Vector2(-1695,685),"reserve":Vector2(885,-1910),"gardens":Vector2(-600,-380),"coast":Vector2(480,921),"campus":Vector2(-860,115),"skate":Vector2(850,-404),"dizzy":Vector2(960,-118),"hoops":Vector2(574,-352),"golf":Vector2(-1100,870),"billa":Vector2(-995,1125),"isle":Vector2(400,2180),"elsewhere":Vector2(-620,620),"tv":Vector2(-230,420),"haunt":Vector2(-1040,-950)}
+const GATE={"jungle":Vector2(0,299),"zoo":Vector2(144,27),"reserve":Vector2(0,299),"gardens":Vector2(1,7),"coast":Vector2(0,-7),"campus":Vector2(0,214),"skate":Vector2(-57,94),"dizzy":Vector2(0,121),"hoops":Vector2(0,17),"golf":Vector2(0,21),"billa":Vector2(0,82),"isle":Vector2(60,-118),"elsewhere":Vector2(0,-158),"tv":Vector2(0,-17),"haunt":Vector2(150,0)}
+const TITLE={"jungle":"Emerald Basin Jungle","zoo":"Canopy City Zoo","reserve":"Stillwater Sanctuary","gardens":"Juniper Bird Garden","coast":"Tern Point Seabird Watch","campus":"Fail University","skate":"Kickturn Skatepark","dizzy":"Dizzy World","hoops":"Harbor Park","golf":"Nine Bells","billa":"Four Surcharges • Billa Billa","isle":"Overdue Island • Extinction Pending Safari","elsewhere":"Little Elsewhere • Resettlement Quarter","tv":"Channel 3½ • Public Access","haunt":"Happy Returns • Amusement Park (closed)"}
+const TAGS={"jungle":"rainforest wildlife animals macaw","zoo":"wildlife animals exhibits keeper feeding","reserve":"wildlife endangered sanctuary elephant tiger","gardens":"wildlife birds feeders nests","coast":"wildlife sea birds pelicans gulls shore","campus":"students lectures library","skate":"skateboard pool bowl deck lab halfpipe","dizzy":"theme park rides coaster amusement mascots","hoops":"basketball court horse","golf":"golf links tee","billa":"resort beach kayak spa","isle":"dinosaurs safari tour truck observation tower expedition prehistoric island","elsewhere":"aliens alien refugee settlement resettlement quarter bakery cafe weather fortune translation","tv":"television tv station public access studio talk show commercials news broadcast","haunt":"haunted amusement park abandoned rides ghosts paranormal investigation carousel ferris wheel ghost train animatronics"}
+## Walkable venues with their own scripts: E is handled by the venue, not the trip launcher.
+const VENUES={"isle":"Isle","elsewhere":"Elsewhere","tv":"Channel","haunt":"Haunt"}
 const FLIPPED=["campus","dizzy","billa"]
 const HALLS=[
  ["Sterling Silver Memorial Library",1,0,-66,"Library","Seminar","Library"],
@@ -65,6 +67,7 @@ static func protected_area(point):
 
 static func nearby(point):
 	for id in ORIGIN:
+		if id in VENUES:continue
 		if gate(id).distance_to(point)<9.:return id
 		var q=(point-ORIGIN[id])*(-1 if id in FLIPPED else 1)
 		if id in WILD and absf(q.x)<BOUNDS[id].x and absf(q.y)<BOUNDS[id].y:return id
@@ -116,7 +119,18 @@ static func on_deck(point):
 		if local.x<=row[1].x+.04 and local.y<=row[1].y+.04:return true
 	return false
 
+static var isle_script
+## Overdue Island's ground (null in the water round it, where swimming and wading take over).
+static func isle_ground(point):
+	var q=point-ORIGIN.isle
+	if absf(q.x)>638 or absf(q.y)>458:return null
+	if not isle_script:isle_script=load("res://scripts/quad/parks/isle.gd")
+	var h=isle_script.height(q)
+	if h<-.2:return null
+	return h+.065
 static func surface(point):
+	var ground=isle_ground(point)
+	if ground!=null:return ground
 	var q=point-ORIGIN.skate
 	if absf(q.x)<90 and absf(q.y)<90:return .065+height(Vector2(q.x,-q.y))
 	q=point-ORIGIN.billa

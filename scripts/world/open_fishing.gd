@@ -53,7 +53,7 @@ func find_water(cam)->Vector3:
 		var d:=1.2
 		while d<=limit:
 			var at:=p+dir*d
-			if water.has_water_cell(at) and cam.ed.world.world_rect().has_point(at):
+			if water.has_water_cell(at) and cam.ed.world.world_rect().has_point(at) and preload("res://scripts/quad/sites.gd").isle_ground(at)==null:
 				var score:=absf(d-(8. if afloat else 5.6)-reach*6.)+absf(angle)*4.
 				if score<best:
 					cell=at

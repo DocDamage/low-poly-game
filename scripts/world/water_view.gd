@@ -107,6 +107,9 @@ func bind_field(mat: ShaderMaterial) -> void:
 	mat.set_shader_parameter("water_mask", map.texture)
 	mat.set_shader_parameter("water_span", map.span)
 	mat.set_shader_parameter("water_depth_max", float(map.setting("depth")))
+	mat.set_shader_parameter("water_bathy", map.bathy_texture)
+	mat.set_shader_parameter("has_bathy", map.has_bathy)
+	mat.set_shader_parameter("bathy_max", map.bathy_max)
 	mat.set_shader_parameter("water_level", map.level())
 	mat.set_shader_parameter("has_water", not map.empty)
 	mat.set_shader_parameter("water_base", map.base_texture)
@@ -300,8 +303,8 @@ func _sync_chunks() -> void:
 	var s := map.span / CHUNKS
 	var lo := map.terrain.lo if map.terrain and not map.terrain.flat else 0.0
 	var hi := map.terrain.hi if map.terrain and not map.terrain.flat else 0.0
-	var aabb := AABB(Vector3(-s * 0.5 - 2.0, lo - float(map.setting("depth")) - 4.0, -s * 0.5 - 2.0),
-		Vector3(s + 4.0, hi - lo + float(map.setting("depth")) + 8.0, s + 4.0))
+	var aabb := AABB(Vector3(-s * 0.5 - 2.0, lo - map.max_depth() - 4.0, -s * 0.5 - 2.0),
+		Vector3(s + 4.0, hi - lo + map.max_depth() + 8.0, s + 4.0))
 	for c in want:
 		if _chunks.has(c):
 			for n in ["bed", "water"]:

@@ -60,6 +60,7 @@ static func _original_land(data):
 static func upgrade(data):
 	var city=data.get("city",{})
 	if not city is Dictionary or not city.get("avalon",false):return
+	chart(data)
 	var revision=int(city.get("layout_revision",0))
 	if revision not in [0,3] or not city.get("operations",{}).has("sites"):return
 	if city.get("paths",[]).size()!=(169 if revision==3 else 144):return
@@ -97,3 +98,21 @@ static func upgrade(data):
 	city.get_or_add("business_names",{}).merge(revised.city.business_names)
 	for key in ["paths","district_centers","layout_revision","grid_junctions","expedition_sites"]:
 		city[key]=revised.city[key]
+
+
+## Saves made before New Avalon had a charted seabed (tools/bathymetry), or with an older
+## revision of it, get the shipped one, as long as their water is still the shipped water.
+static func chart(data):
+	var water=data.get("water",{})
+	if not water is Dictionary or not water.has("mask"):return
+	var folder=OS.get_executable_path().get_base_dir() if not OS.has_feature("editor") else ProjectSettings.globalize_path("res://build")
+	var source=folder.path_join("Examples/NewAvalon.world.json")
+	if not FileAccess.file_exists(source):return
+	var shipped=JSON.parse_string(FileAccess.get_file_as_string(source))
+	if not shipped is Dictionary:return
+	var fresh=shipped.get("water",{})
+	if not fresh.has("bathymetry") or int(fresh.get("bathy_rev",1))<=int(water.get("bathy_rev",1 if water.has("bathymetry") else 0)):return
+	if fresh.get("mask","")!=water.mask or float(fresh.get("span",0))!=float(water.get("span",0)):return
+	water.bathymetry=fresh.bathymetry
+	water.bed_max=fresh.bed_max
+	water.bathy_rev=fresh.get("bathy_rev",1)

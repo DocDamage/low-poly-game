@@ -32,7 +32,7 @@ func mount(id):
 	if id in Sites.WILD:
 		var habitat=Habitat.new()
 		habitat.build(root,id,phone,sky,Sites.ORIGIN[id])
-	else:part(root,id+"Walk")
+	elif not id in Sites.VENUES:part(root,id+"Walk")
 	match id:
 		"campus":
 			part(root,"Green")
@@ -54,6 +54,18 @@ func mount(id):
 			root.add_child(midway)
 			game=midway
 			midway.setup(self,0,0,true)
+		"isle":
+			load("res://scripts/quad/parks/isle.gd").new().build(root,phone)
+			return
+		"elsewhere":
+			load("res://scripts/quad/parks/elsewhere.gd").new().build(root,phone)
+			return
+		"tv":
+			load("res://scripts/quad/parks/channel.gd").new().build(root,phone)
+			return
+		"haunt":
+			load("res://scripts/quad/parks/haunt.gd").new().build(root,phone)
+			return
 		"billa":
 			var island=load("res://data/locations/Billa.glb").instantiate()
 			root.add_child(island)
@@ -103,7 +115,7 @@ func sync(cam,dt,playing=""):
 			satellites[i].queue_free()
 			satellites.erase(i)
 	for id in Sites.ORIGIN:
-		var radius=840 if id in ["jungle","reserve"] else 210 if id in ["gardens","coast"] else 980 if id=="dizzy" else 740 if id in ["billa","golf","campus"] else 490
+		var radius=840 if id in ["jungle","reserve"] else 210 if id in ["gardens","coast"] else 980 if id=="dizzy" else 1500 if id=="isle" else 420 if id=="elsewhere" else 260 if id=="tv" else 330 if id=="haunt" else 740 if id in ["billa","golf","campus"] else 490
 		var wanted=enabled and point.distance_to(Sites.ORIGIN[id])<radius+(80 if loaded.has(id) else 0)
 		if wanted and not loaded.has(id):mount(id)
 		if not wanted and loaded.has(id):
@@ -115,6 +127,10 @@ func sync(cam,dt,playing=""):
 				var habitat=loaded[id].get_node("Wildlife")
 				habitat.tick(cam,dt)
 				if habitat.hint:wildlife=habitat
+			if id in Sites.VENUES and loaded[id].has_node(Sites.VENUES[id]):
+				var venue=loaded[id].get_node(Sites.VENUES[id])
+				venue.tick(cam,dt)
+				if venue.hint:wildlife=venue
 	var cut=Sites.ORIGIN.skate if (loaded.has("skate") or playing=="skate") else Vector2(99999,99999)
 	world.grid_view._ground_mat.set_shader_parameter("skate_center",cut)
 	if loaded.has("dizzy") and playing!="dizzy":

@@ -11,6 +11,8 @@ const NOTICES=[
 	["NEON PEARL","Take the stage","Press X inside to conduct the light show"],
 	["CITY GUIDE","Go upstairs","Use the stairs or Page Up at multi-storey landmarks"]
 ]
+## Shows the player has aired on Channel 3½ (studio.gd); the city screens rerun them as notices.
+static var aired:=[]
 static var surfaces:={}
 var player:=VideoStreamPlayer.new()
 var card:=Control.new()
@@ -112,7 +114,8 @@ func advance():
 	art.texture=null
 	for label in lines:label.visible=segment==1
 	if segment==1:
-		copy=NOTICES[pick(NOTICES.size())]
+		var pool:Array=NOTICES+aired
+		copy=pool[pick(pool.size())]
 	else:
 		var store:Array=STORES[pick(STORES.size())]
 		art.texture=Street.artwork(store[0],store[1],rng.randf()<.4)

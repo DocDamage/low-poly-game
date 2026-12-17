@@ -173,6 +173,24 @@ Aim the camera at a solid surface while walking. The grapple reels in automatica
 
 Grapple reach is 82 m, rope reach is 24 m and ties span up to 30 m. Anchors use level collision bounds, terrain and standard room walls, ceilings and furniture. Dedicated landmark tours, caves, swimming and vehicles have their own controls.
 
+### Water depths
+
+New Avalon's water has a charted seabed (`tools/bathymetry/avalon_bathymetry.py`), so swimming, the Minnow sub, fishing and the dive sites all use the same depths.
+
+| Water | Depth | Good for |
+| --- | --- | --- |
+| Rivers and canals | Wading at the bank, 4–5.5 m mid-channel | Wading, perch, trout, bass |
+| Park ponds | Up to 4.5 m | Snorkelling, koi, bluegill, carp |
+| Lakes | A 1–3.5 m snorkel shelf for the first 50 m, then 6–12 m | Snorkelling, freshwater fishing |
+| Sea, near the beach | 1–5 m for the first 90 m | Snorkelling, flounder |
+| Reefs | Nine rings 200–300 m offshore that rise to 2–3 m | Snorkelling over the reef top |
+| Continental shelf | 14–45 m | Scuba, mackerel, snapper, cod |
+| Deep sea | Drops past 50 m about 700 m out, then 100–320 m | Deep diving in the Minnow, tuna and marlin |
+| Dive holes | Wintergreen and Sterling 30 m, West River 26 m, East Shore 38 m | The four expedition dives |
+| Fort Heron port | Dredged to 9 m | Navy ships |
+
+Rerun the script after changing the water mask with `tools/avalon_expansion.py`. Saves from before the chart pick it up on load as long as their water is unchanged.
+
 ### Military fleet in both modes
 
 Open **Phone → Military fleet** on foot. Search the map for Westwatch Naval Post on the southeast shore. Each boat starts in its own numbered slip. Fort Heron houses the flight line and motor pool. Walk beside a parked model and press **F** or **Y / Triangle** to board. Aircraft start airborne above the base. The phone can deliver a ground vehicle to a clear road near you.
@@ -551,4 +569,84 @@ godot --path . --script tests/test_flyways.gd
 godot --path . --script tests/test_wildlife.gd
 godot --path . --script tests/test_wildlife.gd -- --story-test
 godot --path . --script tests/test_districts.gd
+```
+
+## Overdue Island
+
+Overdue Island lies about 2.2 km offshore, south of the city, across water deep enough for diving. It holds the Extinction Pending Safari Park. Open **Phone → Field trips** on foot and choose **Overdue Island** to arrive at the beach gate. The map's quick travel list has the same entry. You can also swim or boat out. The shallow shelf around the beach lets you wade ashore.
+
+- **Ranges.** Long Meadow has brachiosaurs and triceratops. Plated Flats has stegosaurs and ankylosaurs. Fern Gully has parasaurolophus and struthiomimus herds. Tyrant Hollow holds two tyrannosaurs and Raptor Ridge holds deinonychus packs, both behind live fences that you cannot climb. Pteranodons circle the hot springs below Mount Arrears, the island's dormant volcano.
+- **Safari tour.** The tour costs $25. Stand at the Tar Pit Garage beside the lodge and press **E**. The truck drives the 1.8 km loop, stopping for about 11 seconds at each range. Look around with the mouse. **E** logs what is in view and **F** toggles binoculars. **Esc** gets you off early.
+- **Observation towers.** Meadow, Hollow, Gully and Arrears towers each have a 22 m deck. Press **E** at the base to climb. Logging and binoculars work as on the truck, with twice the range.
+- **Expeditions** start at the field station and pay when complete:
+  - **Headcount** ($150): log all nine species.
+  - **Clutch check** ($120): inspect every nest.
+  - **Tower relay** ($100): take a reading from each tower.
+  - **Night tracks** ($200): between 19:00 and 05:00, follow five tyrannosaur footprints to the blind. While you track, a tyrannosaur patrols toward the blind.
+- Every sighting goes into **Field notes** with the other wildlife.
+
+Island art is generated in Blender. `tools/blender/prehistoric_shape.py` defines the coastline, height field, ranges and route. `tools/blender/prehistoric.py` builds `data/locations/Dinosaurs.glb`, `Prehistoric.glb` and `Prehistoric.json`, and writes preview renders to `tools/blender/PrehistoricPreview/`. The island sits over open water in the city mask. Walking uses the island's height field (`Sites.isle_ground`). `tools/bathymetry/avalon_bathymetry.py` charts the surrounding shelf. Rebuild the art and the charted water after any change to the island shape.
+
+```sh
+blender --background --factory-startup --python tools/blender/prehistoric.py
+python tools/bathymetry/avalon_bathymetry.py
+godot --path . --script tests/test_overdue_island.gd
+```
+
+Known limits: boats can pass through the island, and the atlas and minimap art do not draw it yet.
+
+## Little Elsewhere
+
+Little Elsewhere is a resettlement quarter for travellers from other worlds, southwest of the city centre. Open **Phone → Field trips** on foot and choose **Little Elsewhere** to arrive at the gate, or use the map's quick travel list. Every building is solid.
+
+- **Residents.** Eight residents walk between their homes and the plaza: Quorble Fennimax (Stiltling), Ostrava Teel (Tablehead), Glimm (Lanternback), Old Mossbright (Mossling), the Thrice Sisters (Chorister), Zip (Skitter), Humble Abode (Shellhome) and Facet (Prism). Press **E** near one to talk. Until you buy a phrasebook their speech shows as glyphs. Everyone you meet can later be booked on Channel 3½.
+- **Businesses.** Press **E** at the counter:
+  - **Gravity Optional** sells a weightless latte ($6). It gives about a minute of floaty jumps.
+  - **Lost in Translation** sells the phrasebook ($40).
+  - **Pre-Owned Weather** sells second-hand weather ($15). It lasts about two game hours.
+  - **Spore & Sons** sells a welcome loaf ($8).
+  - **Hindsight & Co.** foretells your past ($5).
+- **Errands.** The Office of Arrivals hands them out:
+  - **Paperwork Pending** ($200): get all eight residents to sign their forms. You need the phrasebook first.
+  - **Welcome Wagon** ($60): take a welcome loaf to the newest arrivals at the landing pad.
+
+Art is generated in Blender with the shared kit `tools/blender/venue_kit.py`. `tools/blender/elsewhere.py` builds `data/locations/Aliens.glb` (residents and plants), `Elsewhere.glb` and `Elsewhere.json` (places, homes, footprints), and writes previews to `tools/blender/ElsewherePreview/` (`-- --view=plaza` renders a single view).
+
+## Channel 3½
+
+Channel 3½ is New Avalon's public-access station, in the Dead Air Building. Open **Phone → Field trips** and choose **Channel 3½**, then press **E** at the door to go on air. Pick a show with **1 2 3** (pad A X Y). **Esc** (pad B) goes back.
+
+- **Talk of the Town.** Book a guest: any resident you have met in Little Elsewhere, or one of four locals. Ask three rounds of warm, weird or hard questions. Each guest has a favourite kind of question, and the audience grows when you find it.
+- **A Word From Our Sponsors.** Choose one of three local sponsors, then build the commercial from a hook, a claim and a slogan. Some combinations land better than others.
+- **Live at Eleven.** A minute of live news. When the director calls a camera, press its number. Clean cuts add viewers. Missed or wrong cuts lose them.
+
+Viewers become pay. The station keeps your best audience, and aired shows rerun on the city's screens. `tools/blender/public_access.py` builds `data/locations/PublicAccess.glb` and `PublicAccess.json` (set marks, footprints) and writes previews to `tools/blender/PublicAccessPreview/`.
+
+```sh
+blender --background --factory-startup --python tools/blender/elsewhere.py
+blender --background --factory-startup --python tools/blender/public_access.py
+godot --path . --script tests/test_elsewhere_channel.gd
+```
+
+## Happy Returns Amusement Park
+
+Happy Returns closed in the autumn of 1963 and stands abandoned on the city's western edge. Open **Phone → Field trips** and choose **Happy Returns** to arrive outside the east gate, or use the map's quick travel list.
+
+- **By day** it is just the park: the midway's game stalls, the Merry Memories carousel, the Sky Wheel, the Last Hurrah wooden coaster with its snapped lift hill, Grimsby's Ghost Train, the Topsy-Turvy House, the Jubilee Theatre bandshell, the Whirligig swings and the bumper car pavilion.
+- **After 19:00** the carousel turns by itself, the wheel lights up and ghosts appear: a boy by the popcorn stand, a rider on the carousel, a lady in white in the wheel's top car, and the coaster's operator.
+- **Possessed animatronics.** Madame Verity's head follows you, and she tells fortunes for $1. The Tin Quartet on the bandshell turn to watch you, but only while you look away. At night **Mr. Jolly** leaves his stand and moves toward you while your back is turned. Look at him and he freezes. If he reaches you, you run all the way to the gate and drop any reels you were carrying.
+- **The Avalon Psychical Society.** Their caravan is parked by the gate. Press **E** there to borrow a ghost-hunting kit, and again for case notes. With the kit, the prompt shows an EMF meter that rises near anomalies. **E** records cold spots, voices and EMF spikes, and photographs a ghost in the middle of your view.
+- **Cases** pay when complete:
+  - **The Last Rider** ($120)
+  - **Lost Balloon** ($100)
+  - **Top of the Wheel** ($150)
+  - **The Last Hurrah** ($150)
+  - **Mr. Jolly's Last Show** ($250): after dark, find three film reels and run them in the projection booth, then photograph the usher who appears.
+  - **Grimsby's Ghost Train** ($100): ride the ghost train ($3) and press **E** to photograph all six scenes.
+
+`tools/blender/happy_returns.py` builds `data/locations/HappyReturns.glb` (the park), `HauntParts.glb` (rides, animatronics and ghosts, each around its own pivot) and `HappyReturns.json` (places, footprints, the ride path, hotspots). It writes previews to `tools/blender/HappyReturnsPreview/`; `-- --view=plaza` renders a single view.
+
+```sh
+blender --background --factory-startup --python tools/blender/happy_returns.py
+godot --path . --script tests/test_happy_returns.gd
 ```

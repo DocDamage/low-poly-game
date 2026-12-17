@@ -175,7 +175,7 @@ func filter_places():
 	if gps.world.get_object("avalon_Quad") and (category=="Leisure" or (category=="All" and query!="")) and query in "fail university campus gate":
 		results.append(gps.point(gps.at,"Fail University · Campus gate","park","avalon_Quad"))
 	if cam.mode=="Walk" and not cam.room and (category=="Leisure" or (category=="All" and query!="")):
-		for item in [["Fail University","campus",0,"students lectures library"],["Nine Bells · 9 holes","golf",9,"links"],["Nine Bells · 18 holes","golf",18,"links"],["Four Surcharges · Billa Billa","billa",0,"resort beach kayak spa"],["Dizzy World","dizzy",0,"theme park rides coaster amusement mascots"],["Kickturn Skatepark","skate",0,"skateboard pool bowl deck lab halfpipe"]]:
+		for item in [["Fail University","campus",0,"students lectures library"],["Nine Bells · 9 holes","golf",9,"links"],["Nine Bells · 18 holes","golf",18,"links"],["Four Surcharges · Billa Billa","billa",0,"resort beach kayak spa"],["Dizzy World","dizzy",0,"theme park rides coaster amusement mascots"],["Kickturn Skatepark","skate",0,"skateboard pool bowl deck lab halfpipe"],["Overdue Island","isle",0,"dinosaurs safari tour towers expedition prehistoric island"],["Little Elsewhere","elsewhere",0,"aliens resettlement quarter shops residents"],["Channel 3½","tv",0,"public access television studio talk show"],["Happy Returns","haunt",0,"haunted amusement park ghosts rides"]]:
 			if query!="" and query not in (item[0]+" "+item[1]+" "+item[3]).to_lower():continue
 			var trip=gps.point(preload("res://scripts/quad/sites.gd").gate(item[1]),"Quick travel · "+item[0],"park")
 			trip.travel=item[1]

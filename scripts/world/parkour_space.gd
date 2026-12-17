@@ -92,6 +92,34 @@ func scan(cam, feet: Vector3):
 		if xy.distance_squared_to(Sites.ORIGIN.billa)<102400:
 			for item in Sites.island(xy,"solid"):
 				solids.append(Solid.new("resort",Vector3(item[0].x,1.,item[0].y),Vector3(item[1].x*2,3,item[1].y*2),Basis(Vector3.UP,item[2])))
+		if Sites.isle_ground(xy)!=null or (xy-Sites.ORIGIN.isle).abs().x<640 and (xy-Sites.ORIGIN.isle).abs().y<460:
+			var isle=preload("res://scripts/quad/wildlife/animal.gd").library().isle
+			for seg in isle.fences:
+				var a=Sites.ORIGIN.isle+Vector2(seg[0],seg[1])
+				var b=Sites.ORIGIN.isle+Vector2(seg[2],seg[3])
+				var mid=(a+b)*.5
+				if mid.distance_to(xy)>14:continue
+				var along=b-a
+				var floor_y=Sites.isle_ground(mid)
+				var wire=Solid.new("fence",Vector3(mid.x,(floor_y if floor_y!=null else 0.)-1.,mid.y),Vector3(along.length()+.3,9.,.5),Basis(Vector3.UP,atan2(-along.y,along.x)))
+				wire.climb=false
+				solids.append(wire)
+			for key in ["lodge","station"]:
+				var at=Sites.ORIGIN.isle+Vector2(isle.places[key][0],isle.places[key][2])
+				if at.distance_to(xy)>40:continue
+				var size=Vector3(30,14,16) if key=="lodge" else Vector3(9,7,7)
+				var hall=Solid.new("isle_"+key,Vector3(at.x,float(isle.places[key][1]),at.y),size,Basis.IDENTITY)
+				hall.climb=false
+				solids.append(hall)
+		# Little Elsewhere and Channel 3½: building footprints from their Blender layouts.
+		var Animal=preload("res://scripts/quad/wildlife/animal.gd")
+		for venue in ["elsewhere","tv","haunt"]:
+			if xy.distance_to(Sites.ORIGIN[venue])>{"elsewhere":200.,"tv":60.,"haunt":220.}[venue]:continue
+			for f in Animal.venue_layout(venue).footprints:
+				if f[0] in ["gate","signpost","bumper_roof"]:continue
+				var at=Sites.ORIGIN[venue]+Vector2(f[1],f[2])
+				if at.distance_to(xy)>maxf(f[3],f[4])*.75+6.:continue
+				solids.append(Solid.new(venue+"_"+str(f[0]),Vector3(at.x,0.,at.y),Vector3(f[3],f[5],f[4]),Basis(Vector3.UP,float(f[6]) if f.size()>6 else 0.)))
 		for row in Sites.barriers():
 			var center=Vector3(row[0].x,0.,row[0].y)
 			if box.intersects(AABB(center-Vector3(row[1].x,0,row[1].z)*.5,row[1])):
