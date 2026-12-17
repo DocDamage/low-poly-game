@@ -16,8 +16,13 @@ class Hud extends Control:
 	var start_screen
 	var neighborhood:=Control.new()
 
+class World extends RefCounted:
+	var objects:={}
+	func ground_y(_at:Vector2) -> float:return 0.
+
 class Editor extends Node3D:
 	var rig={"camera":Camera3D.new()}
+	var world=World.new()
 
 class Phone extends Control:
 	var movie
@@ -90,20 +95,21 @@ func run():
 	ui.setup(self)
 	ui.opening(false,true)
 	var movie=ui.movie
-	if ResourceLoader.exists("res://data/story/opening/bwv847.ogg"):
-		check(movie.mix.score.playing and opening_mix,"intro score loaded and background paused")
-		if movie.mix.score.stream.resource_path.ends_with("bwv847.ogg"):
-			check(absf(movie.mix.score.stream.get_length()-movie.mix.duration)<.04,"synth edit covers all cuts")
+	var Cut=View.Opening.Cut
+	check(movie.cuts==Cut.short_cut(),"narrative short cut without the Start Over master")
+	check(is_equal_approx(movie.mix.duration,Cut.duration(Cut.SHORT)),"mix clock covers all cuts")
+	# The short cut has voice windows, so the 1928 synth edit is not reused; an optional score.ogg may be.
+	check(movie.mix.score.stream==null or (movie.mix.score.playing and opening_mix),"score plays and background pauses")
 	var seen=[]
 	var cues=[]
 	var last_pos:=Vector3.INF
-	for frame in 1400:
+	for frame in int(ceil(Cut.duration(Cut.SHORT)/.05))+40:
 		if not phone.movie:break
 		if movie.shot==6:hud.size=Vector2(800,450)
-		var cut=movie.CUTS[movie.shot]
+		var cut=movie.cuts[movie.shot]
 		if cut.id not in seen:
 			seen.append(cut.id)
-			if cut.id in movie.mix.TAKES:cues.append(movie.mix.played)
+			if cut.has("take"):cues.append(movie.mix.played)
 			await process_frame
 			check(movie.titles.title.visible==(cut.id=="title"),"title timing")
 			if cut.get("who","")=="{you}":check(movie.titles.speaker.text=="MIRA","custom name")
@@ -124,9 +130,12 @@ func run():
 			last_pos=movie.paper.position
 		if cut.id=="print":check(movie.plate.scale.is_finite(),"photo scale")
 		ui.tick(.05)
-	check(seen.size()==movie.CUTS.size() and not phone.movie,"all cuts and natural completion")
+	check(seen.size()==movie.cuts.size() and not phone.movie,"all cuts and natural completion")
 	check(reports.is_empty(),"no synthesized radio clips")
-	check(cues==["morning","goat","vote","june","lost","driver","denial","again","print"],"nine human take slots")
+	var takes=[]
+	for row in Cut.SHORT:
+		if row.has("take"):takes.append(row.take)
+	check(takes.size()==12 and cues==takes,"twelve human take slots in order")
 	check(not opening_mix,"release music on completion")
 	check(completions==[false] and stopped==1,"finish once")
 	check(camera.position==Vector3(3,4,5) and is_equal_approx(camera.near,.37) and camera.fov==67. and camera.projection==Camera3D.PROJECTION_ORTHOGONAL,"restore camera")
@@ -141,9 +150,11 @@ func run():
 	take.mix_rate=22050
 	take.data=pcm
 	var mix=ui.movie.mix
-	mix.takes["morning"]=take
-	ui.tick(2.65)
+	mix.takes["meridian_radio_01"]=take
+	ui.tick(5.25)
 	check(ui.shot==1 and is_equal_approx(ui.phase,.25),"carry frame remainder")
+	ui.tick(3.75)
+	check(ui.shot==2 and mix.played=="meridian_radio_01","radio take cued on the waterfront")
 	ui.tick(.12)
 	check(mix.speech.playing and mix.duck>.9,"actor cue and music duck")
 	ui.movie.titles.skip_button.pressed.emit()
@@ -152,8 +163,8 @@ func run():
 	check(completions==[false,true] and stopped==2 and not phone.movie,"skip replay once")
 	preference="off"
 	ui.opening(true,true)
-	ui.movie.mix.takes["morning"]=take
-	ui.tick(2.45)
+	ui.movie.mix.takes["meridian_radio_01"]=take
+	ui.tick(9.1)
 	check(not ui.movie.mix.speech.playing and not ui.movie.mix.score.playing,"respect audio preference")
 	ui.clear()
 	check(completions==[false,true] and stopped==3 and stage.visible,"unload without rewards")
@@ -168,50 +179,41 @@ func run():
 func inspect_feature(camera):
 	var shader=preload("res://scripts/story/start_over_sky.gdshader")
 	check(shader.get_shader_uniform_list().size()>=2,"sunset shader uniforms")
-	var cuts=View.Opening.Edit.timeline(View.Opening.CUTS)
+	var Cut=View.Opening.Cut
+	var cuts=Cut.long_cut()
 	var at=0.
 	for row in cuts:
 		check(row.seconds>0. and absf(at-row.get("at",at))<.0001,"cut point "+row.id)
 		at+=row.seconds
-	check(absf(at-347.6)<.0001 and cuts[-1].id=="title","full edit length")
+	check(absf(at-Cut.LENGTH)<.0001 and cuts[-1].id=="title","full edit length")
+	for row in cuts:
+		if float(row.at)>=55.88 and float(row.at)<306.:check(not row.has("line") and not row.has("take"),"montage stays wordless "+row.get("anchor",row.id))
 	if not ResourceLoader.exists("res://data/story/opening/start_over.ogg"):return
 	preference="auto"
 	var original=camera.global_transform
 	var old_far=camera.far
 	ui.opening(true)
 	var film=ui.movie
-	check(film.extended and film.mix.score.stream.resource_path.ends_with("start_over.ogg"),"feature track selected")
-	if not film.extended:
-		ui.cancel()
-		return
+	check(film.mix.score.stream.resource_path.ends_with("start_over.ogg") and film.cuts.size()==cuts.size(),"feature track selected")
 	film.mix.follow_audio=false
 	var seen=[]
 	var timeline=0.
-	var car=film.extended.road.car
 	for i in 7100:
 		if not phone.movie:break
 		var row=film.cuts[film.shot]
-		if row.id not in seen:
-			seen.append(row.id)
-			if row.id in ["map","hall","county","pulse","title"]:await process_frame
+		var key=String(row.id)+"@"+str(row.at)
+		if key not in seen:seen.append(key)
 		check(camera.global_transform.is_finite(),"camera "+row.id)
-		check(film.extended.visible==row.get("feature",false),"set "+row.id)
-		if row.id=="map":check(film.extended.road.chart.visible,"map visible")
-		if row.id=="hall":check(film.extended.hotel.visible,"hotel visible")
-		if row.id=="jump":check(film.extended.harbor.ski.hull.is_visible_in_tree(),"harbor jump")
-		if row.id=="county":check(film.extended.road.ruth.visible,"passenger")
-		if row.id=="paper_trail":check(car.is_visible_in_tree(),"last chase")
-		if timeline>30.4:check(film.mix.played=="lost","no voiceover on vocals")
 		timeline+=.05
 		ui.tick(.05)
 	check(seen.size()==cuts.size() and not phone.movie,"all full cuts reached")
-	check(absf(timeline-347.6)<.06,"feature wall time")
+	check(absf(timeline-Cut.LENGTH)<.06,"feature wall time")
 	check(camera.global_transform.is_equal_approx(original) and is_equal_approx(old_far,camera.far),"full camera restored")
 	check(not opening_mix and completions[-1],"feature completion")
 	await process_frame
 	ui.opening(true)
 	ui.tick(127.4)
-	check(ui.movie.extended.hotel.visible,"jump to second verse")
+	check(ui.movie.cuts[ui.movie.shot].get("anchor","")=="Exchange","jump to the Exchange verse")
 	ui.cancel()
 	await process_frame
 	check(not opening_mix and hud.ed.get_child_count()==4,"no leaked feature sets")
