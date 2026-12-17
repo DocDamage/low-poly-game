@@ -608,3 +608,132 @@ def add_slatted_counter(m: Builder, x, y, z0, length=3.2, col_body=NAVY, col_sla
     r0, r1 = W(-length * 0.48, -0.58, 0.17), W(length * 0.48, -0.58, 0.17)
     m.rod(r0, r1, 0.028, GOLD, 6)
 
+
+# ---------------------------------------------------------------------------
+# Authentic Avalon1928 / ScienceMuseum / SnowMountain Facade Craftsmanship
+# ---------------------------------------------------------------------------
+
+def _face_frame(facing):
+    """Return local (right_vec, out_vec, tilt_z) for '-y', '+y', '+x', '-x' facades."""
+    if facing == "-y":
+        return (1.0, 0.0), (0.0, -1.0), 0.0
+    if facing == "+y":
+        return (-1.0, 0.0), (0.0, 1.0), pi
+    if facing == "+x":
+        return (0.0, 1.0), (1.0, 0.0), pi * 0.5
+    return (0.0, -1.0), (-1.0, 0.0), -pi * 0.5
+
+
+def add_avalon_window(m: Builder, x, y, z, w=1.75, h=2.24, facing="-y", trim=CREAM, glass=GLASS, sash=TEAK, bars=1, keystone=True):
+    """Authentic Avalon1928 multi-layer window w/ casing, recessed mullions, projected sill & keystone lintel."""
+    rx, ry = _face_frame(facing)[0]
+    ox, oy = _face_frame(facing)[1]
+    tz = _face_frame(facing)[2]
+    def P(u, n, dz):
+        return (x + rx * u + ox * n, y + ry * u + oy * n, z + dz)
+    m.box(*P(0, 0.02, 0), w + 0.25, 0.20, h + 0.26, trim, tilt_z=tz)
+    m.box(*P(0, 0.06, 0), w, 0.20, h, glass, tilt_z=tz)
+    for k in range(bars):
+        u = (k + 1) * w / (bars + 1) - w * 0.5
+        m.box(*P(u, 0.16, 0), 0.07, 0.06, h, sash, tilt_z=tz)
+    m.box(*P(0, 0.17, 0.05), w, 0.06, 0.10, sash, tilt_z=tz)
+    m.box(*P(0, 0.14, -h * 0.5 - 0.14), w + 0.42, 0.40, 0.13, trim, tilt_z=tz)
+    if keystone:
+        m.box(*P(0, 0.10, h * 0.5 + 0.22), w + 0.42, 0.30, 0.22, trim, tilt_z=tz)
+        m.box(*P(0, 0.16, h * 0.5 + 0.24), 0.24, 0.34, 0.34, trim, tilt_z=tz)
+
+
+def add_avalon_corner_quoins(m: Builder, cx, cy, w, d, z0, z1, c1=CREAM, c2=TEAK):
+    """Alternating stepped rusticated quoins on all 4 vertical building corners (Avalon1928 style)."""
+    n_q = max(3, int((z1 - z0 - 0.2) / 0.5))
+    hw, hd = w * 0.5, d * 0.5
+    for k in range(n_q):
+        kz = z0 + 0.28 + k * 0.5
+        col = c1 if k % 2 else c2
+        bw = 0.38 if k % 2 else 0.48
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                m.box(cx + sx * (hw - bw * 0.42), cy + sy * (hd + 0.02), kz, bw, 0.28, 0.46, col)
+                m.box(cx + sx * (hw + 0.02), cy + sy * (hd - bw * 0.42), kz, 0.28, bw, 0.46, col)
+
+
+def add_avalon_dentil_cornice(m: Builder, cx, cy, w, d, z_top, col=CREAM, cap=INK):
+    """Stepped Avalon1928 cornice w/ dark parapet cap, projecting crown fillets & rhythmic dentil brackets."""
+    m.box(cx, cy, z_top, w + 0.26, d + 0.30, 0.30, cap)
+    m.box(cx, cy, z_top - 0.24, w + 0.34, d + 0.36, 0.20, col)
+    m.box(cx, cy, z_top - 0.50, w + 0.16, d + 0.20, 0.34, col)
+    for facing, span, depth_off, swap in (("-y", w, -d * 0.5 - 0.22, False), ("+y", w, d * 0.5 + 0.22, False),
+                                          ("-x", d, -w * 0.5 - 0.22, True),  ("+x", d, w * 0.5 + 0.22, True)):
+        n = max(4, int(span / 0.5))
+        for k in range(n):
+            t = (k + 0.5) * span / n - span * 0.5
+            px = cx + (depth_off if swap else t)
+            py = cy + (t if swap else depth_off)
+            m.box(px, py, z_top - 0.42, 0.18 if swap else 0.20, 0.20 if swap else 0.18, 0.18, col)
+
+
+def add_avalon_awning_valance(m: Builder, cx, cy, z_top, w, facing="-y", c1=RED, c2=CREAM, out=1.15):
+    """Sloped striped fabric awning w/ vertical scalloped valance fringe (1928_buildings_2.png!)."""
+    rx, ry = _face_frame(facing)[0]
+    ox, oy = _face_frame(facing)[1]
+    tz = _face_frame(facing)[2]
+    n = max(4, round(w / 0.5))
+    st = w / n
+    for k in range(n):
+        u = (k + 0.5) * st - w * 0.5
+        c = c1 if k % 2 else c2
+        px0, py0 = cx + rx * (u - st * 0.5), cy + ry * (u - st * 0.5)
+        px1, py1 = cx + rx * (u + st * 0.5), cy + ry * (u + st * 0.5)
+        m.surface([
+            [(px0, py0, z_top + d), (px1, py1, z_top + d),
+             (px1 + ox * out, py1 + oy * out, z_top - 0.42 + d), (px0 + ox * out, py0 + oy * out, z_top - 0.42 + d)]
+            for d in (0.0, 0.09)
+        ], c)
+        m.box(cx + rx * u + ox * out, cy + ry * u + oy * out, z_top - 0.50, st, 0.05, 0.26, c, tilt_z=tz)
+
+
+def add_pediment_portico(m: Builder, cx, cy, z0, w=8.2, d=2.6, col_h=4.6, pitch_h=1.8, facing="-y", wall=PALE, trim=CREAM, roof=ROOFGREEN, n_cols=4):
+    """Classical ScienceMuseum / Exchange portico w/ tapered columns, plinths, entablature & triangular tympanum."""
+    rx, ry = _face_frame(facing)[0]
+    ox, oy = _face_frame(facing)[1]
+    tz = _face_frame(facing)[2]
+    m.box(cx + ox * (d * 0.5), cy + oy * (d * 0.5), z0 + 0.16, w + 0.6, d + 0.4, 0.32, STONE, tilt_z=tz)
+    for k in range(n_cols):
+        u = -w * 0.42 + k * (w * 0.84 / max(1, n_cols - 1))
+        kx, ky = cx + rx * u + ox * (d - 0.45), cy + ry * u + oy * (d - 0.45)
+        m.box(kx, ky, z0 + 0.48, 0.64, 0.64, 0.34, trim, tilt_z=tz)
+        m.lathe([(z0 + 0.65, 0.22, 0.22, ky, kx), (z0 + col_h - 0.25, 0.17, 0.17, ky, kx)], trim, 12)
+        m.box(kx, ky, z0 + col_h - 0.10, 0.62, 0.62, 0.26, trim, tilt_z=tz)
+    # Entablature beam + Pitched pediment roof & solid tympanum emblem
+    z_ent = z0 + col_h + 0.32
+    m.box(cx + ox * (d * 0.5), cy + oy * (d * 0.5), z_ent, w + 0.45, d + 0.45, 0.64, trim, tilt_z=tz)
+    m.surface([
+        [(cx + rx * (-w * 0.52) + ox * j, cy + ry * (-w * 0.52) + oy * j, z_ent + 0.32),
+         (cx + rx * ( w * 0.52) + ox * j, cy + ry * ( w * 0.52) + oy * j, z_ent + 0.32),
+         (cx + ox * j, cy + oy * j, z_ent + 0.32 + pitch_h)]
+        for j in (0.0, d + 0.3)
+    ], wall)
+    m.disc(cx + ox * (d + 0.34), cy + oy * (d + 0.34), z_ent + 0.32 + pitch_h * 0.45, 0.52, 0.10, GOLD, "y" if facing in ("-y", "+y") else "x", 12)
+
+
+def add_timber_truss_frieze(m: Builder, cx, cy, z_bot, w, d, facing="-y", timber=CLAY, wall=PALE):
+    """Half-timbered cross-braced frieze band (SnowMountain/lodge_front.png!) along top wall apron."""
+    rx, ry = _face_frame(facing)[0]
+    ox, oy = _face_frame(facing)[1]
+    tz = _face_frame(facing)[2]
+    m.box(cx + ox * 0.04, cy + oy * 0.04, z_bot + 0.04, w, 0.14, 0.08, timber, tilt_z=tz)
+    m.box(cx + ox * 0.04, cy + oy * 0.04, z_bot + 0.72, w, 0.14, 0.08, timber, tilt_z=tz)
+    n_b = max(4, int(w / 1.2))
+    bw = w / n_b
+    for k in range(n_b):
+        u0 = -w * 0.5 + k * bw
+        u1 = u0 + bw
+        um = (u0 + u1) * 0.5
+        m.box(cx + rx * u0 + ox * 0.04, cy + ry * u0 + oy * 0.04, z_bot + 0.38, 0.09, 0.12, 0.68, timber, tilt_z=tz)
+        if k % 2 == 0:
+            m.rod((cx + rx * u0 + ox * 0.04, cy + ry * u0 + oy * 0.04, z_bot + 0.06),
+                  (cx + rx * u1 + ox * 0.04, cy + ry * u1 + oy * 0.04, z_bot + 0.70), 0.04, timber, 5)
+            m.rod((cx + rx * u1 + ox * 0.04, cy + ry * u1 + oy * 0.04, z_bot + 0.06),
+                  (cx + rx * u0 + ox * 0.04, cy + ry * u0 + oy * 0.04, z_bot + 0.70), 0.04, timber, 5)
+
+

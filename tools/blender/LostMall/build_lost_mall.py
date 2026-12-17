@@ -1,16 +1,8 @@
-"""Avalon-style The Lost Mall: Deserted Underground Shopping Complex, Working Maintenance Elevators,
-Paranormal Investigation & Secret City Cave System Passages (Blender 5.3).
-
-Built with WorldBuilder's Avalon & Story art craft:
-  - Checkered terrazzo & hardwood plank floors (`include_floor=False` on wainscot where planks exist)
-  - Closed-gable peaked storefronts, quoins, brick pilasters, slatted counters, packed bookcases
-  - 4 densely furnished walkable abandoned stores (Pixel Palace Arcade, Velvet Mannequin Fashion,
-    Stardust Food Court, Moonlight Books & Toys) w/ removable `*_Roof` cutaways
-  - Animated multi-level Maintenance Freight Elevator (`Z=-3.4` Cave <-> `0.15` Concourse <-> `4.75` Mezzanine)
-  - Paranormal Investigation Base Camp (EMF/EVP desk, FLIR tripod, laser grid, salt circle, candles,
-    floating animated translucent Apparition `Mall_Spectral_Entity`)
-  - Disguised Maintenance Locker Hatch & stairs descending into the City Cave System w/ stalactites,
-    stalagmites, bioluminescent crystals, survey tripod & translucent `WATER_SURFACE` subterranean stream
+"""Avalon-style The Lost Mall (Rebuilt to Reference Screenshots):
+Massive 3-Tier Subterranean Enclosed Atrium Mall w/ Vaulted X-Braced Skylight, Scenic Glass Cylinder
+Elevator (`B1-L3`), Crisscrossing Glass Escalators, Corrugated Roll-Down Security Shutters, Flooded
+Atrium Canoe & Lotus Basin, Walkable Abandoned Stores (`Arcade`, `Fashion`, `Food Court`, `Cinema`),
+Paranormal Investigation Camp & Sculpted City Cave Tunnel (Blender 5.3).
 
 Exports:
   LostMall_Complex.blend
@@ -42,25 +34,71 @@ from avalon_world_kit import (
     IRONGREEN, JUMPSUIT, LAMPGLOW, LAWN, LEAF, MARIGOLD, MOSS, NAVY, OCHRE,
     OLIVE, ORANGE, PALE, PANTS, PLUM, RED, ROOFGREEN, RUST, RUST_RED,
     SAFELIGHT, SAGE, SAIL, SAND, SEAL, SKIN, SLATE, SNOW, STEEL, STONE, STRAW,
-    TEAK, TEAL, TIRE, TRIM, Builder, Piece, add_ashlar_relief, add_bunting_strand,
-    add_flower_box, add_gable_roof, add_pine_tree, add_slatted_counter,
-    add_wainscot_and_tile_floor, avalon_paint, build_awning_strip, build_cornice,
-    build_ocean_sheet, build_quoins, build_signboard_3d, clean_export_glb,
-    family, fresh, furn_barrel, furn_bed, furn_desk_and_chair, furn_staircase,
-    furn_table_and_stools, wall_pierced,
+    TEAK, TEAL, TIRE, TRIM, Builder, Piece, add_avalon_awning_valance,
+    add_avalon_corner_quoins, add_avalon_dentil_cornice, add_avalon_window,
+    add_bunting_strand, add_gable_roof, add_pine_tree, add_slatted_counter,
+    add_wainscot_and_tile_floor, avalon_paint, build_awning_strip,
+    build_goosenecks, build_ocean_sheet, build_signboard_3d, clean_export_glb,
+    family, fresh, furn_staircase, wall_pierced,
 )
 from avalon_interior_kit import (
-    add_bordered_rug, add_chandelier, add_dining_setting, add_fireplace_hearth,
-    add_half_timber_frame, add_packed_bookcase, add_pendant_saucer_lamp,
-    add_plank_floor, add_potted_plant, add_sofa_with_pillows, add_wall_painting,
-    place_cast_crowd_figures,
+    add_bordered_rug, add_dining_setting, add_packed_bookcase,
+    add_pendant_saucer_lamp, add_plank_floor, add_potted_plant,
+    add_sofa_with_pillows, add_wall_painting, place_cast_crowd_figures,
 )
 
 HERE = wk.kit.HERE = HERE_DIR
 CYAN_GLOW = "4ef0ff"
 ECTO_GREEN = "68ffb8"
 VIOLET_GLOW = "b56eff"
-RUST_ORANGE = "b85b2c"
+GLASS_TEAL = "5a9fa8"
+
+
+def _add_roll_shutter(m: Builder, x, y, z_bot, width, height, facing="x", open_ratio=0.45):
+    """Corrugated metal storefront roll-down security shutter (#9 bottom-left)."""
+    # Side guide tracks
+    if facing == "x":
+        for dy in (-width * 0.5, width * 0.5):
+            m.box(x, y + dy, z_bot + height * 0.5, 0.14, 0.12, height, STEEL)
+        # Rolled canister hood at top
+        m.cbox(x, y, z_bot + height - 0.18, 0.34, width + 0.1, 0.36, COAL, 0.03)
+        shut_h = height * (1.0 - open_ratio)
+        zc = z_bot + height - 0.36 - shut_h * 0.5
+        n_slats = max(3, int(shut_h / 0.18))
+        for k in range(n_slats):
+            sz = zc - shut_h * 0.5 + (k + 0.5) * (shut_h / n_slats)
+            m.box(x, y, sz, 0.08, width - 0.08, 0.14, SLATE if k % 2 == 0 else STEEL)
+    else:
+        for dx in (-width * 0.5, width * 0.5):
+            m.box(x + dx, y, z_bot + height * 0.5, 0.12, 0.14, height, STEEL)
+        m.cbox(x, y, z_bot + height - 0.18, width + 0.1, 0.34, 0.36, COAL, 0.03)
+        shut_h = height * (1.0 - open_ratio)
+        zc = z_bot + height - 0.36 - shut_h * 0.5
+        n_slats = max(3, int(shut_h / 0.18))
+        for k in range(n_slats):
+            sz = zc - shut_h * 0.5 + (k + 0.5) * (shut_h / n_slats)
+            m.box(x, y, sz, width - 0.08, 0.08, 0.14, SLATE if k % 2 == 0 else STEEL)
+
+
+def _add_escalator_flight(m: Builder, p0, p1, z0, z1, width=1.45):
+    """Glass-balustrade mall escalator truss (#1, #2, #6)."""
+    v0x, v0y = p0; v1x, v1y = p1
+    dx, dy, dz = v1x - v0x, v1y - v0y, z1 - z0
+    L_xy = math.hypot(dx, dy)
+    L_3d = math.hypot(L_xy, dz)
+    yaw = math.atan2(dy, dx)
+    pitch = -math.atan2(dz, L_xy)
+    mx, my, mz = (v0x + v1x) * 0.5, (v0y + v1y) * 0.5, (z0 + z1) * 0.5
+    # Heavy brushed steel box truss belly + black rubber handrails + teal glass balustrade (#1/#2)
+    m.box(mx, my, mz - 0.25, L_3d + 0.4, width, 0.48, COAL, tilt_y=pitch, tilt_z=yaw)
+    n_st = max(8, int(L_3d / 0.42))
+    for k in range(n_st):
+        t = (k + 0.5) / n_st
+        m.box(v0x + dx * t, v0y + dy * t, z0 + dz * t + 0.04, 0.36, width - 0.24, 0.12, STEEL, tilt_z=yaw)
+    for side in (-width * 0.48, width * 0.48):
+        ox, oy = -sin(yaw) * side, cos(yaw) * side
+        m.box(mx + ox, my + oy, mz + 0.45, L_3d + 0.2, 0.06, 0.85, GLASS_TEAL, tilt_y=pitch, tilt_z=yaw)
+        m.box(mx + ox, my + oy, mz + 0.90, L_3d + 0.3, 0.11, 0.08, INK, tilt_y=pitch, tilt_z=yaw)
 
 
 def _add_arcade_cabinet(m: Builder, x, y, z0, body_col, screen_col, rot_z=0.0):
@@ -68,486 +106,308 @@ def _add_arcade_cabinet(m: Builder, x, y, z0, body_col, screen_col, rot_z=0.0):
     def W(lx, ly, lz):
         return (x + lx * cr - ly * sr, y + lx * sr + ly * cr, z0 + lz)
     m.cbox(*W(0.0, 0.0, 0.90), 0.76, 0.78, 1.80, body_col, 0.03)
-    m.box(*W(0.0, -0.36, 0.92), 0.66, 0.18, 0.12, COAL, tilt_z=rot_z)  # control deck
-    for jx, jcol in ((-0.16, RED), (0.14, CYAN_GLOW)):
-        m.rod(W(jx, -0.40, 0.98), W(jx, -0.40, 1.09), 0.016, CHROME, 6)
-        m.ball(*W(jx, -0.40, 1.11), 0.035, jcol, 6, 4)
-    m.box(*W(0.0, -0.39, 1.32), 0.56, 0.04, 0.44, screen_col, tilt_z=rot_z)  # glowing CRT screen
-    m.box(*W(0.0, -0.40, 1.66), 0.68, 0.05, 0.22, GOLD, tilt_z=rot_z)        # marquee header
+    m.box(*W(0.0, -0.36, 0.92), 0.66, 0.18, 0.12, COAL, tilt_z=rot_z)
+    m.box(*W(0.0, -0.39, 1.32), 0.56, 0.04, 0.44, screen_col, tilt_z=rot_z)
+    m.box(*W(0.0, -0.40, 1.66), 0.68, 0.05, 0.22, GOLD, tilt_z=rot_z)
 
 
-def _add_mannequin(m: Builder, x, y, z0, coat_col, head_tilt=0.18):
-    m.disc(x, y, z0 + 0.04, 0.34, 0.06, GOLD, "z", 10)
-    m.rod((x, y, z0 + 0.06), (x, y, z0 + 0.85), 0.045, CHROME, 6)
-    m.cbox(x, y, z0 + 1.16, 0.42, 0.24, 0.58, coat_col, 0.05)
-    m.cbox(x, y, z0 + 0.80, 0.34, 0.20, 0.26, SAIL, 0.03)
-    m.rod((x - 0.26, y, z0 + 1.36), (x - 0.32, y - 0.14, z0 + 0.95), 0.045, SNOW, 6)
-    m.rod((x + 0.26, y, z0 + 1.36), (x + 0.34, y - 0.18, z0 + 1.05), 0.045, SNOW, 6)
-    m.ball(x + 0.02, y, z0 + 1.62, 0.15, SNOW, 8, 6)
-    m.box(x, y - 0.14, z0 + 1.44, 0.14, 0.08, 0.08, PLUM, tilt_y=head_tilt)
+def _add_mannequin(m: Builder, x, y, z0, coat_col, tilt=0.16):
+    m.disc(x, y, z0 + 0.04, 0.30, 0.05, GOLD, "z", 8)
+    m.rod((x, y, z0 + 0.05), (x, y, z0 + 0.82), 0.04, CHROME, 6)
+    m.cbox(x, y, z0 + 1.15, 0.40, 0.22, 0.56, coat_col, 0.04)
+    m.ball(x + 0.02, y, z0 + 1.60, 0.14, SNOW, 7, 5)
+    m.box(x, y - 0.12, z0 + 1.42, 0.14, 0.08, 0.08, PLUM, tilt_y=tilt)
 
 
-def build_concourse_mezzanine_and_atrium(coll):
-    """Subterranean Concourse, Retaining Walls, Mezzanine Gallery, Stopped Escalators & Atrium Camp."""
-    p = Piece("Mall_Concourse_Structure", coll)
-    rp = Piece("Mall_Vault_Roof", coll)
+def build_three_tier_atrium(coll):
+    """Enormous 3-Story Enclosed Mall Atrium (`Z=0`, `3.8`, `7.6`) matching Screenshots #1-#9."""
+    p = Piece("LostMall_3Tier_Atrium", coll)
+    rp = Piece("LostMall_Skylight_Vault_Roof", coll)
     m, mr = p.m, rp.m
 
-    # Checkered terrazzo concourse slab (`X=-24..+24, Y=-20..+18, Z=0.0`)
-    m.box(0.0, -1.0, -0.15, 49.0, 39.0, 0.30, STONE)
-    nx_t, ny_t = 22, 16
-    tw, td = 46.0 / nx_t, 34.0 / ny_t
+    # Ground Concourse Floor (`X=-24..+24, Y=-18..+20, Z=0`) w/ Terrazzo Checkers & Ruby Border Strips (#4!)
+    m.box(0.0, 1.0, -0.15, 49.0, 39.0, 0.30, STONE)
+    nx_t, ny_t = 22, 18
+    tw, td = 46.0 / nx_t, 36.0 / ny_t
     for i in range(nx_t):
         for j in range(ny_t):
             tx = -23.0 + (i + 0.5) * tw
-            ty = -18.0 + (j + 0.5) * td
-            # Leave recessed opening around Central Atrium Pool (`|x|<4.4, -6.2<y<1.2`)
-            if abs(tx) < 4.5 and -6.2 < ty < 1.2:
+            ty = -17.0 + (j + 0.5) * td
+            if abs(tx) < 4.8 and -5.8 < ty < 2.2:
                 continue
-            c = PALE if (i + j) % 2 == 0 else SLATE
-            m.box(tx, ty, 0.015, tw - 0.03, td - 0.03, 0.03, c)
+            is_border = (abs(abs(tx) - 6.8) < 1.1) or (abs(ty + 8.0) < 1.1)
+            c = BRICK if is_border else (PALE if (i + j) % 2 == 0 else SLATE)
+            m.box(tx, ty, 0.015, tw - 0.02, td - 0.02, 0.03, c)
 
-    # Recessed Subterranean Atrium Pool (`X=0, Y=-2.5`) w/ Tiered Tarnished Fountain, Lily Pads & Rowboat (`#2`/`#3`)
-    m.box(0.0, -2.5, -0.46, 9.2, 7.6, 0.24, NAVY)
-    for sx_r, sy_r, sw_r, sd_r in (
-        ( 0.0, -6.25, 9.4, 0.45), ( 0.0,  1.25, 9.4, 0.45),
-        (-4.65, -2.5, 0.45, 7.8), ( 4.65, -2.5, 0.45, 7.8),
-    ):
-        m.cbox(sx_r, sy_r, 0.16, sw_r, sd_r, 0.58, CREAM, 0.04)
-    m.lathe([(-0.4, 1.35, 1.35, -2.5, 0.0), (0.35, 0.85, 0.85, -2.5, 0.0),
-             (0.95, 1.15, 1.15, -2.5, 0.0), (1.10, 0.35, 0.35, -2.5, 0.0),
-             (2.05, 0.55, 0.55, -2.5, 0.0), (2.35, 0.12, 0.12, -2.5, 0.0)], COPPER, 12)
-    m.cbox(0.85, -0.6, 0.28, 1.4, 0.9, 0.42, STONE, 0.05)  # fallen fountain coping block
-    # Lily pads + Pink lotus blooms + Abandoned Fiber Canoe/Rowboat floating in flooded fountain (`#2`!)
-    for lpx, lpy, lr in ((-2.4, -4.2, 0.48), (-1.6, -4.6, 0.36), (2.6, -4.0, 0.44), (2.2, -0.8, 0.40)):
-        m.disc(lpx, lpy, -0.05, lr, 0.03, LEAF, "z", 8)
-    m.ball(-2.4, -4.2, 0.01, 0.11, RED, 6, 4)
-    m.cbox(-2.2, -1.6, -0.02, 2.35, 0.82, 0.34, SNOW, 0.08)   # abandoned canoe hull
-    m.cbox(-2.2, -1.6,  0.10, 2.05, 0.62, 0.22, ORANGE, 0.04)
-    # Overgrown wild mall ferns, broken stone planters, shopping carts & knocked benches around atrium
-    for fx, fy, sc in ((-5.8, -6.6, 1.0), (5.8, -6.6, 0.95), (-6.2, 1.8, 1.05), (6.2, 1.8, 0.9), (-2.6, 2.5, 0.8)):
-        m.cbox(fx, fy, 0.35, 1.25, 1.25, 0.65, STONE, 0.04)
-        add_pine_tree(m, fx, fy, 0.62, scale=sc * 0.55, trunk_col=TEAK, needle_col=MOSS)
-    # 3 Abandoned Mall Shopping Carts (`#8`) + Fallen Acoustic Debris + Newspapers
-    for scx, scy, scr in ((-7.2, -5.2, 0.4), (7.0, -3.5, -0.9), (-6.5, 5.8, 2.1)):
-        m.box(scx, scy, 0.55, 0.72, 0.48, 0.38, CHROME, tilt_z=scr)
-        m.box(scx, scy, 0.18, 0.65, 0.42, 0.06, STEEL, tilt_z=scr)
-        m.rod((scx - 0.36 * cos(scr), scy - 0.36 * sin(scr), 0.55),
-              (scx - 0.46 * cos(scr), scy - 0.46 * sin(scr), 0.88), 0.03, RED, 5)
-    # Forecourt Underground Parking Bays w/ 2 Abandoned 1980s Vehicles (`Y=-15.8`)!
-    for vcx, vcol in ((-16.0, BRICK), (16.0, OLIVE)):
-        m.cbox(vcx, -15.6, 0.56, 3.8, 1.72, 0.62, vcol, 0.05)
-        m.cbox(vcx - 0.25, -15.6, 1.05, 1.95, 1.56, 0.52, vcol, 0.05)
-        m.box(vcx - 0.25, -15.6, 1.06, 2.02, 1.44, 0.34, CLEAR_GLASS)
-        for wx_v in (-1.2, 1.2):
-            for wy_v in (-0.82, 0.82):
-                m.disc(vcx + wx_v, -15.6 + wy_v, 0.32, 0.32, 0.22, TIRE, "y", 10)
-        m.ball(vcx + 1.92, -16.1, 0.55, 0.10, GOLD, 6, 4)
-        m.ball(vcx + 1.92, -15.1, 0.55, 0.10, GOLD, 6, 4)
-    for bx, by, rz in ((-6.8, -2.5, pi * 0.5), (6.8, -2.5, -pi * 0.5), (-3.8, -9.2, 0.12)):
-        m.box(bx, by, 0.28, 2.2, 0.72, 0.14, TEAK, tilt_z=rz)
-        m.box(bx, by, 0.62, 2.2, 0.12, 0.45, TEAK, tilt_z=rz)
+    # Sunken Flooded Atrium Pit (`X=0, Y=-1.8`) w/ Murky Moss Planters, Lily Pads & Rowboat Canoe (#2/#3!)
+    m.box(0.0, -1.8, -0.48, 9.8, 8.2, 0.24, IRONGREEN)
+    for rx, ry, rw, rd in ((0.0, -5.8, 10.0, 0.48), (0.0, 2.2, 10.0, 0.48), (-4.9, -1.8, 0.48, 8.2), (4.9, -1.8, 0.48, 8.2)):
+        m.cbox(rx, ry, 0.14, rw, rd, 0.55, BEACH, 0.04)
+    # Floating Canoe + Lily Pads + Wild Moss/Rubble Heap (`#2`/`#4`)
+    m.cbox(-2.2, -1.2, 0.02, 2.5, 0.86, 0.34, SNOW, 0.08)
+    m.cbox(-2.2, -1.2, 0.12, 2.1, 0.64, 0.20, ORANGE, 0.04)
+    for lpx, lpy, lr in ((2.4, -3.5, 0.55), (1.4, -4.0, 0.42), (3.0, -2.2, 0.48), (1.8, 0.2, 0.52)):
+        m.disc(lpx, lpy, -0.02, lr, 0.04, LEAF, "z", 8)
+    m.ball(2.4, -3.5, 0.05, 0.12, RED, 6, 4)
+    m.ball(3.0, -2.2, 0.05, 0.12, RED, 6, 4)
+    # Brick Planter Boxes (#5) & Fallen White Ceiling Plaster Rubble Pile (#4)
+    for pbx, pby in ((-6.8, -8.5), (6.8, -8.5), (-6.8, 5.5), (6.8, 5.5)):
+        m.cbox(pbx, pby, 0.35, 2.6, 1.6, 0.68, BRICK, 0.03)
+        add_pine_tree(m, pbx, pby, 0.65, scale=0.65, trunk_col=TEAK, needle_col=MOSS)
+    for rbx, rby, rbs in ((-2.4, -8.8, 0.45), (-1.5, -8.2, 0.38), (-1.8, -9.2, 0.32), (1.2, -6.4, 0.35)):
+        m.cbox(rbx, rby, 0.18, rbs * 2.2, rbs * 1.6, rbs * 0.7, SNOW, 0.05)
 
-    # Subterranean Retaining Walls w/ Brick Pilasters (`West` stopped at y=10.0 to frame Elevator wing, `East`, `North`)
-    wall_pierced(m, (-23.8, -19.0), (-23.8, 10.0), 0.0, 9.2, 0.45, BRICK, [], trim_col=STONE)
-    wall_pierced(m, ( 23.8,  17.5), ( 23.8, -19.0), 0.0, 9.2, 0.45, BRICK, [], trim_col=STONE)
-    # North Maintenance Service Partition at `Y=+16.5`: Archway into Service Hall + Door to Elevator Vestibule!
-    wall_pierced(m, (-23.8, 16.5), (23.8, 16.5), 0.0, 9.2, 0.42, BRICK,
-                 [{"kind": "door", "s": -11.5, "w": 2.4, "z0": 0.0, "z1": 3.4, "hinge_open": 75.0, "door_col": STEEL},
-                  {"kind": "door", "s":   0.0, "w": 2.6, "z0": 0.0, "z1": 3.2, "hinge_open": 82.0, "door_col": RUST_RED},
-                  {"kind": "window", "s": 11.5, "w": 3.4, "z0": 5.4, "z1": 7.4}],
-                 trim_col=STONE, mul_col=INK, glass_col=CLEAR_GLASS)
-    for px_pil in (-21.0, -14.0, -7.0, 0.0, 7.0, 14.0, 21.0):
-        m.box(px_pil, 16.22, 4.6, 0.65, 0.35, 9.2, STONE)
-    for py_pil in (-14.0, -7.0, 0.0, 7.0, 13.0):
-        m.box(-23.5, py_pil, 4.6, 0.35, 0.65, 9.2, STONE)
-        m.box( 23.5, py_pil, 4.6, 0.35, 0.65, 9.2, STONE)
+    # Outer Perimeter Full 3-Story Enclosing Mall Walls (`H=11.6m`!) West, East & North (`Y=+19.0`)
+    wall_pierced(m, (-23.8, -18.0), (-23.8, 19.0), 0.0, 11.6, 0.45, COAL, [], trim_col=STEEL)
+    wall_pierced(m, ( 23.8,  19.0), ( 23.8, -18.0), 0.0, 11.6, 0.45, COAL, [], trim_col=STEEL)
+    wall_pierced(m, (-23.8,  19.0), ( 23.8,  19.0), 0.0, 11.6, 0.45, SLATE,
+                 [{"kind": "door", "s": -12.0, "w": 2.4, "z0": 0.0, "z1": 3.2, "hinge_open": 78.0, "door_col": RUST_RED}],
+                 trim_col=STEEL)
 
-    # Upper Mezzanine Balcony (`Z=4.6`, `Y=+10.0..+16.3`, `X=-19.0..+23.4`) — open on West (`X<-19.0`) for Elevator!
-    m.box(2.2, 13.2, 4.62, 42.4, 6.2, 0.28, STONE)
-    m.box(2.2, 10.15, 5.20, 42.4, 0.14, 1.05, CLEAR_GLASS)
-    m.box(2.2, 10.15, 5.75, 42.6, 0.22, 0.12, GOLD)
-    for post_x in range(-18, 24, 3):
-        m.rod((post_x, 10.15, 4.75), (post_x, 10.15, 5.75), 0.055, INK, 6)
-    # Abandoned Mezzanine Wings: Security HQ & Mechanical Plant (West), 2-Lane Bowling & Cinema Booth (Center/East)!
-    # 1. Security HQ CCTV Bank & Backup Generator (`X=-11.5.. -5.5, Y=13.4, Z=4.76`)
-    m.cbox(-11.5, 13.8, 5.26, 2.6, 0.95, 0.95, COAL, 0.03)
-    for cx_m in (-12.3, -11.5, -10.7):
-        m.box(cx_m, 13.4, 6.05, 0.68, 0.36, 0.48, INK)
-        m.box(cx_m, 13.21, 6.05, 0.54, 0.02, 0.36, ECTO_GREEN)
-    m.cbox(-7.5, 14.0, 5.42, 2.2, 1.15, 1.25, MARIGOLD, 0.04)  # Emergency Diesel Generator + Cooling Fan
-    m.disc(-6.35, 14.0, 5.42, 0.44, 0.08, STEEL, "x", 10)
-    # 2. Mini Bowling Lanes (`X=-2.5..+2.5, Y=13.4, Z=4.76`)
-    for blx in (-1.2, 0.6):
-        m.box(blx, 13.4, 4.82, 1.25, 4.8, 0.10, BEACH)
-        m.box(blx, 15.3, 5.35, 1.35, 1.1, 0.95, NAVY)  # pinsetter shroud
-        for pk in (-0.24, 0.0, 0.24):
-            m.cone(blx + pk, 14.5, 4.88, 0.06, 0.03, 0.30, SNOW, n=6)
-    # 3. Pretzel Kiosk Cart + Twin 35mm Cinema Projectors & Red Theater Seats (`X=+15.5, Y=13.4, Z=4.76`)
-    add_slatted_counter(m, 6.5, 13.2, 4.76, length=3.0, col_body=RUST_RED, col_slat=TEAK, col_top=CREAM)
-    build_awning_strip(m, 6.5, 12.8, 7.0, 3.2, 0.0, out=0.85, drop=0.28, c1=RED, c2=CREAM, rot_z=0.0)
-    p.t.text("PRETZEL GALAXY - CLOSED", 6.5, 12.4, 7.4, 0.22, GOLD, "-y", fit=3.0)
-    for prx in (14.0, 15.6):
-        m.cbox(prx, 14.2, 5.35, 0.52, 0.85, 1.15, STEEL, 0.03)
-        m.disc(prx + 0.28, 14.2, 6.12, 0.28, 0.08, COAL, "x", 10)  # twin 35mm film reels (`#9`)
-        m.disc(prx + 0.28, 14.7, 5.85, 0.24, 0.08, GOLD, "x", 10)
-    m.box(19.2, 13.6, 6.35, 0.14, 4.2, 2.4, SNOW)               # cinema screen
-    for cy_s in (12.2, 13.6, 15.0):
-        m.cbox(17.5, cy_s, 5.15, 0.65, 0.95, 0.65, RED, 0.03)
-    # Rolled-down Security Gate across Central Mezzanine Corridor (`X=0.0, Y=14.6, Z=4.76`) + Hanging Sale Spheres (`#8`)
-    m.box(0.0, 16.05, 6.45, 2.6, 0.12, 1.95, STEEL)
-    for sx_o, col_o in ((-8.0, CYAN_GLOW), (8.0, GOLD)):
-        m.rod((sx_o, 2.0, 9.2), (sx_o, 2.0, 6.6), 0.03, INK, 5)
-        m.ball(sx_o, 2.0, 6.4, 0.65, col_o, 10, 6)
-    add_potted_plant(m, 11.2, 13.0, 4.76, scale=1.0)
-    add_potted_plant(m, -14.8, 13.0, 4.76, scale=1.0)
-    # Condemned Mall Banners & Neon Atrium Arch Sign
-    build_signboard_3d(p, "LOST HORIZON GALLERIA - CONDEMNED 1994", 0.0, 9.8, 6.8, 12.5, h=0.82,
-                       bg=NAVY, trim=GOLD, ink=CYAN_GLOW, facing="-y")
-    add_bunting_strand(m, (-10.0, 4.0, 6.2), (10.0, 4.0, 6.2), sag=0.55, colors=(TEAL, GOLD, PLUM, CREAM))
+    # 3-STORY BALCONY GALLERIES (`L2 Z=3.8`, `L3 Z=7.6`) Flanking Left (`X=-23.5..-8.5`), Right (`X=+8.5..+23.5`), & Back (`Y=+8.5..+18.8`)!
+    for z_fl, fascia_col in ((3.8, STONE), (7.6, SLATE)):
+        # West & East deep store decks (`L2` & `L3`)
+        m.box(-16.0, 0.5, z_fl, 15.0, 36.0, 0.28, fascia_col)
+        m.box( 16.0, 0.5, z_fl, 15.0, 36.0, 0.28, fascia_col)
+        # Back North Connecting Bridge (`Y=+8.5..+18.8, X=-8.5..+8.5`)
+        m.box(0.0, 13.6, z_fl, 17.2, 10.2, 0.28, fascia_col)
+        # Iconic Teal-Blue Glass & Steel Atrium Balcony Railing (#1, #2, #6, #7!)
+        for bx_r, by_r, bw_r, bd_r in (
+            (-8.55, -4.5, 0.12, 26.2), (8.55, -4.5, 0.12, 26.2), (0.0, 8.55, 17.1, 0.12),
+        ):
+            m.box(bx_r, by_r, z_fl + 0.56, bw_r, bd_r, 0.96, GLASS_TEAL)
+            m.box(bx_r, by_r, z_fl + 1.08, bw_r + 0.08, bd_r + 0.08, 0.10, STEEL)
+        # Curved Glowing Neon Gallery Fasciae (#3: Amber/Cyan bands!) + Suspended SALE Banners (#8!)
+        for rx_s, c_neon, words, f_dir in (
+            (-8.45, AMBER,     "BOSYCO FASHION", "+x"),
+            ( 8.45, CYAN_GLOW, "STEAK ESCAPE",   "-x"),
+        ):
+            m.cbox(rx_s, -2.5, z_fl - 0.35, 0.36, 12.0, 0.42, COAL, 0.04)
+            m.box(rx_s + (0.18 if f_dir == "+x" else -0.18), -2.5, z_fl - 0.35, 0.04, 11.4, 0.12, c_neon)
+            p.t.text(words, rx_s + (0.24 if f_dir == "+x" else -0.24), -2.5, z_fl - 0.35, 0.28, c_neon, f_dir, fit=8.5)
+        for ban_x in (-7.2, 7.2):
+            m.box(ban_x, -4.0, z_fl - 1.05, 0.08, 0.95, 1.45, RED)
+            p.t.text("SALE", ban_x + (0.06 if ban_x < 0 else -0.06), -4.0, z_fl - 1.05, 0.24, SNOW, "+x" if ban_x < 0 else "-x", fit=0.8)
 
-    # Twin Stopped Mall Escalators (`X=-4.5` & `X=+4.5`, rising `Y=3.2, Z=0.0` -> `Y=10.1, Z=4.65`)
-    for ex in (-4.5, 4.5):
-        n_tr = 16
-        for k in range(n_tr):
-            t = (k + 0.5) / n_tr
-            ey = 3.2 + t * 6.9
-            ez = t * 4.65
-            m.box(ex, ey, ez, 1.55, 0.52, 0.14, STEEL if k % 2 == 0 else COAL)
-        for sx_e in (-0.85, 0.85):
-            m.rod((ex + sx_e, 3.2, 0.65), (ex + sx_e, 10.1, 5.30), 0.09, INK, 6)
-            m.rod((ex + sx_e, 3.2, 0.32), (ex + sx_e, 10.1, 4.95), 0.18, CLEAR_GLASS, 4)
+    # Full-Height Octagonal Concrete Atrium Columns + Alternating Avalon1928 Storefront Quoins, Windows & Striped Awnings!
+    for cx_c in (-8.8, 8.8):
+        for cy_c in (-12.5, -5.0, 2.5, 8.6):
+            m.lathe([(0.0, 0.46, 0.46, cy_c, cx_c), (11.6, 0.42, 0.42, cy_c, cx_c)], PALE, 8)
+            m.cbox(cx_c, cy_c, 0.24, 1.1, 1.1, 0.48, BRICK, 0.04)
+    # Avalon1928 Keystone Windows & Valanced Fabric Awnings on L2/L3 Atrium Storefront Walls (`#1`/`1928_buildings_1.png`)!
+    for wy_m in (-13.0, -7.0, -1.0, 5.0):
+        add_avalon_window(m, -23.52, wy_m, 5.8, w=1.7, h=2.0, facing="+x", glass=GLASS, bars=1)
+        add_avalon_window(m, -23.52, wy_m, 9.6, w=1.7, h=2.0, facing="+x", glass=GLOW if int(wy_m) == -7 else GLASS, bars=1)
+        add_avalon_window(m,  23.52, wy_m, 5.8, w=1.7, h=2.0, facing="-x", glass=GLASS, bars=1)
+        add_avalon_window(m,  23.52, wy_m, 9.6, w=1.7, h=2.0, facing="-x", glass=GLASS, bars=1)
+    add_avalon_awning_valance(m, -8.85,  0.5, 3.35, 5.8, facing="+x", c1=PLUM, c2=CREAM, out=1.05)
+    add_avalon_awning_valance(m,  8.85, -11.0, 3.35, 5.4, facing="-x", c1=RED,  c2=CREAM, out=1.05)
+    add_avalon_awning_valance(m,  8.85,  1.5, 3.35, 5.8, facing="-x", c1=TEAL, c2=CREAM, out=1.05)
+    add_avalon_dentil_cornice(mr, 0.0, 0.5, 47.6, 37.0, 11.6, CREAM, INK)
 
-    # Central Paranormal Investigation Camp (`X=0, Y=-10.8`) + Salt Circle (`Y=-7.2`) + Laser Grid Beams!
-    # Protective Salt Ring + Candles + Frosty Cold-Spot Patch
-    for i in range(16):
-        a = i * tau / 16
-        m.box(cos(a) * 1.65, -7.2 + sin(a) * 1.45, 0.045, 0.55, 0.22, 0.04, SNOW, tilt_z=a + pi * 0.5)
-    for c_ang in (0.3, 1.5, 2.7, 3.9, 5.1):
-        cx_c, cy_c = cos(c_ang) * 1.25, -7.2 + sin(c_ang) * 1.05
-        m.rod((cx_c, cy_c, 0.02), (cx_c, cy_c, 0.22), 0.045, CREAM, 6)
-        m.ball(cx_c, cy_c, 0.26, 0.045, FIRE_GLOW, 6, 4)
-    # Investigation Gear Command Tables & Tripods
-    for tx_g, ty_g in ((-1.8, -10.8), (1.8, -10.8)):
+    # 3-LEVEL CRISSCROSSING GLASS ESCALATOR FLIGHTS (#1, #2, #6, #7!)
+    _add_escalator_flight(m, (-5.4, -1.5), (-5.4, 8.5), 0.0, 3.85, width=1.4)
+    _add_escalator_flight(m, ( 5.4,  8.5), ( 5.4,-1.5), 3.85, 7.65, width=1.4)
+    _add_escalator_flight(m, (-5.4,  8.5), (-5.4,-1.5), 3.85, 7.65, width=1.4)
+    _add_escalator_flight(m, ( 5.4, -1.5), ( 5.4, 8.5), 0.0, 3.85, width=1.4)
+
+    # STOREFRONT BAYS WITH CORRUGATED ROLL-DOWN SECURITY SHUTTERS (#9!) & RICH VISIBLE INTERIORS:
+    # 1. West Ground L1: PIXEL PALACE ARCADE (Crimson/Cyan Glow Neon Wing #1 bottom-right!)
+    m.box(-12.5, -10.5, 1.9, 7.2, 8.2, 3.6, COAL)
+    _add_arcade_cabinet(m, -10.2, -13.2, 0.02, RED, CYAN_GLOW, rot_z=0.0)
+    _add_arcade_cabinet(m, -10.2, -11.4, 0.02, NAVY, GOLD, rot_z=0.0)
+    _add_arcade_cabinet(m, -10.2,  -9.6, 0.02, PLUM, ECTO_GREEN, rot_z=0.0)
+    m.box(-8.6, -11.4, 3.35, 0.14, 7.2, 0.55, RED)
+    p.t.text("PIXEL PALACE ARCADE", -8.48, -11.4, 3.35, 0.30, CYAN_GLOW, "+x", fit=6.4)
+    _add_roll_shutter(m, -8.85, -11.4, 0.0, 6.2, 3.0, facing="x", open_ratio=0.72)
+
+    # 2. West L1 North & L2: VELVET MODE BOUTIQUE (Mannequins, Sofas, Planks & Half-Lowered Roll Shutter!)
+    add_plank_floor(m, -12.8, 0.5, 0.02, 7.5, 8.5, c1=TEAK, c2=CLAY)
+    _add_mannequin(m, -10.5, -1.5, 0.03, RED, tilt=0.22)
+    _add_mannequin(m, -10.5,  1.2, 0.03, TEAL, tilt=-0.18)
+    _add_mannequin(m, -12.6,  0.0, 0.03, GOLD, tilt=0.14)
+    add_sofa_with_pillows(m, -14.2, -1.8, 0.03, wd=1.8, col=PLUM, pillow=GOLD, rot_z=pi * 0.5)
+    add_slatted_counter(m, -13.5, 2.2, 0.03, length=3.0, col_body=NAVY, col_slat=GOLD, col_top=CREAM, rot_z=pi * 0.5)
+    _add_roll_shutter(m, -8.85, 0.5, 0.0, 6.2, 3.0, facing="x", open_ratio=0.45)
+
+    # 3. East Ground L1: STARDUST FOOD COURT & CINEMA BOOTH (#4 & #9!)
+    add_slatted_counter(m, 11.8, -11.0, 0.03, length=5.2, col_body=RUST_RED, col_slat=TEAK, col_top=CREAM, rot_z=pi * 0.5)
+    add_dining_setting(m, 10.2, -6.5, 0.03, w=1.8, d=1.0, cloth=CREAM)
+    _add_roll_shutter(m, 8.85, -11.0, 0.0, 5.8, 3.0, facing="x", open_ratio=0.55)
+    # East L1 North: Books & Toys Emporium + Carousel Kiosk (#8!)
+    add_packed_bookcase(m, 12.2, 3.8, 0.03, w=2.4, h=2.4, rot_z=pi * 0.5)
+    add_packed_bookcase(m, 12.2, 0.5, 0.03, w=2.4, h=2.4, rot_z=pi * 0.5)
+    _add_roll_shutter(m, 8.85, 1.5, 0.0, 6.2, 3.0, facing="x", open_ratio=0.62)
+    # Merry-Go-Round Kid Carousel on L2 Plaza Deck (#8 left side!)
+    m.disc(-11.5, -13.5, 4.0, 1.55, 0.16, RED, "z", 12)
+    m.rod((-11.5, -13.5, 4.1), (-11.5, -13.5, 6.2), 0.12, GOLD, 8)
+    m.cone(-11.5, -13.5, 6.2, 1.68, 0.06, 0.95, NAVY, n=12)
+
+    # 4. East L2: Twin 35mm Cinema Projector Booth & Red Velvet Theater Seats (#9 bottom-right!)
+    for prx in (11.2, 12.8):
+        m.cbox(prx, -11.5, 4.45, 0.52, 0.85, 1.15, STEEL, 0.03)
+        m.disc(prx + 0.28, -11.5, 5.25, 0.28, 0.08, COAL, "x", 10)
+        m.disc(prx + 0.28, -10.9, 4.95, 0.24, 0.08, GOLD, "x", 10)
+    m.box(15.2, -11.5, 5.45, 0.14, 4.6, 2.2, SNOW)
+    # Back L2 & L3 North Balconies: Security CCTV Bank + Hanging Geometric Wireframe Globes (#8!)
+    m.cbox(-12.5, 11.8, 4.42, 2.8, 1.0, 1.0, COAL, 0.03)
+    for cmx in (-13.3, -12.5, -11.7):
+        m.box(cmx, 11.28, 5.25, 0.58, 0.04, 0.38, ECTO_GREEN)
+    # Vertical Suspended Brass Cluster Ornaments (#7 left & right sides!)
+    for clx in (-6.8, 6.8):
+        m.rod((clx, -1.0, 11.5), (clx, -1.0, 2.5), 0.025, GOLD, 5)
+        for kz, kc in ((4.0, AMBER), (6.0, GOLD), (8.0, CYAN_GLOW), (10.0, GOLD)):
+            m.ball(clx, -1.0, kz, 0.36, kc, 8, 6)
+
+    # Central Scenic Glass Cylinder Elevator Shaft Rising Through All 3 Atrium Tiers (#2!)
+    ex, ey = 0.0, 5.8
+    for ax in (-1.45, 1.45):
+        m.cbox(ex + ax, ey, 5.5, 0.55, 2.8, 12.2, PALE, 0.04)  # white masonry twin shaft piers (#2 center!)
+        m.box(ex + ax, ey - 1.42, 5.5, 0.16, 0.06, 12.2, RUST_RED)
+    for lz_f in (1.4, 5.2, 9.0):
+        m.box(ex, ey - 1.25, lz_f, 2.2, 0.10, 2.4, CLEAR_GLASS)
+    m.cbox(ex, ey, 11.8, 3.6, 3.2, 0.45, COAL, 0.04)
+
+    # Paranormal Investigation Base Camp in Foreground Concourse (`Y=-9..-13`): Salt Circle, Candles, FLIR & Laser Beams!
+    for i in range(14):
+        a = i * tau / 14
+        m.box(cos(a) * 1.55, -8.5 + sin(a) * 1.35, 0.045, 0.52, 0.20, 0.04, SNOW, tilt_z=a + pi * 0.5)
+    for ca in (0.4, 1.6, 2.8, 4.0, 5.2):
+        m.rod((cos(ca) * 1.1, -8.5 + sin(ca) * 0.9, 0.02), (cos(ca) * 1.1, -8.5 + sin(ca) * 0.9, 0.22), 0.045, CREAM, 6)
+        m.ball(cos(ca) * 1.1, -8.5 + sin(ca) * 0.9, 0.26, 0.045, FIRE_GLOW, 6, 4)
+    for tx_g, ty_g in ((-2.0, -12.0), (2.0, -12.0)):
         m.box(tx_g, ty_g, 0.74, 2.4, 1.0, 0.08, STEEL)
         for lx_t in (-1.0, 1.0):
             for ly_t in (-0.4, 0.4):
                 m.rod((tx_g + lx_t, ty_g + ly_t, 0.02), (tx_g + lx_t, ty_g + ly_t, 0.72), 0.035, INK, 6)
-    # Dual Glowing EMF / Spectrum Scopes + Reel-to-Reel EVP Tape Deck
-    for mx_g in (-2.4, -1.2):
-        m.cbox(mx_g, -10.8, 1.05, 0.68, 0.35, 0.52, COAL, 0.02)
-        m.box(mx_g, -10.62, 1.06, 0.54, 0.03, 0.38, CYAN_GLOW)
-    m.cbox(1.5, -10.8, 0.94, 0.95, 0.65, 0.28, STEEL, 0.02)
-    for rx_r in (1.25, 1.75):
-        m.disc(rx_r, -10.8, 1.10, 0.19, 0.04, CHROME, "z", 10)
-    # Tripod FLIR Thermal Camera + Dual Cyan Laser Grid Emitter Tripods casting across Atrium Fountain!
-    for ltx, lty, tgt_x, tgt_y, bcol in (
-        (-3.6, -8.5, 3.6, 0.2, CYAN_GLOW),
-        ( 3.6, -8.5, -3.6, 0.2, ECTO_GREEN),
-        ( 0.0, -9.2, 0.0, -2.5, FIRE_GLOW),
-    ):
+    for mx_g in (-2.6, -1.4):
+        m.cbox(mx_g, -12.0, 1.05, 0.65, 0.35, 0.50, COAL, 0.02)
+        m.box(mx_g, -11.82, 1.06, 0.50, 0.03, 0.36, CYAN_GLOW)
+    for ltx, lty, tgt_x, tgt_y, bcol in ((-4.2, -9.0, 4.2, 1.5, CYAN_GLOW), (4.2, -9.0, -4.2, 1.5, ECTO_GREEN)):
         for a_leg in (0.0, 2.1, 4.2):
             m.rod((ltx + cos(a_leg) * 0.42, lty + sin(a_leg) * 0.42, 0.02), (ltx, lty, 1.35), 0.026, INK, 5)
         m.cbox(ltx, lty, 1.44, 0.28, 0.36, 0.22, COAL, 0.02)
-        m.rod((ltx, lty, 1.44), (tgt_x, tgt_y, 1.85), 0.014, bcol, 5)
+        m.rod((ltx, lty, 1.44), (tgt_x, tgt_y, 2.0), 0.014, bcol, 5)
 
-    # Vaulted Subterranean Steel Truss & X-Braced Broken Skylight Roof (`Mall_Vault_Roof`, hidden for cutaway)
-    for ry_v in (-14.0, -7.0, 0.0, 7.0, 14.0):
-        mr.box(0.0, ry_v, 9.45, 48.0, 0.38, 0.45, COAL)
-    for rx_v in (-16.0, -8.0, 0.0, 8.0, 16.0):
-        mr.box(rx_v, -1.0, 9.65, 0.35, 36.0, 0.35, STEEL)
-    for sy_x in (-10.5, -3.5, 3.5, 10.5):
-        mr.rod((-4.2, sy_x - 3.3, 9.75), (4.2, sy_x + 3.3, 9.75), 0.065, STEEL, 6)
-        mr.rod(( 4.2, sy_x - 3.3, 9.75), (-4.2, sy_x + 3.3, 9.75), 0.065, STEEL, 6)
-    mr.box(-14.0, -1.0, 9.85, 19.0, 35.0, 0.14, SLATE)
-    mr.box( 14.0, -1.0, 9.85, 19.0, 35.0, 0.14, SLATE)
-    mr.box(0.0, -1.0, 9.85, 8.5, 35.0, 0.04, CLEAR_GLASS)
+    # VAULTED X-BRACED CENTRAL SKYLIGHT ROOF & CEILING COFFERS W/ MISSING TILES (`LostMall_Skylight_Vault_Roof`)!
+    mr.box(-16.0, 0.5, 11.75, 15.6, 37.0, 0.24, SLATE)
+    mr.box( 16.0, 0.5, 11.75, 15.6, 37.0, 0.24, SLATE)
+    # Pitched translucent skylight ridge canopy (`/^\`, X=-8.2..+8.2, Z=11.8 -> 14.5)
+    mr.surface([
+        [(-8.2, y_s, 11.8 + d), (0.0, y_s, 14.5 + d), (8.2, y_s, 11.8 + d)]
+        for y_s in (-18.0, 19.0)
+    ], CLEAR_GLASS, closed=False, caps=False) if False else None
+    for y0_p, y1_p in ((-18.0, 19.0),):
+        mr.surface([[(-8.2, y0_p, 11.8), (0.0, y0_p, 14.5), (0.0, y1_p, 14.5), (-8.2, y1_p, 11.8)],
+                    [(-8.2, y0_p, 11.9), (0.0, y0_p, 14.6), (0.0, y1_p, 14.6), (-8.2, y1_p, 11.9)]], CLEAR_GLASS)
+        mr.surface([[( 8.2, y0_p, 11.8), (0.0, y0_p, 14.5), (0.0, y1_p, 14.5), ( 8.2, y1_p, 11.8)],
+                    [( 8.2, y0_p, 11.9), (0.0, y0_p, 14.6), (0.0, y1_p, 14.6), ( 8.2, y1_p, 11.9)]], CLEAR_GLASS)
+    for ry_tr in (-14.0, -8.0, -2.0, 4.0, 10.0, 16.0):
+        mr.rod((-8.2, ry_tr, 11.8), (0.0, ry_tr, 14.4), 0.10, STEEL, 6)
+        mr.rod(( 8.2, ry_tr, 11.8), (0.0, ry_tr, 14.4), 0.10, STEEL, 6)
+        mr.rod((-8.2, ry_tr, 11.8), (8.2, ry_tr, 11.8), 0.10, STEEL, 6)
+    for sy_x in (-11.0, -5.0, 1.0, 7.0, 13.0):
+        mr.rod((-6.5, sy_x - 2.8, 12.2), (6.5, sy_x + 2.8, 12.2), 0.055, COAL, 5)
+        mr.rod(( 6.5, sy_x - 2.8, 12.2), (-6.5, sy_x + 2.8, 12.2), 0.055, COAL, 5)
 
     ob = p.done(); ro = rp.done(); ro.parent = ob
-    avalon_paint(family(ob), tag="MallConcourse", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN, VIOLET_GLOW))
+    avalon_paint(family(ob), tag="Atrium3Tier", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN, VIOLET_GLOW))
 
-    # Stagnant Murky Atrium Pool Water (raised slightly for clear turquoise speculars!)
-    water = build_ocean_sheet("Mall_AtriumPoolWater", coll, 8.8, 7.2, z_water=-0.06, nx=18, ny=14, amp=0.028, tag="MallPool")
-    water.location = (0.0, -2.5, 0.0)
+    # Flooded Stagnant Atrium Basin (`WATER_SURFACE`)
+    water = build_ocean_sheet("Mall_AtriumPoolWater", coll, 9.2, 7.6, z_water=-0.04, nx=18, ny=14, amp=0.025, tag="MallPool")
+    water.location = (0.0, -1.8, 0.0)
 
-    # Animated Floating Translucent Spectral Entity Hovering over Atrium Pool!
-    sp = Builder()
-    sp.cone(0.0, 0.0, -0.55, 0.52, 0.24, 1.35, ECTO_GREEN, n=10)
-    sp.ball(0.0, 0.0, 0.38, 0.26, CYAN_GLOW, 10, 8)
-    sp.cone(0.0, 0.0, 0.38, 0.32, 0.06, 0.48, TEAL, n=8)
-    sp.ball(-0.09, -0.22, 0.40, 0.045, LAMPGLOW, 6, 4)
-    sp.ball( 0.09, -0.22, 0.40, 0.045, LAMPGLOW, 6, 4)
-    for w_i in range(4):
-        wa = w_i * tau / 4
-        sp.ball(cos(wa) * 0.85, sin(wa) * 0.85, -0.05 + 0.18 * (w_i % 2), 0.11, VIOLET_GLOW, 7, 5)
-    specter = sp.build_mesh("Mall_Spectral_Entity", coll)
-    specter.location = (0.0, -2.5, 2.35)
-    avalon_paint([specter], tag="MallSpecter", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN, VIOLET_GLOW))
-    for fr, pz, rz in ((1, 2.15, radians(-12)), (80, 2.75, radians(14)), (160, 2.15, radians(-12))):
-        specter.location = (0.0, -2.5, pz)
-        specter.rotation_euler = (0.0, 0.0, rz)
-        specter.keyframe_insert(data_path="location", frame=fr)
-        specter.keyframe_insert(data_path="rotation_euler", frame=fr)
-
-    return [ob, water, specter]
-
-
-def build_abandoned_stores(coll):
-    """Build 4 distinct, densely furnished, hollow walkable Abandoned Mall Stores w/ cutaways."""
-    stores = [
-        ("Store_PixelPalace_Arcade",    -15.5, -7.2, NAVY,      CYAN_GLOW, "PIXEL PALACE ARCADE",   NAVY,      RED,      "+x", "arcade", False),
-        ("Store_VelvetMannequin_Fashion",-15.5,  4.2, CREAM,     PLUM,      "VELVET MODE BOUTIQUE",  PLUM,      GOLD,     "+x", "fashion", True),
-        ("Store_Stardust_FoodCourt",     15.5, -7.2, BRICK,     CREAM,     "STARDUST DINER",        RUST_RED,  CREAM,    "-x", "diner",   False),
-        ("Store_Moonlight_BooksAndToys", 15.5,  4.2, IRONGREEN, GOLD,      "MOONLIGHT BOOKS & TOYS",IRONGREEN, BEACH,    "-x", "books",   False),
-    ]
-    made = []
-    for sname, cx, cy, wcol, tcol, title, sbg, awn_c1, facing, kind, back_door in stores:
-        p = Piece(sname, coll); rp = Piece(f"{sname}_Roof", coll)
-        m, mr = p.m, rp.m
-        L, Wd, H = 9.4, 8.6, 4.1
-        hl, hw = L * 0.5, Wd * 0.5
-        m.box(cx, cy, 0.07, L + 0.4, Wd + 0.4, 0.14, STONE)
-
-        fdir = 1.0 if facing == "+x" else -1.0
-        if facing == "+x":
-            wall_pierced(m, (cx + hl, cy - hw), (cx + hl, cy + hw), 0.14, H - 0.14, 0.22, wcol,
-                         [{"kind": "door", "s": -1.8, "w": 1.6, "z0": 0.0, "z1": 2.45, "hinge_open": 78.0, "door_col": INK},
-                          {"kind": "window", "s": 1.8, "w": 3.0, "z0": 0.85, "z1": 2.75}],
-                         trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-            b_ops = [{"kind": "door", "s": 0.0, "w": 1.5, "z0": 0.0, "z1": 2.45, "hinge_open": 76.0, "door_col": STEEL}] if back_door else []
-            wall_pierced(m, (cx - hl, cy + hw), (cx - hl, cy - hw), 0.14, H - 0.14, 0.22, wcol, b_ops,
-                         trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-        else:
-            wall_pierced(m, (cx - hl, cy + hw), (cx - hl, cy - hw), 0.14, H - 0.14, 0.22, wcol,
-                         [{"kind": "door", "s": -1.8, "w": 1.6, "z0": 0.0, "z1": 2.45, "hinge_open": 78.0, "door_col": INK},
-                          {"kind": "window", "s": 1.8, "w": 3.0, "z0": 0.85, "z1": 2.75}],
-                         trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-            wall_pierced(m, (cx + hl, cy - hw), (cx + hl, cy + hw), 0.14, H - 0.14, 0.22, wcol, [],
-                         trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-        wall_pierced(m, (cx - hl, cy - hw), (cx + hl, cy - hw), 0.14, H - 0.14, 0.22, wcol,
-                     [{"kind": "window", "s": 0.0, "w": 2.6, "z0": 0.95, "z1": 2.65}], trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-        wall_pierced(m, (cx + hl, cy + hw), (cx - hl, cy + hw), 0.14, H - 0.14, 0.22, wcol,
-                     [{"kind": "window", "s": 0.0, "w": 2.6, "z0": 0.95, "z1": 2.65}], trim_col=tcol, mul_col=INK, glass_col=CLEAR_GLASS)
-        build_quoins(m, cx, cy, L, Wd, 0.14, H - 0.14, col1=tcol, col2=INK)
-        use_planks = kind in ("fashion", "books")
-        add_wainscot_and_tile_floor(m, cx, cy, 0.14, L, Wd,
-                                    c1=COAL if kind == "arcade" else PALE,
-                                    c2=NAVY if kind == "arcade" else BEACH,
-                                    wainscot=sbg, rail=TEAK, include_floor=not use_planks)
-        sx_face = cx + fdir * (hl + 0.18)
-        m.cbox(sx_face, cy, 3.55, 0.24, 6.8, 0.68, sbg, 0.04)
-        p.t.text(title, sx_face + fdir * 0.14, cy, 3.55, 0.34, GOLD, facing, fit=6.0)
-        build_awning_strip(m, cx + fdir * (hl + 0.06), cy, 2.95, 5.4, 0.0, out=0.95, drop=0.32,
-                           c1=awn_c1, c2=CREAM, rot_z=radians(-90 if facing == "+x" else 90))
-
-        if kind == "arcade":
-            add_bordered_rug(m, cx, cy, 0.17, w=3.6, d=2.6, col=PLUM, trim=CYAN_GLOW)
-            for ay, acol, scol in ((-2.4, RED, CYAN_GLOW), (-0.8, NAVY, GOLD), (0.8, PLUM, ECTO_GREEN), (2.4, TEAL, MARIGOLD)):
-                _add_arcade_cabinet(m, cx - 3.2, cy + ay, 0.16, acol, scol, rot_z=-pi * 0.5)
-            # Pinball Table + Slatted Prize Redemption Counter + Knocked Stool & Ceiling Debris
-            m.cbox(cx + 0.4, cy - 2.1, 0.92, 1.55, 0.88, 0.32, PLUM, 0.03)
-            m.box(cx + 0.4, cy - 2.1, 1.10, 1.38, 0.72, 0.04, CYAN_GLOW)
-            m.cbox(cx - 0.3, cy - 2.1, 1.45, 0.25, 0.88, 0.72, RED, 0.02)
-            for lx_p in (-0.6, 0.6):
-                for ly_p in (-0.35, 0.35):
-                    m.rod((cx + 0.4 + lx_p, cy - 2.1 + ly_p, 0.16), (cx + 0.4 + lx_p, cy - 2.1 + ly_p, 0.78), 0.04, STEEL, 6)
-            add_slatted_counter(m, cx - 0.6, cy + 2.4, 0.16, length=3.4, col_body=COAL, col_slat=STEEL, col_top=CYAN_GLOW)
-            m.box(cx + 1.4, cy + 1.4, 0.24, 1.1, 0.9, 0.08, SNOW, tilt_y=0.14)  # fallen acoustic ceiling panel
-            add_pendant_saucer_lamp(mr, cx, cy, H - 0.08, drop=0.95, r=0.52)
-        elif kind == "fashion":
-            add_plank_floor(m, cx, cy, 0.14, L, Wd, c1=TEAK, c2=CLAY)
-            add_bordered_rug(m, cx + 0.4, cy, 0.17, w=3.4, d=2.6, col=PLUM, trim=GOLD)
-            add_sofa_with_pillows(m, cx - 2.4, cy - 2.2, 0.17, wd=1.8, col=PLUM, pillow=GOLD, rot_z=0.35)
-            add_slatted_counter(m, cx - 1.2, cy + 2.4, 0.17, length=3.2, col_body=NAVY, col_slat=GOLD, col_top=CREAM)
-            # 3 Boutique Mannequins + Circular Clothing Rack w/ Coats
-            _add_mannequin(m, cx + 2.2, cy + 2.0, 0.17, RED, head_tilt=0.22)
-            _add_mannequin(m, cx + 2.2, cy - 0.6, 0.17, TEAL, head_tilt=-0.18)
-            _add_mannequin(m, cx - 2.6, cy + 1.2, 0.17, GOLD, head_tilt=0.15)
-            m.rod((cx + 0.2, cy - 2.2, 0.17), (cx + 0.2, cy - 2.2, 1.55), 0.04, GOLD, 6)
-            m.band(1.52, 0.68, 0.68, 0.05, GOLD, cy - 2.2, cx + 0.2, 10)
-            for ra, hc in ((0.0, BRICK), (1.5, NAVY), (3.1, TEAK), (4.7, CREAM)):
-                m.box(cx + 0.2 + cos(ra) * 0.55, cy - 2.2 + sin(ra) * 0.55, 1.05, 0.22, 0.14, 0.72, hc, tilt_z=ra)
-            add_wall_painting(m, cx + 1.2, cy + hw - 0.28, 2.2, facing="-y", accent=PLUM)
-            add_pendant_saucer_lamp(mr, cx, cy, H - 0.08, drop=0.95, r=0.52)
-        elif kind == "diner":
-            add_bordered_rug(m, cx - 0.8, cy, 0.17, w=2.8, d=4.2, col=RED, trim=GOLD)
-            add_slatted_counter(m, cx + 1.8, cy + 0.4, 0.17, length=5.0, col_body=RUST_RED, col_slat=TEAK, col_top=CREAM, rot_z=pi * 0.5)
-            for dy_s, sc in ((-1.2, TEAL), (0.4, RED), (1.8, CHROME)):
-                m.cbox(cx + 2.2, cy + dy_s, 1.48, 0.48, 0.55, 0.62, sc, 0.03)  # slush / espresso towers
-            add_dining_setting(m, cx - 1.5, cy - 1.9, 0.17, w=1.8, d=1.0, cloth=CREAM)
-            add_dining_setting(m, cx - 1.5, cy + 1.6, 0.17, w=1.8, d=1.0, cloth=CREAM)
-            add_potted_plant(m, cx - 3.6, cy + 3.2, 0.17, scale=0.85)
-            add_pendant_saucer_lamp(mr, cx, cy, H - 0.08, drop=0.95, r=0.52)
-        else:
-            add_plank_floor(m, cx, cy, 0.14, L, Wd, c1=TEAK, c2=CLAY)
-            add_bordered_rug(m, cx - 0.2, cy, 0.17, w=3.8, d=2.8, col=IRONGREEN, trim=GOLD)
-            add_packed_bookcase(m, cx - 1.8, cy + hw - 0.58, 0.17, w=2.2, h=2.4, rot_z=0.0)
-            add_packed_bookcase(m, cx + 1.4, cy + hw - 0.58, 0.17, w=2.2, h=2.4, rot_z=0.0)
-            add_packed_bookcase(m, cx + 1.8, cy - hw + 0.58, 0.17, w=2.2, h=2.4, rot_z=pi)
-            add_sofa_with_pillows(m, cx - 2.2, cy - 2.2, 0.17, wd=1.7, col=NAVY, pillow=AMBER, rot_z=0.35)
-            # Abandoned Toy Train Table + Scattered Books!
-            m.cbox(cx, cy, 0.68, 1.8, 1.1, 0.10, TEAK, 0.02)
-            for lx_t in (-0.75, 0.75):
-                for ly_t in (-0.42, 0.42):
-                    m.rod((cx + lx_t, cy + ly_t, 0.17), (cx + lx_t, cy + ly_t, 0.65), 0.04, TEAK, 6)
-            m.cbox(cx - 0.2, cy, 0.85, 0.55, 0.22, 0.22, RED, 0.02)   # toy locomotive
-            m.cbox(cx + 0.35, cy, 0.82, 0.38, 0.20, 0.18, GOLD, 0.02)
-            for bkx, bky, bkc in ((-1.0, 1.2, RED), (-0.7, 1.4, NAVY), (0.9, -1.3, GOLD)):
-                m.box(cx + bkx, cy + bky, 0.20, 0.32, 0.24, 0.06, bkc, tilt_z=bkx)
-            add_pendant_saucer_lamp(mr, cx, cy, H - 0.08, drop=0.95, r=0.52)
-
-        build_cornice(mr, cx, cy, H + 0.06, L + 0.2, Wd + 0.2, col=tcol, cap_col=INK)
-        add_gable_roof(mr, mr, cx, cy, H + 0.16, L, Wd, pitch_h=1.45,
-                       roof_col=ROOFGREEN if kind != "arcade" else PLUM, gable_col=wcol, ridge_axis="x")
-        ob = p.done(); ro = rp.done(); ro.parent = ob
-        avalon_paint(family(ob), tag=sname, emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN))
-        made.append(ob)
-    return made
-
-
-def build_elevator_service_and_cave(coll):
-    """Functioning Multi-Floor Maintenance Elevator, Rear Service Corridor & Secret City Cave Passage."""
-    made = []
-
-    # 1. OPEN-TRUSS MAINTENANCE ELEVATOR SHAFT (`X=-21.0, Y=+13.5`, serving Cave `Z=-3.4`, Concourse `0.15`, Mezzanine `4.75`)
-    pe = Piece("Mall_Elevator_System", coll)
-    me = pe.m
-    ex, ey = -21.0, 13.5
-    # Four corner structural H-columns + Diagonal steel cross-bracing (`Z=-3.8 .. +8.4`)
-    for cx_e in (ex - 1.75, ex + 1.75):
-        for cy_e in (ey - 1.75, ey + 1.75):
-            me.box(cx_e, cy_e, 2.3, 0.24, 0.24, 12.2, MARIGOLD)
-    for zb_e in (-3.2, -0.4, 2.4, 5.2):
-        for cy_e in (ey - 1.75, ey + 1.75):
-            me.rod((ex - 1.75, cy_e, zb_e), (ex + 1.75, cy_e, zb_e + 2.6), 0.04, STEEL, 5)
-            me.rod((ex + 1.75, cy_e, zb_e), (ex - 1.75, cy_e, zb_e + 2.6), 0.04, STEEL, 5)
-        me.rod((ex - 1.75, ey - 1.75, zb_e), (ex - 1.75, ey + 1.75, zb_e + 2.6), 0.04, STEEL, 5)
-        me.rod((ex - 1.75, ey + 1.75, zb_e), (ex - 1.75, ey - 1.75, zb_e + 2.6), 0.04, STEEL, 5)
-    # Overhead motor room beam, counterweight rail & interactive call-button panels at all 3 levels!
-    me.cbox(ex, ey, 8.55, 3.8, 3.8, 0.45, COAL, 0.04)
-    me.disc(ex - 0.5, ey, 8.95, 0.52, 0.16, STEEL, "y", 10)  # hoist sheave wheel
-    me.disc(ex + 0.5, ey, 8.95, 0.52, 0.16, STEEL, "y", 10)
-    me.cbox(ex - 1.35, ey + 1.45, 2.4, 0.45, 0.28, 11.4, STEEL, 0.02)
-    me.rod((ex - 0.5, ey, -3.4), (ex - 0.5, ey, 8.95), 0.028, CHROME, 6)
-    me.rod((ex + 0.5, ey, -3.4), (ex + 0.5, ey, 8.95), 0.028, CHROME, 6)
-    for lz_lbl, lz in (("LVL B1 CAVE", -3.4), ("LVL 1 CONCOURSE", 0.0), ("LVL 2 MEZZANINE", 4.62)):
-        me.box(ex + 2.05, ey - 1.85, lz + 1.15, 0.28, 0.20, 0.48, COAL)
-        me.ball(ex + 2.18, ey - 1.85, lz + 1.25, 0.045, ECTO_GREEN, 6, 4)
-        me.ball(ex + 2.18, ey - 1.85, lz + 1.05, 0.045, AMBER, 6, 4)
-        me.box(ex + 2.2, ey, lz - 0.08, 1.2, 3.6, 0.16, STONE)
-    build_signboard_3d(pe, "SERVICE LIFT B1-L2", ex, ey - 1.95, 8.2, 3.8, h=0.48, bg=MARIGOLD, trim=INK, ink=INK, facing="-y")
-    ob_e = pe.done()
-    avalon_paint(family(ob_e), tag="ElevShaft", emissive_hexes=wk.kit.EMISSIVE + (ECTO_GREEN,))
-    made.append(ob_e)
-
-    # 2. ANIMATED WALKABLE ELEVATOR CAGE CAR (`Maint_Elevator_Car`) w/ Handtruck & Toolbox!
+    # Animated Scenic Glass Elevator Cab (`Maint_Elevator_Car`, cycling Cave B1 <-> L1 <-> L2 <-> L3!)
     ec = Builder()
-    ec.cbox(0.0, 0.0, 0.08, 2.95, 2.95, 0.16, STEEL, 0.02)
-    ec.cbox(0.0, 0.0, 2.65, 2.95, 2.95, 0.16, STEEL, 0.02)
-    ec.ball(0.0, 0.0, 2.52, 0.16, LAMPGLOW, 8, 5)
-    for cx_c in (-1.38, 1.38):
-        for cy_c in (-1.38, 1.38):
-            ec.box(cx_c, cy_c, 1.36, 0.12, 0.12, 2.52, MARIGOLD)
-    ec.box(-1.38, 0.0, 1.25, 0.06, 2.65, 2.25, CLEAR_GLASS)
-    ec.box( 0.0,  1.38, 1.25, 2.65, 0.06, 2.25, CLEAR_GLASS)
-    ec.box( 0.0, -1.38, 0.55, 2.65, 0.08, 0.95, MARIGOLD)  # rear waist barrier
-    ec.cbox(-0.75, 0.65, 0.42, 0.85, 0.45, 0.52, RED, 0.03)  # mechanic toolbox inside cage
-    ec.box(0.65, 0.65, 0.72, 0.42, 0.36, 1.15, STEEL)       # handtruck inside cage
+    ec.cbox(0.0, 0.0, 0.08, 2.35, 2.35, 0.16, STEEL, 0.02)
+    ec.cbox(0.0, 0.0, 2.55, 2.35, 2.35, 0.16, STEEL, 0.02)
+    ec.ball(0.0, 0.0, 2.42, 0.16, LAMPGLOW, 8, 5)
+    for cx_c in (-1.08, 1.08):
+        for cy_c in (-1.08, 1.08):
+            ec.box(cx_c, cy_c, 1.32, 0.10, 0.10, 2.42, GOLD)
+    ec.box(0.0, -1.08, 1.25, 2.15, 0.06, 2.20, CLEAR_GLASS)
+    ec.cbox(-0.55, 0.45, 0.42, 0.72, 0.42, 0.48, RED, 0.02)
     car_ob = ec.build_mesh("Maint_Elevator_Car", coll)
     car_ob.location = (ex, ey, 0.15)
     avalon_paint([car_ob], tag="ElevCar")
-    for fr, ez_f in ((1, 0.15), (45, 4.75), (75, 4.75), (115, -3.40), (140, -3.40), (160, 0.15)):
+    for fr, ez_f in ((1, 0.15), (40, 3.90), (80, 7.70), (120, -3.40), (160, 0.15)):
         car_ob.location = (ex, ey, ez_f)
         car_ob.keyframe_insert(data_path="location", frame=fr)
-    made.append(car_ob)
 
-    # 3. NORTH SERVICE CORRIDOR (`Y=+16.5..+20.5`) & CITY CAVE TRANSITION CAVERN (`Z=-3.6`, `Y=+19.5..+32.0`)
-    pc = Piece("Mall_Service_And_CityCave", coll)
-    mc = pc.m
-    # Upper Service Corridor Deck (`Y=16.5..20.5, Z=0.0`) + Electrical Lockers + Dumpster + Janitor Cart
-    mc.box(-2.0, 18.5, -0.10, 42.0, 4.0, 0.20, STONE)
-    mc.box(17.5, 20.4, 2.4, 2.8, 0.35, 4.8, COAL)
-    for bx_p in (-6.5, -5.0, -3.5):
-        mc.cbox(bx_p, 20.1, 1.45, 0.95, 0.42, 1.4, STEEL, 0.02)
-        mc.box(bx_p, 19.86, 1.6, 0.28, 0.05, 0.32, RED)
-    mc.cbox(4.5, 19.4, 0.72, 2.2, 1.25, 1.25, IRONGREEN, 0.04)   # industrial dumpster
-    mc.cbox(-1.5, 18.2, 0.48, 0.95, 0.62, 0.52, MARIGOLD, 0.02)   # janitor mop bucket cart
-    # Disguised Secret Maintenance Hatch (`X=-11.5, Y=20.4`) Swinging Open Into Cave Descent!
-    mc.box(-12.6, 21.1, 1.65, 0.14, 1.65, 3.1, STEEL, tilt_z=radians(58))
-    mc.cbox(-11.5, 20.1, 3.25, 4.4, 0.16, 0.56, COAL, 0.02)
-    pc.t.text("SECRET CAVE PASSAGE", -11.5, 20.0, 3.25, 0.30, ECTO_GREEN, "-y", fit=4.0)
-    pc.t.text("SECRET CAVE PASSAGE", -11.5, 20.20, 3.25, 0.30, ECTO_GREEN, "+y", fit=4.0)
+    # Animated Hovering Spectral Entity (`Mall_Spectral_Entity`)
+    sp = Builder()
+    sp.cone(0.0, 0.0, -0.55, 0.52, 0.22, 1.35, ECTO_GREEN, n=10)
+    sp.ball(0.0, 0.0, 0.38, 0.26, CYAN_GLOW, 10, 8)
+    sp.cone(0.0, 0.0, 0.38, 0.32, 0.06, 0.48, TEAL, n=8)
+    for wa in (0.0, 1.57, 3.14, 4.71):
+        sp.ball(cos(wa) * 0.85, sin(wa) * 0.85, -0.05, 0.10, VIOLET_GLOW, 7, 5)
+    specter = sp.build_mesh("Mall_Spectral_Entity", coll)
+    specter.location = (0.0, -1.8, 2.25)
+    avalon_paint([specter], tag="MallSpecter", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN, VIOLET_GLOW))
+    for fr, pz, rz in ((1, 2.1, -0.2), (80, 2.7, 0.25), (160, 2.1, -0.2)):
+        specter.location = (0.0, -1.8, pz)
+        specter.rotation_euler = (0.0, 0.0, rz)
+        specter.keyframe_insert(data_path="location", frame=fr)
+        specter.keyframe_insert(data_path="rotation_euler", frame=fr)
+    return [ob, water, car_ob, specter]
 
-    # Stepped Concrete & Plank Switchback Stairway from Service Hall (`X=-11.5, Y=20.5, Z=0.0`) down to City Cave (`Z=-3.4`)
-    furn_staircase(mc, (-11.5, 20.8), (-11.5, 27.5), 0.0, -3.45, width=2.2, col_step=TEAK, col_rail=MARIGOLD)
 
-    # Carved City Cave Cavern Floor & Limestone Formations (`X=-24..+12, Y=21..33, Z=-3.6`) + Cutaway Roof!
-    mc.box(-6.0, 27.0, -3.72, 36.0, 12.0, 0.25, SEAL)
-    pr_cav = Piece("Mall_Cave_Ceiling_Roof", coll)
-    mcr = pr_cav.m
-    mcr.cbox(-6.0, 28.5, 5.45, 35.0, 8.8, 0.65, COAL, 0.20)
-    # Left/North/Right rugged cave rock crags (h <= 8.6 so below Z=5.45), Stalactites & Stalagmites!
-    for rx, ry, rz, rad, h_c, c_r, inv in (
-        (-22.5, 25.0, -3.6, 3.6, 8.4, SLATE, False), (-17.0, 31.5, -3.6, 4.2, 8.5, COAL, False),
-        ( -8.0, 32.0, -3.6, 4.6, 8.6, STONE, False), (  1.5, 31.5, -3.6, 4.2, 8.4, SLATE, False),
-        ( 10.0, 29.0, -3.6, 3.8, 8.2, STONE, False), ( 11.0, 23.0, -3.6, 3.4, 7.8, COAL, False),
-        # Floor stalagmites
-        (-15.5, 24.5, -3.6, 0.65, 2.8, STONE, False), ( -5.5, 28.5, -3.6, 0.85, 3.6, BEACH, False),
-        (  3.5, 26.5, -3.6, 0.72, 3.1, STONE, False), (  6.5, 29.0, -3.6, 0.90, 4.0, SLATE, False),
-    ):
-        mc.cone(rx, ry, rz, rad, 0.14, h_c, c_r, n=7)
-    for rx, ry, rz, rad, h_c, c_r in (
-        (-15.0, 27.5, 5.2, 0.62, 2.6, STONE), (-4.0, 27.0, 5.2, 0.78, 3.2, SLATE), (2.5, 28.0, 5.2, 0.68, 2.8, STONE),
-    ):
-        mcr.cone(rx, ry, rz - h_c, 0.08, rad, h_c, c_r, n=7)
-    # Glowing Bioluminescent Crystal Clusters & Underground Mushroom Caps!
-    for kx, ky in ((-14.5, 29.2), (-2.5, 30.2), (4.8, 24.5), (-19.0, 28.0)):
-        for k_i in range(4):
-            a_k = k_i * 1.4
-            mc.cone(kx + cos(a_k) * 0.25, ky + sin(a_k) * 0.25, -3.6, 0.22, 0.04, 0.95 + (k_i % 2) * 0.45, CYAN_GLOW, n=6)
-    # Wooden Cave Duckboard Bridge spanning Subterranean Cave Stream + Survey Tripod & Lanterns!
-    mc.box(-5.5, 26.8, -3.32, 11.0, 1.85, 0.16, TEAK)
-    for ry_b in (25.95, 27.65):
-        mc.rod((-10.8, ry_b, -2.55), (-0.2, ry_b, -2.55), 0.045, TEAK, 6)
-    for lx_c in (-18.5, -11.5, -5.5, 0.5):
-        mc.rod((lx_c, 24.5, -3.6), (lx_c, 24.5, -2.4), 0.04, ORANGE, 6)
-        mc.ball(lx_c, 24.5, -2.3, 0.14, FIRE_GLOW, 6, 4)
-    pc.t.text("TO CITY CAVE NETWORK ->", 3.5, 26.8, -2.1, 0.34, CYAN_GLOW, "-y", fit=5.2)
+def build_city_cave_connector(coll):
+    """Sculpted Arched City Cave Vault (`Y=+19..+33, Z=-3.5`) behind North Mall Passage."""
+    pc = Piece("LostMall_CityCave_Passage", coll)
+    rc = Piece("LostMall_CityCave_Arch_Roof", coll)
+    mc, mcr = pc.m, rc.m
 
-    ob_c = pc.done(); rcav = pr_cav.done(); rcav.parent = ob_c
-    avalon_paint(family(ob_c), tag="ServiceAndCave", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW, ECTO_GREEN))
-    made.append(ob_c)
+    # Switchback Stairs descending North wall door (`-12.0, 19.2, Z=0 -> -3.4`) into Arched Limestone Cave!
+    furn_staircase(mc, (-12.0, 19.4), (-12.0, 25.4), 0.0, -3.45, width=2.4, col_step=TEAK, col_rail=MARIGOLD)
+    mc.box(-2.0, 27.5, -3.65, 34.0, 13.0, 0.30, SEAL)
+    # Continuous Horseshoe Faceted Cavern Vault Ribs (bottom anchors solid; top arch inside `*_Roof`!)
+    for rx_c in range(-18, 16, 3):
+        for seg in range(10):
+            ang = seg * (pi / 9.0)
+            rr = 6.2
+            tgt = mc if seg in (0, 1, 8, 9) else mcr
+            tgt.box(rx_c, 27.2 + cos(ang) * rr, -1.0 + sin(ang) * rr, 2.95, 1.4, 0.85,
+                    SLATE if (rx_c + seg) % 2 == 0 else COAL, tilt_x=ang - pi * 0.5)
+    # Stalactites (`*_Roof`), Stalagmites, Glowing Crystals & Wooden Cave Duckboard Bridge
+    for sx_s, sy_s, h_s in ((-14.0, 24.5, 2.4), (-5.0, 28.5, 3.1), (4.5, 26.5, 2.8)):
+        mc.cone(sx_s, sy_s, -3.5, 0.72, 0.12, h_s, BEACH, n=7)
+    for lx_t, ly_t, h_t in ((-10.0, 27.2, 2.2), (0.0, 27.2, 2.6)):
+        mcr.cone(lx_t, ly_t, 5.2 - h_t, 0.08, 0.58, h_t, STONE, n=6)
+    for kx, ky in ((-14.5, 29.5), (-3.0, 30.2), (6.5, 29.0)):
+        for ki in range(4):
+            mc.cone(kx + cos(ki * 1.4) * 0.25, ky + sin(ki * 1.4) * 0.25, -3.5, 0.22, 0.04, 1.0, CYAN_GLOW, n=6)
+    mc.box(-5.0, 27.2, -3.20, 14.0, 1.9, 0.16, TEAK)
+    for lx_l in (-16.0, -9.0, -2.0, 5.0):
+        mc.rod((lx_l, 25.0, -3.5), (lx_l, 25.0, -2.2), 0.04, ORANGE, 6)
+        mc.ball(lx_l, 25.0, -2.1, 0.14, FIRE_GLOW, 6, 4)
 
-    # Subterranean Flowing Cave Stream (`WATER_SURFACE`) beneath duckboard bridge!
-    cave_w = build_ocean_sheet("Mall_CaveStreamWater", coll, 32.0, 4.2, z_water=-3.62, nx=28, ny=10, amp=0.032, tag="CaveStream")
-    cave_w.location = (-6.0, 26.8, 0.0)
-    made.append(cave_w)
+    ob_c = pc.done(); ro_c = rc.done(); ro_c.parent = ob_c
+    avalon_paint(family(ob_c), tag="CavePassage", emissive_hexes=wk.kit.EMISSIVE + (CYAN_GLOW,))
 
-    # Populate Investigators, Explorers, Night Watchman & Cave Mapper throughout the scene!
+    cw = build_ocean_sheet("Mall_CaveStreamWater", coll, 32.0, 4.6, z_water=-3.48, nx=24, ny=10, amp=0.032, tag="CaveStream")
+    cw.location = (-2.0, 27.2, 0.0)
+
     place_cast_crowd_figures(coll, [
-        ( -1.8, -12.0, 0.02, 0.0, False),       # EMF Lead Hunter at command table
-        (  1.6, -12.0, 0.02, 0.0, False),       # EVP Audio Medium
-        ( -3.4,  -6.2, 0.02, -0.6, False),      # FLIR camera operator by salt ring
-        (  3.8,  -5.5, 0.02,  2.4, False),      # Archivist photographing spectral apparition
-        (-18.5,  12.0, 0.02,  0.8, False),      # Elevator technician outside service lift
-        (  4.5,  12.6, 4.76, pi, False),        # Mezzanine Urbex explorer overlooking atrium
-        ( -7.5,  26.8, -3.24, -pi * 0.5, False),# Cave Mapper crossing cave stream bridge
+        (-2.0, -13.2, 0.02, 0.0, False),
+        ( 1.8, -13.2, 0.02, 0.0, False),
+        (-3.6,  -7.5, 0.02, -0.5, False),
+        ( 4.0,  -6.5, 0.02,  2.3, False),
+        ( 3.0,   8.2, 3.96, pi, False),
+        (-5.5,  27.2, -3.10, -pi * 0.5, False),
     ], tag="LostMall_Crew_Figures")
-
-    return made
+    return [ob_c, cw]
 
 
 def main():
     coll = fresh("LostMall_Complex")
-    c_main = bpy.data.collections.new("LostMall_Concourse_And_Atrium")
-    c_shp = bpy.data.collections.new("LostMall_Abandoned_Stores")
-    c_cav = bpy.data.collections.new("LostMall_Elevator_And_CityCave")
-    for c in (c_main, c_shp, c_cav):
+    c_atr = bpy.data.collections.new("LostMall_3Tier_Atrium")
+    c_cav = bpy.data.collections.new("LostMall_CityCave")
+    for c in (c_atr, c_cav):
         bpy.context.scene.collection.children.link(c)
 
-    build_concourse_mezzanine_and_atrium(c_main)
-    build_abandoned_stores(c_shp)
-    build_elevator_service_and_cave(c_cav)
+    build_three_tier_atrium(c_atr)
+    build_city_cave_connector(c_cav)
 
     clean_export_glb(HERE / "LostMall_Complex.glb")
     bpy.context.preferences.filepaths.save_version = 0
@@ -556,14 +416,14 @@ def main():
 
     if "--no-renders" not in sys.argv:
         from avalon1928_kit import stage, shoot
-        stage(sun=(45, 10, 145), strength=3.0, sky="9ab6cc", sky_strength=0.78)
-        shoot("lost_mall_overview.png", (0.0, -45.0, 34.0), (0.0, 3.0, 1.5), 28, (1600, 860))
-        shoot("lost_mall_eyelevel.png", (0.0, -16.8, 3.0), (0.0, 4.5, 2.2), 26, (1600, 860))
+        stage(sun=(42, 12, 145), strength=3.0, sky="9ab6cc", sky_strength=0.78)
+        shoot("lost_mall_overview.png", (0.0, -48.0, 26.0), (0.0, 2.0, 4.0), 26, (1600, 860))
+        shoot("lost_mall_eyelevel.png", (0.0, -18.5, 3.4), (0.0, 5.5, 4.2), 24, (1600, 860))
         for ob in bpy.data.objects:
-            if ob.name.endswith("_Roof") or ob.name == "Mall_Vault_Roof":
+            if ob.name.endswith("_Roof"):
                 ob.hide_render = True
-        shoot("lost_mall_stores_cutaway.png", (0.0, -29.0, 22.0), (0.0, 0.5, 1.2), 28, (1600, 860))
-        shoot("lost_mall_elevator_cave.png", (-33.0, 22.0, 14.5), (-8.0, 20.0, -0.5), 26, (1600, 860))
+        shoot("lost_mall_stores_cutaway.png", (-5.0, -28.0, 18.0), (1.0, 1.0, 2.8), 26, (1600, 860))
+        shoot("lost_mall_elevator_cave.png", (-22.0, 36.0, 10.5), (-3.0, 22.0, -1.0), 26, (1600, 860))
 
 
 if __name__ == "__main__":
