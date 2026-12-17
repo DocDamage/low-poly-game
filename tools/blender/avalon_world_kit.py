@@ -1,0 +1,390 @@
+"""Shared Avalon-style low-poly world kit for explorable architecture, interiors, vehicles, boats & NPCs.
+
+Reuses geometry primitives, face/character assemblies, palettes and material conventions
+from Avalon1928/avalon1928_kit.py and CityLife/build_more_urban_npcs.py.
+"""
+
+import math
+import sys
+from math import cos, pi, radians, sin, tau
+from pathlib import Path
+
+import bpy
+import bmesh
+from mathutils import Vector
+
+BLENDER_ROOT = Path(__file__).resolve().parent
+AVALON1928_DIR = BLENDER_ROOT / "Avalon1928"
+if str(AVALON1928_DIR) not in sys.path:
+    sys.path.insert(0, str(AVALON1928_DIR))
+
+import avalon1928_kit as kit
+from avalon1928_kit import (
+    AMBER, BLACK, BLUSH, BRICK, CANVAS, CHROME, CLAY, COAL, COAT, CREAM,
+    GLASS, GLOW, GOLD, HAIR, INK, IRIS, IRONGREEN, KNIT, LAMPGLOW, LEAF,
+    MARIGOLD, MOSS, NAVY, OLIVE, PANTS, RED, RUST, SAFELIGHT, SAIL, SAND,
+    SEAL, SKIN, SLATE, STEEL, STONE, STOPYELLOW, STRAW, TEAK, TEAL, TIRE,
+    TRIM, WHISKERS, Builder, Piece, family, fresh, npcs, report,
+)
+
+ICE = "cfe9ef"
+CLEAR_GLASS = "9ad4e6"
+RUST_RED = "9c3a2c"
+OCHRE = "d1983e"
+COPPER = "b86c43"
+SAGE = "6b8c76"
+PLUM = "5e3a66"
+SNOW = "eef4f8"
+ORANGE = "e25d24"
+JUMPSUIT = "e06422"
+WATER_DEEP = "174c69"
+WATER_MID = "226a87"
+
+TRANSLUCENT_HEXES = {CLEAR_GLASS, ICE}
+
+
+def avalon_paint(objs, palette=None, tag="AV", emissive_hexes=kit.EMISSIVE):
+    """Apply Avalon PBR materials (Roughness=0.83, emissives, and translucent glass panes)."""
+    npcs.apply_preview_materials(
+        [o for o in objs if o.type == "MESH"],
+        palette or {},
+        tag,
+        emissive_hexes=tuple(emissive_hexes),
+    )
+    trans_lins = {tuple(round(c, 3) for c in npcs.hex_to_linear(h)) for h in TRANSLUCENT_HEXES}
+    glow_lins = {
+        tuple(round(c, 3) for c in npcs.hex_to_linear(GLOW)): 0.55,
+        tuple(round(c, 3) for c in npcs.hex_to_linear(SAFELIGHT)): 0.45,
+        tuple(round(c, 3) for c in npcs.hex_to_linear(LAMPGLOW)): 2.2,
+    }
+    for mat in bpy.data.materials:
+        if not mat.name.startswith(tag + "_Mat"):
+            continue
+        bsdf = mat.node_tree.nodes.get("Principled BSDF") if mat.node_tree else None
+        if not bsdf:
+            continue
+        if "Specular IOR Level" in bsdf.inputs:
+            bsdf.inputs["Specular IOR Level"].default_value = 0.25
+        c_key = tuple(round(c, 3) for c in mat.diffuse_color[:3])
+        if c_key in trans_lins:
+            bsdf.inputs["Roughness"].default_value = 0.14
+            bsdf.inputs["Alpha"].default_value = 0.36
+        for gk, pwr in glow_lins.items():
+            if all(abs(a - b) < 0.015 for a, b in zip(c_key, gk)):
+                bsdf.inputs["Emission Color"].default_value = (*mat.diffuse_color[:3], 1.0)
+                bsdf.inputs["Emission Strength"].default_value = pwr
+
+
+# ---------------------------------------------------------------------------
+# Hollow Pierced Walls & Avalon Exterior Architecture
+# ---------------------------------------------------------------------------
+
+def wall_pierced(m: Builder, p0, p1, z0, H, thick, wall_col, openings=(),
+                 trim_col=CREAM, mul_col=TEAK, glass_col=CLEAR_GLASS):
+    """Build a true solid hollow wall from p0->p1 with clear walk-in doorways & multi-pane windows.
+
+    openings: list of dicts:
+      {"kind": "door"|"window", "s": float_offset_from_start_or_center, "w": float, "z0": float, "z1": float, "hinge_open": deg}
+    Note: s is measured from wall center (-L/2 .. +L/2).
+    """
+    v0, v1 = Vector((p0[0], p0[1], 0.0)), Vector((p1[0], p1[1], 0.0))
+    d = v1 - v0
+    L = d.length
+    if L < 1e-4:
+        return
+    u = d / L
+    # Exterior normal (+Y when u == +X? Wait: if wall runs -X->+X along +Y face, +Y is v=(-u.y, u.x)? No! (-0, 1)=+Y for +X! No wait: cross(Z, u) = (-u.y, u.x, 0) points left (North/+Y when u=(1,0)). And right hand normal (-u.y, u.x) rotated -90 is (u.y, -u.x) which points South (-Y when u=(1,0)). Let's define out = Vector((u.y, -u.x, 0)) so p0->p1 clockwise perimeter faces OUTWARD!
+    out = Vector((u.y, -u.x, 0.0))
+    ang = math.atan2(u.y, u.x)
+    mid_xy = (v0 + v1) * 0.5
+
+    def W(s, n_off, z):
+        return mid_xy + u * s + out * n_off + Vector((0.0, 0.0, z))
+
+    def seg_box(s0, s1, n0, n1, zb, zt, col):
+        if s1 - s0 < 0.01 or zt - zb < 0.01 or n1 - n0 < 0.005:
+            return
+        c = W((s0 + s1) * 0.5, (n0 + n1) * 0.5, (zb + zt) * 0.5)
+        m.box(c.x, c.y, c.z, s1 - s0, n1 - n0, zt - zb, col, tilt_z=ang)
+
+    ops = sorted(openings, key=lambda o: o["s"])
+    cur_s = -L * 0.5
+    ht = thick * 0.5
+
+    for op in ops:
+        os_mid = op["s"]
+        ow = op["w"]
+        oa = max(cur_s, os_mid - ow * 0.5)
+        ob = min(L * 0.5, os_mid + ow * 0.5)
+        # Solid wall pier before opening
+        if oa > cur_s + 0.01:
+            seg_box(cur_s, oa, -ht, ht, z0, z0 + H, wall_col)
+
+        oz0 = max(0.0, op.get("z0", 0.0))
+        oz1 = min(H, op.get("z1", H * 0.78))
+        # Apron below opening & header above opening
+        if oz0 > 0.02:
+            seg_box(oa, ob, -ht, ht, z0, z0 + oz0, wall_col)
+        if oz1 < H - 0.02:
+            seg_box(oa, ob, -ht, ht, z0 + oz1, z0 + H, wall_col)
+
+        # Avalon Exterior Trim (sill, jambs, top lintel + keystone, mullions)
+        t_out = ht + 0.05
+        # Jamb trims
+        seg_box(oa - 0.10, oa + 0.02, ht - 0.04, t_out, z0 + oz0, z0 + oz1, trim_col)
+        seg_box(ob - 0.02, ob + 0.10, ht - 0.04, t_out, z0 + oz0, z0 + oz1, trim_col)
+        # Lintel + central keystone
+        seg_box(oa - 0.16, ob + 0.16, ht - 0.04, t_out + 0.06, z0 + oz1, z0 + oz1 + 0.16, trim_col)
+        seg_box(os_mid - 0.10, os_mid + 0.10, ht - 0.02, t_out + 0.09, z0 + oz1 - 0.02, z0 + oz1 + 0.22, trim_col)
+
+        if op["kind"] == "window":
+            # Protruding sill
+            seg_box(oa - 0.18, ob + 0.18, ht - 0.04, t_out + 0.10, z0 + oz0 - 0.12, z0 + oz0 + 0.02, trim_col)
+            # Translucent or tinted window pane + mullions
+            seg_box(oa + 0.02, ob - 0.02, -0.02, 0.02, z0 + oz0 + 0.02, z0 + oz1 - 0.02, glass_col)
+            seg_box(os_mid - 0.03, os_mid + 0.03, -0.03, 0.04, z0 + oz0 + 0.02, z0 + oz1 - 0.02, mul_col)
+            seg_box(oa + 0.02, ob - 0.02, -0.03, 0.04, z0 + (oz0 + oz1) * 0.5 - 0.03, z0 + (oz0 + oz1) * 0.5 + 0.03, mul_col)
+        elif op["kind"] == "door":
+            # Stone threshold step outside door
+            seg_box(oa - 0.20, ob + 0.20, ht, ht + 0.42, z0, z0 + 0.10, STONE)
+            # Swung-open wooden/steel door leaf (hinged at oa edge, open into room so walk-in path is wide open!)
+            open_ang = op.get("hinge_open", 72.0)
+            if open_ang != 0:
+                leaf_w = min(ow - 0.06, 0.95)
+                door_col = op.get("door_col", CLAY)
+                hinge_p = W(oa + 0.04, -ht + 0.06, z0 + (oz0 + oz1) * 0.5)
+                rad = ang + radians(open_ang)
+                lc = hinge_p + Vector((math.cos(rad), math.sin(rad), 0.0)) * (leaf_w * 0.5)
+                m.box(lc.x, lc.y, lc.z, leaf_w, 0.07, oz1 - oz0 - 0.04, door_col, tilt_z=rad)
+                # Glass upper lite in open door + brass handle
+                m.box(lc.x, lc.y, z0 + oz0 + (oz1 - oz0) * 0.65, leaf_w * 0.58, 0.08, (oz1 - oz0) * 0.32, glass_col, tilt_z=rad)
+                kc = hinge_p + Vector((math.cos(rad), math.sin(rad), 0.0)) * (leaf_w * 0.85)
+                m.ball(kc.x, kc.y, z0 + 0.98, 0.045, GOLD, 6, 4)
+
+        cur_s = max(cur_s, ob)
+
+    if cur_s < L * 0.5 - 0.01:
+        seg_box(cur_s, L * 0.5, -ht, ht, z0, z0 + H, wall_col)
+
+
+def build_quoins(m: Builder, x, y, w, d, z0, h, col1=CREAM, col2=TEAK, rot_z=0.0):
+    cr, sr = cos(rot_z), sin(rot_z)
+    n_q = max(2, int((h - 0.15) / 0.45))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for k in range(n_q):
+                lx = sx * (w * 0.5 - 0.14)
+                ly = sy * (d * 0.5 - 0.14)
+                wx = x + lx * cr - ly * sr
+                wy = y + lx * sr + ly * cr
+                qw = 0.36 if k % 2 else 0.44
+                m.box(wx, wy, z0 + 0.24 + 0.45 * k, qw, qw, 0.42, col1 if k % 2 else col2, tilt_z=rot_z)
+
+
+def build_cornice(m: Builder, x, y, z, w, d, col=CREAM, cap_col=INK, rot_z=0.0):
+    m.box(x, y, z, w + 0.28, d + 0.28, 0.22, cap_col, tilt_z=rot_z)
+    m.box(x, y, z - 0.18, w + 0.36, d + 0.36, 0.14, col, tilt_z=rot_z)
+    # Dentil blocks along front/back & sides
+    cr, sr = cos(rot_z), sin(rot_z)
+    nx = max(4, int(w / 0.52))
+    for side in (-1, 1):
+        for k in range(nx):
+            lx = -w * 0.5 + (k + 0.5) * (w / nx)
+            ly = side * (d * 0.5 + 0.10)
+            m.box(x + lx * cr - ly * sr, y + lx * sr + ly * cr, z - 0.32, 0.18, 0.18, 0.16, col, tilt_z=rot_z)
+
+
+def build_awning_strip(m: Builder, x, y, z, w, d_face, out=1.1, drop=0.38, c1=RED, c2=CREAM, rot_z=0.0):
+    """Striped Avalon canvas awning projecting on -Y (or rotated) facade."""
+    cr, sr = cos(rot_z), sin(rot_z)
+    n = max(4, round(w / 0.48))
+    st = w / n
+    def W(lx, ly, lz):
+        return (x + lx * cr - ly * sr, y + lx * sr + ly * cr, z + lz)
+    for k in range(n):
+        lx0 = -w * 0.5 + k * st
+        lx1 = lx0 + st
+        c = c1 if k % 2 == 0 else c2
+        m.surface([
+            [W(lx0, d_face, d_off), W(lx1, d_face, d_off), W(lx1, d_face - out, -drop + d_off), W(lx0, d_face - out, -drop + d_off)]
+            for d_off in (0.0, 0.08)
+        ], c)
+        vx, vy, vz = W((lx0 + lx1) * 0.5, d_face - out, -drop - 0.10)
+        m.box(vx, vy, vz, st, 0.05, 0.22, c, tilt_z=rot_z)
+
+
+def build_signboard_3d(p: Piece, words, x, y, z, w, h=0.72, bg=NAVY, trim=AMBER, ink=GOLD, facing="-y", rot_z=0.0):
+    cr, sr = cos(rot_z), sin(rot_z)
+    dy = -0.14 if facing == "-y" else 0.14
+    sx, sy = x - dy * sr, y + dy * cr
+    p.m.box(sx, sy, z, w + 0.1, 0.24, h, bg, tilt_z=rot_z)
+    for s in (-1, 1):
+        p.m.box(sx, sy, z + s * (h * 0.5 - 0.04), w + 0.16, 0.28, 0.08, trim, tilt_z=rot_z)
+    tdy = (-0.27 if facing == "-y" else 0.27)
+    tx, ty = x - tdy * sr, y + tdy * cr
+    # Support world-rotated text face via canonical -y/+y then rotate around origin if needed; simplest if facing aligned or using helper
+    if abs(rot_z) < 0.05:
+        p.t.text(words, tx, ty, z, h * 0.62, ink, facing, fit=w - 0.45)
+    elif abs(abs(rot_z) - pi) < 0.05:
+        f_opp = "+y" if facing == "-y" else "-y"
+        p.t.text(words, tx, ty, z, h * 0.62, ink, f_opp, fit=w - 0.45)
+    else:
+        # fallback +x/-x
+        f_x = "+x" if math.sin(rot_z) > 0 else "-x"
+        p.t.text(words, tx, ty, z, h * 0.62, ink, f_x, fit=w - 0.45)
+
+
+def build_goosenecks(m: Builder, xs, x0, y0, z0, dir_y=-1.0):
+    for lx in xs:
+        x = x0 + lx
+        m.strand([(x, y0, z0, 0.025), (x, y0 + dir_y * 0.22, z0 + 0.18, 0.025),
+                  (x, y0 + dir_y * 0.52, z0 + 0.14, 0.025), (x, y0 + dir_y * 0.62, z0, 0.025)], INK, 5)
+        m.cone(x, y0 + dir_y * 0.62, z0 - 0.18, 0.18, 0.05, 0.20, INK, n=8)
+        m.ball(x, y0 + dir_y * 0.62, z0 - 0.18, 0.08, LAMPGLOW, 7, 4)
+
+
+# ---------------------------------------------------------------------------
+# Walkable Interior Architecture & Props
+# ---------------------------------------------------------------------------
+
+def furn_staircase(m: Builder, p0, p1, z0, z1, width=0.95, col_step=TEAK, col_rail=INK):
+    v0, v1 = Vector((p0[0], p0[1], z0)), Vector((p1[0], p1[1], z1))
+    d = v1 - v0
+    steps = max(5, int((z1 - z0) / 0.26))
+    ang = math.atan2(d.y, d.x)
+    step_len = math.hypot(d.x, d.y) / steps
+    for i in range(steps):
+        t = (i + 0.5) / steps
+        sp = v0.lerp(v1, t)
+        m.box(sp.x, sp.y, sp.z, step_len + 0.04, width, 0.07, col_step, tilt_z=ang)
+    # Two handrail lines
+    side = Vector((-d.y, d.x, 0)).normalized() * (width * 0.45)
+    for s in (-1, 1):
+        m.rod(tuple(v0 + side * s + Vector((0, 0, 0.85))), tuple(v1 + side * s + Vector((0, 0, 0.85))), 0.028, col_rail, 5)
+        m.rod(tuple(v0 + side * s), tuple(v0 + side * s + Vector((0, 0, 0.88))), 0.03, col_rail, 5)
+        m.rod(tuple(v1 + side * s), tuple(v1 + side * s + Vector((0, 0, 0.88))), 0.03, col_rail, 5)
+
+
+def furn_table_and_stools(m: Builder, x, y, z0, top_col=TEAK, stool_col=RED, n_stools=4):
+    m.lathe([(z0, 0.24, 0.24, y, x), (z0 + 0.06, 0.08, 0.08, y, x), (z0 + 0.72, 0.07, 0.07, y, x)], INK, 8)
+    m.disc(x, y, z0 + 0.75, 0.55, 0.06, top_col, "z", 12)
+    m.lathe([(z0 + 0.78, 0.08, 0.08, y, x), (z0 + 0.96, 0.08, 0.08, y, x)], LAMPGLOW, 8)
+    for i in range(n_stools):
+        a = i * tau / n_stools + 0.4
+        sx, sy = x + cos(a) * 0.75, y + sin(a) * 0.75
+        m.rod((sx, sy, z0), (sx, sy, z0 + 0.48), 0.04, INK, 6)
+        m.disc(sx, sy, z0 + 0.50, 0.18, 0.06, stool_col, "z", 10)
+
+
+def furn_bar_counter(m: Builder, x, y, z0, length=3.2, col_body=CLAY, col_top=TEAK, rot_z=0.0):
+    m.box(x, y, z0 + 0.52, length, 0.58, 1.04, col_body, tilt_z=rot_z)
+    m.box(x, y, z0 + 1.07, length + 0.14, 0.72, 0.08, col_top, tilt_z=rot_z)
+    cr, sr = cos(rot_z), sin(rot_z)
+    # Footrail & stools in front (-Y local)
+    m.rod((x - length * 0.48 * cr, y - length * 0.48 * sr, z0 + 0.16),
+          (x + length * 0.48 * cr, y + length * 0.48 * sr, z0 + 0.16), 0.025, GOLD, 6)
+    for k in range(3):
+        lx = -length * 0.34 + k * (length * 0.34)
+        sx = x + lx * cr - (-0.65) * sr
+        sy = y + lx * sr + (-0.65) * cr
+        m.rod((sx, sy, z0), (sx, sy, z0 + 0.65), 0.04, INK, 6)
+        m.disc(sx, sy, z0 + 0.68, 0.19, 0.06, RED, "z", 10)
+
+
+def furn_bed(m: Builder, x, y, z0, col_frame=INK, col_blanket=NAVY, rot_z=0.0):
+    m.box(x, y, z0 + 0.28, 1.78, 0.86, 0.12, col_frame, tilt_z=rot_z)
+    m.box(x, y, z0 + 0.42, 1.70, 0.78, 0.18, CREAM, tilt_z=rot_z)
+    m.box(x + 0.24 * cos(rot_z), y + 0.24 * sin(rot_z), z0 + 0.44, 1.15, 0.80, 0.19, col_blanket, tilt_z=rot_z)
+    m.box(x - 0.62 * cos(rot_z), y - 0.62 * sin(rot_z), z0 + 0.54, 0.34, 0.58, 0.10, SAIL, tilt_z=rot_z)
+    for sx in (-0.84, 0.84):
+        for sy in (-0.38, 0.38):
+            wx = x + sx * cos(rot_z) - sy * sin(rot_z)
+            wy = y + sx * sin(rot_z) + sy * cos(rot_z)
+            m.rod((wx, wy, z0), (wx, wy, z0 + 0.55), 0.035, col_frame, 6)
+
+
+def furn_desk_and_chair(m: Builder, x, y, z0, col_desk=TEAK, has_monitor=False, rot_z=0.0):
+    cr, sr = cos(rot_z), sin(rot_z)
+    m.box(x, y, z0 + 0.74, 1.35, 0.72, 0.07, col_desk, tilt_z=rot_z)
+    for side in (-0.52, 0.52):
+        wx = x + side * cr
+        wy = y + side * sr
+        m.box(wx, wy, z0 + 0.36, 0.26, 0.64, 0.72, col_desk, tilt_z=rot_z)
+    # Swivel chair behind desk (+Y local)
+    cx, cy = x - 0.65 * sr, y + 0.65 * cr
+    m.rod((cx, cy, z0), (cx, cy, z0 + 0.45), 0.045, STEEL, 6)
+    m.box(cx, cy, z0 + 0.48, 0.46, 0.46, 0.08, CLAY, tilt_z=rot_z)
+    m.box(cx - 0.20 * sr, cy + 0.20 * cr, z0 + 0.76, 0.44, 0.08, 0.50, CLAY, tilt_z=rot_z)
+    if has_monitor:
+        for mx_o in (-0.34, 0.34):
+            mx, my = x + mx_o * cr, y + mx_o * sr
+            m.box(mx, my, z0 + 1.02, 0.52, 0.06, 0.34, INK, tilt_z=rot_z)
+            m.box(mx, my - 0.035 * cr, z0 + 1.02, 0.44, 0.02, 0.26, "4ef0ff", tilt_z=rot_z)
+    else:
+        m.lathe([(z0 + 0.78, 0.12, 0.12, y, x + 0.35 * cr), (z0 + 1.02, 0.03, 0.03, y, x + 0.35 * cr)], GOLD, 8)
+        m.cone(x + 0.35 * cr, y, z0 + 0.98, 0.16, 0.06, 0.14, LEAF, n=8)
+
+
+def furn_barrel(m: Builder, x, y, z0=0.0, r=0.28, h=0.76, col=CLAY):
+    m.lathe([(z0 + t * h, r * k, r * k, y, x) for t, k in ((0, 0.82), (0.25, 0.97), (0.5, 1.0), (0.75, 0.97), (1, 0.82))], col, 10)
+    for t in (0.20, 0.78):
+        m.band(z0 + t * h, r * 0.99, r * 0.99, 0.045, INK, y, x, 10)
+
+
+# ---------------------------------------------------------------------------
+# Avalon Vehicles & Wheels (exact PoliceForce / Avalon1928 design language)
+# ---------------------------------------------------------------------------
+
+def add_avalon_wheel(name, coll, parent, at, r=0.44, w=0.24, spokes=8, rim_col=CREAM, wood=False):
+    m = Builder()
+    tw = w if not wood else w * 0.65
+    m.surface([[(x, rr * cos(t * tau / 18), rr * sin(t * tau / 18)) for t in range(18)]
+               for x, rr in ((-tw * 0.5, r * 0.86), (-tw * 0.5 + 0.04, r), (tw * 0.5 - 0.04, r), (tw * 0.5, r * 0.86))],
+              TIRE if not wood else STEEL)
+    for s in (-1, 1):
+        x = s * tw * 0.5
+        m.disc(x, 0, 0, r * (0.68 if not wood else 0.86), 0.025, rim_col, "x", 16)
+        m.disc(x + s * 0.012, 0, 0, r * (0.54 if not wood else 0.74), 0.025, SEAL if not wood else INK, "x", 14)
+        for k in range(spokes):
+            a = k * tau / spokes
+            m.rod((x + s * 0.028, 0, 0), (x + s * 0.024, r * 0.62 * cos(a), r * 0.62 * sin(a)),
+                  0.024 if not wood else 0.032, CHROME if not wood else rim_col, 4)
+        m.disc(x + s * 0.035, 0, 0, r * 0.17, 0.05, GOLD if wood else CHROME, "x", 8)
+    ob = m.build_mesh(name, coll)
+    ob.parent, ob.location = parent, at
+    return ob
+
+
+def add_fender_and_well(m: Builder, x, y, z, r, col, w=0.34):
+    """Avalon arched wheel mudguard + dark wheel well."""
+    m.surface([[(x - w * 0.5, y + q * cos(k * pi / 9), z + q * sin(k * pi / 9)),
+                (x + w * 0.5, y + q * cos(k * pi / 9), z + q * sin(k * pi / 9)),
+                (x + w * 0.5, y + (q + 0.06) * cos(k * pi / 9), z + (q + 0.06) * sin(k * pi / 9)),
+                (x - w * 0.5, y + (q + 0.06) * cos(k * pi / 9), z + (q + 0.06) * sin(k * pi / 9))]
+               for k in range(10) for q in (r + 0.06,)], col)
+    # Dark inner wheel well liner
+    m.surface([[(x + d, y + r * cos(k * pi / 10), z + r * sin(k * pi / 10)) for k in range(11)] +
+               [(x + d, y - r, z - 0.10), (x + d, y + r, z - 0.10)] for d in (-w * 0.35, w * 0.35)], SEAL)
+
+
+# ---------------------------------------------------------------------------
+# Avalon Expressive Characters (reuses npcs.build_npc cleanly)
+# ---------------------------------------------------------------------------
+
+def build_avalon_npc(coll, nid, pos, rot_z, outfit, hat, glasses, prop, skin, hair, iris, coat, trim, pants,
+                     knit=CREAM, extra=None):
+    """Build a crisp expressive Avalon character on a small grounded disc or standalone."""
+    cfg = {"id": nid, "outfit": outfit, "hat": hat, "glasses": glasses, "prop": prop}
+    if extra:
+        cfg.update(extra)
+    parts = npcs.build_npc(coll, cfg)
+    npcs.assemble_character(nid, parts, (pos[0], pos[1]), pos[2], coll)
+    root = parts.get("Root") or next(iter(parts.values()))
+    root.rotation_euler.z = rot_z
+    pal = {
+        SKIN: skin, HAIR: hair, WHISKERS: hair,
+        IRIS: iris, BLUSH: "d88269",
+        COAT: coat, PANTS: pants, TRIM: trim, KNIT: knit,
+    }
+    avalon_paint(list(parts.values()), pal, tag=nid)
+    return root
