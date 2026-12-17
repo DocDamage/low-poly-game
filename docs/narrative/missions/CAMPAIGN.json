@@ -1,0 +1,2359 @@
+{
+  "schema_version": 1,
+  "source_commit": "e10142d9d078b17f715bcb2767c11503e66d548e",
+  "runtime_status": "design_only",
+  "missions": [
+    {
+      "id": "M01",
+      "chapter": 1,
+      "title": "The Other Key (20m)",
+      "previous": "INTRO",
+      "next": "M02",
+      "state": "evidence PHOTO, CASE7; trust_June via honesty, never required to complete.",
+      "objectives": [
+        {
+          "kind": "photo/inspect",
+          "location": "Fairhaven apartment",
+          "task": "Inspect key, profile mail and photograph",
+          "success": "three highlighted clues logged",
+          "speaker": "June",
+          "line": "Keep the key. You live here until you decide otherwise.",
+          "id": "M01_O01",
+          "line_id": "M01_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Grocer/row houses",
+          "task": "Ask clerk about the duplicate delivery and inspect brass seven",
+          "success": "consented delivery log or anonymous copy and CASE7",
+          "speaker": "Alma",
+          "line": "Two deliveries, one account. That's all the book says.",
+          "id": "M01_O02",
+          "line_id": "M01_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "June's apartment",
+          "task": "Choose tell June the truth or keep the photograph private",
+          "success": "choice confirmed and photo preserved",
+          "speaker": "June",
+          "line": "You don't have to tell me everything to have somewhere to sleep.",
+          "id": "M01_O03",
+          "line_id": "M01_O03_L001"
+        }
+      ],
+      "recovery": "Recover apartment clue at door if lost; retry conversation without losing key.",
+      "reward": "Lease tutorial and photo evidence; no fee."
+    },
+    {
+      "id": "M02",
+      "chapter": 1,
+      "title": "An Honest Day (25m)",
+      "previous": "M01",
+      "next": "X01",
+      "state": "CLOCK_PUNCH; legitimate_job tag; no lifestyle lock. First earned money is not gated behind success on a timed bonus.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "Cab rank",
+          "task": "Choose actual taxi, delivery, grocery or Eddie service shift",
+          "success": "valid job accepted and normal shift payout",
+          "speaker": "Tess",
+          "line": "Choose something you can finish. We can worry about a career tomorrow.",
+          "id": "M02_O01",
+          "line_id": "M02_O01_L001"
+        },
+        {
+          "kind": "vehicle/job",
+          "location": "Chosen workplace",
+          "task": "Complete one shift or an accessible standard shift alternative",
+          "success": "shift completion event and receipt",
+          "speaker": "Frankie",
+          "line": "That's work. You turned up and somebody got what they needed.",
+          "id": "M02_O02",
+          "line_id": "M02_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Union terminal",
+          "task": "Compare pay punch with Otis's damaged punch",
+          "success": "CLOCK_PUNCH logged",
+          "speaker": "Otis",
+          "line": "That missing tooth's older than the timetable.",
+          "id": "M02_O03",
+          "line_id": "M02_O03_L001"
+        }
+      ],
+      "recovery": "Abort or missed shift rebooks with dispatcher; bonus scores are optional.",
+      "reward": "Existing shift payout once; first transit contact."
+    },
+    {
+      "id": "X01",
+      "chapter": 1,
+      "title": "The First Saturday (35m, after M02)",
+      "previous": "M02",
+      "next": "M03",
+      "state": "FIRST_SATURDAY_RECEIPT, found-family bond, destination memory. Later M34 references chosen venue.",
+      "objectives": [
+        {
+          "kind": "outing",
+          "location": "Dizzy World / Harbor Park / Kickturn",
+          "task": "Choose family outing and participate or observe",
+          "success": "venue session or spectator interaction complete",
+          "speaker": "Tess",
+          "line": "A day off is still a day if we don't win anything.",
+          "id": "X01_O01",
+          "line_id": "X01_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Venue lost property / exit",
+          "task": "Request receipt from willing staff",
+          "success": "dated admission record logged",
+          "speaker": "Worker",
+          "line": "I've got the date on the stub, not a name on the queue.",
+          "id": "X01_O02",
+          "line_id": "X01_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Cab rank",
+          "task": "Hear Frankie's repeated-queue story",
+          "success": "FIRST_SATURDAY_RECEIPT and bond stored",
+          "speaker": "Frankie",
+          "line": "Nobody wants their good afternoon to be a recording.",
+          "id": "X01_O03",
+          "line_id": "X01_O03_L001"
+        }
+      ],
+      "recovery": "If venue missing, use verified Harbor Park gathering; no ride or score requirement.",
+      "reward": "Shared outing cost covered, first Saturday clue."
+    },
+    {
+      "id": "M03",
+      "chapter": 1,
+      "title": "Cab Zero (25m)",
+      "previous": "X01",
+      "next": "M04",
+      "state": "RIDE_NETWORK public/private; optional original Tess case advances if conditions match, no double reward.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Courtyard/row houses",
+          "task": "Compare chalk drawing and missing street from Kit",
+          "success": "ride network map assembled",
+          "speaker": "Kit",
+          "line": "This square wasn't empty yesterday. I drew the door myself.",
+          "id": "M03_O01",
+          "line_id": "M03_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Fairhaven call post",
+          "task": "Repeat light pattern and find overlapping bookings",
+          "success": "existing signal challenge solved with hint option",
+          "speaker": "Tess",
+          "line": "Two short pickups and a long wait. That's my morning.",
+          "id": "M03_O02",
+          "line_id": "M03_O02_L001"
+        },
+        {
+          "kind": "drive/talk",
+          "location": "Cab rank and safe corner",
+          "task": "Complete one safe ride or route approval then choose public ride board or private calls",
+          "success": "RIDE_NETWORK recorded",
+          "speaker": "Frankie",
+          "line": "Four minutes late is still too late for breakfast.",
+          "id": "M03_O03",
+          "line_id": "M03_O03_L001"
+        }
+      ],
+      "recovery": "Rebook if stalled; replay pattern at own speed.",
+      "reward": "Casebook Tess state via official completion only, mobility network."
+    },
+    {
+      "id": "M04",
+      "chapter": 1,
+      "title": "The Missing Frame (25m)",
+      "previous": "M03",
+      "next": "X02",
+      "state": "PHOTO_AUTH, PIER_MATCH. Optional B-Sides photography integrates, not required.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Print works / Stacks",
+          "task": "Compare seventh frame and paper record",
+          "success": "photo metadata matched",
+          "speaker": "Pearl",
+          "line": "Count the holes, not the story someone wrote on the envelope.",
+          "id": "M04_O01",
+          "line_id": "M04_O01_L001"
+        },
+        {
+          "kind": "photo",
+          "location": "Pier / ferry",
+          "task": "Use existing postcard interaction to match rail scar and ferry silhouette",
+          "success": "photo match or assisted observation",
+          "speaker": "Ivo",
+          "line": "The rail's still there. The shed and my lunch are not.",
+          "id": "M04_O02",
+          "line_id": "M04_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Lena near library",
+          "task": "Submit two independent observations",
+          "success": "PHOTO_AUTH and PIER_MATCH",
+          "speaker": "Lena",
+          "line": "Two objects agree. Now we can ask why.",
+          "id": "M04_O03",
+          "line_id": "M04_O03_L001"
+        }
+      ],
+      "recovery": "Photo assist or direct marker inspection if aim unavailable; no rare weather wait.",
+      "reward": "Photo album evidence and archive access."
+    },
+    {
+      "id": "X02",
+      "chapter": 1,
+      "title": "A Job With Your Name On It (40m, after M04)",
+      "previous": "M04",
+      "next": "M05",
+      "state": "INVESTIGATOR_BACKGROUND_CONFIRMED, CLIENT_CODE (not full evidence).",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Regent Grand Hotel",
+          "task": "Request a duplicate invoice with consent",
+          "success": "client code and chosen-name match",
+          "speaker": "Concierge",
+          "line": "The guest signed the repair slip. I can show you your own record.",
+          "id": "X02_O01",
+          "line_id": "X02_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Motor Row workshop",
+          "task": "Compare coupe service invoice with earlier map",
+          "success": "independent corroboration",
+          "speaker": "Gus",
+          "line": "I remember the coupe because you complained about a perfectly good brake.",
+          "id": "X02_O02",
+          "line_id": "X02_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Stacks / public terminal",
+          "task": "Recover occupational background from permitted insurer listing",
+          "success": "INVESTIGATOR_BACKGROUND_CONFIRMED",
+          "speaker": "Lena",
+          "line": "Being an investigator is something you know. What you found is a different question.",
+          "id": "X02_O03",
+          "line_id": "X02_O03_L001"
+        }
+      ],
+      "recovery": "If hotel interior unavailable use authorized outside meeting; no private guest data.",
+      "reward": "Background proof; not full memory reveal."
+    },
+    {
+      "id": "M05",
+      "chapter": 1,
+      "title": "A Place at Table Seven (25m)",
+      "previous": "X02",
+      "next": "M06",
+      "state": "ROUTE_R1; first career board; optional branch menu opens; no forced violent act.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "Eddie's",
+          "task": "Serve three orders or provide two catches via existing shift",
+          "success": "restaurant help recorded",
+          "speaker": "Eddie",
+          "line": "Perfect. A meal people can eat, and a question I can answer.",
+          "id": "M05_O01",
+          "line_id": "M05_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Table seven / pier",
+          "task": "Meet Ruth during short overlap, accept warning",
+          "success": "deed lead logged",
+          "speaker": "Ruth",
+          "line": "Keep the negative somewhere somebody else can't buy.",
+          "id": "M05_O02",
+          "line_id": "M05_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Council contact / Side B / phone",
+          "task": "Choose Holt, Mercer or independent",
+          "success": "R1 committed",
+          "speaker": "P",
+          "line": "I'll decide who I work with. Not who owns me.",
+          "id": "M05_O03",
+          "line_id": "M05_O03_L001"
+        }
+      ],
+      "recovery": "Rebook the table; always provide independent affiliation.",
+      "reward": "Open career board; regular shift reward if earned."
+    },
+    {
+      "id": "M06",
+      "chapter": 2,
+      "title": "The Weight of Water (25m)",
+      "previous": "M05",
+      "next": "X03",
+      "state": "PROOF_PHYSICAL_1; Sal case advances. New interactive marina extension can later expand this mission, but current Wharf/Jetty/Ferry is sufficient.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "Wharf / Long Wharf",
+          "task": "Complete crane or fisheries delivery shift",
+          "success": "safe valid load marked",
+          "speaker": "Sal",
+          "line": "Look at the beam before the invoice.",
+          "id": "M06_O01",
+          "line_id": "M06_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Pier / tide gauge",
+          "task": "Compare repair claim with physical pier and water mark",
+          "success": "independent field mark recorded",
+          "speaker": "Nell",
+          "line": "The tide hasn't signed a single contract.",
+          "id": "M06_O02",
+          "line_id": "M06_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Eddie's",
+          "task": "Confirm supplier delivery and document procurement anomaly",
+          "success": "PROOF_PHYSICAL_1",
+          "speaker": "Eddie",
+          "line": "If the fish get here, somebody did the real work.",
+          "id": "M06_O03",
+          "line_id": "M06_O03_L001"
+        }
+      ],
+      "recovery": "Use assisted quay inspection or authorized manifest review.",
+      "reward": "Existing job pay; Sal field corroboration."
+    },
+    {
+      "id": "X03",
+      "chapter": 2,
+      "title": "The Coast Isn't Lying (40m, after M06)",
+      "previous": "M06",
+      "next": "M07",
+      "state": "INDEPENDENT_TIDE, additional physical/signal corroboration.",
+      "objectives": [
+        {
+          "kind": "outing",
+          "location": "Billa Billa Paddle & Pay / Pearl Lab",
+          "task": "Observe three reef markers by kayak or accessible shore route",
+          "success": "three observations or certified shoreline review",
+          "speaker": "Nell",
+          "line": "Stay inside the marked route; the shore measurements count too.",
+          "id": "X03_O01",
+          "line_id": "X03_O01_L001"
+        },
+        {
+          "kind": "photo",
+          "location": "Tern Point / Juniper",
+          "task": "Record an ordinary coastline observation without disturbing wildlife",
+          "success": "observation logged, species not required",
+          "speaker": "Sal",
+          "line": "We aren't waiting for a rare bird to agree.",
+          "id": "X03_O02",
+          "line_id": "X03_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Cal's weather contact",
+          "task": "Compare Billa and municipal tide times",
+          "success": "INDEPENDENT_TIDE",
+          "speaker": "Cal",
+          "line": "Same tide, different timestamp. That's an instrument problem or a record problem.",
+          "id": "X03_O03",
+          "line_id": "X03_O03_L001"
+        }
+      ],
+      "recovery": "Stop kayak at gate; use surface fallback; no active storm outing.",
+      "reward": "Pearl Lab existing optional reward only when earned, signal corroboration."
+    },
+    {
+      "id": "M07",
+      "chapter": 2,
+      "title": "Two Routes to One Invoice (30m, R2)",
+      "previous": "X03",
+      "next": "X04",
+      "state": "see authored scene choices; preserve preceding flags",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Exchange/Council OR Mill River freight",
+          "task": "LAW retrieve signed audit; STREET complete observed delivery; independent public record",
+          "success": "route-specific record copy captured",
+          "speaker": "P",
+          "line": "A claim and a crate should describe the same thing.",
+          "id": "M07_O01",
+          "line_id": "M07_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Worker / Ada",
+          "task": "Ask worker consent to public attribution or private verification",
+          "success": "consent recorded, independent corroboration retained",
+          "speaker": "Worker",
+          "line": "Use the figures. Leave my address out of it.",
+          "id": "M07_O02",
+          "line_id": "M07_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Chosen route contact",
+          "task": "Compare owner numbers and duplicate lot signature",
+          "success": "PROCUREMENT and R2",
+          "speaker": "P",
+          "line": "One lot, two owners. We need both readings.",
+          "id": "M07_O03",
+          "line_id": "M07_O03_L001"
+        }
+      ],
+      "recovery": "Resume route, rebook witness, privacy never blocks core proof.",
+      "reward": "Regular paid job or lawful contract per route; independent proof."
+    },
+    {
+      "id": "X04",
+      "chapter": 2,
+      "title": "The Van That Came Twice (45m, after M07)",
+      "previous": "M07",
+      "next": "M08",
+      "state": "REPEATED_DELIVERY, EXTRA_PROCUREMENT_SOURCE, Iris contact reason; alternate evidence survives if witness privacy chosen.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Grand Avenue/Mill River OR Long Wharf",
+          "task": "Trace duplicate delivery through lawful inspection or witnessed freight job",
+          "success": "two route receipts and one physical delivery",
+          "speaker": "Driver",
+          "line": "I was sent to the same door twice. I only unloaded once.",
+          "id": "X04_O01",
+          "line_id": "X04_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Neutral cafe / crew stop",
+          "task": "Choose direct worker reimbursement or approved crew aid fund",
+          "success": "job reward obligation logged once",
+          "speaker": "P",
+          "line": "Someone did work that shouldn't be invisible.",
+          "id": "X04_O02",
+          "line_id": "X04_O02_L001"
+        },
+        {
+          "kind": "phone",
+          "location": "Room 309 contact",
+          "task": "Compare client code and source contact invitation",
+          "success": "REPEATED_DELIVERY and Iris contact received",
+          "speaker": "Iris",
+          "line": "I can show you the list. Don't put my name on it yet.",
+          "id": "X04_O03",
+          "line_id": "X04_O03_L001"
+        }
+      ],
+      "recovery": "If contact unavailable call from neutral spot; preserve source privacy.",
+      "reward": "Crew trust and extra procurement evidence."
+    },
+    {
+      "id": "M08",
+      "chapter": 2,
+      "title": "The Brass Postmark (30m)",
+      "previous": "X04",
+      "next": "M09",
+      "state": "import DEAD_LETTERS dive 0 if completed; POSTMARK; optional bird observation.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "New Haven Green bandstand",
+          "task": "Open or review Dead Letters postbag",
+          "success": "postbag clue or existing opened log confirmed",
+          "speaker": "Lena",
+          "line": "If you've already read it, bring the log. No need to open another bag.",
+          "id": "M08_O01",
+          "line_id": "M08_O01_L001"
+        },
+        {
+          "kind": "dive",
+          "location": "Lake Wintergreen",
+          "task": "Complete existing brass postmark or arrange assisted shore mapping",
+          "success": "verified postmark / corroboration",
+          "speaker": "Nell",
+          "line": "Come back to the surface before your air gets low.",
+          "id": "M08_O02",
+          "line_id": "M08_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Shore/wharf",
+          "task": "Compare survey mark to pier plans",
+          "success": "POSTMARK with provenance",
+          "speaker": "P",
+          "line": "The water kept a record nobody filed.",
+          "id": "M08_O03",
+          "line_id": "M08_O03_L001"
+        }
+      ],
+      "recovery": "Air recovery returns safely; already completed dive gets no duplicate payout.",
+      "reward": "Existing salvage payout only through existing system."
+    },
+    {
+      "id": "M09",
+      "chapter": 2,
+      "title": "The Source at 309 (35m)",
+      "previous": "M08",
+      "next": "M10",
+      "state": "ROOM309, SOURCE_CONTACT, Iris protected/disclosed. No death softlock; later evidence fallback.",
+      "objectives": [
+        {
+          "kind": "navigate",
+          "location": "Paradise Hotel / Brass Key",
+          "task": "Meet Iris at verified entrance / approved temporary set",
+          "success": "ROOM309 source scene reached",
+          "speaker": "Iris",
+          "line": "Keep the door clear. We need somewhere we can leave.",
+          "id": "M09_O01",
+          "line_id": "M09_O01_L001"
+        },
+        {
+          "kind": "escort",
+          "location": "Hotel stair/fire escape route",
+          "task": "Guide willing source through staged blackout via safe route",
+          "success": "Iris arrives alive at approved safe location",
+          "speaker": "P",
+          "line": "Don't rush. The stairs still lead outside.",
+          "id": "M09_O02",
+          "line_id": "M09_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Cab / neutral public stop",
+          "task": "Protect source or request willing disclosure; recover map copy",
+          "success": "SOURCE_CONTACT + consent stored",
+          "speaker": "Iris",
+          "line": "I will choose what goes on the record.",
+          "id": "M09_O03",
+          "line_id": "M09_O03_L001"
+        }
+      ],
+      "recovery": "If interior unresolved use lobby safe set; fallback map from source message.",
+      "reward": "Trust and source evidence; fee-free escape ride."
+    },
+    {
+      "id": "M10",
+      "chapter": 2,
+      "title": "One Dollar (30m)",
+      "previous": "M09",
+      "next": "M11",
+      "state": "PROOF_DEED, TRUST_CLAUSE; Eddie privacy/public. Ch3 time gate available.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Wharf / Eddie's",
+          "task": "Retrieve or review existing dispatch case and deed box",
+          "success": "deed available without duplicate collectible",
+          "speaker": "Eddie",
+          "line": "The box belongs to the kitchen. The promise belongs to everybody.",
+          "id": "M10_O01",
+          "line_id": "M10_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Quad / Kline of Inquiry",
+          "task": "Compare seal/survey stone and test altered clause using original UV logic",
+          "success": "TRUST_CLAUSE revealed",
+          "speaker": "Ida",
+          "line": "The erased letters are still visible here.",
+          "id": "M10_O02",
+          "line_id": "M10_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Stacks / Eddie's",
+          "task": "Keep private copy or publish permitted certified scan",
+          "success": "PROOF_DEED with provenance",
+          "speaker": "Lena",
+          "line": "We can preserve a copy without selling the story.",
+          "id": "M10_O03",
+          "line_id": "M10_O03_L001"
+        }
+      ],
+      "recovery": "Existing case retrieval and hint path; do not force fishing score.",
+      "reward": "Deed anchor; kitchen trust."
+    },
+    {
+      "id": "M11",
+      "chapter": 3,
+      "title": "Seven on the Dial (25m)",
+      "previous": "M10",
+      "next": "X05",
+      "state": "PROOF_SIGNAL_1, OVERLAP_LESSON. Dex case continuation portable.",
+      "objectives": [
+        {
+          "kind": "puzzle",
+          "location": "Frequency / record shop",
+          "task": "Tune interference and record first independent signal",
+          "success": "waveform comparison saved",
+          "speaker": "Sol",
+          "line": "Find the phrase first. Then find the interruption.",
+          "id": "M11_O01",
+          "line_id": "M11_O01_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Water tower / Dixwell",
+          "task": "Observe independent source at existing 07:00 overlap or wait",
+          "success": "OVERLAP_LESSON",
+          "speaker": "Dex",
+          "line": "Same sound. Different address. That's not a remix.",
+          "id": "M11_O02",
+          "line_id": "M11_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Signal record / optional Afterglow",
+          "task": "Compare station call with existing clock and cabinet date",
+          "success": "PROOF_SIGNAL_1",
+          "speaker": "P",
+          "line": "Number Seven has been late for a long time.",
+          "id": "M11_O03",
+          "line_id": "M11_O03_L001"
+        }
+      ],
+      "recovery": "Wait until 07:00 through existing story control; no mandatory arcade win.",
+      "reward": "Signal lead and clock tutorial."
+    },
+    {
+      "id": "X05",
+      "chapter": 3,
+      "title": "Lights at the Pearl (45m, after M11)",
+      "previous": "M11",
+      "next": "M12",
+      "state": "VISUAL_REPEAT, REMY_TRUST; distinct recording introduced for M12 and frame evidence for M14.",
+      "objectives": [
+        {
+          "kind": "outing",
+          "location": "Neon Pearl / Frequency",
+          "task": "Support artist's original show with timing or music activity",
+          "success": "existing effect/printed frame comparison recorded",
+          "speaker": "Remy",
+          "line": "If the display can't show the frame, we've got a print of it.",
+          "id": "X05_O01",
+          "line_id": "X05_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Projection or record shop",
+          "task": "Match repeating visual frame to signal log",
+          "success": "VISUAL_REPEAT source saved",
+          "speaker": "Sol",
+          "line": "The picture and the sound get lost at the same point.",
+          "id": "X05_O02",
+          "line_id": "X05_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Venue exit",
+          "task": "Check guests leave normally and debrief tech",
+          "success": "REMY_TRUST",
+          "speaker": "Remy",
+          "line": "Thanks. A show is supposed to repeat when the audience asks.",
+          "id": "X05_O03",
+          "line_id": "X05_O03_L001"
+        }
+      ],
+      "recovery": "Use Frequency alternative if projection/venue inaccessible.",
+      "reward": "Venue relationship and additional independent clue."
+    },
+    {
+      "id": "M12",
+      "chapter": 3,
+      "title": "A Night at the Lyric (30m, R3)",
+      "previous": "X05",
+      "next": "M13",
+      "state": "PROOF_SIGNAL_2, R3; concert expansion can later stage live band night as optional variant.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Lyric/Frequency OR Undertow",
+          "task": "LAW signed soundcheck; STREET witnessed gear delivery; independent Remy session",
+          "success": "route-specific PA record",
+          "speaker": "Remy",
+          "line": "The first copy is ordinary. Listen to the second.",
+          "id": "M12_O01",
+          "line_id": "M12_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Sound controls",
+          "task": "Complete original phrase match or accessible comparison",
+          "success": "comparison logged without performance score",
+          "speaker": "Mira",
+          "line": "We can sing it again. The clock shouldn't sing with us.",
+          "id": "M12_O02",
+          "line_id": "M12_O02_L001"
+        },
+        {
+          "kind": "escort/talk",
+          "location": "Public venue exit",
+          "task": "Help guests leave safely and request log consent",
+          "success": "PROOF_SIGNAL_2 and R3",
+          "speaker": "Bea",
+          "line": "Nobody needs to panic. We'll tell them what we actually know.",
+          "id": "M12_O03",
+          "line_id": "M12_O03_L001"
+        }
+      ],
+      "recovery": "Replay phrase, venue fallback; no forced dance/violence.",
+      "reward": "Audio evidence and optional valid venue reward once."
+    },
+    {
+      "id": "M13",
+      "chapter": 3,
+      "title": "Mrs Bell's Fare (30m)",
+      "previous": "M12",
+      "next": "X06",
+      "state": "FARE_TOKEN, BELL_ACCESS.",
+      "objectives": [
+        {
+          "kind": "drive",
+          "location": "Cab rank / Bell Street",
+          "task": "Book Mrs Bell and stop near actual objective marker",
+          "success": "fare delivered within overlap",
+          "speaker": "Mrs Bell",
+          "line": "A little farther, dear. That's the door I remember.",
+          "id": "M13_O01",
+          "line_id": "M13_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Vacant hotel entrance",
+          "task": "Compare brass token and two-short-one-long signal",
+          "success": "BELL_ACCESS",
+          "speaker": "P",
+          "line": "This isn't the street that was on the map.",
+          "id": "M13_O02",
+          "line_id": "M13_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Bell lobby",
+          "task": "Meet Ruth and recover permission to return",
+          "success": "FARE_TOKEN and Ruth dialogue",
+          "speaker": "Ruth",
+          "line": "You aren't the first person to ask me what year it is.",
+          "id": "M13_O03",
+          "line_id": "M13_O03_L001"
+        }
+      ],
+      "recovery": "If missed book again / wait; safe driver reset.",
+      "reward": "Brass fare, hotel access."
+    },
+    {
+      "id": "X06",
+      "chapter": 3,
+      "title": "Somebody Else's Yesterday (40m, after M13)",
+      "previous": "M13",
+      "next": "M14",
+      "state": "WITNESS_CONTINUITY, FRANKIE_TRUST, JUNE_TRUST; later M39 changes if promise kept.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Westville Open Studios / print works",
+          "task": "Compare resident's volunteered portrait and archive photo",
+          "success": "two copies with privacy flags",
+          "speaker": "Artist",
+          "line": "The same kitchen, but the window doesn't match.",
+          "id": "X06_O01",
+          "line_id": "X06_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Fairhaven",
+          "task": "Bring tea tin and ask June what she remembers",
+          "success": "JUNE_TRUST and witness continuity",
+          "speaker": "June",
+          "line": "Memory isn't a lease somebody can cancel.",
+          "id": "X06_O02",
+          "line_id": "X06_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Cab rank",
+          "task": "Listen to Frankie and archive only consented memory",
+          "success": "FRANKIE_TRUST",
+          "speaker": "Frankie",
+          "line": "I don't need a headline. I need my daughter to know me.",
+          "id": "X06_O03",
+          "line_id": "X06_O03_L001"
+        }
+      ],
+      "recovery": "If source declines preserve independent image and no disclosure.",
+      "reward": "Optional relationship scene with M39 callback."
+    },
+    {
+      "id": "M14",
+      "chapter": 3,
+      "title": "The Empty House (35m)",
+      "previous": "X06",
+      "next": "M15",
+      "state": "PROOF_HOUSING_1; resident protection; optional Dex legacy case.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Westville / Dwight",
+          "task": "Compare occupied dwelling, work notice, archive sound",
+          "success": "contradictory proof collected",
+          "speaker": "Dex",
+          "line": "It was a kitchen in the recording, not a number in a ledger.",
+          "id": "M14_O01",
+          "line_id": "M14_O01_L001"
+        },
+        {
+          "kind": "photo/talk",
+          "location": "Public street / print shop",
+          "task": "Ask consent for record or anonymity, photograph physical evidence",
+          "success": "privacy safe proof logged",
+          "speaker": "Resident",
+          "line": "Count the room. Don't put my address on a poster.",
+          "id": "M14_O02",
+          "line_id": "M14_O02_L001"
+        },
+        {
+          "kind": "phone",
+          "location": "Current news",
+          "task": "Review Ward's public statement against evidence",
+          "success": "PROOF_HOUSING_1",
+          "speaker": "P",
+          "line": "We can prove the notice is wrong without publishing the family.",
+          "id": "M14_O03",
+          "line_id": "M14_O03_L001"
+        }
+      ],
+      "recovery": "Access via street, not mandatory climbing or private entry.",
+      "reward": "Housing corroboration and casebook hook."
+    },
+    {
+      "id": "M15",
+      "chapter": 3,
+      "title": "The Door They Forgot (30m)",
+      "previous": "M14",
+      "next": "M16",
+      "state": "PROOF_ARCHIVE, CONCOURSE_OPEN. All route variants reconverge at Union.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Crossing",
+          "task": "Observe call sequence with Otis",
+          "success": "seven-chime evidence and hint",
+          "speaker": "Otis",
+          "line": "Don't touch the clock. Just listen to the bell.",
+          "id": "M15_O01",
+          "line_id": "M15_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Signal box and Stacks",
+          "task": "Compare morning/evening editions and route switchboard",
+          "success": "PROOF_ARCHIVE",
+          "speaker": "Lena",
+          "line": "One paper has a railway. The other has a blank.",
+          "id": "M15_O02",
+          "line_id": "M15_O02_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Union",
+          "task": "Descend to Concourse via verified waypoint",
+          "success": "CONCOURSE_OPEN and entry checkpoint",
+          "speaker": "P",
+          "line": "The route never entirely went away.",
+          "id": "M15_O03",
+          "line_id": "M15_O03_L001"
+        }
+      ],
+      "recovery": "Wait or hint; return surface, retain clue.",
+      "reward": "Access to tunnel and chapter transition."
+    },
+    {
+      "id": "M16",
+      "chapter": 4,
+      "title": "Descent (30m)",
+      "previous": "M15",
+      "next": "M17",
+      "state": "RELAY_KNOWN, platform names; Anwar first case.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Concourse / Relay",
+          "task": "Use existing labels to identify lights separate from fictional clock",
+          "success": "RELAY_KNOWN",
+          "speaker": "Anwar",
+          "line": "Light first. We aren't changing the hour.",
+          "id": "M16_O01",
+          "line_id": "M16_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Sump",
+          "task": "Perform authored drainage puzzle with assistance option",
+          "success": "safe level marker and task complete",
+          "speaker": "Lena",
+          "line": "We need a walkway, not another mystery.",
+          "id": "M16_O02",
+          "line_id": "M16_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Platform gate tiles",
+          "task": "Record names and unlock authorized gate marker",
+          "success": "platform roster clue",
+          "speaker": "P",
+          "line": "These names are people, not an inventory.",
+          "id": "M16_O03",
+          "line_id": "M16_O03_L001"
+        }
+      ],
+      "recovery": "Reset staged puzzle only, no timed death.",
+      "reward": "Concourse safety and technical evidence."
+    },
+    {
+      "id": "M17",
+      "chapter": 4,
+      "title": "The Lost Mail Car (35m)",
+      "previous": "M16",
+      "next": "X07",
+      "state": "Dead Letters dives 1/2 imported, PROOF_WRECK, corroborates sixty.",
+      "objectives": [
+        {
+          "kind": "dive",
+          "location": "West River Shore/Deep",
+          "task": "Gather Three Red Floats or read existing completed log",
+          "success": "certified flow record",
+          "speaker": "Nell",
+          "line": "Check the markers one by one, then surface.",
+          "id": "M17_O01",
+          "line_id": "M17_O01_L001"
+        },
+        {
+          "kind": "dive",
+          "location": "East Shore",
+          "task": "Inspect Torn Coupling via existing task or assisted mapping",
+          "success": "PROOF_WRECK",
+          "speaker": "Sal",
+          "line": "The wreck contradicts the paper. That's a fact we can measure.",
+          "id": "M17_O02",
+          "line_id": "M17_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Safe shoreline",
+          "task": "Compare car number and log independent corroboration",
+          "success": "wreck/flow verified without altering case sequence",
+          "speaker": "Bo",
+          "line": "The hooks are the same. The documents should be as well.",
+          "id": "M17_O03",
+          "line_id": "M17_O03_L001"
+        }
+      ],
+      "recovery": "Oxygen automatic recovery, optional separate salvage/task provenance.",
+      "reward": "Existing once-only salvage reward only if actually completed."
+    },
+    {
+      "id": "X07",
+      "chapter": 4,
+      "title": "The Ridge Survey (45m, after M17)",
+      "previous": "M17",
+      "next": "M18",
+      "state": "NATURAL_ANCHOR_PROOF, evidence bonus. Explains separation of natural overlap and private exploit in M38.",
+      "objectives": [
+        {
+          "kind": "navigate",
+          "location": "East Rock cave gate / chart",
+          "task": "Choose supported path to Glass Grotto or survey fallback",
+          "success": "gate entry or surface assisted review logged",
+          "speaker": "Ida",
+          "line": "Trust the chart. We don't need to visit the whole mountain.",
+          "id": "X07_O01",
+          "line_id": "X07_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Graph-connected cave marker",
+          "task": "Record dated survey mark before private apparatus",
+          "success": "NATURAL_ANCHOR_PROOF",
+          "speaker": "Nell",
+          "line": "Somebody found the mark before Meridian arrived.",
+          "id": "X07_O02",
+          "line_id": "X07_O02_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Chart verified exit",
+          "task": "Return safely and validate photo/log",
+          "success": "survey corroboration committed",
+          "speaker": "P",
+          "line": "The machine exploits the interval. It isn't the interval.",
+          "id": "X07_O03",
+          "line_id": "X07_O03_L001"
+        }
+      ],
+      "recovery": "Return via existing cave exit; no extra chamber completion forced.",
+      "reward": "Natural anchor evidence."
+    },
+    {
+      "id": "M18",
+      "chapter": 4,
+      "title": "The Four Chambers (40m, R4)",
+      "previous": "X07",
+      "next": "M19",
+      "state": "PROOF_CONTINUITY_1, R4 route, cave exit acknowledged. Esc returns safely; progress saved.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "West Rock or Old Quarry or East Rock",
+          "task": "Select law survey, street freight or independent accessible approach",
+          "success": "R4 route saved and actual gate selected",
+          "speaker": "P",
+          "line": "We'll use the route the chart can verify.",
+          "id": "M18_O01",
+          "line_id": "M18_O01_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Bell Pit / Pump Room / Deep Station / Echo Vault",
+          "task": "Traverse actual connected path with rope markers or guided alternative",
+          "success": "Meridian seal and car record observed",
+          "speaker": "Lena",
+          "line": "Hold onto the marked route. The chamber isn't going anywhere.",
+          "id": "M18_O02",
+          "line_id": "M18_O02_L001"
+        },
+        {
+          "kind": "inspect/navigate",
+          "location": "Safe exit",
+          "task": "Compare seal and exit via cave chart",
+          "success": "PROOF_CONTINUITY_1",
+          "speaker": "P",
+          "line": "A private seal on an old railway. That needs explaining.",
+          "id": "M18_O03",
+          "line_id": "M18_O03_L001"
+        }
+      ],
+      "recovery": "Esc exit and resume, route graph never invented; optional survey fallback available.",
+      "reward": "Field proof, no duplicate Dead Letters reward."
+    },
+    {
+      "id": "M19",
+      "chapter": 4,
+      "title": "The Train That Waited (35m)",
+      "previous": "M18",
+      "next": "X08",
+      "state": "TRAIN_READY, VALE_BOND evidence, original 1928 gate preparations.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Ironworks / Motor Row",
+          "task": "Acquire insulated joint and brake handle via existing workshop props",
+          "success": "parts confirmed",
+          "speaker": "Gus",
+          "line": "Nothing fits if you force it. Let the bench do the work.",
+          "id": "M19_O01",
+          "line_id": "M19_O01_L001"
+        },
+        {
+          "kind": "train",
+          "location": "Depot to Platform 7",
+          "task": "Drive repaired train through two marked stops or assisted stop tutorial",
+          "success": "two stop markers recorded",
+          "speaker": "Otis",
+          "line": "White line. Brake gently. Leave room for the people.",
+          "id": "M19_O02",
+          "line_id": "M19_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Platform 7",
+          "task": "Inspect warm lunch and ticket marked Vale",
+          "success": "TRAIN_READY and VALE_BOND",
+          "speaker": "P",
+          "line": "Someone paid for this before we knew where it was.",
+          "id": "M19_O03",
+          "line_id": "M19_O03_L001"
+        }
+      ],
+      "recovery": "Retry from last stop; no score gate.",
+      "reward": "Rail operation unlocked, evidence."
+    },
+    {
+      "id": "X08",
+      "chapter": 4,
+      "title": "The Night Shift (45m, after M19)",
+      "previous": "M19",
+      "next": "M20",
+      "state": "WORKER_LEDGER, crew support, recurring supplier contract. Corroborates modern fraud, establishes crew readiness.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "Motor Row / Foundry",
+          "task": "Review duplicate work order and choose bench or supplier delivery",
+          "success": "correct component signed for",
+          "speaker": "Bo",
+          "line": "One spare, one inspection, one receipt.",
+          "id": "X08_O01",
+          "line_id": "X08_O01_L001"
+        },
+        {
+          "kind": "drive",
+          "location": "Verified northern road / depot",
+          "task": "Transport authorized part, optional farm support order",
+          "success": "safe delivery accepted",
+          "speaker": "Anwar",
+          "line": "Don't race the trucks. The crew's waiting, not timing you.",
+          "id": "X08_O02",
+          "line_id": "X08_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Worker bench",
+          "task": "Confirm crew handled repair and original ledger copy",
+          "success": "WORKER_LEDGER and crew support",
+          "speaker": "P",
+          "line": "Let's pay for the thing that actually happened.",
+          "id": "X08_O03",
+          "line_id": "X08_O03_L001"
+        }
+      ],
+      "recovery": "Road rerouting and repair job fallback if route unavailable.",
+      "reward": "Regular contractor/delivery pay, no duplication."
+    },
+    {
+      "id": "M20",
+      "chapter": 4,
+      "title": "The Meridian Room (40m)",
+      "previous": "X08",
+      "next": "M21",
+      "state": "CONSPIRACY_REVEALED, three evidence pillars acquired, next phase unlock; first public proof strength.",
+      "objectives": [
+        {
+          "kind": "talk",
+          "location": "Council / Meridian briefing",
+          "task": "Hear public resilience pitch and compare proof pillars",
+          "success": "minimum core pillars reviewed",
+          "speaker": "Ward",
+          "line": "You see the records. I see residents who need a future.",
+          "id": "M20_O01",
+          "line_id": "M20_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Private review area",
+          "task": "Present consented or anonymous corroboration; hear Vale's role",
+          "success": "Iris decision honored and conspiracy known",
+          "speaker": "Vale",
+          "line": "I paid for the rail. I didn't authorize replacing land records.",
+          "id": "M20_O02",
+          "line_id": "M20_O02_L001"
+        },
+        {
+          "kind": "escort",
+          "location": "Council exit",
+          "task": "Guide residents during staged brief outage to safe marker",
+          "success": "CONSPIRACY_REVEALED and exit clear",
+          "speaker": "P",
+          "line": "Let's finish the argument when everyone is outside.",
+          "id": "M20_O03",
+          "line_id": "M20_O03_L001"
+        }
+      ],
+      "recovery": "If source unavailable use existing independent copies; safe reset.",
+      "reward": "Public proof opportunity, no instant conviction."
+    },
+    {
+      "id": "M21",
+      "chapter": 5,
+      "title": "Room Zero (25m)",
+      "previous": "M20",
+      "next": "X09",
+      "state": "HOUSING_1, Nia case decision, privacy. No photographing vulnerable people without consent.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Westbrook / The Hill",
+          "task": "Compare occupied room count with plan and bread orders",
+          "success": "HOUSING_1 via signed or anonymous account",
+          "speaker": "Nia",
+          "line": "Room zero has a bed. Start counting there.",
+          "id": "M21_O01",
+          "line_id": "M21_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Mrs Soto consented meeting",
+          "task": "Offer signed statement or enclosed occupancy claim",
+          "success": "consent recorded without revealing name",
+          "speaker": "Mrs Soto",
+          "line": "I need a room, not everybody knowing what happened.",
+          "id": "M21_O02",
+          "line_id": "M21_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Council desk",
+          "task": "Compare both proposals and correct count",
+          "success": "housing discrepancy validated",
+          "speaker": "Vale",
+          "line": "The number was wrong. That is on the plan, not the people.",
+          "id": "M21_O03",
+          "line_id": "M21_O03_L001"
+        }
+      ],
+      "recovery": "Use anonymous count and source fallback.",
+      "reward": "Housing proof, resident trust."
+    },
+    {
+      "id": "X09",
+      "chapter": 5,
+      "title": "Every Name on the List (45m, after M21)",
+      "previous": "M21",
+      "next": "M22",
+      "state": "NEIGHBORHOOD_SAMPLE, genuine housing consent, extra electorate connection for M37.",
+      "objectives": [
+        {
+          "kind": "choice",
+          "location": "Hill/Dixwell/Whitneyville/Dwight",
+          "task": "Choose two neighborhoods, survey volunteered aggregate routes",
+          "success": "two district samples validated",
+          "speaker": "Tess",
+          "line": "Ask first, then offer a lift.",
+          "id": "X09_O01",
+          "line_id": "X09_O01_L001"
+        },
+        {
+          "kind": "drive/talk",
+          "location": "Harbor Park or agreed outdoor site",
+          "task": "Bring consenting residents or accepted records",
+          "success": "meeting complete without sport win",
+          "speaker": "Volunteer",
+          "line": "I can't stay for the game, but here's my statement.",
+          "id": "X09_O02",
+          "line_id": "X09_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Nia meeting",
+          "task": "Compare actual aggregate with budget",
+          "success": "NEIGHBORHOOD_SAMPLE",
+          "speaker": "Nia",
+          "line": "Now we can argue about a number that's real.",
+          "id": "X09_O03",
+          "line_id": "X09_O03_L001"
+        }
+      ],
+      "recovery": "Remote records route, rebook if time unavailable.",
+      "reward": "Community network/civic corroboration."
+    },
+    {
+      "id": "M22",
+      "chapter": 5,
+      "title": "Who Gets the Shore? (30m, R5)",
+      "previous": "X09",
+      "next": "M23",
+      "state": "BOND_LEDGER and R5; optional certified accounting vs independent leverage.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Council / Law & Disorder OR Nine Bells meeting",
+          "task": "LAW review permitted bond archive; STREET meet willing supplier; independent public archive",
+          "success": "route source documented",
+          "speaker": "Lena",
+          "line": "Same signature. Two different years.",
+          "id": "M22_O01",
+          "line_id": "M22_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Approved meeting space",
+          "task": "Match V.V. initials to rail joint and account",
+          "success": "BOND_LEDGER",
+          "speaker": "P",
+          "line": "The debt belongs to a person, not a legend.",
+          "id": "M22_O02",
+          "line_id": "M22_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Holt/Mercer or archive debrief",
+          "task": "Keep independent copy or certified review under source permission",
+          "success": "R5 and provenance saved",
+          "speaker": "P",
+          "line": "I want a record someone else can check.",
+          "id": "M22_O03",
+          "line_id": "M22_O03_L001"
+        }
+      ],
+      "recovery": "Venue alternative if Nine Bells closed; no mandatory golf or dress purchase.",
+      "reward": "Independent procurement proof."
+    },
+    {
+      "id": "M23",
+      "chapter": 5,
+      "title": "The People Who Pay (30m)",
+      "previous": "M22",
+      "next": "M24",
+      "state": "FERN_SECURED, MARKET_PLAN, ally endorsements. Criminal support does not automatically erase affordable-housing protections.",
+      "objectives": [
+        {
+          "kind": "talk",
+          "location": "Fern / Dixwell / Grand Avenue",
+          "task": "Meet three traders or permitted signatures and review closure notice",
+          "success": "FERN_SECURED plan ready",
+          "speaker": "Kit",
+          "line": "The thank-you at the bottom feels like an insult.",
+          "id": "M23_O01",
+          "line_id": "M23_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Fern or tenant board",
+          "task": "Choose existing ownership/signature route, lawful guarantee, or explicitly repayable Mercer contract",
+          "success": "chosen obligation and tenant protection stored",
+          "speaker": "Ada",
+          "line": "Put the cost on paper. Don't sell a promise twice.",
+          "id": "M23_O02",
+          "line_id": "M23_O02_L001"
+        },
+        {
+          "kind": "job",
+          "location": "Northfield / supplier",
+          "task": "Arrange reclaimed stock or contractor selection",
+          "success": "MARKET_PLAN ready",
+          "speaker": "Wren",
+          "line": "A repaired shop is only useful when somebody can afford it.",
+          "id": "M23_O03",
+          "line_id": "M23_O03_L001"
+        }
+      ],
+      "recovery": "No mandatory purchase; tenant signature or grant route.",
+      "reward": "Tenant/market endorsement and documented cost."
+    },
+    {
+      "id": "M24",
+      "chapter": 5,
+      "title": "A Good Dry Roof (35m)",
+      "previous": "M23",
+      "next": "X10",
+      "state": "HOUSING_DELIVERED, REAL_BUDGET, Wren/Nia endorsements, construction records and recurring businesses. Nia case phases update idempotently.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Depot / Old Town",
+          "task": "Inspect sorting hall and actual infrastructure access",
+          "success": "safe viable plan logged",
+          "speaker": "Nia",
+          "line": "The roof's there. We need heat and doors.",
+          "id": "M24_O01",
+          "line_id": "M24_O01_L001"
+        },
+        {
+          "kind": "choice/job",
+          "location": "Northfield/Motor Row",
+          "task": "Choose salvage boiler now or quieter grant later, supply materials using existing jobs",
+          "success": "temporary housing and supply plan committed",
+          "speaker": "Gus",
+          "line": "One makes noise this week. The other takes longer.",
+          "id": "M24_O02",
+          "line_id": "M24_O02_L001"
+        },
+        {
+          "kind": "build/inspect",
+          "location": "Historic arcade / sorting hall",
+          "task": "Use existing build or repair stages, inspect actual rooms",
+          "success": "HOUSING_DELIVERED and REAL_BUDGET",
+          "speaker": "P",
+          "line": "The work's only done when the room works.",
+          "id": "M24_O03",
+          "line_id": "M24_O03_L001"
+        }
+      ],
+      "recovery": "Grant/crew route if cash short; save planned lots before commit.",
+      "reward": "Existing construction costs/lot effects, Wren/Nia endorsements."
+    },
+    {
+      "id": "X10",
+      "chapter": 5,
+      "title": "A Benefit for Room Zero (45m, after M24)",
+      "previous": "M24",
+      "next": "M25",
+      "state": "BENEFIT_COMPLETE, volunteer network, no forced money payment. M37 endorsements/aid context.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "Lyric / Harbor Park, stadium only if audited",
+          "task": "Arrange equipment, volunteers and receipts using existing delivery/soundcheck",
+          "success": "safe event setup complete",
+          "speaker": "Remy",
+          "line": "The light goes on before the doors open.",
+          "id": "X10_O01",
+          "line_id": "X10_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Benefit desk",
+          "task": "Choose transparent free-entry donations or sponsor terms",
+          "success": "ledger records real permitted funds",
+          "speaker": "Nia",
+          "line": "Every contribution pays for a roof, not a campaign poster.",
+          "id": "X10_O02",
+          "line_id": "X10_O02_L001"
+        },
+        {
+          "kind": "outing/talk",
+          "location": "Event exit",
+          "task": "Optional sport/music session, verify totals and thank volunteers",
+          "success": "BENEFIT_COMPLETE",
+          "speaker": "Bea",
+          "line": "We can announce the work without announcing people's names.",
+          "id": "X10_O03",
+          "line_id": "X10_O03_L001"
+        }
+      ],
+      "recovery": "If stadium/event tech absent use court or small venue; no payout duplication.",
+      "reward": "Civic volunteer network, no money required."
+    },
+    {
+      "id": "M25",
+      "chapter": 5,
+      "title": "The Offer (30m)",
+      "previous": "X10",
+      "next": "M26",
+      "state": "POLITICAL_INTENT, EARTH_GRAPH; 1928 transit unlocked.",
+      "objectives": [
+        {
+          "kind": "talk",
+          "location": "Green / East Ridge",
+          "task": "Hear Vale's father and separate legitimate housing needs from Meridian",
+          "success": "safeguard intention recorded",
+          "speaker": "Vale",
+          "line": "I wanted my father back, not a different city.",
+          "id": "M25_O01",
+          "line_id": "M25_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Green civic meeting",
+          "task": "Negotiate safeguards, organize trust, bid for civic administration, or build independent/street caucus",
+          "success": "POLITICAL_INTENT (not locked)",
+          "speaker": "P",
+          "line": "No deal that puts the machine in somebody else's hands.",
+          "id": "M25_O02",
+          "line_id": "M25_O02_L001"
+        },
+        {
+          "kind": "train",
+          "location": "Union terminal",
+          "task": "Prepare stable transit and take name card",
+          "success": "1928 crossing authorized",
+          "speaker": "Lena",
+          "line": "Take your name with you. The platform will still be there.",
+          "id": "M25_O03",
+          "line_id": "M25_O03_L001"
+        }
+      ],
+      "recovery": "Repeat consultation; no irreversible vote before finale.",
+      "reward": "1928 chapter unlocked."
+    },
+    {
+      "id": "M26",
+      "chapter": 6,
+      "title": "Number Seven (30m)",
+      "previous": "M25",
+      "next": "X11",
+      "state": "PASSENGER_ROSTER, VALE_SR_SEEN. No rescue finished yet.",
+      "objectives": [
+        {
+          "kind": "navigate",
+          "location": "1928 Union",
+          "task": "Meet period staff and Victor Sr.; confirm held train",
+          "success": "VALE_SR_SEEN",
+          "speaker": "Victor Sr.",
+          "line": "The route is closed for a reason. Don't change that.",
+          "id": "M26_O01",
+          "line_id": "M26_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Number Seven",
+          "task": "Verify coaches, mail van and passenger count",
+          "success": "PASSENGER_ROSTER",
+          "speaker": "Otis",
+          "line": "Let them wait inside the safe markers.",
+          "id": "M26_O02",
+          "line_id": "M26_O02_L001"
+        },
+        {
+          "kind": "talk/escort",
+          "location": "Platform",
+          "task": "Ask consent for names and guide groups to waiting area",
+          "success": "manifest protected and groups logged",
+          "speaker": "P",
+          "line": "We keep the people before the paperwork.",
+          "id": "M26_O03",
+          "line_id": "M26_O03_L001"
+        }
+      ],
+      "recovery": "Redo manifest with help; no passenger harm required.",
+      "reward": "Roster, period route."
+    },
+    {
+      "id": "X11",
+      "chapter": 6,
+      "title": "Four Seats on Number Seven (45m, after M26)",
+      "previous": "M26",
+      "next": "M27",
+      "state": "PASSENGER_STORIES, four callbacks, roster context.",
+      "objectives": [
+        {
+          "kind": "talk",
+          "location": "1928 platform",
+          "task": "Meet Margaret, Elsie, Arthur, Sam via staged interactions",
+          "success": "four volunteered entries match roster",
+          "speaker": "Margaret",
+          "line": "I can wait. I just need to know someone knows I'm here.",
+          "id": "X11_O01",
+          "line_id": "X11_O01_L001"
+        },
+        {
+          "kind": "job",
+          "location": "Period market / waiting room",
+          "task": "Bring approved food and locate key drawing in station log",
+          "success": "supplies handed out and waiting route checked",
+          "speaker": "Sam",
+          "line": "If you see the cook, tell her I'm keeping my seat.",
+          "id": "X11_O02",
+          "line_id": "X11_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Platform lamp",
+          "task": "Confirm four stories recorded without increasing count",
+          "success": "PASSENGER_STORIES",
+          "speaker": "P",
+          "line": "I'll remember your names when the clock doesn't.",
+          "id": "X11_O03",
+          "line_id": "X11_O03_L001"
+        }
+      ],
+      "recovery": "Assist route and optional consented record variants.",
+      "reward": "Four scripted callbacks for rescue/epilogue."
+    },
+    {
+      "id": "M27",
+      "chapter": 6,
+      "title": "A Name in Lead (35m, R6)",
+      "previous": "X11",
+      "next": "M28",
+      "state": "PRINT_CHOICE warning/names, archival consequence. Pearl case.",
+      "objectives": [
+        {
+          "kind": "puzzle",
+          "location": "1928 Print works / signal box",
+          "task": "Match type plate and telegram warning",
+          "success": "verified packet ready",
+          "speaker": "Pearl",
+          "line": "The warning's correct. The names are correct. Choose the space on the page.",
+          "id": "M27_O01",
+          "line_id": "M27_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Press desk",
+          "task": "Print warning or passenger names; keep alternate sealed record",
+          "success": "PRINT_CHOICE committed",
+          "speaker": "Ruth",
+          "line": "What doesn't get printed can still be preserved.",
+          "id": "M27_O02",
+          "line_id": "M27_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Mail record",
+          "task": "Seal alternative information and confirm duplicate archive",
+          "success": "historical proof not lost",
+          "speaker": "P",
+          "line": "We'll need both versions when we get back.",
+          "id": "M27_O03",
+          "line_id": "M27_O03_L001"
+        }
+      ],
+      "recovery": "Try again, no incorrect permanent press result.",
+      "reward": "Print proof and downstream news variation."
+    },
+    {
+      "id": "M28",
+      "chapter": 6,
+      "title": "The Kitchen Before Eddie (40m)",
+      "previous": "M27",
+      "next": "M29",
+      "state": "ORIGINAL_TRUST_SIGNED, ADA_FARE, market future anchors. Present Eddie inherits promise.",
+      "objectives": [
+        {
+          "kind": "job",
+          "location": "1928 Exchange / Florist / waterfront",
+          "task": "Use existing delivery/market interaction to bring flowers and supply",
+          "success": "kitchen opening support",
+          "speaker": "Cook",
+          "line": "I can make a home for a table if I can keep the door.",
+          "id": "M28_O01",
+          "line_id": "M28_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Survey stone and pier",
+          "task": "Match legal boundary and marigold seal",
+          "success": "trust boundary checked",
+          "speaker": "Ada",
+          "line": "One dollar. A small price for a long obligation.",
+          "id": "M28_O02",
+          "line_id": "M28_O02_L001"
+        },
+        {
+          "kind": "choice/inspect",
+          "location": "Deed signature",
+          "task": "Sign trust on behalf of all under original puzzle",
+          "success": "ORIGINAL_TRUST_SIGNED and ADA_FARE",
+          "speaker": "P",
+          "line": "It belongs to the people who have to live here.",
+          "id": "M28_O03",
+          "line_id": "M28_O03_L001"
+        }
+      ],
+      "recovery": "Use hint then assisted signature; no personal money required.",
+      "reward": "Historical title anchor."
+    },
+    {
+      "id": "M29",
+      "chapter": 6,
+      "title": "Exposure Seven (35m)",
+      "previous": "M28",
+      "next": "X12",
+      "state": "PHOTO_CREATED, RUTH_ANCHOR, June/Ruth trust.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Bell darkroom",
+          "task": "Load plate, read June's letter and check date",
+          "success": "Ruth plate ready",
+          "speaker": "Ruth",
+          "line": "Keep your hand steady. It's a photograph, not a confession.",
+          "id": "M29_O01",
+          "line_id": "M29_O01_L001"
+        },
+        {
+          "kind": "photo",
+          "location": "Pier seventh nail",
+          "task": "Wait/assist tide line and match framing of customized player",
+          "success": "PHOTO_CREATED",
+          "speaker": "P",
+          "line": "I know this picture. Now I know why I'm in it.",
+          "id": "M29_O02",
+          "line_id": "M29_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Ferry / private packet",
+          "task": "Add message to June or preserve plate exclusively",
+          "success": "RUTH_ANCHOR and chosen message",
+          "speaker": "Ruth",
+          "line": "Tell her I didn't forget the address.",
+          "id": "M29_O03",
+          "line_id": "M29_O03_L001"
+        }
+      ],
+      "recovery": "Replay exposure/assist; skip grants exact photo once.",
+      "reward": "Photo and relationship anchor."
+    },
+    {
+      "id": "X12",
+      "chapter": 6,
+      "title": "Letters for Tomorrow (45m, after M29)",
+      "previous": "M29",
+      "next": "M30",
+      "state": "LETTER_ORIGIN, PUBLIC_SUMMARY_OR_PRIVATE_COPY; proof bonus only.",
+      "objectives": [
+        {
+          "kind": "puzzle",
+          "location": "1928 Print works",
+          "task": "Make sealed archive and willing family copies",
+          "success": "LETTER_ORIGIN",
+          "speaker": "Pearl",
+          "line": "One copy for the door. One for the future.",
+          "id": "X12_O01",
+          "line_id": "X12_O01_L001"
+        },
+        {
+          "kind": "job",
+          "location": "Period mail carriage / terminal",
+          "task": "Deliver packet through actual venue interaction",
+          "success": "packet delivery event separate from existing Dead Letters",
+          "speaker": "Ruth",
+          "line": "Keep the names sealed unless they asked otherwise.",
+          "id": "X12_O02",
+          "line_id": "X12_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Platform",
+          "task": "Select non-sensitive public summary or private copy",
+          "success": "letter preference; existing Dead Letters outcome untouched",
+          "speaker": "P",
+          "line": "The promises survive even when the names stay private.",
+          "id": "X12_O03",
+          "line_id": "X12_O03_L001"
+        }
+      ],
+      "recovery": "If optional case completed use existing evidence recap, not repeat reward.",
+      "reward": "Historical corroboration."
+    },
+    {
+      "id": "M30",
+      "chapter": 6,
+      "title": "The Broken Bridge (40m)",
+      "previous": "X12",
+      "next": "M31",
+      "state": "HISTORY_VISITED, STABILITY_KNOWLEDGE, new print reading, full return. Ending still ahead.",
+      "objectives": [
+        {
+          "kind": "puzzle",
+          "location": "1928 Union / Relay",
+          "task": "Separate fictional safe route from repeating clock pulse",
+          "success": "STABILITY_KNOWLEDGE",
+          "speaker": "Victor Sr.",
+          "line": "Keep the lamps on. The other circuit can wait.",
+          "id": "M30_O01",
+          "line_id": "M30_O01_L001"
+        },
+        {
+          "kind": "escort/train",
+          "location": "Platform to return route",
+          "task": "Guide groups to waiting markers and ride return transition",
+          "success": "HISTORY_VISITED and safe return",
+          "speaker": "Ruth",
+          "line": "Take the paper. We'll be here when you have the route.",
+          "id": "M30_O02",
+          "line_id": "M30_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Present Union",
+          "task": "Compare completed newspaper and remembered note",
+          "success": "new reading preserved",
+          "speaker": "Lena",
+          "line": "It arrived wet, but the date's still legible.",
+          "id": "M30_O03",
+          "line_id": "M30_O03_L001"
+        }
+      ],
+      "recovery": "Checkpoint before pulse; no passenger loss; return assist.",
+      "reward": "Historical transit complete."
+    },
+    {
+      "id": "M31",
+      "chapter": 7,
+      "title": "The Wrong Rain (25m)",
+      "previous": "M30",
+      "next": "X13",
+      "state": "WEATHER_WARNING, Dead Letters dive 3, PROOF_IDENTITY_1. Weather case begins physical response.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Northfield / Hillhouse Observatory",
+          "task": "Compare real storm forecast and repeated signal",
+          "success": "WEATHER_WARNING",
+          "speaker": "Cal",
+          "line": "The rain is real. The extra chime is a different problem.",
+          "id": "M31_O01",
+          "line_id": "M31_O01_L001"
+        },
+        {
+          "kind": "dive/inspect",
+          "location": "Lake Sterling before weather closure",
+          "task": "Review A Negative in Silver or use shore assisted recovery",
+          "success": "PROOF_IDENTITY_1",
+          "speaker": "Nell",
+          "line": "Once the storm starts, we're staying out of the water.",
+          "id": "M31_O02",
+          "line_id": "M31_O02_L001"
+        },
+        {
+          "kind": "photo",
+          "location": "Tern Point or safe observer site",
+          "task": "Record ordinary behavior / compare data then issue warning",
+          "success": "safe weather plan",
+          "speaker": "Ida",
+          "line": "We can prepare without pretending we know everything.",
+          "id": "M31_O03",
+          "line_id": "M31_O03_L001"
+        }
+      ],
+      "recovery": "If storm active close dive and use assisted recovered record.",
+      "reward": "Weather warning and final optional dive proof."
+    },
+    {
+      "id": "X13",
+      "chapter": 7,
+      "title": "Safe Haven (45m, after M31)",
+      "previous": "M31",
+      "next": "M32",
+      "state": "HABITAT_READY, visitor safety, optional Field Notes records untouched.",
+      "objectives": [
+        {
+          "kind": "choice",
+          "location": "Stillwater / Canopy / Emerald Basin",
+          "task": "Choose one protected venue, collect permission and site closure info",
+          "success": "safe destination picked",
+          "speaker": "Keeper",
+          "line": "Visitors belong on the path, not in the paddock.",
+          "id": "X13_O01",
+          "line_id": "X13_O01_L001"
+        },
+        {
+          "kind": "job",
+          "location": "Venue entrance",
+          "task": "Deliver existing supplies to staff and guide visitors safely",
+          "success": "staff handoff and visitor closure verified",
+          "speaker": "P",
+          "line": "We'll work from the gate. The keeper handles the animals.",
+          "id": "X13_O02",
+          "line_id": "X13_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Roadside / Juniper",
+          "task": "Log observation only if available and report all-clear for visitor route",
+          "success": "HABITAT_READY",
+          "speaker": "Cal",
+          "line": "The field note matters. It doesn't have to be a rare sighting.",
+          "id": "X13_O03",
+          "line_id": "X13_O03_L001"
+        }
+      ],
+      "recovery": "Protected habitat locked; use entrance or remote logistics alternative.",
+      "reward": "Wildlife supervisor support; optional sighting saved through actual Field Notes."
+    },
+    {
+      "id": "M32",
+      "chapter": 7,
+      "title": "Keep People Moving (30m, R7)",
+      "previous": "X13",
+      "next": "M33",
+      "state": "RESCUED_RESIDENTS, R7, equitable vs restricted aid. Each route different crew and destination; common safe shelter outcome.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Quinnipiac Meadows / Long Wharf / Hill",
+          "task": "LAW authorized shuttle/Medic/Ferry; STREET aid van; independent mutual aid",
+          "success": "R7 crew and route selected",
+          "speaker": "Tess",
+          "line": "Take the marked road. We'll call if it changes.",
+          "id": "M32_O01",
+          "line_id": "M32_O01_L001"
+        },
+        {
+          "kind": "escort/job",
+          "location": "Safe shelter and public stop",
+          "task": "Transport residents/supplies, fair or preferential access choice explicit",
+          "success": "RESCUED_RESIDENTS and aid decision stored",
+          "speaker": "Nia",
+          "line": "Nobody gets skipped because they're not on a donor's list.",
+          "id": "M32_O02",
+          "line_id": "M32_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Shelter intake",
+          "task": "Confirm safety and report remaining needs privately",
+          "success": "shelter log active",
+          "speaker": "P",
+          "line": "They're warm and dry. Now what still needs doing?",
+          "id": "M32_O03",
+          "line_id": "M32_O03_L001"
+        }
+      ],
+      "recovery": "Staged road closure reroutes; rebook vehicle; no wading/flying in storm.",
+      "reward": "Existing rescue/contract rewards, equitable aid support."
+    },
+    {
+      "id": "M33",
+      "chapter": 7,
+      "title": "Above the Waterline (30m)",
+      "previous": "M32",
+      "next": "X14",
+      "state": "ROUTE_MAP, civilian rescue capacity bonus; no skill gate based on personal aircraft.",
+      "objectives": [
+        {
+          "kind": "choice",
+          "location": "Regional airport / East Ridge",
+          "task": "Select safe weather-lull flight survey or ground observation route",
+          "success": "valid route selected",
+          "speaker": "Cal",
+          "line": "A safe ground picture is just as useful.",
+          "id": "M33_O01",
+          "line_id": "M33_O01_L001"
+        },
+        {
+          "kind": "photo/navigate",
+          "location": "Audited markers",
+          "task": "Mark three passable emergency routes from flight or ground",
+          "success": "ROUTE_MAP complete",
+          "speaker": "Remy",
+          "line": "Don't turn the map into a stunt video.",
+          "id": "M33_O02",
+          "line_id": "M33_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Weather contact",
+          "task": "Submit markers and crew guidance",
+          "success": "rescue capacity bonus",
+          "speaker": "P",
+          "line": "Use the roads marked open. Check before you dispatch.",
+          "id": "M33_O03",
+          "line_id": "M33_O03_L001"
+        }
+      ],
+      "recovery": "If flight/weather unavailable switch ground without penalty.",
+      "reward": "Safe transport route and capacity."
+    },
+    {
+      "id": "X14",
+      "chapter": 7,
+      "title": "First Light After the Storm (45m, after M33)",
+      "previous": "M33",
+      "next": "M34",
+      "state": "EARLY_REPAIRS, retained repair ledger, civic crew support, no requirement for full disaster overhaul.",
+      "objectives": [
+        {
+          "kind": "choice/job",
+          "location": "Meadows / Hill / Silver Beach",
+          "task": "Select two safe civil repair or food deliveries",
+          "success": "actual damaged status or authored proxy verified",
+          "speaker": "Repair lead",
+          "line": "Don't enter the footprint. We can meet you outside.",
+          "id": "X14_O01",
+          "line_id": "X14_O01_L001"
+        },
+        {
+          "kind": "build/job",
+          "location": "Existing contractor / farm supply",
+          "task": "Complete staged job inspection or delivery and record costs",
+          "success": "EARLY_REPAIRS",
+          "speaker": "Nia",
+          "line": "Write down who's warm now, not what looks good in a photo.",
+          "id": "X14_O02",
+          "line_id": "X14_O02_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Safe occupied site",
+          "task": "Confirm light/heat or delivered goods, report ordinary status",
+          "success": "crew support and repair ledger",
+          "speaker": "P",
+          "line": "One small thing works again.",
+          "id": "X14_O03",
+          "line_id": "X14_O03_L001"
+        }
+      ],
+      "recovery": "If reconstruction not persistent use authored stage receipt; never delete user building.",
+      "reward": "Regular contract reward once, civic support."
+    },
+    {
+      "id": "M34",
+      "chapter": 7,
+      "title": "Your Own Voice (30m)",
+      "previous": "X14",
+      "next": "M35",
+      "state": "IDENTITY_RECOVERED, LAST_PASSENGER_KNOWN; personal memory choice. No alternate background forced onto player appearance.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Record shop / lake evidence",
+          "task": "Compare existing recording copies and submerged bell",
+          "success": "own voice authenticated",
+          "speaker": "Sol",
+          "line": "It isn't a guess. The two recordings agree.",
+          "id": "M34_O01",
+          "line_id": "M34_O01_L001"
+        },
+        {
+          "kind": "inspect",
+          "location": "Fairhaven suitcase and manifest",
+          "task": "Recover fixed job papers and absent return time",
+          "success": "IDENTITY_RECOVERED, LAST_PASSENGER_KNOWN",
+          "speaker": "June",
+          "line": "You knew what was wrong with the bridge before you came here.",
+          "id": "M34_O02",
+          "line_id": "M34_O02_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Frankie / June",
+          "task": "Record consented testimony publicly or preserve private memory with verifiable facts",
+          "success": "memory privacy choice",
+          "speaker": "P",
+          "line": "I can tell the truth without selling every piece of it.",
+          "id": "M34_O03",
+          "line_id": "M34_O03_L001"
+        }
+      ],
+      "recovery": "Replay recording or transcript, safe private route.",
+      "reward": "Full fixed background recall."
+    },
+    {
+      "id": "M35",
+      "chapter": 7,
+      "title": "The Sixty (35m)",
+      "previous": "M34",
+      "next": "M36",
+      "state": "PASSENGERS_SAFE=60, VICTOR_SR_SAFE, VALE_NOTE, TRUST_CLAUSE_MATURE. P still last responsible passenger; Ward can no longer claim occupancy fiction, but her replacement machinery remains.",
+      "objectives": [
+        {
+          "kind": "train/puzzle",
+          "location": "Union / Platform 7",
+          "task": "Return with stable route and marked safety passage",
+          "success": "rescue route authorized",
+          "speaker": "Anwar",
+          "line": "We're opening the safe route, not the clock circuit.",
+          "id": "M35_O01",
+          "line_id": "M35_O01_L001"
+        },
+        {
+          "kind": "escort",
+          "location": "Platform group checkpoints",
+          "task": "Count all sixty and guide groups via original safe direction",
+          "success": "PASSENGERS_SAFE=60 and Victor Sr. safe or confirmed escort",
+          "speaker": "Ruth",
+          "line": "Count again. We don't leave someone because the list looks complete.",
+          "id": "M35_O02",
+          "line_id": "M35_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Present Union",
+          "task": "Deliver note and verify status of engineer",
+          "success": "VALE_NOTE and trust mature",
+          "speaker": "Vale",
+          "line": "He was holding the door. I wish I'd understood that earlier.",
+          "id": "M35_O03",
+          "line_id": "M35_O03_L001"
+        }
+      ],
+      "recovery": "Retry from previous group checkpoint; no loss/forced sacrifice.",
+      "reward": "60 released, trust condition."
+    },
+    {
+      "id": "M36",
+      "chapter": 8,
+      "title": "Dead Air (25m)",
+      "previous": "M35",
+      "next": "X15",
+      "state": "EVIDENCE_RATING calculated, public support allocated; optional public/private Dead Letters outcome honored.",
+      "objectives": [
+        {
+          "kind": "puzzle",
+          "location": "Lyric / Frequency",
+          "task": "Choose reviewable historical, physical/signal, procurement and impact proof",
+          "success": "rating 0–4 calculated",
+          "speaker": "Bea",
+          "line": "A strong claim needs a record someone else can check.",
+          "id": "M36_O01",
+          "line_id": "M36_O01_L001"
+        },
+        {
+          "kind": "choice/talk",
+          "location": "Public hearing",
+          "task": "Choose consented witness, physical anonymous route, or alternate record",
+          "success": "hearing proof with privacy flags",
+          "speaker": "P",
+          "line": "The figures matter. The person's address doesn't belong on air.",
+          "id": "M36_O02",
+          "line_id": "M36_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Hearing exit",
+          "task": "Hear Ward's response and resolve limited proof transparently",
+          "success": "EVIDENCE_RATING recorded",
+          "speaker": "Mira",
+          "line": "We'll publish what is supported, and say what isn't.",
+          "id": "M36_O03",
+          "line_id": "M36_O03_L001"
+        }
+      ],
+      "recovery": "Replay choices, insufficient proof unlocks trustee fallback; no conviction claim.",
+      "reward": "Civic rating; no false testimony."
+    },
+    {
+      "id": "X15",
+      "chapter": 8,
+      "title": "Witnesses, Not Pawns (40m, after M36)",
+      "previous": "M36",
+      "next": "M37",
+      "state": "WITNESS_REVIEW_COMPLETE, alliance changes, alternate evidence rating update. The vote later uses current eligibility.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Council OR Depot/Side B OR independent meeting",
+          "task": "Review willing witness and obligations with law/street/independent team",
+          "success": "reviewable proof and consent validated",
+          "speaker": "Iris",
+          "line": "I can tell you what I saw. You can't decide what I said.",
+          "id": "X15_O01",
+          "line_id": "X15_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Neutral review point",
+          "task": "Keep Mercer agreement, exit with consequences, or choose independent oversight",
+          "success": "active alliance and proof disposition saved",
+          "speaker": "P",
+          "line": "I won't hand anyone an unchecked version of the same power.",
+          "id": "X15_O02",
+          "line_id": "X15_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Election contact",
+          "task": "Recalculate evidence and summarize available options",
+          "success": "WITNESS_REVIEW_COMPLETE",
+          "speaker": "Holt",
+          "line": "A case can move forward without a promise about the verdict.",
+          "id": "X15_O03",
+          "line_id": "X15_O03_L001"
+        }
+      ],
+      "recovery": "If witness declines use verified anonymous copy, fallback always.",
+      "reward": "Eligibility updated; no forced betrayal."
+    },
+    {
+      "id": "M37",
+      "chapter": 8,
+      "title": "The Vote That Counts (20m)",
+      "previous": "X15",
+      "next": "M38",
+      "state": "PROVISIONAL_GOVERNANCE and choices, no world mutation until safe commit in M38/M40.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Green / Council",
+          "task": "Review physical plans, accountable budgets and existing endorsements",
+          "success": "eligible civic choices shown with locks",
+          "speaker": "Wren",
+          "line": "The city has to have somewhere for people to meet.",
+          "id": "M37_O01",
+          "line_id": "M37_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Election app",
+          "task": "Choose green, vale, mayor, shadow or trustee according to explicit requirements",
+          "success": "PROVISIONAL_GOVERNANCE saved",
+          "speaker": "P",
+          "line": "What can the people hold us to tomorrow?",
+          "id": "M37_O02",
+          "line_id": "M37_O02_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Council/Union route",
+          "task": "Confirm provisional notice and stop before lot mutation",
+          "success": "final commit deferred",
+          "speaker": "Nia",
+          "line": "A vote doesn't finish the roof.",
+          "id": "M37_O03",
+          "line_id": "M37_O03_L001"
+        }
+      ],
+      "recovery": "If ineligible use voluntary remaining cases or trustee; reopen if M38 changes alliance.",
+      "reward": "Provisional political plan, no premature changes."
+    },
+    {
+      "id": "M38",
+      "chapter": 8,
+      "title": "Cut the Loop (35m, R8)",
+      "previous": "M37",
+      "next": "X16",
+      "state": "MERIDIAN_OFF, fate_Ward exposed/discredited/leverage/referral based evidence, STABILITY; Shadow path may be revoked if switched evidence handoff before ratification. Never let Ward retain unilateral control.",
+      "objectives": [
+        {
+          "kind": "branch",
+          "location": "Council/Relay OR Depot/Relay OR community survey",
+          "task": "Choose actual legal closure, street duplicated leverage, or independent witnessed isolation",
+          "success": "R8 and permission/corroboration recorded",
+          "speaker": "Ward",
+          "line": "Every record has a price. You already learned that.",
+          "id": "M38_O01",
+          "line_id": "M38_O01_L001"
+        },
+        {
+          "kind": "puzzle",
+          "location": "Relay / Platform",
+          "task": "Complete fictional separation while preserving lamp and passenger route",
+          "success": "MERIDIAN_OFF, STABILITY",
+          "speaker": "Anwar",
+          "line": "The lights stay on. The private authorization doesn't.",
+          "id": "M38_O02",
+          "line_id": "M38_O02_L001"
+        },
+        {
+          "kind": "choice/talk",
+          "location": "Safe debrief",
+          "task": "Refer evidence, retain legitimate review, or street leverage; recalculate civic eligibility",
+          "success": "chosen Ward disposition stored",
+          "speaker": "P",
+          "line": "The city doesn't need another person who can rewrite it.",
+          "id": "M38_O03",
+          "line_id": "M38_O03_L001"
+        }
+      ],
+      "recovery": "Reset puzzle checkpoint; choose assisted controls; if Shadow locked re-open ballot.",
+      "reward": "Exploit disabled, final choices unlocked."
+    },
+    {
+      "id": "X16",
+      "chapter": 8,
+      "title": "The All-Clear (35m, after M38)",
+      "previous": "M38",
+      "next": "M39",
+      "state": "PASSENGER_CLOSURE, neighborhood reconciliation; legacy original M39–40 follows. No new temporal crisis after shutdown.",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Union",
+          "task": "Verify sixty passenger confirmations and four X11 callbacks",
+          "success": "PASSENGER_CLOSURE",
+          "speaker": "Otis",
+          "line": "The list agrees with the people. Finally.",
+          "id": "X16_O01",
+          "line_id": "X16_O01_L001"
+        },
+        {
+          "kind": "talk",
+          "location": "Union or confirmed communication point",
+          "task": "Scripted Vale reunion / status and farewell",
+          "success": "relationship reconciliation state (no forced forgiveness)",
+          "speaker": "Victor Sr.",
+          "line": "Build something that stays built, Vic.",
+          "id": "X16_O02",
+          "line_id": "X16_O02_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Green / Eddie's / neighborhood",
+          "task": "Deliver arrival reports, observe ordinary services",
+          "success": "closure reports with privacy preserved",
+          "speaker": "P",
+          "line": "Tomorrow somebody still has to open the shop.",
+          "id": "X16_O03",
+          "line_id": "X16_O03_L001"
+        }
+      ],
+      "recovery": "If actor can't stream use confirmed status and recorded callback.",
+      "reward": "Closure, postgame notices."
+    },
+    {
+      "id": "M39",
+      "chapter": 8,
+      "title": "A Last Meal (20m)",
+      "previous": "X16",
+      "next": "M40",
+      "state": "scripted relationship closure, postgame notices. No forced romance.",
+      "objectives": [
+        {
+          "kind": "talk",
+          "location": "Eddie's / Fairhaven",
+          "task": "Attend scripted meal or brief visits; use bond-specific variants",
+          "success": "relationship closure stored",
+          "speaker": "Eddie",
+          "line": "The seat was a reservation all along.",
+          "id": "M39_O01",
+          "line_id": "M39_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Cab rank / archive",
+          "task": "Keep photo or leave duplicate, preserve actual evidence",
+          "success": "photo keepsake choice",
+          "speaker": "Frankie",
+          "line": "For once, I'd like you to remember me tomorrow.",
+          "id": "M39_O02",
+          "line_id": "M39_O02_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Union",
+          "task": "Respond to final signal and arrive at accessible gate",
+          "success": "final decision ready",
+          "speaker": "June",
+          "line": "Tell Ruth I kept the kettle. Or tell her over tea.",
+          "id": "M39_O03",
+          "line_id": "M39_O03_L001"
+        }
+      ],
+      "recovery": "Missed visit can receive phone message, no relationship artificially rewritten.",
+      "reward": "Farewell, unlock personal choices."
+    },
+    {
+      "id": "M40",
+      "chapter": 8,
+      "title": "Where You Belong (20m)",
+      "previous": "M39",
+      "next": "EPILOGUE",
+      "state": "see authored scene choices; preserve preceding flags",
+      "objectives": [
+        {
+          "kind": "inspect",
+          "location": "Union / Platform 7",
+          "task": "Verify all sixty safe, exploit disabled, eligible civic plan and bridge requirements",
+          "success": "final transaction ready",
+          "speaker": "Lena",
+          "line": "No one gets to make this choice for you.",
+          "id": "M40_O01",
+          "line_id": "M40_O01_L001"
+        },
+        {
+          "kind": "choice",
+          "location": "Final platform / confirmation UI",
+          "task": "Select home, present, past or earned bridge with preview; reconfirm civic outcome",
+          "success": "governance and personal commit atomic",
+          "speaker": "P",
+          "line": "I know what I'm choosing this time.",
+          "id": "M40_O02",
+          "line_id": "M40_O02_L001"
+        },
+        {
+          "kind": "navigate",
+          "location": "Correct epilogue / labeled snapshot",
+          "task": "Watch or skip corresponding ending and regain control with effects applied once",
+          "success": "ending saved and correct postgame available",
+          "speaker": "Ruth",
+          "line": "Take the picture. Then go live in the part that isn't in it.",
+          "id": "M40_O03",
+          "line_id": "M40_O03_L001"
+        }
+      ],
+      "recovery": "If eligibility changes reopen clearly; failed save rolls back transaction; no duplicate grants.",
+      "reward": "One-time governance consequences + epilogue/NG+."
+    }
+  ]
+}

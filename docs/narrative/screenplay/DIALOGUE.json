@@ -1,0 +1,4578 @@
+{
+  "schema_version": 1,
+  "recording": "human_only",
+  "lines": [
+    {
+      "id": "M01_O01_L001",
+      "mission": "M01",
+      "context": "M01_O01",
+      "speaker": "June",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep the key. You live here until you decide otherwise.",
+      "source": "objective"
+    },
+    {
+      "id": "M01_O02_L001",
+      "mission": "M01",
+      "context": "M01_O02",
+      "speaker": "Alma",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Two deliveries, one account. That's all the book says.",
+      "source": "objective"
+    },
+    {
+      "id": "M01_O03_L001",
+      "mission": "M01",
+      "context": "M01_O03",
+      "speaker": "June",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "You don't have to tell me everything to have somewhere to sleep.",
+      "source": "objective"
+    },
+    {
+      "id": "M01_S01_L001",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Coffee first. Existential crisis second. The kettle's older than you look.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L002",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Who rented this place?",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L003",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You did. You paid with a note the bank wouldn't touch.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L004",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "And before you ask, yes, that's you. No, I don't know why you're dressed like my grandfather.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L005",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I don't remember getting here.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L006",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then start with where you are. Fairhaven. You're outside your own front door.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L007",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I have a sister who never learnt to knock.",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L008",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Where is she?",
+      "source": "principal"
+    },
+    {
+      "id": "M01_S01_L009",
+      "mission": "M01",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's a stupidly good question.",
+      "source": "principal"
+    },
+    {
+      "id": "M02_O01_L001",
+      "mission": "M02",
+      "context": "M02_O01",
+      "speaker": "Tess",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Choose something you can finish. We can worry about a career tomorrow.",
+      "source": "objective"
+    },
+    {
+      "id": "M02_O02_L001",
+      "mission": "M02",
+      "context": "M02_O02",
+      "speaker": "Frankie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "That's work. You turned up and somebody got what they needed.",
+      "source": "objective"
+    },
+    {
+      "id": "M02_O03_L001",
+      "mission": "M02",
+      "context": "M02_O03",
+      "speaker": "Otis",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "That missing tooth's older than the timetable.",
+      "source": "objective"
+    },
+    {
+      "id": "M02_S01_L001",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You want a job? Congratulations. The city has seventeen thousand things that need doing and absolutely no parking.",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L002",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Take a shift. Taxi, store, delivery, whatever pays.",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L003",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "What if I've already got a job and forgotten it?",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L004",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then you're management.",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L005",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That tooth's been broken since before anyone here drew breath.",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L006",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "So my pay stub is a century old?",
+      "source": "principal"
+    },
+    {
+      "id": "M02_S01_L007",
+      "mission": "M02",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Your pay's bad, not your calendar. Somebody stamped it on our punch.",
+      "source": "principal"
+    },
+    {
+      "id": "X01_O01_L001",
+      "mission": "X01",
+      "context": "X01_O01",
+      "speaker": "Tess",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A day off is still a day if we don't win anything.",
+      "source": "objective"
+    },
+    {
+      "id": "X01_O02_L001",
+      "mission": "X01",
+      "context": "X01_O02",
+      "speaker": "Worker",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I've got the date on the stub, not a name on the queue.",
+      "source": "objective"
+    },
+    {
+      "id": "X01_O03_L001",
+      "mission": "X01",
+      "context": "X01_O03",
+      "speaker": "Frankie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Nobody wants their good afternoon to be a recording.",
+      "source": "objective"
+    },
+    {
+      "id": "X01_S01_L001",
+      "mission": "X01",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "He knows the dispatch board better than his multiplication table.",
+      "source": "principal"
+    },
+    {
+      "id": "X01_S01_L002",
+      "mission": "X01",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My girl used to count the taxicabs by color. Now she counts the hours I'm late.",
+      "source": "principal"
+    },
+    {
+      "id": "X01_S01_L003",
+      "mission": "X01",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "What if we shut up about work for an afternoon?",
+      "source": "principal"
+    },
+    {
+      "id": "X01_S01_L004",
+      "mission": "X01",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Absolutely revolutionary.",
+      "source": "principal"
+    },
+    {
+      "id": "M03_O01_L001",
+      "mission": "M03",
+      "context": "M03_O01",
+      "speaker": "Kit",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "This square wasn't empty yesterday. I drew the door myself.",
+      "source": "objective"
+    },
+    {
+      "id": "M03_O02_L001",
+      "mission": "M03",
+      "context": "M03_O02",
+      "speaker": "Tess",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Two short pickups and a long wait. That's my morning.",
+      "source": "objective"
+    },
+    {
+      "id": "M03_O03_L001",
+      "mission": "M03",
+      "context": "M03_O03",
+      "speaker": "Frankie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Four minutes late is still too late for breakfast.",
+      "source": "objective"
+    },
+    {
+      "id": "M03_S01_L001",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "KIT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I draw the block every morning. Every morning, something goes missing.",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L002",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Ever tried a bigger pencil?",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L003",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "KIT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Ever tried renting here?",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L004",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "There's a dispatch request for a cab stand we closed years ago.",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L005",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Four minutes. People lose entire breakfasts over four minutes.",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L006",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then let's give them five.",
+      "source": "principal"
+    },
+    {
+      "id": "M03_S01_L007",
+      "mission": "M03",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're not wrong. I hate that in a friend.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_O01_L001",
+      "mission": "M04",
+      "context": "M04_O01",
+      "speaker": "Pearl",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Count the holes, not the story someone wrote on the envelope.",
+      "source": "objective"
+    },
+    {
+      "id": "M04_O02_L001",
+      "mission": "M04",
+      "context": "M04_O02",
+      "speaker": "Ivo",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The rail's still there. The shed and my lunch are not.",
+      "source": "objective"
+    },
+    {
+      "id": "M04_O03_L001",
+      "mission": "M04",
+      "context": "M04_O03",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Two objects agree. Now we can ask why.",
+      "source": "objective"
+    },
+    {
+      "id": "M04_S01_L001",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Seven frames on a roll of six. I checked the catalog three times.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L002",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Could be a fake.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L003",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "PEARL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A fake would try harder to look ordinary.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L004",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The scar on the pier is in both images. We'll test it outside.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L005",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "IVO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "There was a shed there once. It took my lunch with it.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L006",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That was in 1928?",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L007",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "IVO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The story was. The lunch was mine. It gets complicated.",
+      "source": "principal"
+    },
+    {
+      "id": "M04_S01_L008",
+      "mission": "M04",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's not a good answer, but it's a very good lead.",
+      "source": "principal"
+    },
+    {
+      "id": "X02_O01_L001",
+      "mission": "X02",
+      "context": "X02_O01",
+      "speaker": "Concierge",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The guest signed the repair slip. I can show you your own record.",
+      "source": "objective"
+    },
+    {
+      "id": "X02_O02_L001",
+      "mission": "X02",
+      "context": "X02_O02",
+      "speaker": "Gus",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I remember the coupe because you complained about a perfectly good brake.",
+      "source": "objective"
+    },
+    {
+      "id": "X02_O03_L001",
+      "mission": "X02",
+      "context": "X02_O03",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Being an investigator is something you know. What you found is a different question.",
+      "source": "objective"
+    },
+    {
+      "id": "X02_S01_L001",
+      "mission": "X02",
+      "context": "authored screenplay in sequence",
+      "speaker": "GUS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You asked if a car could be in two places at once. I said not at my labor rate.",
+      "source": "principal"
+    },
+    {
+      "id": "X02_S01_L002",
+      "mission": "X02",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Did I tell you where I was staying?",
+      "source": "principal"
+    },
+    {
+      "id": "X02_S01_L003",
+      "mission": "X02",
+      "context": "authored screenplay in sequence",
+      "speaker": "GUS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Regent had your invoice. Paradise had your keys. Maybe bill your past self.",
+      "source": "principal"
+    },
+    {
+      "id": "X02_S01_L004",
+      "mission": "X02",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Investigator. I know what I used to do. I don't know what I found.",
+      "source": "principal"
+    },
+    {
+      "id": "X02_S01_L005",
+      "mission": "X02",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's enough for tonight.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_O01_L001",
+      "mission": "M05",
+      "context": "M05_O01",
+      "speaker": "Eddie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Perfect. A meal people can eat, and a question I can answer.",
+      "source": "objective"
+    },
+    {
+      "id": "M05_O02_L001",
+      "mission": "M05",
+      "context": "M05_O02",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep the negative somewhere somebody else can't buy.",
+      "source": "objective"
+    },
+    {
+      "id": "M05_O03_L001",
+      "mission": "M05",
+      "context": "M05_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I'll decide who I work with. Not who owns me.",
+      "source": "objective"
+    },
+    {
+      "id": "M05_S01_L001",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "EDDIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Table seven is waiting. Nobody's sat there all night.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L002",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're early. The ink isn't dry on the land yet.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L003",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Who are you?",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L004",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A photographer. Don't trust anyone who offers to buy your negative.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L005",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "EDDIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Great. I finally get a restaurant critic and she's dead, or something.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L006",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I can give you a temporary investigator's contract. Legitimate access. Actual receipts. I can't promise it'll be exciting.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L007",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER (at Side B, alternate meeting)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I can give you a freight job that doesn't ask your past. Information moves faster than paperwork.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L008",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "P [law]",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I'll work with records, not threats.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L009",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "P [street]",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I'll hear your people out. Don't mistake a favor for ownership.",
+      "source": "principal"
+    },
+    {
+      "id": "M05_S01_L010",
+      "mission": "M05",
+      "context": "authored screenplay in sequence",
+      "speaker": "P [independent]",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I'll freelance. Both of you can call me when you have something I can verify.",
+      "source": "principal"
+    },
+    {
+      "id": "M06_O01_L001",
+      "mission": "M06",
+      "context": "M06_O01",
+      "speaker": "Sal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Look at the beam before the invoice.",
+      "source": "objective"
+    },
+    {
+      "id": "M06_O02_L001",
+      "mission": "M06",
+      "context": "M06_O02",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The tide hasn't signed a single contract.",
+      "source": "objective"
+    },
+    {
+      "id": "M06_O03_L001",
+      "mission": "M06",
+      "context": "M06_O03",
+      "speaker": "Eddie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "If the fish get here, somebody did the real work.",
+      "source": "objective"
+    },
+    {
+      "id": "M06_S01_L001",
+      "mission": "M06",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The repair invoice says this beam was replaced twice.",
+      "source": "principal"
+    },
+    {
+      "id": "M06_S01_L002",
+      "mission": "M06",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then somebody should tell the beam.",
+      "source": "principal"
+    },
+    {
+      "id": "M06_S01_L003",
+      "mission": "M06",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Who signed?",
+      "source": "principal"
+    },
+    {
+      "id": "M06_S01_L004",
+      "mission": "M06",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A contractor I've never met. The water gauge disagrees with both inspection reports.",
+      "source": "principal"
+    },
+    {
+      "id": "M06_S01_L005",
+      "mission": "M06",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Don't tell me it looks like fraud. Bring me something I can measure.",
+      "source": "principal"
+    },
+    {
+      "id": "X03_O01_L001",
+      "mission": "X03",
+      "context": "X03_O01",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Stay inside the marked route; the shore measurements count too.",
+      "source": "objective"
+    },
+    {
+      "id": "X03_O02_L001",
+      "mission": "X03",
+      "context": "X03_O02",
+      "speaker": "Sal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We aren't waiting for a rare bird to agree.",
+      "source": "objective"
+    },
+    {
+      "id": "X03_O03_L001",
+      "mission": "X03",
+      "context": "X03_O03",
+      "speaker": "Cal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Same tide, different timestamp. That's an instrument problem or a record problem.",
+      "source": "objective"
+    },
+    {
+      "id": "X03_S01_L001",
+      "mission": "X03",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The water doesn't care who owns the paperwork.",
+      "source": "principal"
+    },
+    {
+      "id": "X03_S01_L002",
+      "mission": "X03",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Neither do the birds. They moved inland before the meter registered a thing.",
+      "source": "principal"
+    },
+    {
+      "id": "X03_S01_L003",
+      "mission": "X03",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then somebody wrote the report after the tide, not before it.",
+      "source": "principal"
+    },
+    {
+      "id": "M07_O01_L001",
+      "mission": "M07",
+      "context": "M07_O01",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A claim and a crate should describe the same thing.",
+      "source": "objective"
+    },
+    {
+      "id": "M07_O02_L001",
+      "mission": "M07",
+      "context": "M07_O02",
+      "speaker": "Worker",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Use the figures. Leave my address out of it.",
+      "source": "objective"
+    },
+    {
+      "id": "M07_O03_L001",
+      "mission": "M07",
+      "context": "M07_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One lot, two owners. We need both readings.",
+      "source": "objective"
+    },
+    {
+      "id": "M07_S01_L001",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "ADA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The lot is seven. The debt is real. The purchase entry was printed twice, a year apart.",
+      "source": "principal"
+    },
+    {
+      "id": "M07_S01_L002",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "With the same signature?",
+      "source": "principal"
+    },
+    {
+      "id": "M07_S01_L003",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "And two different owners.",
+      "source": "principal"
+    },
+    {
+      "id": "M07_S01_L004",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "One client paid for six crates. Everybody agrees there were seven.",
+      "source": "principal"
+    },
+    {
+      "id": "M07_S01_L005",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's your contribution to arithmetic?",
+      "source": "principal"
+    },
+    {
+      "id": "M07_S01_L006",
+      "mission": "M07",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My contribution is a worker who saw the seventh.",
+      "source": "principal"
+    },
+    {
+      "id": "X04_O01_L001",
+      "mission": "X04",
+      "context": "X04_O01",
+      "speaker": "Driver",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I was sent to the same door twice. I only unloaded once.",
+      "source": "objective"
+    },
+    {
+      "id": "X04_O02_L001",
+      "mission": "X04",
+      "context": "X04_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Someone did work that shouldn't be invisible.",
+      "source": "objective"
+    },
+    {
+      "id": "X04_O03_L001",
+      "mission": "X04",
+      "context": "X04_O03",
+      "speaker": "Iris",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can show you the list. Don't put my name on it yet.",
+      "source": "objective"
+    },
+    {
+      "id": "X04_S01_L001",
+      "mission": "X04",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A vanished pallet isn't my case. A signed delivery on a street that didn't exist is.",
+      "source": "principal"
+    },
+    {
+      "id": "X04_S01_L002",
+      "mission": "X04",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The driver should have been paid twice. Naturally, he was paid neither time.",
+      "source": "principal"
+    },
+    {
+      "id": "X04_S01_L003",
+      "mission": "X04",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're unusually concerned about labor rights.",
+      "source": "principal"
+    },
+    {
+      "id": "X04_S01_L004",
+      "mission": "X04",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Don't tell my competitors.",
+      "source": "principal"
+    },
+    {
+      "id": "M08_O01_L001",
+      "mission": "M08",
+      "context": "M08_O01",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "If you've already read it, bring the log. No need to open another bag.",
+      "source": "objective"
+    },
+    {
+      "id": "M08_O02_L001",
+      "mission": "M08",
+      "context": "M08_O02",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Come back to the surface before your air gets low.",
+      "source": "objective"
+    },
+    {
+      "id": "M08_O03_L001",
+      "mission": "M08",
+      "context": "M08_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The water kept a record nobody filed.",
+      "source": "objective"
+    },
+    {
+      "id": "M08_S01_L001",
+      "mission": "M08",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Sixty addresses. No delivery dates.",
+      "source": "principal"
+    },
+    {
+      "id": "M08_S01_L002",
+      "mission": "M08",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Why are they in a railway bag?",
+      "source": "principal"
+    },
+    {
+      "id": "M08_S01_L003",
+      "mission": "M08",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Mail van. And whoever buried it expected the harbor to forget.",
+      "source": "principal"
+    },
+    {
+      "id": "M08_S01_L004",
+      "mission": "M08",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We'll ask the water.",
+      "source": "principal"
+    },
+    {
+      "id": "M09_O01_L001",
+      "mission": "M09",
+      "context": "M09_O01",
+      "speaker": "Iris",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep the door clear. We need somewhere we can leave.",
+      "source": "objective"
+    },
+    {
+      "id": "M09_O02_L001",
+      "mission": "M09",
+      "context": "M09_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Don't rush. The stairs still lead outside.",
+      "source": "objective"
+    },
+    {
+      "id": "M09_O03_L001",
+      "mission": "M09",
+      "context": "M09_O03",
+      "speaker": "Iris",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I will choose what goes on the record.",
+      "source": "objective"
+    },
+    {
+      "id": "M09_S01_L001",
+      "mission": "M09",
+      "context": "authored screenplay in sequence",
+      "speaker": "IRIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You hired me to check the claims list. Then went to Union. Next morning you were missing.",
+      "source": "principal"
+    },
+    {
+      "id": "M09_S01_L002",
+      "mission": "M09",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I woke up in Fairhaven.",
+      "source": "principal"
+    },
+    {
+      "id": "M09_S01_L003",
+      "mission": "M09",
+      "context": "authored screenplay in sequence",
+      "speaker": "IRIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's what your message said you'd do. You wrote, \"Don't let me sell the map.\"",
+      "source": "principal"
+    },
+    {
+      "id": "M09_S01_L004",
+      "mission": "M09",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I wrote that?",
+      "source": "principal"
+    },
+    {
+      "id": "M09_S01_L005",
+      "mission": "M09",
+      "context": "authored screenplay in sequence",
+      "speaker": "IRIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You sounded like a person who already knew the price.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_O01_L001",
+      "mission": "M10",
+      "context": "M10_O01",
+      "speaker": "Eddie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The box belongs to the kitchen. The promise belongs to everybody.",
+      "source": "objective"
+    },
+    {
+      "id": "M10_O02_L001",
+      "mission": "M10",
+      "context": "M10_O02",
+      "speaker": "Ida",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The erased letters are still visible here.",
+      "source": "objective"
+    },
+    {
+      "id": "M10_O03_L001",
+      "mission": "M10",
+      "context": "M10_O03",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We can preserve a copy without selling the story.",
+      "source": "objective"
+    },
+    {
+      "id": "M10_S01_L001",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "EDDIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My grandmother bought a kitchen. Somehow you were there.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_S01_L002",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I wouldn't trust me with a sandwich right now.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_S01_L003",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "This says you paid a dollar. Then somebody scrubbed a clause.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_S01_L004",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "IDA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Under this lamp, the paper doesn't lie as easily as people do.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_S01_L005",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "This isn't about a photograph. It's about who the city belongs to.",
+      "source": "principal"
+    },
+    {
+      "id": "M10_S01_L006",
+      "mission": "M10",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then we need to find that last passenger.",
+      "source": "principal"
+    },
+    {
+      "id": "M11_O01_L001",
+      "mission": "M11",
+      "context": "M11_O01",
+      "speaker": "Sol",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Find the phrase first. Then find the interruption.",
+      "source": "objective"
+    },
+    {
+      "id": "M11_O02_L001",
+      "mission": "M11",
+      "context": "M11_O02",
+      "speaker": "Dex",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Same sound. Different address. That's not a remix.",
+      "source": "objective"
+    },
+    {
+      "id": "M11_O03_L001",
+      "mission": "M11",
+      "context": "M11_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Number Seven has been late for a long time.",
+      "source": "objective"
+    },
+    {
+      "id": "M11_S01_L001",
+      "mission": "M11",
+      "context": "authored screenplay in sequence",
+      "speaker": "SOL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "At seven every station plays the same dead announcer.",
+      "source": "principal"
+    },
+    {
+      "id": "M11_S01_L002",
+      "mission": "M11",
+      "context": "authored screenplay in sequence",
+      "speaker": "DEX",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I record sound. I don't record ghosts.",
+      "source": "principal"
+    },
+    {
+      "id": "M11_S01_L003",
+      "mission": "M11",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's what makes you useful.",
+      "source": "principal"
+    },
+    {
+      "id": "M11_S01_L004",
+      "mission": "M11",
+      "context": "authored screenplay in sequence",
+      "speaker": "SOL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Number Seven. An hour late.",
+      "source": "principal"
+    },
+    {
+      "id": "M11_S01_L005",
+      "mission": "M11",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "It sounds like the whole city is holding its breath.",
+      "source": "principal"
+    },
+    {
+      "id": "X05_O01_L001",
+      "mission": "X05",
+      "context": "X05_O01",
+      "speaker": "Remy",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "If the display can't show the frame, we've got a print of it.",
+      "source": "objective"
+    },
+    {
+      "id": "X05_O02_L001",
+      "mission": "X05",
+      "context": "X05_O02",
+      "speaker": "Sol",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The picture and the sound get lost at the same point.",
+      "source": "objective"
+    },
+    {
+      "id": "X05_O03_L001",
+      "mission": "X05",
+      "context": "X05_O03",
+      "speaker": "Remy",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Thanks. A show is supposed to repeat when the audience asks.",
+      "source": "objective"
+    },
+    {
+      "id": "X05_S01_L001",
+      "mission": "X05",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We have a projector, a power bill and a ghost with terrible timing.",
+      "source": "principal"
+    },
+    {
+      "id": "X05_S01_L002",
+      "mission": "X05",
+      "context": "authored screenplay in sequence",
+      "speaker": "SOL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're hearing the phase drift.",
+      "source": "principal"
+    },
+    {
+      "id": "X05_S01_L003",
+      "mission": "X05",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I'm hearing my audience leave.",
+      "source": "principal"
+    },
+    {
+      "id": "X05_S01_L004",
+      "mission": "X05",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Let's fix the show first.",
+      "source": "principal"
+    },
+    {
+      "id": "M12_O01_L001",
+      "mission": "M12",
+      "context": "M12_O01",
+      "speaker": "Remy",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The first copy is ordinary. Listen to the second.",
+      "source": "objective"
+    },
+    {
+      "id": "M12_O02_L001",
+      "mission": "M12",
+      "context": "M12_O02",
+      "speaker": "Mira",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We can sing it again. The clock shouldn't sing with us.",
+      "source": "objective"
+    },
+    {
+      "id": "M12_O03_L001",
+      "mission": "M12",
+      "context": "M12_O03",
+      "speaker": "Bea",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Nobody needs to panic. We'll tell them what we actually know.",
+      "source": "objective"
+    },
+    {
+      "id": "M12_S01_L001",
+      "mission": "M12",
+      "context": "authored screenplay in sequence",
+      "speaker": "MIRA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Every good show has one disaster. I'd rather not have the one with a century on it.",
+      "source": "principal"
+    },
+    {
+      "id": "M12_S01_L002",
+      "mission": "M12",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Soundcheck's been repeating. This is the third time the same bar landed a second early.",
+      "source": "principal"
+    },
+    {
+      "id": "M12_S01_L003",
+      "mission": "M12",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Can you record both?",
+      "source": "principal"
+    },
+    {
+      "id": "M12_S01_L004",
+      "mission": "M12",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Sure. But if it catches me singing, we destroy the evidence.",
+      "source": "principal"
+    },
+    {
+      "id": "M13_O01_L001",
+      "mission": "M13",
+      "context": "M13_O01",
+      "speaker": "Mrs Bell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A little farther, dear. That's the door I remember.",
+      "source": "objective"
+    },
+    {
+      "id": "M13_O02_L001",
+      "mission": "M13",
+      "context": "M13_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "This isn't the street that was on the map.",
+      "source": "objective"
+    },
+    {
+      "id": "M13_O03_L001",
+      "mission": "M13",
+      "context": "M13_O03",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "You aren't the first person to ask me what year it is.",
+      "source": "objective"
+    },
+    {
+      "id": "M13_S01_L001",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "MRS BELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Seven Bell Street, please. If the front door's sticking, ring twice.",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L002",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "What year is it?",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L003",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "MRS BELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Darling, if you charge by the year I'm walking.",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L004",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE (radio)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Keep it gentle. Some of us have to ride in that cab tomorrow.",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L005",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You brought the taxi this time. That's progress.",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L006",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "How many times have I been here?",
+      "source": "principal"
+    },
+    {
+      "id": "M13_S01_L007",
+      "mission": "M13",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Enough that I'm tired of posing you.",
+      "source": "principal"
+    },
+    {
+      "id": "X06_O01_L001",
+      "mission": "X06",
+      "context": "X06_O01",
+      "speaker": "Artist",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The same kitchen, but the window doesn't match.",
+      "source": "objective"
+    },
+    {
+      "id": "X06_O02_L001",
+      "mission": "X06",
+      "context": "X06_O02",
+      "speaker": "June",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Memory isn't a lease somebody can cancel.",
+      "source": "objective"
+    },
+    {
+      "id": "X06_O03_L001",
+      "mission": "X06",
+      "context": "X06_O03",
+      "speaker": "Frankie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I don't need a headline. I need my daughter to know me.",
+      "source": "objective"
+    },
+    {
+      "id": "X06_S01_L001",
+      "mission": "X06",
+      "context": "authored screenplay in sequence",
+      "speaker": "RESIDENT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The photo says we moved away before I was born.",
+      "source": "principal"
+    },
+    {
+      "id": "X06_S01_L002",
+      "mission": "X06",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "People aren't wrong because the paper says they're wrong.",
+      "source": "principal"
+    },
+    {
+      "id": "X06_S01_L003",
+      "mission": "X06",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I know that. I keep proving it to myself.",
+      "source": "principal"
+    },
+    {
+      "id": "X06_S01_L004",
+      "mission": "X06",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then we're going to keep more than one copy.",
+      "source": "principal"
+    },
+    {
+      "id": "M14_O01_L001",
+      "mission": "M14",
+      "context": "M14_O01",
+      "speaker": "Dex",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "It was a kitchen in the recording, not a number in a ledger.",
+      "source": "objective"
+    },
+    {
+      "id": "M14_O02_L001",
+      "mission": "M14",
+      "context": "M14_O02",
+      "speaker": "Resident",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Count the room. Don't put my address on a poster.",
+      "source": "objective"
+    },
+    {
+      "id": "M14_O03_L001",
+      "mission": "M14",
+      "context": "M14_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We can prove the notice is wrong without publishing the family.",
+      "source": "objective"
+    },
+    {
+      "id": "M14_S01_L001",
+      "mission": "M14",
+      "context": "authored screenplay in sequence",
+      "speaker": "DEX",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Yesterday this recording was a kitchen. Today it's a wall.",
+      "source": "principal"
+    },
+    {
+      "id": "M14_S01_L002",
+      "mission": "M14",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Who issued the order?",
+      "source": "principal"
+    },
+    {
+      "id": "M14_S01_L003",
+      "mission": "M14",
+      "context": "authored screenplay in sequence",
+      "speaker": "RESIDENT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Whoever wants me out before I can prove I was in.",
+      "source": "principal"
+    },
+    {
+      "id": "M14_S01_L004",
+      "mission": "M14",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD (broadcast)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Our city deserves a future not held hostage by antiquated claims.",
+      "source": "principal"
+    },
+    {
+      "id": "M14_S01_L005",
+      "mission": "M14",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's a very expensive way of saying “move.”",
+      "source": "principal"
+    },
+    {
+      "id": "M15_O01_L001",
+      "mission": "M15",
+      "context": "M15_O01",
+      "speaker": "Otis",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Don't touch the clock. Just listen to the bell.",
+      "source": "objective"
+    },
+    {
+      "id": "M15_O02_L001",
+      "mission": "M15",
+      "context": "M15_O02",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One paper has a railway. The other has a blank.",
+      "source": "objective"
+    },
+    {
+      "id": "M15_O03_L001",
+      "mission": "M15",
+      "context": "M15_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The route never entirely went away.",
+      "source": "objective"
+    },
+    {
+      "id": "M15_S01_L001",
+      "mission": "M15",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "It never got a departure signal.",
+      "source": "principal"
+    },
+    {
+      "id": "M15_S01_L002",
+      "mission": "M15",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Morning edition, missing train. Evening edition, no railway. Both originals.",
+      "source": "principal"
+    },
+    {
+      "id": "M15_S01_L003",
+      "mission": "M15",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Somebody didn't correct the headline. They corrected the city.",
+      "source": "principal"
+    },
+    {
+      "id": "M15_S01_L004",
+      "mission": "M15",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Come on. If we find me already down there, don't introduce us.",
+      "source": "principal"
+    },
+    {
+      "id": "M16_O01_L001",
+      "mission": "M16",
+      "context": "M16_O01",
+      "speaker": "Anwar",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Light first. We aren't changing the hour.",
+      "source": "objective"
+    },
+    {
+      "id": "M16_O02_L001",
+      "mission": "M16",
+      "context": "M16_O02",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We need a walkway, not another mystery.",
+      "source": "objective"
+    },
+    {
+      "id": "M16_O03_L001",
+      "mission": "M16",
+      "context": "M16_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "These names are people, not an inventory.",
+      "source": "objective"
+    },
+    {
+      "id": "M16_S01_L001",
+      "mission": "M16",
+      "context": "authored screenplay in sequence",
+      "speaker": "ANWAR",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "One line keeps the platform lit. The other keeps winding Tuesday back into Monday.",
+      "source": "principal"
+    },
+    {
+      "id": "M16_S01_L002",
+      "mission": "M16",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "It's Thursday.",
+      "source": "principal"
+    },
+    {
+      "id": "M16_S01_L003",
+      "mission": "M16",
+      "context": "authored screenplay in sequence",
+      "speaker": "ANWAR",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Exactly.",
+      "source": "principal"
+    },
+    {
+      "id": "M16_S01_L004",
+      "mission": "M16",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My father's old drawing stops at the gate. He heard a train every time he tried to finish it.",
+      "source": "principal"
+    },
+    {
+      "id": "M17_O01_L001",
+      "mission": "M17",
+      "context": "M17_O01",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Check the markers one by one, then surface.",
+      "source": "objective"
+    },
+    {
+      "id": "M17_O02_L001",
+      "mission": "M17",
+      "context": "M17_O02",
+      "speaker": "Sal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The wreck contradicts the paper. That's a fact we can measure.",
+      "source": "objective"
+    },
+    {
+      "id": "M17_O03_L001",
+      "mission": "M17",
+      "context": "M17_O03",
+      "speaker": "Bo",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The hooks are the same. The documents should be as well.",
+      "source": "objective"
+    },
+    {
+      "id": "M17_S01_L001",
+      "mission": "M17",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That coupling didn't tear the way the report said.",
+      "source": "principal"
+    },
+    {
+      "id": "M17_S01_L002",
+      "mission": "M17",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The old map makes the entire car disappear.",
+      "source": "principal"
+    },
+    {
+      "id": "M17_S01_L003",
+      "mission": "M17",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If the records change and the wreck doesn't, we have a witness nobody can buy.",
+      "source": "principal"
+    },
+    {
+      "id": "X07_O01_L001",
+      "mission": "X07",
+      "context": "X07_O01",
+      "speaker": "Ida",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Trust the chart. We don't need to visit the whole mountain.",
+      "source": "objective"
+    },
+    {
+      "id": "X07_O02_L001",
+      "mission": "X07",
+      "context": "X07_O02",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Somebody found the mark before Meridian arrived.",
+      "source": "objective"
+    },
+    {
+      "id": "X07_O03_L001",
+      "mission": "X07",
+      "context": "X07_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The machine exploits the interval. It isn't the interval.",
+      "source": "objective"
+    },
+    {
+      "id": "X07_S01_L001",
+      "mission": "X07",
+      "context": "authored screenplay in sequence",
+      "speaker": "IDA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The marks are older than the project. The machine isn't the whole phenomenon.",
+      "source": "principal"
+    },
+    {
+      "id": "X07_S01_L002",
+      "mission": "X07",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "They didn't invent the problem. They found a way to charge rent for it.",
+      "source": "principal"
+    },
+    {
+      "id": "X07_S01_L003",
+      "mission": "X07",
+      "context": "authored screenplay in sequence",
+      "speaker": "NELL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Let's get that on paper before we start accusing rocks.",
+      "source": "principal"
+    },
+    {
+      "id": "M18_O01_L001",
+      "mission": "M18",
+      "context": "M18_O01",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We'll use the route the chart can verify.",
+      "source": "objective"
+    },
+    {
+      "id": "M18_O02_L001",
+      "mission": "M18",
+      "context": "M18_O02",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Hold onto the marked route. The chamber isn't going anywhere.",
+      "source": "objective"
+    },
+    {
+      "id": "M18_O03_L001",
+      "mission": "M18",
+      "context": "M18_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A private seal on an old railway. That needs explaining.",
+      "source": "objective"
+    },
+    {
+      "id": "M18_S01_L001",
+      "mission": "M18",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA (law)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The survey ends underground. Walk behind the marks, not the rumor.",
+      "source": "principal"
+    },
+    {
+      "id": "M18_S01_L002",
+      "mission": "M18",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER (street)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Quarry men have been reporting a bell where no bell should be. They deserve to be paid for telling you.",
+      "source": "principal"
+    },
+    {
+      "id": "M18_S01_L003",
+      "mission": "M18",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Everybody above ground gets paid to lie and everybody below it whispers the truth.",
+      "source": "principal"
+    },
+    {
+      "id": "M19_O01_L001",
+      "mission": "M19",
+      "context": "M19_O01",
+      "speaker": "Gus",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Nothing fits if you force it. Let the bench do the work.",
+      "source": "objective"
+    },
+    {
+      "id": "M19_O02_L001",
+      "mission": "M19",
+      "context": "M19_O02",
+      "speaker": "Otis",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "White line. Brake gently. Leave room for the people.",
+      "source": "objective"
+    },
+    {
+      "id": "M19_O03_L001",
+      "mission": "M19",
+      "context": "M19_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Someone paid for this before we knew where it was.",
+      "source": "objective"
+    },
+    {
+      "id": "M19_S01_L001",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "BO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Someone paid for this joint a long time ago.",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L002",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Who?",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L003",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "BO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "V.V. Didn't ask where I kept the receipt. Everyone should ask.",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L004",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "GUS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Don't overthink the brake. White line. Stop with the cab at it.",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L005",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "First arrival in ninety-eight years. You want to blow the horn?",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L006",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I want the passengers off safely.",
+      "source": "principal"
+    },
+    {
+      "id": "M19_S01_L007",
+      "mission": "M19",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then you've already learnt the important bit.",
+      "source": "principal"
+    },
+    {
+      "id": "X08_O01_L001",
+      "mission": "X08",
+      "context": "X08_O01",
+      "speaker": "Bo",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One spare, one inspection, one receipt.",
+      "source": "objective"
+    },
+    {
+      "id": "X08_O02_L001",
+      "mission": "X08",
+      "context": "X08_O02",
+      "speaker": "Anwar",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Don't race the trucks. The crew's waiting, not timing you.",
+      "source": "objective"
+    },
+    {
+      "id": "X08_O03_L001",
+      "mission": "X08",
+      "context": "X08_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Let's pay for the thing that actually happened.",
+      "source": "objective"
+    },
+    {
+      "id": "X08_S01_L001",
+      "mission": "X08",
+      "context": "authored screenplay in sequence",
+      "speaker": "ANWAR",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If we build the thing honestly, it takes longer.",
+      "source": "principal"
+    },
+    {
+      "id": "X08_S01_L002",
+      "mission": "X08",
+      "context": "authored screenplay in sequence",
+      "speaker": "BO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If we fix it twice, it costs more.",
+      "source": "principal"
+    },
+    {
+      "id": "X08_S01_L003",
+      "mission": "X08",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Which is convenient for somebody.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_O01_L001",
+      "mission": "M20",
+      "context": "M20_O01",
+      "speaker": "Ward",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "You see the records. I see residents who need a future.",
+      "source": "objective"
+    },
+    {
+      "id": "M20_O02_L001",
+      "mission": "M20",
+      "context": "M20_O02",
+      "speaker": "Vale",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I paid for the rail. I didn't authorize replacing land records.",
+      "source": "objective"
+    },
+    {
+      "id": "M20_O03_L001",
+      "mission": "M20",
+      "context": "M20_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Let's finish the argument when everyone is outside.",
+      "source": "objective"
+    },
+    {
+      "id": "M20_S01_L001",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Every flood costs this city people, homes, money. We finally have the ability to fix our mistakes.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L002",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "By changing who signed the work orders?",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L003",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "By changing outcomes. People don't eat original paperwork.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L004",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "She told me the apparatus recovered lost documents.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L005",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Did she tell you what it replaces?",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L006",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "No. And I paid enough that she should have.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L007",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You don't want my signature. You want the last passenger to stop asking questions.",
+      "source": "principal"
+    },
+    {
+      "id": "M20_S01_L008",
+      "mission": "M20",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I want tomorrow to happen.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_O01_L001",
+      "mission": "M21",
+      "context": "M21_O01",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Room zero has a bed. Start counting there.",
+      "source": "objective"
+    },
+    {
+      "id": "M21_O02_L001",
+      "mission": "M21",
+      "context": "M21_O02",
+      "speaker": "Mrs Soto",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I need a room, not everybody knowing what happened.",
+      "source": "objective"
+    },
+    {
+      "id": "M21_O03_L001",
+      "mission": "M21",
+      "context": "M21_O03",
+      "speaker": "Vale",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The number was wrong. That is on the plan, not the people.",
+      "source": "objective"
+    },
+    {
+      "id": "M21_S01_L001",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The Green could hold one hundred apartments. My mother slept in a chair so I could have a mattress.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_S01_L002",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Count every door. Include the people who don't have a lease.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_S01_L003",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The register says sixty rooms.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_S01_L004",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Room Zero isn't a room on the plan. It's a home to somebody.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_S01_L005",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I didn't know about her.",
+      "source": "principal"
+    },
+    {
+      "id": "M21_S01_L006",
+      "mission": "M21",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I know. That's why I brought you here.",
+      "source": "principal"
+    },
+    {
+      "id": "X09_O01_L001",
+      "mission": "X09",
+      "context": "X09_O01",
+      "speaker": "Tess",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Ask first, then offer a lift.",
+      "source": "objective"
+    },
+    {
+      "id": "X09_O02_L001",
+      "mission": "X09",
+      "context": "X09_O02",
+      "speaker": "Volunteer",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can't stay for the game, but here's my statement.",
+      "source": "objective"
+    },
+    {
+      "id": "X09_O03_L001",
+      "mission": "X09",
+      "context": "X09_O03",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Now we can argue about a number that's real.",
+      "source": "objective"
+    },
+    {
+      "id": "X09_S01_L001",
+      "mission": "X09",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A city isn't one argument. It's a thousand kitchens, and somebody's got the wrong address for half of them.",
+      "source": "principal"
+    },
+    {
+      "id": "X09_S01_L002",
+      "mission": "X09",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I can get them here. Not everybody can get a day off.",
+      "source": "principal"
+    },
+    {
+      "id": "X09_S01_L003",
+      "mission": "X09",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then we collect the rest at their doors, when they're willing.",
+      "source": "principal"
+    },
+    {
+      "id": "M22_O01_L001",
+      "mission": "M22",
+      "context": "M22_O01",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Same signature. Two different years.",
+      "source": "objective"
+    },
+    {
+      "id": "M22_O02_L001",
+      "mission": "M22",
+      "context": "M22_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The debt belongs to a person, not a legend.",
+      "source": "objective"
+    },
+    {
+      "id": "M22_O03_L001",
+      "mission": "M22",
+      "context": "M22_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I want a record someone else can check.",
+      "source": "objective"
+    },
+    {
+      "id": "M22_S01_L001",
+      "mission": "M22",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Victor Vale Senior. Night engineer. Two signatures, two decades, one pen.",
+      "source": "principal"
+    },
+    {
+      "id": "M22_S01_L002",
+      "mission": "M22",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Records aren't proof until someone can explain how they got here.",
+      "source": "principal"
+    },
+    {
+      "id": "M22_S01_L003",
+      "mission": "M22",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The clubhouse has a dress code. Apparently crime looks better in a tie.",
+      "source": "principal"
+    },
+    {
+      "id": "M22_S01_L004",
+      "mission": "M22",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I thought you'd be banned.",
+      "source": "principal"
+    },
+    {
+      "id": "M22_S01_L005",
+      "mission": "M22",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Only from the putting green. Long story.",
+      "source": "principal"
+    },
+    {
+      "id": "M23_O01_L001",
+      "mission": "M23",
+      "context": "M23_O01",
+      "speaker": "Kit",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The thank-you at the bottom feels like an insult.",
+      "source": "objective"
+    },
+    {
+      "id": "M23_O02_L001",
+      "mission": "M23",
+      "context": "M23_O02",
+      "speaker": "Ada",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Put the cost on paper. Don't sell a promise twice.",
+      "source": "objective"
+    },
+    {
+      "id": "M23_O03_L001",
+      "mission": "M23",
+      "context": "M23_O03",
+      "speaker": "Wren",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A repaired shop is only useful when somebody can afford it.",
+      "source": "objective"
+    },
+    {
+      "id": "M23_S01_L001",
+      "mission": "M23",
+      "context": "authored screenplay in sequence",
+      "speaker": "KIT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The rent notice has a charming bit at the bottom where I thank them for throwing me out.",
+      "source": "principal"
+    },
+    {
+      "id": "M23_S01_L002",
+      "mission": "M23",
+      "context": "authored screenplay in sequence",
+      "speaker": "ADA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Everybody wants a vote. Nobody wants to guarantee next month's stall fees.",
+      "source": "principal"
+    },
+    {
+      "id": "M23_S01_L003",
+      "mission": "M23",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then let's put an actual number on the promises.",
+      "source": "principal"
+    },
+    {
+      "id": "M24_O01_L001",
+      "mission": "M24",
+      "context": "M24_O01",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The roof's there. We need heat and doors.",
+      "source": "objective"
+    },
+    {
+      "id": "M24_O02_L001",
+      "mission": "M24",
+      "context": "M24_O02",
+      "speaker": "Gus",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One makes noise this week. The other takes longer.",
+      "source": "objective"
+    },
+    {
+      "id": "M24_O03_L001",
+      "mission": "M24",
+      "context": "M24_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The work's only done when the room works.",
+      "source": "objective"
+    },
+    {
+      "id": "M24_S01_L001",
+      "mission": "M24",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "There's a roof here. There's water at the road. We need the rest to be real.",
+      "source": "principal"
+    },
+    {
+      "id": "M24_S01_L002",
+      "mission": "M24",
+      "context": "authored screenplay in sequence",
+      "speaker": "BO",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Three bays of arcade, three crews. I can make the timber work.",
+      "source": "principal"
+    },
+    {
+      "id": "M24_S01_L003",
+      "mission": "M24",
+      "context": "authored screenplay in sequence",
+      "speaker": "GUS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Quiet new boiler in a month or noisy salvage one by Thursday.",
+      "source": "principal"
+    },
+    {
+      "id": "M24_S01_L004",
+      "mission": "M24",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We tell the families what each means. They get a say.",
+      "source": "principal"
+    },
+    {
+      "id": "X10_O01_L001",
+      "mission": "X10",
+      "context": "X10_O01",
+      "speaker": "Remy",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The light goes on before the doors open.",
+      "source": "objective"
+    },
+    {
+      "id": "X10_O02_L001",
+      "mission": "X10",
+      "context": "X10_O02",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Every contribution pays for a roof, not a campaign poster.",
+      "source": "objective"
+    },
+    {
+      "id": "X10_O03_L001",
+      "mission": "X10",
+      "context": "X10_O03",
+      "speaker": "Bea",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We can announce the work without announcing people's names.",
+      "source": "objective"
+    },
+    {
+      "id": "X10_S01_L001",
+      "mission": "X10",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We can either pay the lights bill or buy a microphone that doesn't sound like a drain.",
+      "source": "principal"
+    },
+    {
+      "id": "X10_S01_L002",
+      "mission": "X10",
+      "context": "authored screenplay in sequence",
+      "speaker": "MIRA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Rent the microphone. The joke's only funny once.",
+      "source": "principal"
+    },
+    {
+      "id": "X10_S01_L003",
+      "mission": "X10",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Every ticket pays for a repair, not a campaign slogan.",
+      "source": "principal"
+    },
+    {
+      "id": "M25_O01_L001",
+      "mission": "M25",
+      "context": "M25_O01",
+      "speaker": "Vale",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I wanted my father back, not a different city.",
+      "source": "objective"
+    },
+    {
+      "id": "M25_O02_L001",
+      "mission": "M25",
+      "context": "M25_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "No deal that puts the machine in somebody else's hands.",
+      "source": "objective"
+    },
+    {
+      "id": "M25_O03_L001",
+      "mission": "M25",
+      "context": "M25_O03",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Take your name with you. The platform will still be there.",
+      "source": "objective"
+    },
+    {
+      "id": "M25_S01_L001",
+      "mission": "M25",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I bought the debt because I wanted the railway back. A train doesn't disappear for ninety-eight years. A father doesn't just walk through a door and never return.",
+      "source": "principal"
+    },
+    {
+      "id": "M25_S01_L002",
+      "mission": "M25",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Your housing plan can be real without her machine.",
+      "source": "principal"
+    },
+    {
+      "id": "M25_S01_L003",
+      "mission": "M25",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Of course it can. If you find the millions your city doesn't have.",
+      "source": "principal"
+    },
+    {
+      "id": "M25_S01_L004",
+      "mission": "M25",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "It didn't have a sorting hall until we stopped counting only the buildings you wanted to sell.",
+      "source": "principal"
+    },
+    {
+      "id": "M26_O01_L001",
+      "mission": "M26",
+      "context": "M26_O01",
+      "speaker": "Victor Sr.",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The route is closed for a reason. Don't change that.",
+      "source": "objective"
+    },
+    {
+      "id": "M26_O02_L001",
+      "mission": "M26",
+      "context": "M26_O02",
+      "speaker": "Otis",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Let them wait inside the safe markers.",
+      "source": "objective"
+    },
+    {
+      "id": "M26_O03_L001",
+      "mission": "M26",
+      "context": "M26_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We keep the people before the paperwork.",
+      "source": "objective"
+    },
+    {
+      "id": "M26_S01_L001",
+      "mission": "M26",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS (1928)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're the relief? Seven's held an hour.",
+      "source": "principal"
+    },
+    {
+      "id": "M26_S01_L002",
+      "mission": "M26",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Nobody crosses that bridge.",
+      "source": "principal"
+    },
+    {
+      "id": "M26_S01_L003",
+      "mission": "M26",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You're the investigator. You found my note.",
+      "source": "principal"
+    },
+    {
+      "id": "M26_S01_L004",
+      "mission": "M26",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I don't remember it.",
+      "source": "principal"
+    },
+    {
+      "id": "M26_S01_L005",
+      "mission": "M26",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then write this down. My son needs to know I didn't choose to stay.",
+      "source": "principal"
+    },
+    {
+      "id": "X11_O01_L001",
+      "mission": "X11",
+      "context": "X11_O01",
+      "speaker": "Margaret",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can wait. I just need to know someone knows I'm here.",
+      "source": "objective"
+    },
+    {
+      "id": "X11_O02_L001",
+      "mission": "X11",
+      "context": "X11_O02",
+      "speaker": "Sam",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "If you see the cook, tell her I'm keeping my seat.",
+      "source": "objective"
+    },
+    {
+      "id": "X11_O03_L001",
+      "mission": "X11",
+      "context": "X11_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I'll remember your names when the clock doesn't.",
+      "source": "objective"
+    },
+    {
+      "id": "X11_S01_L001",
+      "mission": "X11",
+      "context": "authored screenplay in sequence",
+      "speaker": "MARGARET",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My class is expecting me Monday. I need to know which Monday.",
+      "source": "principal"
+    },
+    {
+      "id": "X11_S01_L002",
+      "mission": "X11",
+      "context": "authored screenplay in sequence",
+      "speaker": "ELSIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I only wanted to finish my first run.",
+      "source": "principal"
+    },
+    {
+      "id": "X11_S01_L003",
+      "mission": "X11",
+      "context": "authored screenplay in sequence",
+      "speaker": "ARTHUR",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The house isn't finished. Nobody knows where I left the key.",
+      "source": "principal"
+    },
+    {
+      "id": "X11_S01_L004",
+      "mission": "X11",
+      "context": "authored screenplay in sequence",
+      "speaker": "SAM",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The cook's saved me a chair, if she'll remember.",
+      "source": "principal"
+    },
+    {
+      "id": "X11_S01_L005",
+      "mission": "X11",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I can't promise when. I can promise we won't forget the people who were on that train.",
+      "source": "principal"
+    },
+    {
+      "id": "M27_O01_L001",
+      "mission": "M27",
+      "context": "M27_O01",
+      "speaker": "Pearl",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The warning's correct. The names are correct. Choose the space on the page.",
+      "source": "objective"
+    },
+    {
+      "id": "M27_O02_L001",
+      "mission": "M27",
+      "context": "M27_O02",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "What doesn't get printed can still be preserved.",
+      "source": "objective"
+    },
+    {
+      "id": "M27_O03_L001",
+      "mission": "M27",
+      "context": "M27_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We'll need both versions when we get back.",
+      "source": "objective"
+    },
+    {
+      "id": "M27_S01_L001",
+      "mission": "M27",
+      "context": "authored screenplay in sequence",
+      "speaker": "PEARL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Morning edition's set. Evening edition has an empty column.",
+      "source": "principal"
+    },
+    {
+      "id": "M27_S01_L002",
+      "mission": "M27",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Print the warning or print the passengers?",
+      "source": "principal"
+    },
+    {
+      "id": "M27_S01_L003",
+      "mission": "M27",
+      "context": "authored screenplay in sequence",
+      "speaker": "PEARL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We haven't ink enough for both on the page. We can keep the other in a packet.",
+      "source": "principal"
+    },
+    {
+      "id": "M27_S01_L004",
+      "mission": "M27",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Make the ink count.",
+      "source": "principal"
+    },
+    {
+      "id": "M28_O01_L001",
+      "mission": "M28",
+      "context": "M28_O01",
+      "speaker": "Cook",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can make a home for a table if I can keep the door.",
+      "source": "objective"
+    },
+    {
+      "id": "M28_O02_L001",
+      "mission": "M28",
+      "context": "M28_O02",
+      "speaker": "Ada",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One dollar. A small price for a long obligation.",
+      "source": "objective"
+    },
+    {
+      "id": "M28_O03_L001",
+      "mission": "M28",
+      "context": "M28_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "It belongs to the people who have to live here.",
+      "source": "objective"
+    },
+    {
+      "id": "M28_S01_L001",
+      "mission": "M28",
+      "context": "authored screenplay in sequence",
+      "speaker": "ADA (1928)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I will pay a dollar for the last seat. Use it for whoever has the farthest to go.",
+      "source": "principal"
+    },
+    {
+      "id": "M28_S01_L002",
+      "mission": "M28",
+      "context": "authored screenplay in sequence",
+      "speaker": "COOK",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I just want to stop being moved along whenever the tide comes in.",
+      "source": "principal"
+    },
+    {
+      "id": "M28_S01_L003",
+      "mission": "M28",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then the pier needs to belong to something harder to evict than one person.",
+      "source": "principal"
+    },
+    {
+      "id": "M28_S01_L004",
+      "mission": "M28",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You've been talking like that since the first time I met you.",
+      "source": "principal"
+    },
+    {
+      "id": "M29_O01_L001",
+      "mission": "M29",
+      "context": "M29_O01",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep your hand steady. It's a photograph, not a confession.",
+      "source": "objective"
+    },
+    {
+      "id": "M29_O02_L001",
+      "mission": "M29",
+      "context": "M29_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I know this picture. Now I know why I'm in it.",
+      "source": "objective"
+    },
+    {
+      "id": "M29_O03_L001",
+      "mission": "M29",
+      "context": "M29_O03",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Tell her I didn't forget the address.",
+      "source": "objective"
+    },
+    {
+      "id": "M29_S01_L001",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You said you needed proof that you were here.",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L002",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Did I tell you why?",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L003",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You said the city might forget you. The paper wouldn't.",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L004",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "June keeps the kettle on.",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L005",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH (pause)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "She still does?",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L006",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Every morning.",
+      "source": "principal"
+    },
+    {
+      "id": "M29_S01_L007",
+      "mission": "M29",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Tell her I took the long way home.",
+      "source": "principal"
+    },
+    {
+      "id": "X12_O01_L001",
+      "mission": "X12",
+      "context": "X12_O01",
+      "speaker": "Pearl",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One copy for the door. One for the future.",
+      "source": "objective"
+    },
+    {
+      "id": "X12_O02_L001",
+      "mission": "X12",
+      "context": "X12_O02",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep the names sealed unless they asked otherwise.",
+      "source": "objective"
+    },
+    {
+      "id": "X12_O03_L001",
+      "mission": "X12",
+      "context": "X12_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The promises survive even when the names stay private.",
+      "source": "objective"
+    },
+    {
+      "id": "X12_S01_L001",
+      "mission": "X12",
+      "context": "authored screenplay in sequence",
+      "speaker": "PEARL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Some of the houses on these addresses haven't been built.",
+      "source": "principal"
+    },
+    {
+      "id": "X12_S01_L002",
+      "mission": "X12",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The promises can arrive early. The houses will have to catch up.",
+      "source": "principal"
+    },
+    {
+      "id": "X12_S01_L003",
+      "mission": "X12",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Write one copy for the family, one for the archive. If either disappears, the other still has a chance.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_O01_L001",
+      "mission": "M30",
+      "context": "M30_O01",
+      "speaker": "Victor Sr.",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Keep the lamps on. The other circuit can wait.",
+      "source": "objective"
+    },
+    {
+      "id": "M30_O02_L001",
+      "mission": "M30",
+      "context": "M30_O02",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Take the paper. We'll be here when you have the route.",
+      "source": "objective"
+    },
+    {
+      "id": "M30_O03_L001",
+      "mission": "M30",
+      "context": "M30_O03",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "It arrived wet, but the date's still legible.",
+      "source": "objective"
+    },
+    {
+      "id": "M30_S01_L001",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The other end is trying to open the clock circuit again.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L002",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If we leave it, the platform repeats.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L003",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If you stay, you repeat with it. Get me a stable earth path in the present.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L004",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Take the newspaper. Take your name. Leave the hero speech.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L005",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You were gone one second.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L006",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I lived enough of it to need a shower.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L007",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The newspaper's new.",
+      "source": "principal"
+    },
+    {
+      "id": "M30_S01_L008",
+      "mission": "M30",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "No. It's finally complete.",
+      "source": "principal"
+    },
+    {
+      "id": "M31_O01_L001",
+      "mission": "M31",
+      "context": "M31_O01",
+      "speaker": "Cal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The rain is real. The extra chime is a different problem.",
+      "source": "objective"
+    },
+    {
+      "id": "M31_O02_L001",
+      "mission": "M31",
+      "context": "M31_O02",
+      "speaker": "Nell",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Once the storm starts, we're staying out of the water.",
+      "source": "objective"
+    },
+    {
+      "id": "M31_O03_L001",
+      "mission": "M31",
+      "context": "M31_O03",
+      "speaker": "Ida",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We can prepare without pretending we know everything.",
+      "source": "objective"
+    },
+    {
+      "id": "M31_S01_L001",
+      "mission": "M31",
+      "context": "authored screenplay in sequence",
+      "speaker": "CAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Thunder at a time that hasn't happened yet. Rain, wind, tide: these are one storm. The extra chime is not.",
+      "source": "principal"
+    },
+    {
+      "id": "M31_S01_L002",
+      "mission": "M31",
+      "context": "authored screenplay in sequence",
+      "speaker": "IDA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We can prove it from two independent instruments.",
+      "source": "principal"
+    },
+    {
+      "id": "M31_S01_L003",
+      "mission": "M31",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "So we can prepare for one and stop the other.",
+      "source": "principal"
+    },
+    {
+      "id": "X13_O01_L001",
+      "mission": "X13",
+      "context": "X13_O01",
+      "speaker": "Keeper",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Visitors belong on the path, not in the paddock.",
+      "source": "objective"
+    },
+    {
+      "id": "X13_O02_L001",
+      "mission": "X13",
+      "context": "X13_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We'll work from the gate. The keeper handles the animals.",
+      "source": "objective"
+    },
+    {
+      "id": "X13_O03_L001",
+      "mission": "X13",
+      "context": "X13_O03",
+      "speaker": "Cal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The field note matters. It doesn't have to be a rare sighting.",
+      "source": "objective"
+    },
+    {
+      "id": "X13_S01_L001",
+      "mission": "X13",
+      "context": "authored screenplay in sequence",
+      "speaker": "KEEPER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The animals need less excitement, not more.",
+      "source": "principal"
+    },
+    {
+      "id": "X13_S01_L002",
+      "mission": "X13",
+      "context": "authored screenplay in sequence",
+      "speaker": "CAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We don't have to know where every bird is. We have to stop guests walking into a closed trail.",
+      "source": "principal"
+    },
+    {
+      "id": "X13_S01_L003",
+      "mission": "X13",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We'll leave the trail to the people who work here.",
+      "source": "principal"
+    },
+    {
+      "id": "M32_O01_L001",
+      "mission": "M32",
+      "context": "M32_O01",
+      "speaker": "Tess",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Take the marked road. We'll call if it changes.",
+      "source": "objective"
+    },
+    {
+      "id": "M32_O02_L001",
+      "mission": "M32",
+      "context": "M32_O02",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Nobody gets skipped because they're not on a donor's list.",
+      "source": "objective"
+    },
+    {
+      "id": "M32_O03_L001",
+      "mission": "M32",
+      "context": "M32_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "They're warm and dry. Now what still needs doing?",
+      "source": "objective"
+    },
+    {
+      "id": "M32_S01_L001",
+      "mission": "M32",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We need doors that open and places that exist on both maps.",
+      "source": "principal"
+    },
+    {
+      "id": "M32_S01_L002",
+      "mission": "M32",
+      "context": "authored screenplay in sequence",
+      "speaker": "TESS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I've got four cabs, a shuttle and a list of people who shouldn't be walking through rain.",
+      "source": "principal"
+    },
+    {
+      "id": "M32_S01_L003",
+      "mission": "M32",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Send me the first safe pickup.",
+      "source": "principal"
+    },
+    {
+      "id": "M33_O01_L001",
+      "mission": "M33",
+      "context": "M33_O01",
+      "speaker": "Cal",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A safe ground picture is just as useful.",
+      "source": "objective"
+    },
+    {
+      "id": "M33_O02_L001",
+      "mission": "M33",
+      "context": "M33_O02",
+      "speaker": "Remy",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Don't turn the map into a stunt video.",
+      "source": "objective"
+    },
+    {
+      "id": "M33_O03_L001",
+      "mission": "M33",
+      "context": "M33_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Use the roads marked open. Check before you dispatch.",
+      "source": "objective"
+    },
+    {
+      "id": "M33_S01_L001",
+      "mission": "M33",
+      "context": "authored screenplay in sequence",
+      "speaker": "CAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Road camera feeds are showing yesterday.",
+      "source": "principal"
+    },
+    {
+      "id": "M33_S01_L002",
+      "mission": "M33",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We need eyes that can still see today.",
+      "source": "principal"
+    },
+    {
+      "id": "M33_S01_L003",
+      "mission": "M33",
+      "context": "authored screenplay in sequence",
+      "speaker": "REMY",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "An aerial camera, a map and a pilot who doesn't make the city into a stunt reel.",
+      "source": "principal"
+    },
+    {
+      "id": "X14_O01_L001",
+      "mission": "X14",
+      "context": "X14_O01",
+      "speaker": "Repair lead",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Don't enter the footprint. We can meet you outside.",
+      "source": "objective"
+    },
+    {
+      "id": "X14_O02_L001",
+      "mission": "X14",
+      "context": "X14_O02",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Write down who's warm now, not what looks good in a photo.",
+      "source": "objective"
+    },
+    {
+      "id": "X14_O03_L001",
+      "mission": "X14",
+      "context": "X14_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "One small thing works again.",
+      "source": "objective"
+    },
+    {
+      "id": "X14_S01_L001",
+      "mission": "X14",
+      "context": "authored screenplay in sequence",
+      "speaker": "CAL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The storm is moving out. The clocks are still wrong.",
+      "source": "principal"
+    },
+    {
+      "id": "X14_S01_L002",
+      "mission": "X14",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Two buildings need heat. The other four need somebody to call the contractor back.",
+      "source": "principal"
+    },
+    {
+      "id": "X14_S01_L003",
+      "mission": "X14",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then let's not make them wait for our mystery to be over.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_O01_L001",
+      "mission": "M34",
+      "context": "M34_O01",
+      "speaker": "Sol",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "It isn't a guess. The two recordings agree.",
+      "source": "objective"
+    },
+    {
+      "id": "M34_O02_L001",
+      "mission": "M34",
+      "context": "M34_O02",
+      "speaker": "June",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "You knew what was wrong with the bridge before you came here.",
+      "source": "objective"
+    },
+    {
+      "id": "M34_O03_L001",
+      "mission": "M34",
+      "context": "M34_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can tell the truth without selling every piece of it.",
+      "source": "objective"
+    },
+    {
+      "id": "M34_S01_L001",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "RECORDING (P)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Hold the seven. The bridge is under water. Do not let the train cross.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_S01_L002",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That was me.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_S01_L003",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "SOL",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "It was. We checked the two copies.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_S01_L004",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You knew about the flood. You bought a ticket to warn them. You told me you'd forget why.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_S01_L005",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "And I kept coming back.",
+      "source": "principal"
+    },
+    {
+      "id": "M34_S01_L006",
+      "mission": "M34",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You did. Not because you're special. Because you didn't get everybody home.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_O01_L001",
+      "mission": "M35",
+      "context": "M35_O01",
+      "speaker": "Anwar",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We're opening the safe route, not the clock circuit.",
+      "source": "objective"
+    },
+    {
+      "id": "M35_O02_L001",
+      "mission": "M35",
+      "context": "M35_O02",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Count again. We don't leave someone because the list looks complete.",
+      "source": "objective"
+    },
+    {
+      "id": "M35_O03_L001",
+      "mission": "M35",
+      "context": "M35_O03",
+      "speaker": "Vale",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "He was holding the door. I wish I'd understood that earlier.",
+      "source": "objective"
+    },
+    {
+      "id": "M35_S01_L001",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We have sixty passengers. I'll make sure they all leave.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L002",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The bridge is under water. Back along the platform.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L003",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My son thinks I left him. Give him the truth.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L004",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Come with us.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L005",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "As soon as the last coach clears. Don't make me choose between one and sixty.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L006",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE (reading note)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "“Build something they can afford to live in.” I spent half my life trying to buy him back.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L007",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "He's not a debt.",
+      "source": "principal"
+    },
+    {
+      "id": "M35_S01_L008",
+      "mission": "M35",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "No. He isn't.",
+      "source": "principal"
+    },
+    {
+      "id": "M36_O01_L001",
+      "mission": "M36",
+      "context": "M36_O01",
+      "speaker": "Bea",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A strong claim needs a record someone else can check.",
+      "source": "objective"
+    },
+    {
+      "id": "M36_O02_L001",
+      "mission": "M36",
+      "context": "M36_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The figures matter. The person's address doesn't belong on air.",
+      "source": "objective"
+    },
+    {
+      "id": "M36_O03_L001",
+      "mission": "M36",
+      "context": "M36_O03",
+      "speaker": "Mira",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "We'll publish what is supported, and say what isn't.",
+      "source": "objective"
+    },
+    {
+      "id": "M36_S01_L001",
+      "mission": "M36",
+      "context": "authored screenplay in sequence",
+      "speaker": "BEA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We've given every candidate equal time. Even the person who wants to ban the clocks.",
+      "source": "principal"
+    },
+    {
+      "id": "M36_S01_L002",
+      "mission": "M36",
+      "context": "authored screenplay in sequence",
+      "speaker": "MIRA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That was the goat's representative.",
+      "source": "principal"
+    },
+    {
+      "id": "M36_S01_L003",
+      "mission": "M36",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "If somebody asks the goat for an endorsement, I'm leaving.",
+      "source": "principal"
+    },
+    {
+      "id": "M36_S01_L004",
+      "mission": "M36",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Every document you've produced has an impossible date.",
+      "source": "principal"
+    },
+    {
+      "id": "M36_S01_L005",
+      "mission": "M36",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's why I brought documents that disagree, witnesses who agree, and sixty people with nowhere else to blame.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_O01_L001",
+      "mission": "X15",
+      "context": "X15_O01",
+      "speaker": "Iris",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I can tell you what I saw. You can't decide what I said.",
+      "source": "objective"
+    },
+    {
+      "id": "X15_O02_L001",
+      "mission": "X15",
+      "context": "X15_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I won't hand anyone an unchecked version of the same power.",
+      "source": "objective"
+    },
+    {
+      "id": "X15_O03_L001",
+      "mission": "X15",
+      "context": "X15_O03",
+      "speaker": "Holt",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A case can move forward without a promise about the verdict.",
+      "source": "objective"
+    },
+    {
+      "id": "X15_S01_L001",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We have a case, not a conviction. Don't promise them the verdict.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_S01_L002",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "IRIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I'm prepared to tell the truth. I'm not prepared to let you tell it for me.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_S01_L003",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then we keep the records and you keep your voice.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_S01_L004",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "We finally own the room everyone used to keep us out of.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_S01_L005",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The room isn't the city.",
+      "source": "principal"
+    },
+    {
+      "id": "X15_S01_L006",
+      "mission": "X15",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The difference is going to cost you.",
+      "source": "principal"
+    },
+    {
+      "id": "M37_O01_L001",
+      "mission": "M37",
+      "context": "M37_O01",
+      "speaker": "Wren",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The city has to have somewhere for people to meet.",
+      "source": "objective"
+    },
+    {
+      "id": "M37_O02_L001",
+      "mission": "M37",
+      "context": "M37_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "What can the people hold us to tomorrow?",
+      "source": "objective"
+    },
+    {
+      "id": "M37_O03_L001",
+      "mission": "M37",
+      "context": "M37_O03",
+      "speaker": "Nia",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "A vote doesn't finish the roof.",
+      "source": "objective"
+    },
+    {
+      "id": "M37_S01_L001",
+      "mission": "M37",
+      "context": "authored screenplay in sequence",
+      "speaker": "WREN",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A park without neighbors is landscaping.",
+      "source": "principal"
+    },
+    {
+      "id": "M37_S01_L002",
+      "mission": "M37",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "A housing tower without housing people can afford is advertising.",
+      "source": "principal"
+    },
+    {
+      "id": "M37_S01_L003",
+      "mission": "M37",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I've drawn a plan. This time the bond, rents and names go on the public record.",
+      "source": "principal"
+    },
+    {
+      "id": "M37_S01_L004",
+      "mission": "M37",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER (if eligible)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Or we stop begging the suits and run the contracts ourselves. You know what that costs.",
+      "source": "principal"
+    },
+    {
+      "id": "M37_S01_L005",
+      "mission": "M37",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The vote isn't about buying me. It's about what you can hold me to.",
+      "source": "principal"
+    },
+    {
+      "id": "M38_O01_L001",
+      "mission": "M38",
+      "context": "M38_O01",
+      "speaker": "Ward",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Every record has a price. You already learned that.",
+      "source": "objective"
+    },
+    {
+      "id": "M38_O02_L001",
+      "mission": "M38",
+      "context": "M38_O02",
+      "speaker": "Anwar",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The lights stay on. The private authorization doesn't.",
+      "source": "objective"
+    },
+    {
+      "id": "M38_O03_L001",
+      "mission": "M38",
+      "context": "M38_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The city doesn't need another person who can rewrite it.",
+      "source": "objective"
+    },
+    {
+      "id": "M38_S01_L001",
+      "mission": "M38",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Hand me the deed. We'll come out of this with houses, trains and a functioning government.",
+      "source": "principal"
+    },
+    {
+      "id": "M38_S01_L002",
+      "mission": "M38",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The houses are real. The machine is the lie.",
+      "source": "principal"
+    },
+    {
+      "id": "M38_S01_L003",
+      "mission": "M38",
+      "context": "authored screenplay in sequence",
+      "speaker": "WARD",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You already changed history.",
+      "source": "principal"
+    },
+    {
+      "id": "M38_S01_L004",
+      "mission": "M38",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "To stop a train. Not to make the city forget who paid for it.",
+      "source": "principal"
+    },
+    {
+      "id": "X16_O01_L001",
+      "mission": "X16",
+      "context": "X16_O01",
+      "speaker": "Otis",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The list agrees with the people. Finally.",
+      "source": "objective"
+    },
+    {
+      "id": "X16_O02_L001",
+      "mission": "X16",
+      "context": "X16_O02",
+      "speaker": "Victor Sr.",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Build something that stays built, Vic.",
+      "source": "objective"
+    },
+    {
+      "id": "X16_O03_L001",
+      "mission": "X16",
+      "context": "X16_O03",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Tomorrow somebody still has to open the shop.",
+      "source": "objective"
+    },
+    {
+      "id": "X16_S01_L001",
+      "mission": "X16",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You got tall.",
+      "source": "principal"
+    },
+    {
+      "id": "X16_S01_L002",
+      "mission": "X16",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You got late.",
+      "source": "principal"
+    },
+    {
+      "id": "X16_S01_L003",
+      "mission": "X16",
+      "context": "authored screenplay in sequence",
+      "speaker": "VICTOR SR.",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "There were people on the platform.",
+      "source": "principal"
+    },
+    {
+      "id": "X16_S01_L004",
+      "mission": "X16",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I know. I shouldn't have bought their lives for the chance to get yours back.",
+      "source": "principal"
+    },
+    {
+      "id": "X16_S01_L005",
+      "mission": "X16",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "You can still build something useful.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_O01_L001",
+      "mission": "M39",
+      "context": "M39_O01",
+      "speaker": "Eddie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "The seat was a reservation all along.",
+      "source": "objective"
+    },
+    {
+      "id": "M39_O02_L001",
+      "mission": "M39",
+      "context": "M39_O02",
+      "speaker": "Frankie",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "For once, I'd like you to remember me tomorrow.",
+      "source": "objective"
+    },
+    {
+      "id": "M39_O03_L001",
+      "mission": "M39",
+      "context": "M39_O03",
+      "speaker": "June",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Tell Ruth I kept the kettle. Or tell her over tea.",
+      "source": "objective"
+    },
+    {
+      "id": "M39_S01_L001",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "EDDIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My grandmother kept a seat for you. I thought she was being superstitious.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L002",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "JUNE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I won't charge you for the missing hour. The tea, however...",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L003",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "When you see me tomorrow, try remembering my bloody name.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L004",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Frankie.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L005",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "FRANKIE",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "That's a start.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L006",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "VALE (if reconciled)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "My father said I should build something people could live in. I think he meant I should live in it too.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L007",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "NIA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Come check the roofs next winter. That's the real ending.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L008",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "MERCER (if aligned)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Don't forget who drove the vans.",
+      "source": "principal"
+    },
+    {
+      "id": "M39_S01_L009",
+      "mission": "M39",
+      "context": "authored screenplay in sequence",
+      "speaker": "HOLT (if aligned)",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Don't forget to keep the receipts.",
+      "source": "principal"
+    },
+    {
+      "id": "M40_O01_L001",
+      "mission": "M40",
+      "context": "M40_O01",
+      "speaker": "Lena",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "No one gets to make this choice for you.",
+      "source": "objective"
+    },
+    {
+      "id": "M40_O02_L001",
+      "mission": "M40",
+      "context": "M40_O02",
+      "speaker": "P",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "I know what I'm choosing this time.",
+      "source": "objective"
+    },
+    {
+      "id": "M40_O03_L001",
+      "mission": "M40",
+      "context": "M40_O03",
+      "speaker": "Ruth",
+      "condition": "objective becomes active; one time unless replay requested",
+      "text": "Take the picture. Then go live in the part that isn't in it.",
+      "source": "objective"
+    },
+    {
+      "id": "M40_S01_L001",
+      "mission": "M40",
+      "context": "authored screenplay in sequence",
+      "speaker": "OTIS",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Permission to enter. We never made a signal for goodbye.",
+      "source": "principal"
+    },
+    {
+      "id": "M40_S01_L002",
+      "mission": "M40",
+      "context": "authored screenplay in sequence",
+      "speaker": "LENA",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "The city has a future. The choice about yours belongs to you.",
+      "source": "principal"
+    },
+    {
+      "id": "M40_S01_L003",
+      "mission": "M40",
+      "context": "authored screenplay in sequence",
+      "speaker": "P",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "I don't want to forget this again.",
+      "source": "principal"
+    },
+    {
+      "id": "M40_S01_L004",
+      "mission": "M40",
+      "context": "authored screenplay in sequence",
+      "speaker": "RUTH",
+      "condition": "as specified by scene/route in chapter screenplay",
+      "text": "Then take a picture. Then go live in the part that isn't in it.",
+      "source": "principal"
+    },
+    {
+      "id": "ID",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Speaker",
+      "condition": "Trigger / channel",
+      "text": "Line",
+      "source": "conditional"
+    },
+    {
+      "id": "R1_LAW",
+      "mission": "M05",
+      "context": "branch/world dialogue",
+      "speaker": "Holt",
+      "condition": "M05 Holt agreement; phone",
+      "text": "A contract means you can ask questions. It doesn't mean everyone has to like them.",
+      "source": "conditional"
+    },
+    {
+      "id": "R1_STREET",
+      "mission": "M05",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M05 Mercer agreement; in person",
+      "text": "I pay for a delivery, not a sermon. If the job changes, we talk first.",
+      "source": "conditional"
+    },
+    {
+      "id": "R1_IND",
+      "mission": "M05",
+      "context": "branch/world dialogue",
+      "speaker": "Lena",
+      "condition": "M05 independent; phone",
+      "text": "No badge, no patron. Just somebody prepared to check the paperwork.",
+      "source": "conditional"
+    },
+    {
+      "id": "R2_LAW",
+      "mission": "M07",
+      "context": "branch/world dialogue",
+      "speaker": "Holt",
+      "condition": "M07 audit done",
+      "text": "Keep the signed copy. The stamp is evidence, not immunity.",
+      "source": "conditional"
+    },
+    {
+      "id": "R2_STREET",
+      "mission": "M07",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M07 freight witness",
+      "text": "You did the work. Don't put words in that driver's mouth.",
+      "source": "conditional"
+    },
+    {
+      "id": "R2_IND",
+      "mission": "M07",
+      "context": "branch/world dialogue",
+      "speaker": "P",
+      "condition": "M07 public records route",
+      "text": "Two receipts, one load. That's a question nobody owns.",
+      "source": "conditional"
+    },
+    {
+      "id": "R3_LAW",
+      "mission": "M12",
+      "context": "branch/world dialogue",
+      "speaker": "Remy",
+      "condition": "M12 signed log",
+      "text": "The cue sheet's accurate. The fact the lights went weird is not my fault.",
+      "source": "conditional"
+    },
+    {
+      "id": "R3_STREET",
+      "mission": "M12",
+      "context": "branch/world dialogue",
+      "speaker": "Mira",
+      "condition": "M12 Undertow delivery",
+      "text": "The crowd paid for music. The duplicate program goes in your bag, not onstage.",
+      "source": "conditional"
+    },
+    {
+      "id": "R3_IND",
+      "mission": "M12",
+      "context": "branch/world dialogue",
+      "speaker": "Sol",
+      "condition": "M12 independent soundcheck",
+      "text": "Record both channels. Leave my terrible singing out of the report.",
+      "source": "conditional"
+    },
+    {
+      "id": "R4_LAW",
+      "mission": "M18",
+      "context": "branch/world dialogue",
+      "speaker": "Ida",
+      "condition": "M18 surveyed path",
+      "text": "The survey is signed. The cave doesn't care about your badge.",
+      "source": "conditional"
+    },
+    {
+      "id": "R4_STREET",
+      "mission": "M18",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M18 witnessed freight route",
+      "text": "Safe load, safe crew. Whatever the invoice says, that's what tonight costs.",
+      "source": "conditional"
+    },
+    {
+      "id": "R4_IND",
+      "mission": "M18",
+      "context": "branch/world dialogue",
+      "speaker": "Nell",
+      "condition": "M18 accessible survey",
+      "text": "The view from shore counts. A measurement doesn't need an audience.",
+      "source": "conditional"
+    },
+    {
+      "id": "R5_LAW",
+      "mission": "M22",
+      "context": "branch/world dialogue",
+      "speaker": "Holt",
+      "condition": "M22 permitted bond archive",
+      "text": "A public record can hurt powerful people. That doesn't make it private.",
+      "source": "conditional"
+    },
+    {
+      "id": "R5_STREET",
+      "mission": "M22",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M22 willing supplier",
+      "text": "If the supplier backs out, you let them. A receipt isn't worth a funeral.",
+      "source": "conditional"
+    },
+    {
+      "id": "R5_IND",
+      "mission": "M22",
+      "context": "branch/world dialogue",
+      "speaker": "Lena",
+      "condition": "M22 archive review",
+      "text": "Copy the totals, not the names. Keep the source clear.",
+      "source": "conditional"
+    },
+    {
+      "id": "R6_WARNING",
+      "mission": "M27",
+      "context": "branch/world dialogue",
+      "speaker": "Pearl",
+      "condition": "M27 choose warning; newspaper proof",
+      "text": "Print the warning. If anybody asks who paid for this, tell them I had ink left.",
+      "source": "conditional"
+    },
+    {
+      "id": "R6_NAMES",
+      "mission": "M27",
+      "context": "branch/world dialogue",
+      "speaker": "Pearl",
+      "condition": "M27 choose names with consent",
+      "text": "A name isn't a statistic. Check every one.",
+      "source": "conditional"
+    },
+    {
+      "id": "R7_LAW",
+      "mission": "M32",
+      "context": "branch/world dialogue",
+      "speaker": "Holt",
+      "condition": "M32 public transport; dispatch",
+      "text": "Shelter seats go by need. Keep the tally where people can see it.",
+      "source": "conditional"
+    },
+    {
+      "id": "R7_STREET",
+      "mission": "M32",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M32 Mercer aid drivers; dispatch",
+      "text": "Tell my lot the same thing I told you: no preferential fares.",
+      "source": "conditional"
+    },
+    {
+      "id": "R7_IND",
+      "mission": "M32",
+      "context": "branch/world dialogue",
+      "speaker": "Tess",
+      "condition": "M32 mutual aid; phone",
+      "text": "I've got a list, four cars and two kettles. The kettles are the reliable part.",
+      "source": "conditional"
+    },
+    {
+      "id": "R8_LAW",
+      "mission": "M38",
+      "context": "branch/world dialogue",
+      "speaker": "Holt",
+      "condition": "M38 legal closure",
+      "text": "Stop the system. We'll argue the charges where the evidence can be heard.",
+      "source": "conditional"
+    },
+    {
+      "id": "R8_STREET",
+      "mission": "M38",
+      "context": "branch/world dialogue",
+      "speaker": "Mercer",
+      "condition": "M38 leverage",
+      "text": "You can keep the ledger or keep me happy. Don't pretend they're always the same thing.",
+      "source": "conditional"
+    },
+    {
+      "id": "R8_IND",
+      "mission": "M38",
+      "context": "branch/world dialogue",
+      "speaker": "Anwar",
+      "condition": "M38 observed isolation",
+      "text": "Every witness is here. Show them it's closed before we go home.",
+      "source": "conditional"
+    },
+    {
+      "id": "PRIV_KEEP",
+      "mission": "X15",
+      "context": "branch/world dialogue",
+      "speaker": "Iris",
+      "condition": "X15 witness declines release",
+      "text": "You can tell them what happened. You don't have to give them my address.",
+      "source": "conditional"
+    },
+    {
+      "id": "PRIV_ANON",
+      "mission": "M36",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "M36 anonymous statement",
+      "text": "The names aren't going out. The facts can stand without them.",
+      "source": "conditional"
+    },
+    {
+      "id": "PRIV_ALLOW",
+      "mission": "M36",
+      "context": "branch/world dialogue",
+      "speaker": "Iris",
+      "condition": "M36 consent",
+      "text": "Read what I said. Not what you wish I'd said.",
+      "source": "conditional"
+    },
+    {
+      "id": "PRIV_WITHDRAW",
+      "mission": "X15",
+      "context": "branch/world dialogue",
+      "speaker": "P",
+      "condition": "X15 consent withdrawn",
+      "text": "Then we use the public record. It's your choice.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH01_PHONE",
+      "mission": "M01",
+      "context": "branch/world dialogue",
+      "speaker": "June",
+      "condition": "after M01",
+      "text": "Bring bread. If you meet your other self, make them pay for it.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH02_PHONE",
+      "mission": "M08",
+      "context": "branch/world dialogue",
+      "speaker": "Nell",
+      "condition": "after M08",
+      "text": "Water's rough this afternoon. Catch me at Eddie's instead.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH03_PHONE",
+      "mission": "M11",
+      "context": "branch/world dialogue",
+      "speaker": "Sol",
+      "condition": "after M11",
+      "text": "I've put the file aside. If a radio station asks, it was jazz.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH04_PHONE",
+      "mission": "M18",
+      "context": "branch/world dialogue",
+      "speaker": "Lena",
+      "condition": "after M18",
+      "text": "The field copy is enough. We don't need to go back underground tonight.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH05_PHONE",
+      "mission": "M24",
+      "context": "branch/world dialogue",
+      "speaker": "Nia",
+      "condition": "after M24",
+      "text": "The invoice is approved. The roof is still a roof problem.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH06_PERIOD",
+      "mission": "X11",
+      "context": "branch/world dialogue",
+      "speaker": "Pearl",
+      "condition": "X11 period street",
+      "text": "This city's always in a hurry. Shame it can't tell the time.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH07_PHONE",
+      "mission": "X14",
+      "context": "branch/world dialogue",
+      "speaker": "Tess",
+      "condition": "after X14",
+      "text": "The main road is open. If it closes again, I'll put the kettle on.",
+      "source": "conditional"
+    },
+    {
+      "id": "CH08_PHONE",
+      "mission": "M39",
+      "context": "branch/world dialogue",
+      "speaker": "Frankie",
+      "condition": "before M39",
+      "text": "Take the long way if you want. This fare's on me.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_WARN",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "storm warning, radio/TV",
+      "text": "Coastal weather is moving in. Confirm venue openings, and follow announced shelter routes.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_CLOSURE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "WAVA Anchor",
+      "condition": "district closure",
+      "text": "City crews have closed affected streets. Alternate routes are on the town map.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_REPAIR",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "repair milestone",
+      "text": "The first block has reopened. Residents say the paint is already controversial.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_TRUST",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "public trust ending committed",
+      "text": "The waterfront trust is public again. Its accounts will be open at the market office.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_VALE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "WAVA Anchor",
+      "condition": "accountable development committed",
+      "text": "New housing contracts include tenant guarantees. Auditors begin their first review tomorrow.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_MAYOR",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "mayor ending committed",
+      "text": "The new mayor has promised a transparent budget. We'll be asking where the money went.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_SHADOW",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "WAVA Anchor",
+      "condition": "shadow ending committed",
+      "text": "Freight contracts are under scrutiny. Traders are asking for a public accounting.",
+      "source": "conditional"
+    },
+    {
+      "id": "NEWS_TRUSTEE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Bea",
+      "condition": "trusteeship ending committed",
+      "text": "The temporary board keeps the lights on while the inquiry continues.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_COMMUTE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "weekday AM, repeatable with cooldown",
+      "text": "If your road is closed, that is not an invitation to use the footpath.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_HARBOR",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "marina open, repeatable",
+      "text": "The harbor's open for rentals. Ask at the dock before promising the family a cruise.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_AQUARIUM",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "aquarium opened only",
+      "text": "The aquarium guide has a lot to say about fish. Turns out the fish aren't much for interviews.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_BIRDS",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "guided observation scheduled",
+      "text": "Bird count this weekend. Bring your binoculars, leave the birds where they are.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_MUSIC",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "verified gig tonight",
+      "text": "Tonight's original lineup is on the venue board. Support local music and tip the crew.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_FOOTBALL",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Sports Host",
+      "condition": "Sunday fixture upcoming",
+      "text": "It's game day in New Avalon. Doors and concessions open before kickoff.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_FOOTBALL_FINAL",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Sports Host",
+      "condition": "fixture final",
+      "text": "The final is in. Full box scores and standings are on the sports page.",
+      "source": "conditional"
+    },
+    {
+      "id": "RADIO_FESTIVAL",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Radio Host",
+      "condition": "actual seasonal event active",
+      "text": "The neighborhood fair is open. Check the map for the changed traffic route.",
+      "source": "conditional"
+    },
+    {
+      "id": "RECOVERY_VENUE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Contact",
+      "condition": "session closed",
+      "text": "We can meet somewhere dry. I've marked the alternate on your map.",
+      "source": "conditional"
+    },
+    {
+      "id": "RECOVERY_MONEY",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Tess",
+      "condition": "lacks money for required job",
+      "text": "Don't worry about the fare. Take the introduction; settle the rest later.",
+      "source": "conditional"
+    },
+    {
+      "id": "RECOVERY_RESCUE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Nia",
+      "condition": "cancelled job, mandatory rescue",
+      "text": "Leave the job. We'll hand the rest to the next crew. Let's get everybody accounted for.",
+      "source": "conditional"
+    },
+    {
+      "id": "RECOVERY_CLUE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Lena",
+      "condition": "miss optional clue",
+      "text": "It's in the record. You can check it again, or ask me for the other copy.",
+      "source": "conditional"
+    },
+    {
+      "id": "END_HOME",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Frankie",
+      "condition": "personal home epilogue",
+      "text": "Back for a visit? Good. I was starting to think you'd learnt how to save money.",
+      "source": "conditional"
+    },
+    {
+      "id": "END_PRESENT",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "June",
+      "condition": "present epilogue",
+      "text": "That's a proper key this time. If it opens two front doors, charge the other one rent.",
+      "source": "conditional"
+    },
+    {
+      "id": "END_PAST",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "Ruth",
+      "condition": "past epilogue",
+      "text": "Two plates left and three appointments. Welcome to an ordinary business.",
+      "source": "conditional"
+    },
+    {
+      "id": "END_BRIDGE",
+      "mission": "WORLD",
+      "context": "branch/world dialogue",
+      "speaker": "June",
+      "condition": "bridge epilogue",
+      "text": "If you're crossing at dawn, be back before the kettle boils.",
+      "source": "conditional"
+    },
+    {
+      "id": "EPILOGUE_L001",
+      "mission": "EPILOGUE",
+      "context": "post-credit teaser",
+      "speaker": "BEA (radio)",
+      "condition": "post-credit scene",
+      "text": "New Avalon is open for business. Still no parking.",
+      "source": "epilogue"
+    },
+    {
+      "id": "EPILOGUE_L002",
+      "mission": "EPILOGUE",
+      "context": "post-credit teaser",
+      "speaker": "P",
+      "condition": "post-credit scene",
+      "text": "Some things really don't change.",
+      "source": "epilogue"
+    }
+  ]
+}
