@@ -175,8 +175,10 @@ func _hold_prop(clip: String) -> void:
 	if prop:
 		prop.queue_free()
 		prop = null
+	_own_tools(true)
 	if want == "" or not _props.props.has(want):
 		return
+	_own_tools(false)
 	var spec_p: Dictionary = _props.props[want]
 	if spec_p.has("hold"):
 		# held in both hands: a holder that follows the fists every frame (_follow_hands)
@@ -188,6 +190,7 @@ func _hold_prop(clip: String) -> void:
 		model.name = "Model"
 		prop.add_child(model)
 		prop.set_meta("grips", spec_p.get("grips", {}))
+		prop.set_meta("clear", String(spec_p.get("clear", "front")))
 		add_child(prop)
 	else:
 		var joint := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
@@ -197,6 +200,15 @@ func _hold_prop(clip: String) -> void:
 		joint.add_child(prop)
 	prop.set_meta("kind", want)
 	_follow_hands()
+
+
+## Shows or hides the tool a kit person carries in their own hand (a "Prop"
+## node on Hand_R / Hand_L), so it does not clash with a held prop.
+func _own_tools(show: bool) -> void:
+	for side in ["Hand_R", "Hand_L"]:
+		var h := body.find_child(side, true, false)
+		if h and h.has_node("Prop"):
+			(h.get_node("Prop") as Node3D).visible = show
 
 
 ## Fist positions (world) of the right and left hands; the hand joints are the
@@ -223,11 +235,19 @@ func _follow_hands() -> void:
 	var l: Vector3 = f[1]
 	var up := global_transform.basis.y.normalized()
 	var at := r.lerp(l, float(prop.get_meta("along")))
+	# square to the chest, not the root: some clips turn the hips as they walk
 	var b := global_transform.basis.orthonormalized()
+	var chest := body.find_child("Chest", true, false) as Node3D
+	if chest:
+		var fwd := -chest.global_basis.z
+		fwd = (fwd - up * fwd.dot(up)).normalized()
+		if fwd.length() > 0.5:
+			b = Basis.looking_at(fwd, up)
 	if String(prop.get_meta("hold")) == "line" and r.distance_to(l) > 0.08:
 		var d := (l - r).normalized()
 		b = Basis.looking_at(d, up if absf(d.dot(up)) < 0.95 else global_transform.basis.z)
 	prop.global_transform = Transform3D(b, at)
+	_clear_body()
 	var grips: Dictionary = prop.get_meta("grips", {})
 	var model := prop.get_node_or_null("Model") as Node3D
 	if model:
@@ -235,6 +255,51 @@ func _follow_hands() -> void:
 		for side in grips:
 			var g: Array = grips[side]
 			_reach(String(side), frame * Vector3(g[0], g[1], g[2]))
+
+
+## Keeps a held prop out of the torso: "front" props (carries, rifle, shield) are
+## moved ahead until their back face clears the chest; "side" props (spear,
+## staff) are moved out past the shoulder. The torso box is the Chest mesh's
+## bounds, or a default for rigs without one.
+func _clear_body() -> void:
+	var chest := body.find_child("Chest", true, false) as Node3D
+	var model := prop.get_node_or_null("Model") as Node3D
+	if chest == null or model == null or String(prop.get_meta("clear", "front")) == "none":
+		return
+	if not prop.has_meta("half"):
+		var box := AABB()
+		var first := true
+		for mi in model.find_children("*", "MeshInstance3D", true, false):
+			var bb: AABB = (model.global_transform.affine_inverse() * (mi as MeshInstance3D).global_transform) * (mi as MeshInstance3D).get_aabb()
+			box = bb if first else box.merge(bb)
+			first = false
+		prop.set_meta("half", box.size * model.scale * 0.5)
+	if not chest.has_meta("torso"):
+		var t := AABB(Vector3(-0.2, -0.05, -0.15), Vector3(0.4, 0.5, 0.3))
+		if chest is MeshInstance3D:
+			t = (chest as MeshInstance3D).get_aabb()
+		chest.set_meta("torso", t)
+	var torso: AABB = chest.get_meta("torso")
+	var half: Vector3 = prop.get_meta("half")
+	var to_chest := chest.global_transform.affine_inverse()
+	var p := to_chest * prop.global_position
+	var sc := chest.global_basis.get_scale()
+	var margin := 0.03
+	var push := Vector3.ZERO
+	if String(prop.get_meta("clear", "front")) == "side":
+		var r := maxf(half.x, half.z) / sc.x
+		var edge := torso.end.x if p.x >= torso.get_center().x else torso.position.x
+		var need := edge + signf(p.x - torso.get_center().x) * (r + margin / sc.x)
+		if absf(p.x - torso.get_center().x) < absf(need - torso.get_center().x):
+			push.x = need - p.x
+	else:
+		var front := torso.position.z  # forward is -Z
+		var back_face := p.z + half.z / sc.z
+		var need := front - margin / sc.z
+		if back_face > need:
+			push.z = need - back_face
+	if push != Vector3.ZERO:
+		prop.global_position = chest.global_transform * (p + push)
 
 
 ## Two-bone IK: bends one arm (Arm_<side> shoulder, Hand_<side> elbow) so its
@@ -279,7 +344,7 @@ static func _model_prop(kind: String, p: Dictionary) -> Node3D:
 	if src == null:
 		return _make_prop(p)
 	var root := Node3D.new()
-	root.name = "Prop"
+	root.name = "HeldProp"
 	root.position = Vector3(p.at[0], p.at[1], p.at[2])
 	if p.has("rot"):
 		root.rotation_degrees = Vector3(p.rot[0], p.rot[1], p.rot[2])

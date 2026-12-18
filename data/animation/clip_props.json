@@ -5,20 +5,10 @@
   "joint: the body joint the prop hangs off (Chest, or Hand_R/Hand_L = the forearm, fist at (0,-0.25,0)); rot: degrees.",
   "hold: both = between the fists, square to the body; upright = at one fist (along 0 right, 1 left), square to the body; line = along the right->left fist line. at/rot are offsets in that frame.",
   "grips: where each fist goes on the prop (prop model space, x = the holder's right). The arms are bent onto them every frame (CastActor._reach, two-bone IK).",
-  "scale: size of the model (carried props are 0.72 to suit the townsfolk's proportions); grips are in the unscaled holder frame."
+  "scale: size of the model (carried props are 0.72 to suit the townsfolk's proportions); grips are in the unscaled holder frame.",
+  "clear: front (default) keeps the prop ahead of the chest, side keeps it out past the shoulder, none skips it (the rifle's stock sits against the shoulder) (CastActor._clear_body)."
  ],
  "clips": {
-  "Hx_exported_model_Walk_Carry": {
-   "default": "crate",
-   "roles": {
-    "farmer": "basket",
-    "food_vendor": "tray",
-    "garbage_collector": "bin_bag",
-    "salvager": "scrap",
-    "sorter": "parcel",
-    "dockhand": "crate"
-   }
-  },
   "Hx_exported_model_Rifle_Idle": {
    "default": "rifle",
    "roles": {}
@@ -83,6 +73,17 @@
    "default": "spear",
    "roles": {
     "kung_fu": "staff"
+   }
+  },
+  "Farm_box_walk_arc": {
+   "default": "crate",
+   "roles": {
+    "farmer": "basket",
+    "food_vendor": "tray",
+    "garbage_collector": "bin_bag",
+    "salvager": "scrap",
+    "sorter": "parcel",
+    "dockhand": "crate"
    }
   }
  },
@@ -288,7 +289,8 @@
      -0.03,
      -0.22
     ]
-   }
+   },
+   "clear": "none"
   },
   "pistol": {
    "shape": "box",
@@ -365,7 +367,8 @@
     0
    ],
    "hold": "upright",
-   "along": 0.0
+   "along": 0.0,
+   "clear": "side"
   },
   "staff": {
    "shape": "cylinder",
@@ -386,7 +389,8 @@
     0
    ],
    "hold": "upright",
-   "along": 0.0
+   "along": 0.0,
+   "clear": "side"
   }
  }
 }

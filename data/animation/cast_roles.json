@@ -1008,7 +1008,7 @@
    ]
   },
   "food_vendor": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Sell_Shout",
     "Cook_Flip",
@@ -2240,7 +2240,7 @@
    ]
   },
   "sorter": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Sort_Conveyor"
    ],
@@ -2319,7 +2319,7 @@
    ]
   },
   "garbage_collector": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Carry_Bags_Walk",
     "Push_Cart_Walk",
@@ -2396,7 +2396,7 @@
    ]
   },
   "salvager": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Carry_Box_Walk",
     "Pickaxe",
@@ -2474,7 +2474,7 @@
    ]
   },
   "farmer": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Plant_Seedling_Kneel",
     "Water_Plants",
@@ -2826,7 +2826,7 @@
    ]
   },
   "dockhand": {
-   "gait": "Hx_exported_model_Walk_Carry",
+   "gait": "Farm_box_walk_arc",
    "work": [
     "Haul_Rope",
     "Carry_Box_Walk",
