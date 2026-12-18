@@ -1,0 +1,6537 @@
+{
+ "notes": [
+  "Which clips each kind of person plays (data/animation/humanoid_clips.json), and the role of every imported cast-kit person.",
+  "gait = how they walk; work = their job or activity loops; alt = occasional variations; idle/social/react = standing about, talking, startled; sit = seated versions."
+ ],
+ "common": {
+  "transitions": [
+   "Sit_Down",
+   "Stand_Up",
+   "Kneel_Down",
+   "Kneel_Up",
+   "Crouch_Down",
+   "Crouch_Up",
+   "Lie_Down",
+   "Get_Up",
+   "Sit_Ground",
+   "Ground_Up"
+  ],
+  "turns": [
+   "Turn_L",
+   "Turn_R",
+   "Walk_Back"
+  ],
+  "rest": [
+   "Wait_Kneel",
+   "Hunker_Crouch",
+   "Rest_Lie",
+   "Sleep_Lie",
+   "Sleep_Ground",
+   "Idle_Bored_Sit"
+  ],
+  "seated_social": [
+   "Talk_Animated_Sit",
+   "Point_Sit",
+   "Shake_Head_Sit",
+   "Shrug_Sit",
+   "Facepalm_Sit",
+   "Flinch_Sit",
+   "Wave_Sit"
+  ],
+  "walking_social": [
+   "Talk_Calm_Walk",
+   "Wave_Walk",
+   "Wave_Big_Walk",
+   "Look_Around_Walk",
+   "Flinch_Walk"
+  ]
+ },
+ "roles": {
+  "commuter": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Phone_Call_Walk",
+    "Text_Phone_Walk",
+    "Drink_Coffee_Walk"
+   ],
+   "alt": [
+    "Check_Watch_Walk",
+    "Hail_Taxi",
+    "Check_Watch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Text_Phone_Sit",
+    "Drink_Coffee_Sit"
+   ]
+  },
+  "umbrella_commuter": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Hold_Umbrella_Walk"
+   ],
+   "alt": [
+    "Hold_Umbrella",
+    "Check_Watch_Walk",
+    "Hail_Taxi"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "jogger": {
+   "gait": "Jog",
+   "work": [
+    "Jog",
+    "Stretch_Hamstring"
+   ],
+   "alt": [
+    "Wipe_Brow",
+    "Check_Watch",
+    "Sprint"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "dog_walker": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Hold_Leash_Walk",
+    "Hold_Leash"
+   ],
+   "alt": [
+    "Pet_Animal_Crouch",
+    "Throw_Ball",
+    "Pet_Animal_Kneel",
+    "Pet_Animal"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "shopper": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Carry_Bags_Walk",
+    "Shop_Browse_Walk",
+    "Shop_Browse"
+   ],
+   "alt": [
+    "Carry_Bags",
+    "Selfie",
+    "Reach_Shelf"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "skater": {
+   "gait": "Skateboard_Push",
+   "work": [
+    "Skateboard_Push"
+   ],
+   "alt": [
+    "Idle_Bored",
+    "Thumbs_Up",
+    "Walk_Swagger"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "retiree": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Read_Newspaper_Sit",
+    "Read_Newspaper"
+   ],
+   "alt": [
+    "Fishing_Wait_Sit",
+    "Fishing_Cast_Sit",
+    "Stretch_Yawn_Sit",
+    "Sleep_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Sit",
+    "Idle_Look_Sit"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Read_Newspaper_Sit",
+    "Sleep_Sit"
+   ]
+  },
+  "student": {
+   "gait": "Skip",
+   "work": [
+    "Read_Book_Walk",
+    "Read_Book",
+    "Text_Phone"
+   ],
+   "alt": [
+    "Read_Book_Sit",
+    "Read_Book_Ground",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Read_Book_Sit"
+   ]
+  },
+  "tourist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Photo_Take",
+    "Selfie_Walk",
+    "Selfie"
+   ],
+   "alt": [
+    "Photo_Take_Walk",
+    "Photo_Take_Crouch",
+    "Point_Walk",
+    "Read_Newspaper_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "surfer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Surfboard_Carry_Walk",
+    "Surfboard_Carry"
+   ],
+   "alt": [
+    "Hands_Hips",
+    "Thumbs_Up",
+    "Swim",
+    "Tread_Water"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "clubber": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Club"
+   ],
+   "alt": [
+    "Cross_Arms",
+    "Text_Phone",
+    "Idle_Bored"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "music_fan": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Headphones_Listen",
+    "Clap"
+   ],
+   "alt": [
+    "Headphones_Listen_Sit",
+    "Nod_Walk",
+    "Clap_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "tennis_player": {
+   "gait": "Jog",
+   "work": [
+    "Tennis_Swing",
+    "Tennis_Serve"
+   ],
+   "alt": [
+    "Wipe_Brow",
+    "Cheer",
+    "Strafe_L",
+    "Strafe_R"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "yoga_instructor": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Yoga_Tree",
+    "Yoga_Warrior"
+   ],
+   "alt": [
+    "Stretch_Hamstring",
+    "Present_Gesture",
+    "Lounge_Ground"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "exec": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Phone_Call_Walk",
+    "Phone_Call",
+    "Check_Watch_Walk"
+   ],
+   "alt": [
+    "Argue",
+    "Shake_Hand",
+    "Typing_Sit",
+    "Hands_Hips"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit",
+    "Phone_Call_Sit"
+   ]
+  },
+  "traveler": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Carry_Bags_Walk",
+    "Check_Watch"
+   ],
+   "alt": [
+    "Read_Newspaper_Sit",
+    "Carry_Bags",
+    "Hail_Taxi"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "superfan": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Fan_Cheer_Sign",
+    "Cheer"
+   ],
+   "alt": [
+    "Fan_Cheer_Sign_Sit",
+    "Cheer_Sit",
+    "Clap",
+    "Wave_Big"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "vip_guest": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Toast_Goblet",
+    "Fan_Self"
+   ],
+   "alt": [
+    "Toast_Goblet_Sit",
+    "Fan_Self_Sit",
+    "Curtsy",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Toast_Goblet_Sit",
+    "Fan_Self_Sit"
+   ]
+  },
+  "flapper": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Charleston"
+   ],
+   "alt": [
+    "Fan_Self",
+    "Laugh",
+    "Toast_Goblet"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "schoolchild": {
+   "gait": "Skip",
+   "work": [
+    "Read_Book_Walk",
+    "Skip"
+   ],
+   "alt": [
+    "Read_Book_Ground",
+    "Wave_Big",
+    "Throw_Ball"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "barista": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Make_Coffee",
+    "Hand_Over"
+   ],
+   "alt": [
+    "Wipe_Counter",
+    "Serve_Tray_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "bartender": {
+   "gait": "Walk",
+   "work": [
+    "Shake_Cocktail",
+    "Pour_Drink"
+   ],
+   "alt": [
+    "Wipe_Counter",
+    "Hand_Over",
+    "Serve_Tray"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "chef": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Cook_Stir",
+    "Chop_Knife",
+    "Cook_Flip"
+   ],
+   "alt": [
+    "Wipe_Counter",
+    "Serve_Tray_Walk",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "sushi_chef": {
+   "gait": "Walk",
+   "work": [
+    "Roll_Sushi",
+    "Chop_Knife"
+   ],
+   "alt": [
+    "Hand_Over",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "noodle_chef": {
+   "gait": "Walk",
+   "work": [
+    "Cook_Stir",
+    "Chop_Knife"
+   ],
+   "alt": [
+    "Hand_Over",
+    "Serve_Tray",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "food_vendor": {
+   "gait": "Walk",
+   "work": [
+    "Sell_Shout",
+    "Cook_Flip",
+    "Hand_Over"
+   ],
+   "alt": [
+    "Count_Money",
+    "Sell_Shout_Walk",
+    "Push_Cart_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "florist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Arrange_Flowers",
+    "Water_Plants"
+   ],
+   "alt": [
+    "Pour_Water_Can",
+    "Arrange_Flowers_Sit",
+    "Hand_Over",
+    "Water_Plants_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "flower_seller": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Sell_Shout_Walk",
+    "Hand_Over_Walk"
+   ],
+   "alt": [
+    "Sell_Shout",
+    "Arrange_Flowers",
+    "Count_Money"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "bellhop": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Carry_Bags_Walk",
+    "Push_Cart_Walk"
+   ],
+   "alt": [
+    "Carry_Bags",
+    "Bow",
+    "Hand_Over"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "concierge": {
+   "gait": "Walk",
+   "work": [
+    "Present_Gesture",
+    "Typing"
+   ],
+   "alt": [
+    "Bow",
+    "Hand_Over",
+    "Phone_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "waiter": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Serve_Tray_Walk",
+    "Serve_Tray"
+   ],
+   "alt": [
+    "Wipe_Counter",
+    "Hand_Over",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "librarian": {
+   "gait": "Walk",
+   "work": [
+    "Shelve_Books",
+    "Read_Book"
+   ],
+   "alt": [
+    "Stamp_Papers",
+    "Stamp_Papers_Sit",
+    "Read_Book_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Stamp_Papers_Sit",
+    "Read_Book_Sit"
+   ]
+  },
+  "guide": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Present_Gesture_Walk",
+    "Present_Gesture"
+   ],
+   "alt": [
+    "Point",
+    "Point_Walk",
+    "Talk_Animated_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "curator": {
+   "gait": "Walk",
+   "work": [
+    "Present_Gesture",
+    "Clipboard_Check"
+   ],
+   "alt": [
+    "Think",
+    "Take_Notes",
+    "Cross_Arms"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "news_anchor": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Present_News_Sit",
+    "Present_News"
+   ],
+   "alt": [
+    "Read_Newspaper_Sit",
+    "Nod_Sit",
+    "Talk_Calm"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Present_News_Sit"
+   ]
+  },
+  "newsboy": {
+   "gait": "Skip",
+   "work": [
+    "Newspaper_Call_Walk",
+    "Newspaper_Call"
+   ],
+   "alt": [
+    "Hand_Over",
+    "Count_Money"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "banker": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Count_Money",
+    "Stamp_Papers_Sit"
+   ],
+   "alt": [
+    "Count_Money_Sit",
+    "Check_Watch",
+    "Shake_Hand"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Count_Money_Sit",
+    "Stamp_Papers_Sit"
+   ]
+  },
+  "postal": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Hand_Over_Walk",
+    "Carry_Shoulder_Walk"
+   ],
+   "alt": [
+    "Hand_Over",
+    "Carry_Box_Walk",
+    "Wave"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "courier": {
+   "gait": "Run",
+   "work": [
+    "Carry_Shoulder_Walk",
+    "Hand_Over"
+   ],
+   "alt": [
+    "Check_Watch",
+    "Text_Phone_Walk",
+    "Sprint"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "cab_driver": {
+   "gait": "Walk",
+   "work": [
+    "Steer_Wheel_Sit",
+    "Wave"
+   ],
+   "alt": [
+    "Hail_Taxi",
+    "Read_Newspaper_Sit",
+    "Idle_Bored"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Steer_Wheel_Sit"
+   ]
+  },
+  "typesetter": {
+   "gait": "Walk",
+   "work": [
+    "Typeset",
+    "Typeset_Sit"
+   ],
+   "alt": [
+    "Wipe_Brow",
+    "Read_Newspaper"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typeset_Sit"
+   ]
+  },
+  "boater": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Row_Oars_Sit",
+    "Haul_Rope"
+   ],
+   "alt": [
+    "Fishing_Cast",
+    "Fishing_Wait"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Row_Oars_Sit"
+   ]
+  },
+  "iceman": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Carry_Shoulder_Walk",
+    "Carry_Shoulder"
+   ],
+   "alt": [
+    "Wipe_Brow",
+    "Hand_Over"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "construction": {
+   "gait": "Walk",
+   "work": [
+    "Hammer",
+    "Jackhammer",
+    "Drill_Wall"
+   ],
+   "alt": [
+    "Hammer_Crouch",
+    "Carry_Box_Walk",
+    "Shovel",
+    "Wipe_Brow",
+    "Saw"
+   ],
+   "idle": [
+    "Idle",
+    "Hands_Hips",
+    "Idle_Shift"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "welder": {
+   "gait": "Walk",
+   "work": [
+    "Weld",
+    "Weld_Kneel",
+    "Weld_Crouch"
+   ],
+   "alt": [
+    "Hammer_Kneel",
+    "Wipe_Brow",
+    "Carry_Box"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "mechanic": {
+   "gait": "Walk",
+   "work": [
+    "Wrench",
+    "Fix_Engine_Lean",
+    "Wrench_Lie"
+   ],
+   "alt": [
+    "Wrench_Kneel",
+    "Wrench_Crouch",
+    "Wipe_Brow",
+    "Turn_Valve"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "engineer": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Turn_Valve",
+    "Clipboard_Check",
+    "Pull_Lever"
+   ],
+   "alt": [
+    "Scan_Device",
+    "Turn_Valve_Kneel",
+    "Wrench",
+    "Radio_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "machine_operator": {
+   "gait": "Walk",
+   "work": [
+    "Operate_Controls_Sit",
+    "Pull_Lever_Sit"
+   ],
+   "alt": [
+    "Operate_Controls",
+    "Pull_Lever",
+    "Signal_Wands",
+    "Radio_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Operate_Controls_Sit"
+   ]
+  },
+  "driller": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Jackhammer",
+    "Drill_Wall",
+    "Drill_Wall_Kneel"
+   ],
+   "alt": [
+    "Pickaxe",
+    "Wipe_Brow",
+    "Lantern_Hold_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "miner": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Pickaxe",
+    "Pickaxe_Kneel",
+    "Shovel"
+   ],
+   "alt": [
+    "Lantern_Hold_Walk",
+    "Push_Cart_Walk",
+    "Wipe_Brow",
+    "Dig_Tunnel_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "blaster": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Detonate_Plunger_Kneel",
+    "Detonate_Plunger"
+   ],
+   "alt": [
+    "Detonate_Plunger_Crouch",
+    "Radio_Call",
+    "Clipboard_Check",
+    "Wave_Flag",
+    "Cower_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "foreman": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Clipboard_Check_Walk",
+    "Point",
+    "Radio_Call_Walk"
+   ],
+   "alt": [
+    "Argue",
+    "Hands_Hips",
+    "Clipboard_Check"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "geologist": {
+   "gait": "Walk",
+   "work": [
+    "Scoop_Sample_Kneel",
+    "Scan_Device",
+    "Take_Notes"
+   ],
+   "alt": [
+    "Scoop_Sample_Crouch",
+    "Binoculars",
+    "Inspect_Ground_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "safety_lead": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Clipboard_Check_Walk",
+    "Hold_Stop_Sign"
+   ],
+   "alt": [
+    "Hold_Stop_Sign_Walk",
+    "Point",
+    "Radio_Call",
+    "Wave_Flag"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "haul_driver": {
+   "gait": "Walk",
+   "work": [
+    "Steer_Wheel_Sit",
+    "Steer_Wheel"
+   ],
+   "alt": [
+    "Wave",
+    "Wipe_Brow",
+    "Drink_Coffee"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Steer_Wheel_Sit"
+   ]
+  },
+  "sweeper": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Sweep_Walk",
+    "Sweep"
+   ],
+   "alt": [
+    "Mop_Walk",
+    "Mop",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "window_washer": {
+   "gait": "Walk",
+   "work": [
+    "Wipe_Window"
+   ],
+   "alt": [
+    "Climb_Ladder",
+    "Hose_Spray",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "sorter": {
+   "gait": "Walk",
+   "work": [
+    "Sort_Conveyor"
+   ],
+   "alt": [
+    "Carry_Box",
+    "Wipe_Brow",
+    "Clipboard_Check"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "dispatcher": {
+   "gait": "Walk",
+   "work": [
+    "Typing_Sit",
+    "Headphones_Listen_Sit",
+    "Radio_Call_Sit"
+   ],
+   "alt": [
+    "Typing",
+    "Radio_Call",
+    "Drink_Coffee_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit"
+   ]
+  },
+  "garbage_collector": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Carry_Bags_Walk",
+    "Push_Cart_Walk",
+    "Steer_Wheel_Sit"
+   ],
+   "alt": [
+    "Push_Cart",
+    "Carry_Box",
+    "Sweep",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "hazmat": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Scan_Device",
+    "Scan_Device_Crouch",
+    "Hose_Spray"
+   ],
+   "alt": [
+    "Inspect_Ground_Crouch",
+    "Radio_Call",
+    "Hose_Spray_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "salvager": {
+   "gait": "Walk",
+   "work": [
+    "Carry_Box_Walk",
+    "Pickaxe",
+    "Saw"
+   ],
+   "alt": [
+    "Inspect_Ground_Kneel",
+    "Carry_Shoulder_Walk",
+    "Saw_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "diver": {
+   "gait": "Swim",
+   "work": [
+    "Dive_Swim",
+    "Swim",
+    "Tread_Water"
+   ],
+   "alt": [
+    "Lantern_Hold",
+    "Scoop_Sample_Kneel",
+    "Inspect_Ground_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "farmer": {
+   "gait": "Walk",
+   "work": [
+    "Plant_Seedling_Kneel",
+    "Water_Plants",
+    "Plant_Seedling_Crouch"
+   ],
+   "alt": [
+    "Hose_Spray",
+    "Carry_Box_Walk",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "trader": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Sell_Shout",
+    "Count_Money",
+    "Hand_Over"
+   ],
+   "alt": [
+    "Count_Money_Sit",
+    "Shake_Hand",
+    "Argue"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "signal_tech": {
+   "gait": "Walk",
+   "work": [
+    "Scan_Device",
+    "Drill_Wall",
+    "Tinker_Small"
+   ],
+   "alt": [
+    "Climb_Ladder",
+    "Radio_Call",
+    "Turn_Valve"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "rail_engineer": {
+   "gait": "Walk",
+   "work": [
+    "Pull_Lever",
+    "Operate_Controls"
+   ],
+   "alt": [
+    "Wave_Flag",
+    "Lantern_Hold_Walk",
+    "Turn_Valve"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "clockmaker": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Tinker_Small_Sit",
+    "Tinker_Small"
+   ],
+   "alt": [
+    "Check_Watch",
+    "Think"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Tinker_Small_Sit"
+   ]
+  },
+  "artist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Paint_Canvas",
+    "Sketch_Sit"
+   ],
+   "alt": [
+    "Paint_Canvas_Sit",
+    "Think",
+    "Spray_Paint"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "forger": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Tinker_Small_Sit",
+    "Stamp_Papers_Sit"
+   ],
+   "alt": [
+    "Count_Money",
+    "Look_Around"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Tinker_Small_Sit"
+   ]
+  },
+  "fixer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Typing",
+    "Phone_Call",
+    "VR_Headset"
+   ],
+   "alt": [
+    "Look_Around",
+    "Cross_Arms",
+    "Count_Money"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "boss": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Count_Money_Sit",
+    "Phone_Call_Sit",
+    "Toast_Goblet_Sit"
+   ],
+   "alt": [
+    "Cross_Arms",
+    "Point",
+    "Argue"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Count_Money_Sit"
+   ]
+  },
+  "dockhand": {
+   "gait": "Walk",
+   "work": [
+    "Haul_Rope",
+    "Carry_Box_Walk",
+    "Carry_Shoulder"
+   ],
+   "alt": [
+    "Carry_Box",
+    "Wipe_Brow",
+    "Wave"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "astronomer": {
+   "gait": "Walk",
+   "work": [
+    "Telescope_Look",
+    "Take_Notes"
+   ],
+   "alt": [
+    "Telescope_Look_Sit",
+    "Point",
+    "Think"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "observer": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Binoculars",
+    "Telescope_Look_Sit"
+   ],
+   "alt": [
+    "Take_Notes_Sit",
+    "Stretch_Yawn",
+    "Drink_Coffee"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "radio_analyst": {
+   "gait": "Walk",
+   "work": [
+    "Headphones_Listen_Sit",
+    "Typing_Sit"
+   ],
+   "alt": [
+    "Headphones_Listen",
+    "Adjust_Dish",
+    "Take_Notes"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Headphones_Listen_Sit"
+   ]
+  },
+  "dish_engineer": {
+   "gait": "Walk",
+   "work": [
+    "Adjust_Dish",
+    "Turn_Valve",
+    "Climb_Ladder"
+   ],
+   "alt": [
+    "Wrench",
+    "Radio_Call",
+    "Scan_Device"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "linguist": {
+   "gait": "Walk",
+   "work": [
+    "Gesture_Decode",
+    "Gesture_Decode_Sit"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Think",
+    "Headphones_Listen"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "signal_scout": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Scan_Device_Walk",
+    "Scan_Device"
+   ],
+   "alt": [
+    "Binoculars_Kneel",
+    "Radio_Call_Walk",
+    "Scan_Device_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "volcanologist": {
+   "gait": "Walk",
+   "work": [
+    "Scoop_Sample_Kneel",
+    "Scan_Device",
+    "Binoculars"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Wipe_Brow",
+    "Scoop_Sample_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "seismologist": {
+   "gait": "Walk",
+   "work": [
+    "Typing_Sit",
+    "Clipboard_Check",
+    "Scan_Device_Crouch"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Think",
+    "Drill_Wall_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit"
+   ]
+  },
+  "climber": {
+   "gait": "Walk",
+   "work": [
+    "Climb_Ladder",
+    "Haul_Rope"
+   ],
+   "alt": [
+    "Binoculars",
+    "Wipe_Brow",
+    "Stretch_Hamstring"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "ranger": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Binoculars",
+    "Radio_Call_Walk",
+    "Take_Notes"
+   ],
+   "alt": [
+    "Binoculars_Crouch",
+    "Point",
+    "Binoculars_Kneel",
+    "Flashlight_Sweep_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "pilot": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Operate_Controls_Sit",
+    "Signal_Wands"
+   ],
+   "alt": [
+    "Radio_Call",
+    "Clipboard_Check",
+    "Thumbs_Up"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Operate_Controls_Sit"
+   ]
+  },
+  "drone_pilot": {
+   "gait": "Walk",
+   "work": [
+    "Drone_Control",
+    "Drone_Control_Sit"
+   ],
+   "alt": [
+    "Look_Around",
+    "Point",
+    "Thumbs_Up"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "vr_developer": {
+   "gait": "Walk_Casual",
+   "work": [
+    "VR_Headset",
+    "Typing_Sit"
+   ],
+   "alt": [
+    "VR_Headset_Sit",
+    "Think",
+    "Drink_Coffee"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit"
+   ]
+  },
+  "ship_captain": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Steer_Wheel",
+    "Binoculars"
+   ],
+   "alt": [
+    "Lookout_Spyglass",
+    "Haul_Rope",
+    "Salute"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "cable_operator": {
+   "gait": "Walk",
+   "work": [
+    "Pull_Lever",
+    "Operate_Controls"
+   ],
+   "alt": [
+    "Radio_Call",
+    "Wave",
+    "Clipboard_Check"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "mountain_guide": {
+   "gait": "Walk",
+   "work": [
+    "Present_Gesture_Walk",
+    "Binoculars"
+   ],
+   "alt": [
+    "Point_Walk",
+    "Lantern_Hold_Walk",
+    "Climb_Ladder"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "vip_stargazer": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Telescope_Look",
+    "Toast_Goblet"
+   ],
+   "alt": [
+    "Selfie",
+    "Photo_Take",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "medic": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Medic_Check",
+    "Medic_Bandage_Kneel",
+    "Medic_CPR_Kneel"
+   ],
+   "alt": [
+    "Medic_Check_Kneel",
+    "Medic_Bandage",
+    "Radio_Call",
+    "Run"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "scholar_phantom": {
+   "gait": "Float_Hover",
+   "work": [
+    "Read_Book",
+    "Ghost_Moan"
+   ],
+   "alt": [
+    "Haunt_Reach",
+    "Read_Book_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan",
+    "Haunt_Reach"
+   ]
+  },
+  "phantom_conductor": {
+   "gait": "Float_Hover",
+   "work": [
+    "Conduct_Phantom",
+    "Punch_Ticket"
+   ],
+   "alt": [
+    "Conduct_Phantom_Walk",
+    "Lantern_Hold_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan",
+    "Haunt_Reach"
+   ]
+  },
+  "patrol_officer": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Direct_Traffic",
+    "Radio_Call_Walk",
+    "Baton_Ready_Walk"
+   ],
+   "alt": [
+    "Salute_Walk",
+    "Flashlight_Sweep",
+    "Take_Notes",
+    "Badge_Show",
+    "Salute",
+    "Handcuff",
+    "Flashlight_Sweep_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Aim_Pistol",
+    "Look_Around",
+    "Run"
+   ]
+  },
+  "traffic_trooper": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Direct_Traffic",
+    "Take_Notes"
+   ],
+   "alt": [
+    "Radio_Call",
+    "Badge_Show",
+    "Steer_Wheel_Sit",
+    "Salute"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Aim_Pistol",
+    "Look_Around"
+   ]
+  },
+  "desk_officer": {
+   "gait": "Walk",
+   "work": [
+    "Typing_Sit",
+    "Stamp_Papers_Sit",
+    "Phone_Call_Sit"
+   ],
+   "alt": [
+    "Radio_Call_Sit",
+    "Drink_Coffee_Sit",
+    "Hand_Over"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit"
+   ]
+  },
+  "commander": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Point",
+    "Radio_Call",
+    "Cross_Arms"
+   ],
+   "alt": [
+    "Salute",
+    "Argue",
+    "Present_Gesture",
+    "Hands_Hips"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "detective": {
+   "gait": "Walk",
+   "work": [
+    "Take_Notes",
+    "Interrogate_Lean",
+    "Inspect_Ground_Crouch"
+   ],
+   "alt": [
+    "Take_Notes_Walk",
+    "Interrogate_Lean_Sit",
+    "Phone_Call",
+    "Badge_Show",
+    "Think"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Aim_Pistol",
+    "Look_Around"
+   ]
+  },
+  "undercover": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Phone_Call",
+    "Read_Newspaper",
+    "Look_Around"
+   ],
+   "alt": [
+    "Text_Phone",
+    "Drink_Coffee",
+    "Badge_Show",
+    "Aim_Pistol_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Aim_Pistol",
+    "Run"
+   ]
+  },
+  "csi": {
+   "gait": "Walk",
+   "work": [
+    "Inspect_Ground_Kneel",
+    "Photo_Take_Crouch",
+    "Scan_Device_Crouch"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Photo_Take",
+    "Inspect_Ground_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "bomb_tech": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Defuse_Kneel",
+    "Scan_Device_Crouch"
+   ],
+   "alt": [
+    "Defuse_Crouch",
+    "Radio_Call",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Cower_Crouch",
+    "Flinch"
+   ]
+  },
+  "federal_agent": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Badge_Show",
+    "Phone_Call",
+    "Take_Notes"
+   ],
+   "alt": [
+    "Aim_Pistol_Kneel",
+    "Aim_Pistol",
+    "Aim_Pistol_Walk",
+    "Talk_Calm"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Aim_Pistol",
+    "Aim_Pistol_Crouch",
+    "Look_Around"
+   ]
+  },
+  "analyst": {
+   "gait": "Walk",
+   "work": [
+    "Typing_Sit",
+    "Typing"
+   ],
+   "alt": [
+    "Clipboard_Check",
+    "Present_Gesture",
+    "Drink_Coffee_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Typing_Sit"
+   ]
+  },
+  "tactical": {
+   "gait": "Walk_Tactical",
+   "work": [
+    "Aim_Rifle_Walk",
+    "Aim_Rifle"
+   ],
+   "alt": [
+    "Aim_Rifle_Crouch",
+    "Aim_Rifle_Kneel",
+    "Shoot_Rifle",
+    "Run_Tactical"
+   ],
+   "idle": [
+    "Idle",
+    "Look_Around"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Aim_Rifle_Crouch",
+    "Shoot_Rifle_Crouch"
+   ]
+  },
+  "breacher": {
+   "gait": "Walk_Tactical",
+   "work": [
+    "Breach_Ram",
+    "Aim_Rifle_Walk"
+   ],
+   "alt": [
+    "Aim_Rifle_Kneel",
+    "Run_Tactical"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Aim_Rifle_Crouch"
+   ]
+  },
+  "marksman": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Sniper_Aim_Lie",
+    "Sniper_Aim_Kneel"
+   ],
+   "alt": [
+    "Binoculars_Kneel",
+    "Aim_Rifle_Kneel",
+    "Shoot_Rifle_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Sniper_Aim_Kneel"
+   ]
+  },
+  "shield_officer": {
+   "gait": "Walk_Tactical",
+   "work": [
+    "Shield_Advance_Walk",
+    "Shield_Advance"
+   ],
+   "alt": [
+    "Shield_Advance_Crouch",
+    "Aim_Pistol_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Shield_Advance_Crouch"
+   ]
+  },
+  "tactical_medic": {
+   "gait": "Walk_Tactical",
+   "work": [
+    "Medic_Bandage_Kneel",
+    "Medic_CPR_Kneel"
+   ],
+   "alt": [
+    "Aim_Pistol_Crouch",
+    "Run_Tactical",
+    "Medic_Check_Kneel"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "riot_officer": {
+   "gait": "March",
+   "work": [
+    "Shield_Advance_Walk",
+    "Baton_Ready"
+   ],
+   "alt": [
+    "Shield_Advance",
+    "Baton_Ready_Walk",
+    "Handcuff"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Shield_Advance_Crouch"
+   ]
+  },
+  "k9_handler": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Hold_Leash_Walk",
+    "Hold_Leash"
+   ],
+   "alt": [
+    "Pet_Animal_Crouch",
+    "Throw_Ball",
+    "Radio_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "motorcycle_officer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Steer_Wheel_Sit",
+    "Direct_Traffic"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Badge_Show",
+    "Radio_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Steer_Wheel_Sit"
+   ]
+  },
+  "constable": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Direct_Traffic",
+    "Baton_Ready_Walk"
+   ],
+   "alt": [
+    "Salute",
+    "Take_Notes",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "warden": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Clipboard_Check_Walk",
+    "Cross_Arms",
+    "Point"
+   ],
+   "alt": [
+    "Argue",
+    "Hands_Hips",
+    "Radio_Call"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "prison_guard": {
+   "gait": "Walk_Patrol",
+   "work": [
+    "Baton_Ready_Walk",
+    "Flashlight_Sweep_Walk"
+   ],
+   "alt": [
+    "Handcuff",
+    "Radio_Call",
+    "Shield_Advance"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "inmate_lifter": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Lift_Barbell",
+    "Bench_Press_Lie"
+   ],
+   "alt": [
+    "Flex_Pose",
+    "Cross_Arms",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "inmate_mastermind": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Dig_Tunnel_Kneel",
+    "Tinker_Small_Sit"
+   ],
+   "alt": [
+    "Look_Around",
+    "Think",
+    "Dig_Tunnel_Crouch"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "prison_doctor": {
+   "gait": "Walk",
+   "work": [
+    "Medic_Check",
+    "Medic_Bandage"
+   ],
+   "alt": [
+    "Take_Notes",
+    "Typing_Sit",
+    "Wipe_Brow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "statue_performer": {
+   "gait": "Walk",
+   "work": [
+    "Statue_Freeze",
+    "Statue_Shift"
+   ],
+   "alt": [
+    "Bow",
+    "Wave"
+   ],
+   "idle": [
+    "Statue_Freeze"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Startle_Jump"
+   ]
+  },
+  "mime": {
+   "gait": "Walk_Sneak",
+   "work": [
+    "Mime_Wall",
+    "Mime_Rope",
+    "Mime_Wall_Walk"
+   ],
+   "alt": [
+    "Bow",
+    "Shrug",
+    "Facepalm"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "juggler": {
+   "gait": "Walk",
+   "work": [
+    "Juggle",
+    "Juggle_Walk"
+   ],
+   "alt": [
+    "Bow",
+    "Cheer",
+    "Wave_Big"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "fire_juggler": {
+   "gait": "Walk",
+   "work": [
+    "Fire_Juggle",
+    "Juggle"
+   ],
+   "alt": [
+    "Bow",
+    "Wipe_Brow",
+    "Cheer"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "magician": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Magic_Card",
+    "Magic_Reveal"
+   ],
+   "alt": [
+    "Magic_Card_Sit",
+    "Bow",
+    "Wizard_Cast"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "balloon_artist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Balloon_Twist",
+    "Hand_Over"
+   ],
+   "alt": [
+    "Balloon_Twist_Sit",
+    "Wave",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "puppeteer": {
+   "gait": "Walk",
+   "work": [
+    "Puppeteer"
+   ],
+   "alt": [
+    "Bow",
+    "Laugh",
+    "Talk_Animated"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "bubble_artist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Bubble_Wand",
+    "Bubble_Wand_Walk"
+   ],
+   "alt": [
+    "Laugh",
+    "Wave",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "spray_artist": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Spray_Paint",
+    "Spray_Paint_Crouch"
+   ],
+   "alt": [
+    "Think",
+    "Look_Around",
+    "Cross_Arms"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "fortune_teller": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Fortune_Read_Sit"
+   ],
+   "alt": [
+    "Beckon",
+    "Think_Sit",
+    "Talk_Calm_Sit"
+   ],
+   "idle": [
+    "Idle_Sit",
+    "Idle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Fortune_Read_Sit"
+   ]
+  },
+  "caricaturist": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Sketch_Sit",
+    "Sketch"
+   ],
+   "alt": [
+    "Laugh_Sit",
+    "Hand_Over",
+    "Think"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Sketch_Sit"
+   ]
+  },
+  "costume_hero": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Hero_Pose",
+    "Flex_Pose"
+   ],
+   "alt": [
+    "Selfie",
+    "Wave_Big",
+    "Thumbs_Up"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_cowboy": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Cowboy_Draw",
+    "Statue_Freeze"
+   ],
+   "alt": [
+    "Hands_Hips",
+    "Wave",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_pirate": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Lookout_Spyglass",
+    "Sword_Swing"
+   ],
+   "alt": [
+    "Point",
+    "Laugh",
+    "Hands_Hips"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_knight": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Sword_Salute",
+    "Sword_Block"
+   ],
+   "alt": [
+    "Bow_Courtly",
+    "Statue_Freeze"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_pharaoh": {
+   "gait": "Walk",
+   "work": [
+    "Pharaoh_Pose",
+    "Statue_Shift"
+   ],
+   "alt": [
+    "Bow",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_astronaut": {
+   "gait": "Astronaut_Bound",
+   "work": [
+    "Astronaut_Bound",
+    "Salute"
+   ],
+   "alt": [
+    "Wave",
+    "Thumbs_Up",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_wizard": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Wizard_Cast",
+    "Wizard_Cast_Walk"
+   ],
+   "alt": [
+    "Spell_Cast_Walk",
+    "Spell_Cast",
+    "Bow",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "costume_cyber": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Robot",
+    "Statue_Shift"
+   ],
+   "alt": [
+    "Hero_Pose",
+    "Wave"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "luchador": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Flex_Pose",
+    "Hero_Pose"
+   ],
+   "alt": [
+    "Cheer",
+    "Point",
+    "Hands_Hips"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "kung_fu": {
+   "gait": "Walk",
+   "work": [
+    "Kung_Fu_Kata",
+    "Kung_Fu_Block"
+   ],
+   "alt": [
+    "Bow",
+    "Stretch_Hamstring"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "mascot": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Mascot_Wave",
+    "Mascot_Wave_Walk"
+   ],
+   "alt": [
+    "Dance_Pop",
+    "Cheer",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "ghost_actor": {
+   "gait": "Float_Hover",
+   "work": [
+    "Ghost_Moan",
+    "Haunt_Reach"
+   ],
+   "alt": [
+    "Ghost_Moan_Walk",
+    "Haunt_Reach_Walk",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan"
+   ]
+  },
+  "greaser": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Cross_Arms",
+    "Dance_Charleston"
+   ],
+   "alt": [
+    "Thumbs_Up",
+    "Hands_Hips",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "disco_diva": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Disco",
+    "Sing_Mic"
+   ],
+   "alt": [
+    "Dance_Pop",
+    "Wave_Big"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "roller_disco": {
+   "gait": "Roller_Skate",
+   "work": [
+    "Roller_Skate",
+    "Dance_Disco"
+   ],
+   "alt": [
+    "Wave_Big",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "tap_dancer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Tap_Dance"
+   ],
+   "alt": [
+    "Bow",
+    "Cheer"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "breakdancer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Breakdance_Toprock",
+    "Breakdance_Floor"
+   ],
+   "alt": [
+    "Dance_Boombox",
+    "Cross_Arms",
+    "Cheer"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "boombox_dancer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Boombox",
+    "Dance_Club"
+   ],
+   "alt": [
+    "Breakdance_Toprock",
+    "Moonwalk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "moonwalker": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Moonwalk",
+    "Dance_Pop"
+   ],
+   "alt": [
+    "Hero_Pose",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "elvis": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Sing_Mic",
+    "Play_Guitar"
+   ],
+   "alt": [
+    "Dance_Pop",
+    "Bow",
+    "Wave"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "one_man_band": {
+   "gait": "Walk",
+   "work": [
+    "Play_Guitar_Walk",
+    "Play_Guitar"
+   ],
+   "alt": [
+    "Play_Bucket_Drums_Sit",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "busker_guitar": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Play_Guitar_Sit",
+    "Play_Guitar"
+   ],
+   "alt": [
+    "Sing_Ballad_Sit",
+    "Nod",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Play_Guitar_Sit"
+   ]
+  },
+  "busker_sax": {
+   "gait": "Walk_Casual",
+   "work": [
+    "Play_Sax",
+    "Play_Sax_Walk"
+   ],
+   "alt": [
+    "Play_Sax_Sit",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "busker_violin": {
+   "gait": "Walk",
+   "work": [
+    "Play_Violin",
+    "Play_Violin_Walk"
+   ],
+   "alt": [
+    "Play_Violin_Sit",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "busker_drums": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Play_Bucket_Drums_Sit",
+    "Play_Bucket_Drums_Ground"
+   ],
+   "alt": [
+    "Wipe_Brow",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Play_Bucket_Drums_Sit"
+   ]
+  },
+  "mariachi": {
+   "gait": "Walk",
+   "work": [
+    "Play_Trumpet",
+    "Dance_Mariachi"
+   ],
+   "alt": [
+    "Play_Trumpet_Walk",
+    "Play_Guitar",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "jester": {
+   "gait": "Skip",
+   "work": [
+    "Juggle",
+    "Juggle_Walk"
+   ],
+   "alt": [
+    "Laugh",
+    "Bow",
+    "Dance_Charleston"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "minstrel": {
+   "gait": "Walk",
+   "work": [
+    "Play_Lute",
+    "Play_Lute_Walk"
+   ],
+   "alt": [
+    "Play_Lute_Sit",
+    "Sing_Ballad",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "herald": {
+   "gait": "March",
+   "work": [
+    "Play_Trumpet_Herald",
+    "Present_Gesture"
+   ],
+   "alt": [
+    "Bow_Courtly",
+    "Salute"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "knight": {
+   "gait": "March",
+   "work": [
+    "Sword_Swing",
+    "Sword_Block",
+    "Sword_Thrust"
+   ],
+   "alt": [
+    "Sword_Salute",
+    "Sword_Swing_Walk",
+    "Sword_Block_Walk",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "band_guitar": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Play_Guitar",
+    "Play_Guitar_Walk"
+   ],
+   "alt": [
+    "Air_Guitar_Kneel",
+    "Play_Guitar_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "band_bass": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Play_Bass",
+    "Play_Bass_Walk"
+   ],
+   "alt": [
+    "Play_Bass_Sit",
+    "Nod"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "band_drums": {
+   "gait": "Walk",
+   "work": [
+    "Play_Drums_Sit"
+   ],
+   "alt": [
+    "Wipe_Brow_Sit",
+    "Thumbs_Up_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Play_Drums_Sit"
+   ]
+  },
+  "band_keys": {
+   "gait": "Walk",
+   "work": [
+    "Play_Keys",
+    "Play_Keytar",
+    "Play_Keytar_Walk"
+   ],
+   "alt": [
+    "Play_Keys_Sit",
+    "Nod"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "frontman": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Sing_Mic",
+    "Sing_Mic_Walk",
+    "Sing_Belt"
+   ],
+   "alt": [
+    "Rap_Hype",
+    "Wave_Big",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "band_sax": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Play_Sax",
+    "Play_Sax_Walk"
+   ],
+   "alt": [
+    "Dance_Pop",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "vocal_harmony": {
+   "gait": "Walk",
+   "work": [
+    "Harmony_Sway",
+    "Sing_Ballad"
+   ],
+   "alt": [
+    "Sing_Ballad_Sit",
+    "Clap",
+    "Bow"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "idol_dancer": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Dance_Kpop_Point",
+    "Dance_Pop"
+   ],
+   "alt": [
+    "Sing_Mic",
+    "Wave_Big",
+    "Cheer"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "rapper": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Rap_Flow",
+    "Rap_Flow_Walk",
+    "Rap_Hype"
+   ],
+   "alt": [
+    "Cross_Arms",
+    "Dance_Club",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "dj": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "DJ_Scratch",
+    "Headphones_Listen"
+   ],
+   "alt": [
+    "Rap_Hype",
+    "Nod"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "arena_driver": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Steer_Wheel_Sit",
+    "Wave_Big"
+   ],
+   "alt": [
+    "Thumbs_Up",
+    "Flex_Pose",
+    "Selfie"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Steer_Wheel_Sit"
+   ]
+  },
+  "flag_marshal": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Wave_Flag",
+    "Start_Flag_Drop"
+   ],
+   "alt": [
+    "Wave_Flag_Walk",
+    "Signal_Wands",
+    "Point"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "pyro_tech": {
+   "gait": "Walk",
+   "work": [
+    "Pyro_Ignite_Kneel",
+    "Pyro_Ignite"
+   ],
+   "alt": [
+    "Radio_Call",
+    "Cower_Crouch",
+    "Thumbs_Up"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "stunt_performer": {
+   "gait": "Run",
+   "work": [
+    "Flex_Pose",
+    "Hero_Pose"
+   ],
+   "alt": [
+    "Startle_Jump",
+    "Cheer",
+    "Steer_Wheel_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "referee": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Referee_Signal",
+    "Point"
+   ],
+   "alt": [
+    "Wave_Flag",
+    "Shake_Head"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "judge": {
+   "gait": "Walk",
+   "work": [
+    "Judge_Score_Sit",
+    "Judge_Score"
+   ],
+   "alt": [
+    "Take_Notes_Sit",
+    "Nod_Sit",
+    "Clap_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "sit": [
+    "Judge_Score_Sit"
+   ]
+  },
+  "arena_host": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Host_Announce",
+    "Host_Announce_Walk"
+   ],
+   "alt": [
+    "Point",
+    "Cheer",
+    "Wave_Big"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "bot_captain": {
+   "gait": "Walk_Swagger",
+   "work": [
+    "Remote_Control",
+    "Remote_Control_Sit"
+   ],
+   "alt": [
+    "Cheer",
+    "Facepalm",
+    "Argue"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "pit_engineer": {
+   "gait": "Walk",
+   "work": [
+    "Wrench_Kneel",
+    "Weld_Kneel",
+    "Tinker_Small"
+   ],
+   "alt": [
+    "Carry_Box_Walk",
+    "Wipe_Brow",
+    "Scan_Device"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "paparazzi": {
+   "gait": "Run",
+   "work": [
+    "Camera_Shoot",
+    "Camera_Shoot_Walk",
+    "Camera_Shoot_Crouch"
+   ],
+   "alt": [
+    "Look_Around",
+    "Text_Phone",
+    "Sprint"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "gunslinger_ghost": {
+   "gait": "Float_Hover",
+   "work": [
+    "Cowboy_Draw",
+    "Haunt_Reach"
+   ],
+   "alt": [
+    "Ghost_Moan",
+    "Pace"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan"
+   ]
+  },
+  "saloon_singer_ghost": {
+   "gait": "Float_Hover",
+   "work": [
+    "Sing_Ballad",
+    "Ghost_Moan"
+   ],
+   "alt": [
+    "Sing_Belt",
+    "Haunt_Reach_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan"
+   ]
+  },
+  "prospector_ghost": {
+   "gait": "Float_Hover",
+   "work": [
+    "Pickaxe",
+    "Ghost_Moan_Walk"
+   ],
+   "alt": [
+    "Haunt_Reach",
+    "Lantern_Hold_Walk"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Ghost_Moan"
+   ]
+  },
+  "barkeep": {
+   "gait": "Walk",
+   "work": [
+    "Pour_Drink",
+    "Wipe_Counter"
+   ],
+   "alt": [
+    "Shake_Cocktail",
+    "Serve_Tray",
+    "Cower"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "royal_chef": {
+   "gait": "Walk_Brisk",
+   "work": [
+    "Cook_Stir",
+    "Chop_Knife"
+   ],
+   "alt": [
+    "Serve_Tray_Walk",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
+  },
+  "citizen": {
+   "gait": "Walk",
+   "work": [
+    "Talk_Calm",
+    "Eat_Sit",
+    "Reach_Shelf",
+    "Pour_Water_Can"
+   ],
+   "alt": [
+    "Photo_Take",
+    "Spell_Cast",
+    "Spell_Cast_Walk",
+    "Fishing_Cast",
+    "Fishing_Wait",
+    "Eat",
+    "Eat_Ground",
+    "Wave_Walk",
+    "Wave_Sit"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ],
+   "note": "The game's own street people and the player (scripts/world/resident.gd): their gestures photo, spell, fish, wave, reach and water map onto these clips."
+  }
+ },
+ "people": {
+  "avalon1928": {
+   "A28_Banker": "banker",
+   "A28_Bellhop": "bellhop",
+   "A28_Boater": "boater",
+   "A28_Cabbie": "cab_driver",
+   "A28_Constable": "constable",
+   "A28_Dockhand": "dockhand",
+   "A28_Flapper": "flapper",
+   "A28_FlowerSeller": "flower_seller",
+   "A28_Iceman": "iceman",
+   "A28_KitchenOwner": "chef",
+   "A28_Mechanic": "mechanic",
+   "A28_Newsboy": "newsboy",
+   "A28_NightEngineer": "rail_engineer",
+   "A28_Postman": "postal",
+   "A28_Ruth": "commuter",
+   "A28_Schoolgirl": "schoolchild",
+   "A28_Traveler": "traveler",
+   "A28_Typesetter": "typesetter"
+  },
+  "city_npcs": {
+   "NPC_01_MorningJogger": "jogger",
+   "NPC_02_DogWalker": "dog_walker",
+   "NPC_03_GroceryShopper": "shopper",
+   "NPC_04_FashionShopper": "shopper",
+   "NPC_05_CoffeeCommuter": "commuter",
+   "NPC_06_SkateboardGirl": "skater",
+   "NPC_07_SeniorRetiree": "retiree",
+   "NPC_08_SchoolStudent": "student",
+   "NPC_09_MailCarrier": "postal",
+   "NPC_10_Construction": "construction",
+   "NPC_11_FireOffDuty": "commuter",
+   "NPC_12_ParamedicEMT": "medic",
+   "NPC_13_CrossingGuard": "safety_lead",
+   "NPC_14_ParkRanger": "ranger",
+   "NPC_15_WindowWasher": "window_washer",
+   "NPC_16_StreetSweeper": "sweeper",
+   "NPC_17_SousChef": "chef",
+   "NPC_18_Bartender": "bartender",
+   "NPC_19_Librarian": "librarian",
+   "NPC_20_ArtCurator": "curator",
+   "NPC_21_SushiChef": "sushi_chef",
+   "NPC_22_Florist": "florist",
+   "NPC_23_NewsAnchor": "news_anchor",
+   "NPC_24_MuseumDocent": "guide",
+   "NPC_25_VRDeveloper": "vr_developer",
+   "NPC_26_DronePilot": "drone_pilot",
+   "NPC_27_YogaInstructor": "yoga_instructor",
+   "NPC_28_TennisPlayer": "tennis_player",
+   "NPC_29_SurferDude": "surfer",
+   "NPC_30_GothClubber": "clubber",
+   "NPC_31_JazzLover": "music_fan",
+   "NPC_32_UmbrellaCommuter": "umbrella_commuter"
+  },
+  "city_performers": {
+   "Perf_01_CopperLiberty": "statue_performer",
+   "Perf_02_BronzeCowboy": "costume_cowboy",
+   "Perf_03_MarbleGreek": "statue_performer",
+   "Perf_04_Steampunk": "statue_performer",
+   "Perf_05_PirateCaptain": "costume_pirate",
+   "Perf_06_MedievalKnight": "costume_knight",
+   "Perf_07_Pharaoh": "costume_pharaoh",
+   "Perf_08_VictorianGhost": "ghost_actor",
+   "Perf_09_Astronaut": "costume_astronaut",
+   "Perf_10_WizardMerlin": "costume_wizard",
+   "Perf_11_CyberGirl": "costume_cyber",
+   "Perf_12_Luchador": "luchador",
+   "Perf_13_KungFuMonk": "kung_fu",
+   "Perf_14_DinoMascot": "mascot",
+   "Perf_15_50sGreaser": "greaser",
+   "Perf_16_DiscoDiva": "disco_diva",
+   "Perf_17_ClassicMime": "mime",
+   "Perf_18_Puppeteer": "puppeteer",
+   "Perf_19_BalloonTwister": "balloon_artist",
+   "Perf_20_FireJuggler": "fire_juggler",
+   "Perf_21_OneManBand": "one_man_band",
+   "Perf_22_BubbleArtist": "bubble_artist",
+   "Perf_23_FortuneTeller": "fortune_teller",
+   "Perf_24_JesterClown": "jester",
+   "Perf_25_Mariachi": "mariachi",
+   "Perf_26_SaxBusker": "busker_sax",
+   "Perf_27_ViolinVirtuoso": "busker_violin",
+   "Perf_28_BucketDrummer": "busker_drums",
+   "Perf_29_TapDancer": "tap_dancer",
+   "Perf_30_RollerDisco": "roller_disco",
+   "Perf_31_SprayArtist": "spray_artist",
+   "Perf_32_GlamourStar": "disco_diva"
+  },
+  "hollywood": {
+   "NPC_Barista": "barista",
+   "NPC_BikeCourier": "courier",
+   "NPC_BusinessExec": "exec",
+   "NPC_FoodVendor": "food_vendor",
+   "NPC_Paparazzi": "paparazzi",
+   "NPC_SkateTeen": "skater",
+   "NPC_TourGuide": "guide",
+   "NPC_Tourist": "tourist",
+   "Perf_Breakdancer": "breakdancer",
+   "Perf_Busker": "busker_guitar",
+   "Perf_Caricaturist": "caricaturist",
+   "Perf_CyberBot": "costume_cyber",
+   "Perf_GalacticKnight": "costume_knight",
+   "Perf_GoldRoman": "statue_performer",
+   "Perf_Juggler": "juggler",
+   "Perf_Magician": "magician",
+   "Perf_PopMoonwalk": "moonwalker",
+   "Perf_RetroElvis": "elvis",
+   "Perf_SilverStatue": "statue_performer",
+   "Perf_SuperheroCap": "costume_hero"
+  },
+  "quarry_crew": {
+   "Cast_Crusher_Engineer": "engineer",
+   "Cast_Miner_CapLamp": "miner",
+   "Cast_Miner_TunnelDriller": "driller",
+   "Cast_Quarry_Blaster": "blaster",
+   "Cast_Quarry_ExcavatorOp": "machine_operator",
+   "Cast_Quarry_Foreman": "foreman",
+   "Cast_Quarry_Geologist": "geologist",
+   "Cast_Quarry_HaulDriver": "haul_driver",
+   "Cast_Quarry_SafetyLead": "safety_lead",
+   "Cast_Quarry_Welder": "welder"
+  },
+  "emberfall": {
+   "Cast_Emb_BaseMedic": "medic",
+   "Cast_Emb_CaveDiver": "diver",
+   "Cast_Emb_DroneOperator": "drone_pilot",
+   "Cast_Emb_FerryCaptain": "ship_captain",
+   "Cast_Emb_GeothermalEng": "engineer",
+   "Cast_Emb_HeatVolcanologist": "volcanologist",
+   "Cast_Emb_HeliPilot": "pilot",
+   "Cast_Emb_LavaClimber": "climber",
+   "Cast_Emb_Seismologist": "seismologist",
+   "Cast_Emb_SummitRanger": "ranger"
+  },
+  "underground": {
+   "Cast_Sub_DiverSalvager": "diver",
+   "Cast_Sub_GuardWatch": "prison_guard",
+   "Cast_Sub_HydroFarmer": "farmer",
+   "Cast_Sub_MarketTrader": "trader",
+   "Cast_Sub_Medic": "medic",
+   "Cast_Sub_PhantomScholar": "scholar_phantom",
+   "Cast_Sub_RailEngineer": "rail_engineer",
+   "Cast_Sub_SignalTech": "signal_tech",
+   "Cast_Sub_TunnelGuide": "mountain_guide",
+   "Entity_PhantomConductor": "phantom_conductor"
+  },
+  "observatory": {
+   "Cast_Obs_CableOperator": "cable_operator",
+   "Cast_Obs_ChiefAstronomer": "astronomer",
+   "Cast_Obs_DomeEngineer": "dish_engineer",
+   "Cast_Obs_EMWaveScout": "signal_scout",
+   "Cast_Obs_ExoLinguist": "linguist",
+   "Cast_Obs_MountainGuide": "mountain_guide",
+   "Cast_Obs_NightObserver": "observer",
+   "Cast_Obs_RadioAnalyst": "radio_analyst",
+   "Cast_Obs_SatelliteSpecialist": "dish_engineer",
+   "Cast_Obs_SignalInvestigator": "signal_scout",
+   "Cast_Obs_SpectrumTech": "analyst",
+   "Cast_Obs_StarGazerVIP": "vip_stargazer"
+  },
+  "monster_trucks": {
+   "Cast_Chief_Mechanic": "mechanic",
+   "Cast_Driver_Goliath": "arena_driver",
+   "Cast_Driver_Muddog": "arena_driver",
+   "Cast_Driver_Rico": "arena_driver",
+   "Cast_Driver_Vega": "arena_driver",
+   "Cast_Flag_Marshal": "flag_marshal",
+   "Cast_Pyro_Tech": "pyro_tech",
+   "Cast_Stunt_Maya": "stunt_performer",
+   "Cast_Superfan_Sam": "superfan",
+   "Cast_Track_Referee": "referee"
+  },
+  "rappers": {
+   "Rapper_01_KingGold": "rapper",
+   "Rapper_02_AlleyFlow": "rapper",
+   "Rapper_03_CyberBarz": "rapper",
+   "Rapper_04_OldSchoolDJ": "dj",
+   "Rapper_05_FrostBite": "rapper",
+   "Rapper_06_WestCoast": "rapper",
+   "Rapper_07_VarsityKid": "rapper",
+   "Rapper_08_DrillShade": "rapper",
+   "Rapper_09_JazzHop": "rapper",
+   "Rapper_10_DiamondQueen": "rapper"
+  },
+  "reclamation": {
+   "Cast_Rec_AutoMechanic": "mechanic",
+   "Cast_Rec_BulldozerOp": "machine_operator",
+   "Cast_Rec_ConveyorSorter": "sorter",
+   "Cast_Rec_CraneOperator": "machine_operator",
+   "Cast_Rec_DepotDispatcher": "dispatcher",
+   "Cast_Rec_DrainageDiver": "diver",
+   "Cast_Rec_GarbageDriver": "garbage_collector",
+   "Cast_Rec_HazmatTech": "hazmat",
+   "Cast_Rec_PlantEngineer": "engineer",
+   "Cast_Rec_ScrapSalvager": "salvager"
+  },
+  "castle": {
+   "Cast_Banquet_Minstrel": "minstrel",
+   "Cast_Court_Jester": "jester",
+   "Cast_Hotel_Bellhop": "bellhop",
+   "Cast_Hotel_Concierge": "concierge",
+   "Cast_Knight_Black": "knight",
+   "Cast_Knight_Silver": "knight",
+   "Cast_Royal_Chef": "royal_chef",
+   "Cast_Tournament_Herald": "herald",
+   "Cast_VIP_Duchess": "vip_guest",
+   "Cast_VIP_Lord": "vip_guest"
+  },
+  "robot_arena": {
+   "Cast_Arena_Host": "arena_host",
+   "Cast_Capt_Cobalt": "bot_captain",
+   "Cast_Capt_Flipper": "bot_captain",
+   "Cast_Capt_Inferno": "bot_captain",
+   "Cast_Capt_SawJaw": "bot_captain",
+   "Cast_Capt_Wrecker": "bot_captain",
+   "Cast_Lead_Judge": "judge",
+   "Cast_League_Ref": "referee",
+   "Cast_Pit_Engineer": "pit_engineer",
+   "Cast_Safety_Tech": "safety_lead"
+  },
+  "underground_shops": {
+   "Cast_Perf_BoomboxDancer": "boombox_dancer",
+   "Cast_Perf_ChromeStatue": "statue_performer",
+   "Cast_Perf_FireJuggler": "fire_juggler",
+   "Cast_Perf_SaxBusker": "busker_sax",
+   "Cast_Perf_StreetMagician": "magician",
+   "Cast_Secret_CyberFixer": "fixer",
+   "Cast_Secret_MasterForger": "forger",
+   "Cast_Secret_SpeakeasyBoss": "boss",
+   "Cast_Shop_Clockmaker": "clockmaker",
+   "Cast_Shop_NoodleChef": "noodle_chef",
+   "Cast_Tenant_Artist": "artist",
+   "Cast_Tenant_Courier": "courier"
+  },
+  "police": {
+   "PF_BombTech": "bomb_tech",
+   "PF_Chief": "commander",
+   "PF_Cpt_Harbor": "commander",
+   "PF_Cpt_Precinct": "commander",
+   "PF_CSI": "csi",
+   "PF_Det_ColdCase": "detective",
+   "PF_Det_Homicide": "detective",
+   "PF_Det_Lead": "detective",
+   "PF_Det_Undercover": "undercover",
+   "PF_Det_Vice": "undercover",
+   "PF_Dispatcher": "dispatcher",
+   "PF_FBI_Agent": "federal_agent",
+   "PF_FBI_AgentB": "federal_agent",
+   "PF_FBI_Analyst": "analyst",
+   "PF_FBI_Director": "commander",
+   "PF_FBI_Raid": "tactical",
+   "PF_FBI_Tactical": "tactical",
+   "PF_K9_Handler": "k9_handler",
+   "PF_Lt_Field": "patrol_officer",
+   "PF_Lt_Watch": "desk_officer",
+   "PF_Riot": "riot_officer",
+   "PF_Sgt_Desk": "desk_officer",
+   "PF_Sgt_Patrol": "patrol_officer",
+   "PF_State_Moto": "motorcycle_officer",
+   "PF_State_Sergeant": "traffic_trooper",
+   "PF_State_Trooper": "traffic_trooper",
+   "PF_State_TrooperB": "traffic_trooper",
+   "PF_Swat_Breacher": "breacher",
+   "PF_Swat_Leader": "commander",
+   "PF_Swat_Marksman": "marksman",
+   "PF_Swat_Medic": "tactical_medic",
+   "PF_Swat_Rifle": "tactical",
+   "PF_Swat_Shield": "shield_officer"
+  },
+  "bands": {
+   "Apex_Dancer": "idol_dancer",
+   "Apex_Leader": "idol_dancer",
+   "Apex_Sub": "idol_dancer",
+   "Apex_Vocal": "frontman",
+   "CrimsonTide_Bass": "band_bass",
+   "CrimsonTide_Drums": "band_drums",
+   "CrimsonTide_Frontman": "frontman",
+   "CrimsonTide_Guitar": "band_guitar",
+   "IronVolts_Bass": "band_bass",
+   "IronVolts_Drums": "band_drums",
+   "IronVolts_Frontman": "frontman",
+   "IronVolts_Guitar": "band_guitar",
+   "Midnight_Harmony1": "vocal_harmony",
+   "Midnight_Harmony2": "vocal_harmony",
+   "Midnight_Lead": "frontman",
+   "NeonStatic_Drums": "band_drums",
+   "NeonStatic_Frontman": "frontman",
+   "NeonStatic_Guitar": "band_guitar",
+   "NeonStatic_Keytar": "band_keys",
+   "Solar_Lead": "frontman",
+   "Solar_Sax": "band_sax",
+   "Solar_Vocal": "frontman",
+   "Starlight_Center": "idol_dancer",
+   "Starlight_Maknae": "idol_dancer",
+   "Starlight_Rapper": "rapper",
+   "Starlight_Visual": "idol_dancer",
+   "Velvet_Baritone": "vocal_harmony",
+   "Velvet_Lead": "frontman",
+   "Velvet_Tenor": "vocal_harmony"
+  },
+  "ghost_town": {
+   "Char_Banshee_SaloonSinger": "saloon_singer_ghost",
+   "Char_Outlaw_Skeleton_Bandit": "gunslinger_ghost",
+   "Char_Prospector_Ghost_Clem": "prospector_ghost",
+   "Char_Railroad_Conductor_Spirit": "phantom_conductor",
+   "Char_Saloon_Barkeep_Living": "barkeep",
+   "Char_Spectral_Sheriff_Wraith": "gunslinger_ghost"
+  },
+  "prison": {
+   "Char_Inmate_Tunnel_Mastermind": "inmate_mastermind",
+   "Char_Inmate_Yard_Lifter": "inmate_lifter",
+   "Char_K9_Handler_And_Hound": "k9_handler",
+   "Char_Prison_Doctor_MedBay": "prison_doctor",
+   "Char_Riot_Guard_Officer": "riot_officer",
+   "Char_Warden_Vance": "warden"
+  }
+ }
+}

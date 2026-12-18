@@ -1,0 +1,27 @@
+{
+  "notes": [
+    "The Blender cast kits brought into the game by tools/animation/import_cast_kits.gd.",
+    "source: the kit's GLB under tools/blender (git-ignored generator output); out: the game-ready scene.",
+    "Only jointed people (a <Name>_Hips root) are imported here; single-mesh animals, hounds and mounts are rigged separately."
+  ],
+  "kits": {
+    "avalon1928": {"title": "Avalon 1928", "source": "tools/blender/Avalon1928/Avalon1928_Cast.glb"},
+    "city_npcs": {"title": "City Life townsfolk", "source": "tools/blender/CityLife/CityLife_MoreNPCs_32.glb"},
+    "city_performers": {"title": "City Life street performers", "source": "tools/blender/CityLife/CityLife_MorePerformers_32.glb"},
+    "hollywood": {"title": "Hollywood street and performers", "source": "tools/blender/CityLife/CityLife_NPCs_HollywoodPerformers.glb"},
+    "quarry_crew": {"title": "Colossus Quarry crew", "source": "tools/blender/ColossusQuarry/ColossusQuarry_Machinery_And_Crew.glb"},
+    "ghost_town": {"title": "Desert Ghost Town encounters", "source": "tools/blender/DesertGhostTown/DesertGhostTown_Encounters_Cast.glb"},
+    "emberfall": {"title": "Emberfall Island expedition", "source": "tools/blender/EmberfallIsland/EmberfallIsland_Expedition_Cast.glb"},
+    "underground": {"title": "Forgotten Underground dwellers", "source": "tools/blender/ForgottenUnderground/ForgottenUnderground_Dwellers_Cast.glb"},
+    "observatory": {"title": "Horizon Observatory crew", "source": "tools/blender/HorizonObservatory/HorizonObservatory_Crew_Cast.glb"},
+    "prison": {"title": "Island Prison cast", "source": "tools/blender/IslandPrison/IslandPrison_Cast_And_Story.glb"},
+    "monster_trucks": {"title": "Monster Truck Arena cast", "source": "tools/blender/MonsterTruckArena/MonsterTruckArena_Trucks_And_Cast.glb"},
+    "bands": {"title": "Music performers: bands", "source": "tools/blender/MusicIndustry/MusicPerformers_Bands.glb"},
+    "rappers": {"title": "Music performers: rappers", "source": "tools/blender/MusicIndustry/MusicPerformers_Rappers.glb"},
+    "police": {"title": "Police force", "source": "tools/blender/PoliceForce/PoliceForce_Cast.glb"},
+    "reclamation": {"title": "Reclamation District crew", "source": "tools/blender/ReclamationDistrict/ReclamationDistrict_Crew_Cast.glb"},
+    "castle": {"title": "Renaissance Castle Hotel knights and guests", "source": "tools/blender/RenaissanceCastleHotel/RenaissanceCastleHotel_Knights_Guests_Cast.glb"},
+    "robot_arena": {"title": "Robot Battle Arena cast", "source": "tools/blender/RobotBattleArena/RobotBattleArena_Bots_And_Cast.glb"},
+    "underground_shops": {"title": "Underground Shopping District cast", "source": "tools/blender/UndergroundShoppingDistrict/UndergroundShoppingDistrict_Performers_Cast.glb"}
+  }
+}
