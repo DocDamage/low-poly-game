@@ -135,6 +135,7 @@ func _import(path: String, prefix: String, doc: Dictionary) -> int:
 		for j in BONES:
 			map[j] = _bone(skel, BONES[j])
 		if not -1 in map.values():
+			_frame = _upright(skel, map)
 			var anims := player.get_animation_list()
 			for a in anims:
 				var name := clip_name(prefix, path.get_file(), String(a), anims.size())
@@ -145,6 +146,22 @@ func _import(path: String, prefix: String, doc: Dictionary) -> int:
 					made += 1
 	gen.queue_free()
 	return made
+
+
+## The skeleton's frame in the world. Some exports (Human Animations/exported-model.fbx)
+## hang an already Y-up skeleton under a mesh node rotated for Z-up: then the parent
+## rotation would lay the body on its side, so only the scale is kept.
+var _frame := Transform3D.IDENTITY
+func _upright(skel: Skeleton3D, map: Dictionary) -> Transform3D:
+	var hips: int = map.Hips
+	var head: int = map.Head
+	var g := skel.global_transform
+	var up_world := (g.basis * (skel.get_bone_global_rest(head).origin - skel.get_bone_global_rest(hips).origin)).normalized()
+	var up_local := (skel.get_bone_global_rest(head).origin - skel.get_bone_global_rest(hips).origin).normalized()
+	if up_world.y < 0.7 and up_local.y > 0.7:
+		var sc := g.basis.get_scale()
+		return Transform3D(Basis.from_scale(sc), g.origin)
+	return g
 
 
 func _find(n: Node, cls: String) -> Node:
@@ -172,7 +189,7 @@ func _bone(skel: Skeleton3D, names: Array) -> int:
 
 ## World transform of bone b in the current pose (rest = true: the rest pose).
 func _world(skel: Skeleton3D, b: int, rest := false) -> Transform3D:
-	return skel.global_transform * (skel.get_bone_global_rest(b) if rest else skel.get_bone_global_pose(b))
+	return _frame * (skel.get_bone_global_rest(b) if rest else skel.get_bone_global_pose(b))
 
 
 func _sample(skel: Skeleton3D, player: AnimationPlayer, anim: String, map: Dictionary, file: String) -> Dictionary:
