@@ -10,11 +10,14 @@ const VENUES := "res://data/story/cast_venues.json"
 var people: Array[CastActor] = []
 var _cfg: Dictionary = {}
 var _grounded := false
+var _rng := RandomNumberGenerator.new()
+var _walk: Dictionary = {}     # CastActor -> {"to": Vector3, "rest": seconds left standing}
 
 
 ## Spawns everyone. Returns how many people were placed.
 func build() -> int:
 	_cfg = JSON.parse_string(FileAccess.get_file_as_string(VENUES))
+	_rng.seed = 1928
 	var spacing := float(_cfg.get("spacing_m", 1.6))
 	var roster: Dictionary = CastActor.roles().people
 	for kit in _cfg.kits:
@@ -57,9 +60,67 @@ func ground() -> void:
 	_grounded = true
 
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
 	if not _grounded and not people.is_empty():
 		ground()
+		return
+	_wander(dt)
+
+
+## Awake people stroll: stand a while doing their routine, then walk with
+## their own gait to a spot within wander_m of their venue, turning away when
+## a wall or anything solid is in front, keeping their feet on the ground.
+func _wander(dt: float) -> void:
+	var w: Dictionary = _cfg.get("wander", {})
+	var radius := float(w.get("radius_m", 30.0))
+	var speed := float(w.get("speed_mps", 1.15))
+	var turn := float(w.get("turn_rate", 4.0))
+	var rest_min := float(w.get("rest_min_s", 4.0))
+	var rest_max := float(w.get("rest_max_s", 14.0))
+	var space := get_world_3d().direct_space_state
+	for p in people:
+		if not p.can_process() or p.fighter != null:
+			continue
+		var st: Dictionary = _walk.get(p, {})
+		if st.is_empty():
+			st = {"to": Vector3.INF, "rest": _rng.randf_range(0.0, rest_max)}
+			_walk[p] = st
+		if st.to == Vector3.INF:
+			st.rest -= dt
+			if st.rest > 0.0:
+				continue
+			var c: Vector3 = p.get_meta("centre")
+			var ang := _rng.randf() * TAU
+			st.to = c + Vector3(cos(ang), 0, sin(ang)) * _rng.randf_range(radius * 0.3, radius)
+			p.set_walking(true)
+		var to: Vector3 = st.to - p.global_position
+		to.y = 0.0
+		if to.length() < 0.6:
+			_stop(p, st, rest_min, rest_max)
+			continue
+		# face where they're going (forward is -Z)
+		var want := atan2(-to.x, -to.z)
+		p.rotation.y = lerp_angle(p.rotation.y, want, minf(1.0, turn * dt))
+		var fwd := -p.global_basis.z
+		fwd.y = 0.0
+		fwd = fwd.normalized()
+		var knee := p.global_position + Vector3.UP * 0.5
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(knee, knee + fwd * 1.0))
+		if hit:
+			_stop(p, st, rest_min, rest_max)  # something in the way: stop and choose again later
+			continue
+		var next := p.global_position + fwd * speed * dt
+		var from := next + Vector3.UP * 1.5
+		var down := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, from + Vector3.DOWN * 4.0))
+		if down:
+			next.y = down.position.y
+		p.global_position = next
+
+
+func _stop(p: CastActor, st: Dictionary, rest_min: float, rest_max: float) -> void:
+	st.to = Vector3.INF
+	st.rest = _rng.randf_range(rest_min, rest_max)
+	p.set_walking(false)
 
 
 func _process(_dt: float) -> void:
@@ -72,4 +133,8 @@ func _process(_dt: float) -> void:
 	for p in people:
 		var d := p.global_position.distance_to(at)
 		p.visible = d < shown
-		p.process_mode = Node.PROCESS_MODE_INHERIT if d < active else Node.PROCESS_MODE_DISABLED
+		var awake := d < active
+		if not awake and p.walking:
+			p.set_walking(false)
+			_walk.erase(p)
+		p.process_mode = Node.PROCESS_MODE_INHERIT if awake else Node.PROCESS_MODE_DISABLED

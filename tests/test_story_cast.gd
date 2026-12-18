@@ -38,7 +38,11 @@ func run():
 		cam.current = at + Vector3(0, 0, 9)
 		cam.heading = 0.
 		cam.velocity = Vector3.ZERO
-		await frames(90)
+		for t in 600:
+			await process_frame
+			var v = crowd.get_viewport().get_camera_3d()
+			if v and v.global_position.distance_to(at) < 20.: break
+		await frames(10)
 		var view := crowd.get_viewport().get_camera_3d().global_position
 		print("  player %s camera %s" % [cam.current, view])
 		var near: Array = crowd.people.filter(func(p): return p.kit == kit)
@@ -54,6 +58,14 @@ func run():
 					var sole: Vector3 = sh.global_transform * Vector3(0, -p._sole, 0)
 					if sole.y < p.global_position.y - 0.02 and not p.name in sunk: sunk.append(p.name)
 		check(sunk.is_empty(), "%s keep their feet above the floor %s" % [kit, sunk])
+		var start := near.map(func(p): return p.global_position)
+		await frames(900)
+		var moved := 0
+		for i in near.size():
+			if near[i].global_position.distance_to(start[i]) > 1.5: moved += 1
+		check(moved >= 1, "%s walk around (%d of %d moved)" % [kit, moved, near.size()])
+		var c: Vector3 = near[0].get_meta("centre")
+		check(near.all(func(p): return Vector2(p.global_position.x - c.x, p.global_position.z - c.z).length() < 40.0), "%s stay near their venue" % kit)
 		var clips := {}
 		for p in near: clips[p.player.current_animation] = true
 		await frames(240)

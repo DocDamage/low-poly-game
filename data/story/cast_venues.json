@@ -1,6 +1,7 @@
 {
  "notes": [
-  "Where each animated cast kit stands in Story mode (scripts/story/cast_crowd.gd). 'at' is a world position; people stand in rings around it."
+  "Where each animated cast kit stands in Story mode (scripts/story/cast_crowd.gd). 'at' is a world position; people stand in rings around it.",
+  "wander: awake people walk with their gait to random spots within radius_m of their venue, resting rest_min_s..rest_max_s between walks."
  ],
  "spacing_m": 1.6,
  "active_m": 70,
@@ -174,5 +175,12 @@
     58.0
    ]
   }
+ },
+ "wander": {
+  "radius_m": 30,
+  "speed_mps": 1.15,
+  "turn_rate": 4.0,
+  "rest_min_s": 4,
+  "rest_max_s": 14
  }
 }
