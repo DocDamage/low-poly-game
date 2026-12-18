@@ -199,6 +199,26 @@ func expedition_water():
 		travel(11., Vector3.ZERO, false, true)
 		check(swim.oxygen > 0. and swim.depth == 0., "return to air at " + shore)
 
+## Swim out to each southern key and walk up its beach (data/advanced/southern_keys.json).
+func island_landing():
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://build/Examples/NewAvalon.world.json"))
+	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/advanced/southern_keys.json"))
+	scene.terrain.from_dict(data.terrain, data.world.size[0])
+	scene.water.from_dict(data.water, data.world.size[0])
+	for isl in cfg.islands:
+		var c := Vector3(isl.centre[0], 0., isl.centre[1])
+		var a := deg_to_rad(float(isl.angle))
+		var out := c + Vector3(cos(a), 0., sin(a)) * (float(isl.radii[0]) + 60.)
+		start(Vector3(out.x, scene.water.level(), out.z))
+		var direction := out.direction_to(c)
+		for i in 1800:
+			if not swim.active and not scene.water.has_water_cell(Vector2(cam.current.x, cam.current.z)): break
+			travel(1. / hz, direction, false, false, true)
+		for i in 60:   # then walk on up the beach
+			travel(1. / hz, direction, false, false, false)
+		check(not swim.active and motor.grounded() and cam.current.y > -.01 and not scene.water.has_water_cell(Vector2(cam.current.x, cam.current.z)), "%s: swim ashore and stand on the beach (y %.2f)" % [isl.name, cam.current.y])
+	scene.terrain.from_dict({}, 640.)
+
 func _initialize():
 	run.call_deferred()
 
@@ -217,6 +237,7 @@ func run():
 	viewpoint()
 	hz = 30
 	expedition_water()
+	island_landing()
 	lens.free()
 	avatar.free()
 	print("Swimming and diving • ", checks, " checks • failures ", errors)

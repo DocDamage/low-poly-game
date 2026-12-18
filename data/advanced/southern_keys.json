@@ -1,0 +1,34 @@
+{
+  "notes": [
+    "Islands and keys in New Avalon's southern sea, read by tools/terrain/southern_keys.py.",
+    "Original layout (seeded noise around hand-placed ellipses), not traced from any map.",
+    "centre/radii in world metres (x east, z south); angle in degrees; peak = highest ground (m) above sea.",
+    "kind: key = low sand key with palms; island = larger island with pine hills behind palm beaches.",
+    "Names are working names, not yet confirmed by the owner."
+  ],
+  "seed": 1931,
+  "keep_clear": {
+    "overdue_island": {"centre": [400, 2180], "half": [888, 708]},
+    "billa_resort": {"centre": [-995, 1125], "radius": 520},
+    "mainland_channel_m": 180,
+    "world_edge_m": 140
+  },
+  "beach_m": 30,
+  "flat_shore_m": 18,
+  "max_grade": 0.18,
+  "shelf_grade": 0.08,
+  "shore_depth_m": 0.1,
+  "palms_per_ha": 1.6,
+  "pines_per_ha": 1.2,
+  "islands": [
+    {"id": "saltgrass_island", "name": "Saltgrass Island", "kind": "island", "centre": [1980, 1900], "radii": [560, 330], "angle": -18, "peak": 24},
+    {"id": "gull_key", "name": "Gull Key", "kind": "key", "centre": [1500, 2520], "radii": [150, 70], "angle": 25, "peak": 3},
+    {"id": "lantern_key", "name": "Lantern Key", "kind": "key", "centre": [2380, 2470], "radii": [190, 90], "angle": -35, "peak": 4},
+    {"id": "big_pelican_key", "name": "Big Pelican Key", "kind": "island", "centre": [-1950, 1900], "radii": [330, 200], "angle": 30, "peak": 12},
+    {"id": "pelican_key_1", "name": "Little Pelican Key", "kind": "key", "centre": [-2450, 1500], "radii": [140, 60], "angle": 40, "peak": 3},
+    {"id": "pelican_key_2", "name": "Conch Key", "kind": "key", "centre": [-1550, 2240], "radii": [170, 65], "angle": 35, "peak": 3},
+    {"id": "pelican_key_3", "name": "Driftwood Key", "kind": "key", "centre": [-1220, 2480], "radii": [150, 60], "angle": 25, "peak": 2.5},
+    {"id": "pelican_key_4", "name": "Heron Key", "kind": "key", "centre": [-900, 2560], "radii": [130, 55], "angle": 12, "peak": 2.5},
+    {"id": "pelican_key_5", "name": "Sand Dollar Key", "kind": "key", "centre": [-2350, 2350], "radii": [110, 70], "angle": -20, "peak": 2.5}
+  ]
+}

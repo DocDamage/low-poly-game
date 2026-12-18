@@ -27,6 +27,8 @@ func _init() -> void:
 	check(map.lo >= 0.0, "no ground below sea level (%.2f)" % map.lo)
 	var worst := 0.0
 	for obj in data.objects:
+		if String(obj.get("uid", "")).begins_with("southern_keys_"):
+			continue   # island palms stand on their island (tests/advanced/test_southern_keys.gd)
 		worst = maxf(worst, absf(map.height_at(Vector2(obj.position[0], obj.position[2]))))
 	check(worst < 0.01, "placed objects stay on flat ground (worst %.3f m)" % worst)
 	worst = 0.0
