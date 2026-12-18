@@ -737,8 +737,10 @@ func _ragdoll(dt: float) -> void:
 		_tilt_v = -_tilt_v * 0.22
 		if absf(_tilt_v) < 0.6:
 			_tilt_v = 0.0
+		# the floor knocks the limbs about a little on impact (knock_jolt, rad/s)
+		var jolt := float(k.get("knock_jolt", 1.5))
 		for j in _limbs:
-			_limbs[j][1] += Vector3(_rng.randf_range(-4, 4), 0, _rng.randf_range(-4, 4))
+			_limbs[j][1] += Vector3(_rng.randf_range(-jolt, jolt), 0, _rng.randf_range(-jolt, jolt))
 	pos += _slide * dt
 	_slide = _slide.move_toward(Vector3.ZERO, 6.0 * dt)
 	if bounds > 0.0:
@@ -757,6 +759,15 @@ func _ragdoll(dt: float) -> void:
 	var limp := {"Chest": Vector3.ZERO, "Head": Vector3(-0.15 * _tilt_sign, 0.3, 0), "Arm_L": Vector3(0.4, 0, 1.2), "Arm_R": Vector3(0.6, 0, -1.0),
 		"Hand_L": Vector3(0.4, 0, 0), "Hand_R": Vector3(0.9, 0, 0), "Thigh_L": Vector3(0.15, 0, 0.2), "Thigh_R": Vector3(0.45, 0, -0.15),
 		"Calf_L": Vector3(-0.2, 0, 0), "Calf_R": Vector3(-0.7, 0, 0)}
+	# while toppling the knees buckle and the waist folds, so the body crumples
+	# rather than falling like a plank; flat on the floor they straighten out again
+	var fall := clampf(absf(_tilt) / lie, 0.0, 1.0)
+	var buckle := float(k.get("buckle", 0.9)) * sin(fall * PI)
+	limp.Thigh_L += Vector3(buckle * 0.8, 0, 0)
+	limp.Thigh_R += Vector3(buckle * 0.7, 0, 0)
+	limp.Calf_L += Vector3(-buckle * 1.2, 0, 0)
+	limp.Calf_R += Vector3(-buckle * 1.1, 0, 0)
+	limp.Chest += Vector3(buckle * 0.35 * _tilt_sign, 0, 0)
 	for j in _limbs:
 		var a: Vector3 = _limbs[j][0]
 		var v: Vector3 = _limbs[j][1]
@@ -764,6 +775,24 @@ func _ragdoll(dt: float) -> void:
 		a += v * dt
 		_limbs[j] = [a, v]
 		(motion.joints[j] as Node3D).quaternion = Quaternion.from_euler(a)
+	_rest_on_floor()
+
+
+## Lifts the hips so no part of the limp body sinks through the floor:
+## the head (round, big) and the hand and foot tips keep a little clearance.
+func _rest_on_floor() -> void:
+	var hips: Node3D = motion.joints.Hips
+	var floor_y := body.global_position.y if body else 0.0
+	var sink := 0.0
+	var probes := {"Head": [Vector3(0, 0.18, 0), 0.2], "Chest": [Vector3.ZERO, 0.12], "Hips": [Vector3.ZERO, 0.1],
+		"Hand_L": [Vector3(0, -0.25, 0), 0.04], "Hand_R": [Vector3(0, -0.25, 0), 0.04],
+		"Calf_L": [Vector3(0, -0.42, 0), 0.04], "Calf_R": [Vector3(0, -0.42, 0), 0.04]}
+	for j in probes:
+		var n: Node3D = motion.joints[j]
+		var at: Vector3 = n.global_transform * ((probes[j][0] as Vector3) * _scale)
+		sink = maxf(sink, floor_y + float(probes[j][1]) * _scale - at.y)
+	if sink > 0.0:
+		hips.position.y += sink / maxf(0.01, body.global_transform.basis.get_scale().y if body else 1.0)
 
 
 func _place() -> void:
