@@ -5,28 +5,29 @@
     "blend: crossfade seconds. Short, so the controls feel instant; landings and stops carry the weight.",
     "terrain: when walking, ground slope (rise / run) past slope_from picks the hill walks, past stairs_from the stair clips.",
     "weather: rain (0..1, from the sky) past rain_from swaps the walk and idle for the hunched rain ones.",
-    "emotes: the emote wheel (O on foot), in wheel order. Moving or jumping ends an emote."
+    "emotes: the emote wheel (O on foot), in wheel order. Moving or jumping ends an emote.",
+    "Walk, Jog, Run, Sprint, Idle and the crouch clips play imported motion (data/animation/clip_swaps.json); their cycle_m is the imported stride."
   ],
   "gaits": [
     {
       "clip": "walk_style",
       "from": 0.15,
-      "cycle_m": 1.6
+      "cycle_m": 1.7
     },
     {
       "clip": "Jog",
       "from": 2.4,
-      "cycle_m": 2.3
+      "cycle_m": 2.59
     },
     {
       "clip": "Run",
       "from": 4.3,
-      "cycle_m": 2.9
+      "cycle_m": 2.59
     },
     {
       "clip": "Sprint",
       "from": 5.9,
-      "cycle_m": 3.6
+      "cycle_m": 2.61
     }
   ],
   "crouch": {
@@ -34,7 +35,7 @@
     "walk": "Crouch_Walk",
     "run": "Crouch_Run",
     "run_from": 2.6,
-    "walk_cycle_m": 0.9,
+    "walk_cycle_m": 1.81,
     "run_cycle_m": 1.5
   },
   "idle": {

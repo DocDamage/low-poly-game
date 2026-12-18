@@ -8,6 +8,7 @@ extends RefCounted
 
 const SOURCE := "res://data/animation/humanoid_clips.json"
 const IMPORTED := "res://data/animation/imported_clips.json"
+const SWAPS := "res://data/animation/clip_swaps.json"
 const PATHS := {
 	"Hips": "Hips", "Chest": "Hips/Chest", "Head": "Hips/Chest/Head",
 	"Arm_L": "Hips/Chest/Arm_L", "Hand_L": "Hips/Chest/Arm_L/Hand_L",
@@ -40,6 +41,18 @@ static func library() -> AnimationLibrary:
 		for clip_name in extra.get("clips", {}):
 			if not _library.has_animation(StringName(clip_name)):
 				_library.add_animation(StringName(clip_name), _build(extra.clips[clip_name]))
+		# imported motion played under a hand-made clip's name (data/animation/clip_swaps.json)
+		if FileAccess.file_exists(SWAPS):
+			var swaps: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SWAPS)).get("swaps", {})
+			for clip_name in swaps:
+				var src := String(swaps[clip_name])
+				if extra.clips.has(src):
+					var c: Dictionary = extra.clips[src].duplicate()
+					if doc.clips.has(clip_name):
+						c.loop = bool(doc.clips.get(clip_name, {}).get("loop", c.loop))
+					if _library.has_animation(StringName(clip_name)):
+						_library.remove_animation(StringName(clip_name))
+					_library.add_animation(StringName(clip_name), _build(c))
 	return _library
 
 

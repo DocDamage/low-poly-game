@@ -1,0 +1,17 @@
+{
+ "notes": [
+  "Hand-made clip -> imported clip (data/animation/imported_clips.json) that plays under the hand-made name.",
+  "Every body that plays the name (player and townsfolk) gets the imported motion; the clip IDs stay the same.",
+  "Remove a line to go back to the hand-made clip. player_motion.json gaits cycle_m must match the imported clip's stride (meta root_motion_m)."
+ ],
+ "swaps": {
+  "Idle": "PMag_standing_idle",
+  "Idle_Look": "Bow_standing_idle_02_looking",
+  "Walk": "PMag_Standing_Walk_Forward",
+  "Jog": "PMag_Standing_Run_Forward",
+  "Run": "Mag_Standing_Run_Forward",
+  "Sprint": "SS_sword_and_shield_run",
+  "Hunker_Crouch": "PMag_Crouch_Idle",
+  "Crouch_Walk": "PMag_Crouch_Walk_Forward"
+ }
+}
