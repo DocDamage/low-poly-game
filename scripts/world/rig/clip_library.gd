@@ -7,6 +7,7 @@ extends RefCounted
 ##   Hips/Thigh_L/Calf_L, Hips/Thigh_R/Calf_R  (paths relative to the rig root).
 
 const SOURCE := "res://data/animation/humanoid_clips.json"
+const IMPORTED := "res://data/animation/imported_clips.json"
 const PATHS := {
 	"Hips": "Hips", "Chest": "Hips/Chest", "Head": "Hips/Chest/Head",
 	"Arm_L": "Hips/Chest/Arm_L", "Hand_L": "Hips/Chest/Arm_L/Hand_L",
@@ -32,6 +33,13 @@ static func library() -> AnimationLibrary:
 	_library = AnimationLibrary.new()
 	for clip_name in doc.clips:
 		_library.add_animation(StringName(clip_name), _build(doc.clips[clip_name]))
+	# clips retargeted from licensed FBX animations (tools/animation/import_fbx_clips.gd)
+	if FileAccess.file_exists(IMPORTED):
+		var extra: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(IMPORTED))
+		_meta.merge(extra.get("meta", {}), true)
+		for clip_name in extra.get("clips", {}):
+			if not _library.has_animation(StringName(clip_name)):
+				_library.add_animation(StringName(clip_name), _build(extra.clips[clip_name]))
 	return _library
 
 
