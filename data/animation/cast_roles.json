@@ -7080,6 +7080,328 @@
     "SS_sword_and_shield_impact_3"
    ],
    "fight_style": "sword_shield"
+  },
+  "ninja": {
+   "gait": "Hx_exported_model_Walk_Stealth",
+   "work": [
+    "Fx_Katana_A",
+    "Fx_Katana_B",
+    "Fx_Katana_Rising",
+    "Fx_Katana_D",
+    "Katana_Thrust"
+   ],
+   "alt": [
+    "Mx_Crouched_Sneaking_Left",
+    "Mx_Crouched_Sneaking_Right",
+    "Hx_exported_model_Crouch_Idle",
+    "Hx_exported_model_NinjaJump_Idle",
+    "Mx_Front_Flip",
+    "Hx_exported_model_Backflip",
+    "Bow"
+   ],
+   "idle": [
+    "Stance_Katana",
+    "Hx_exported_model_Crouch_Idle",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ],
+   "fight_style": "ninja_katana"
+  },
+  "ninja_dual": {
+   "gait": "Hx_exported_model_Walk_Stealth",
+   "work": [
+    "Dual_Slash_1",
+    "Dual_Slash_2",
+    "Dual_Cross_Slash",
+    "Hx_exported_model_Dual_Wield_Combo"
+   ],
+   "alt": [
+    "Mx_Crouched_Sneaking_Left",
+    "Mx_Crouched_Sneaking_Right",
+    "Hx_exported_model_Crouch_Idle",
+    "Hx_exported_model_NinjaJump_Idle",
+    "Mx_Front_Flip",
+    "Hx_exported_model_Backflip",
+    "Bow"
+   ],
+   "idle": [
+    "Stance_Dual",
+    "Hx_exported_model_Crouch_Idle",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ],
+   "fight_style": "ninja_dual"
+  },
+  "santa": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Hx_exported_model_Cheer_One_arm",
+    "Mascot_Wave"
+   ],
+   "alt": [
+    "Laugh",
+    "Hx_exported_model_Walk_Happy",
+    "Nod"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ],
+   "props_note": "rings the bell, sack over the other hand"
+  },
+  "workshop_elf": {
+   "gait": "Skip",
+   "work": [
+    "Hx_exported_model_Walk_Happy",
+    "Mx_0008_Skipping001",
+    "Hx_exported_model_Cheer_One_arm"
+   ],
+   "alt": [
+    "Dance_Charleston",
+    "Laugh",
+    "Hx_exported_model_Jumping_Jacks"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "snowman": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Sweep",
+    "Sweep_Walk"
+   ],
+   "alt": [
+    "Hx_exported_model_Shivering",
+    "Wave",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "leprechaun": {
+   "gait": "Skip",
+   "work": [
+    "Hx_exported_model_Dance_Simple",
+    "Dance_Charleston",
+    "Mx_0005_SideSkip001"
+   ],
+   "alt": [
+    "Laugh",
+    "Count_Money",
+    "Hx_exported_model_Cheer_One_arm"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "headless_jack": {
+   "gait": "Walk_Tired",
+   "work": [
+    "Hx_exported_model_Zombie_Idle",
+    "Hx_exported_model_Zombie_Yell",
+    "Hx_exported_model_Zombie_Scratch"
+   ],
+   "alt": [
+    "Hx_exported_model_Zombie_Yell",
+    "Laugh"
+   ],
+   "idle": [
+    "Hx_exported_model_Zombie_Idle",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "pumpkin_witch": {
+   "gait": "Walk_Elderly",
+   "work": [
+    "Sweep",
+    "Sweep_Walk",
+    "Wizard_Cast"
+   ],
+   "alt": [
+    "Spell_Cast",
+    "Laugh",
+    "Hx_exported_model_Levitate_Idle"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "easter_bunny": {
+   "gait": "Skip",
+   "work": [
+    "Hx_exported_model_Jumping_Jacks",
+    "Mx_0008_Skipping001",
+    "Hand_Over_Walk"
+   ],
+   "alt": [
+    "Hx_exported_model_Walk_Happy",
+    "Wave_Big",
+    "Laugh"
+   ],
+   "idle": [
+    "Idle",
+    "Idle_Shift",
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
+  },
+  "cupid": {
+   "gait": "Hx_exported_model_Walk_Happy",
+   "work": [
+    "Bow_standing_aim_overdraw",
+    "Bow_standing_aim_recoil",
+    "Bow_standing_aim_walk_forward"
+   ],
+   "alt": [
+    "Bow_standing_idle_02_looking",
+    "Laugh",
+    "Mx_Floating"
+   ],
+   "idle": [
+    "Bow_standing_idle_01",
+    "Bow_standing_idle_03_examine",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ]
   }
  },
  "people": {
@@ -7408,6 +7730,22 @@
    "Knight_Solaris_Lioness": "sworn_knight",
    "Knight_Sunfire_Champion": "sworn_knight",
    "Knight_Valkyrie_Azure": "sworn_knight"
+  },
+  "ninjas": {
+   "Ninja_Crimson_Kunoichi": "ninja",
+   "Ninja_Midnight_Shinobi": "ninja",
+   "Ninja_Shadow_Ronin": "ninja_dual",
+   "Ninja_Moon_Kitsune": "ninja_dual"
+  },
+  "holiday": {
+   "Holiday_Santa_Claus": "santa",
+   "Holiday_Workshop_Elf": "workshop_elf",
+   "Holiday_Frosty_Snowman": "snowman",
+   "Holiday_StPatricks_Leprechaun": "leprechaun",
+   "Holiday_Headless_Jack": "headless_jack",
+   "Holiday_Pumpkin_Witch": "pumpkin_witch",
+   "Holiday_Easter_Bunny": "easter_bunny",
+   "Holiday_Cupid_Cherub": "cupid"
   }
  }
 }

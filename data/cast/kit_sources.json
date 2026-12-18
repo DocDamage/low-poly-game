@@ -89,6 +89,36 @@
     "tools/blender/KnightRig/Knight_Sunfire_Champion.glb",
     "tools/blender/KnightRig/Knight_Valkyrie_Azure.glb"
    ]
+  },
+  "ninjas": {
+   "title": "Ninjas (NinjaRig)",
+   "skinned": [
+    "tools/blender/NinjaRig/Ninja_Crimson_Kunoichi.glb",
+    "tools/blender/NinjaRig/Ninja_Midnight_Shinobi.glb",
+    "tools/blender/NinjaRig/Ninja_Moon_Kitsune.glb",
+    "tools/blender/NinjaRig/Ninja_Shadow_Ronin.glb"
+   ],
+   "grips": {
+    "R": "blade",
+    "L": "blade"
+   }
+  },
+  "holiday": {
+   "title": "Holiday characters (HolidayCast)",
+   "skinned": [
+    "tools/blender/HolidayCast/Holiday_Cupid_Cherub.glb",
+    "tools/blender/HolidayCast/Holiday_Easter_Bunny.glb",
+    "tools/blender/HolidayCast/Holiday_Frosty_Snowman.glb",
+    "tools/blender/HolidayCast/Holiday_Headless_Jack.glb",
+    "tools/blender/HolidayCast/Holiday_Pumpkin_Witch.glb",
+    "tools/blender/HolidayCast/Holiday_Santa_Claus.glb",
+    "tools/blender/HolidayCast/Holiday_StPatricks_Leprechaun.glb",
+    "tools/blender/HolidayCast/Holiday_Workshop_Elf.glb"
+   ],
+   "grips": {
+    "R": "held",
+    "L": "held"
+   }
   }
  }
 }

@@ -151,6 +151,16 @@
 			"Char_Saloon_Barkeep_Living",
 			"Char_Spectral_Sheriff_Wraith"
 		],
+		"holiday": [
+			"Holiday_Cupid_Cherub",
+			"Holiday_Easter_Bunny",
+			"Holiday_Frosty_Snowman",
+			"Holiday_Headless_Jack",
+			"Holiday_Pumpkin_Witch",
+			"Holiday_Santa_Claus",
+			"Holiday_StPatricks_Leprechaun",
+			"Holiday_Workshop_Elf"
+		],
 		"hollywood": [
 			"NPC_Barista",
 			"NPC_BikeCourier",
@@ -194,6 +204,12 @@
 			"Cast_Stunt_Maya",
 			"Cast_Superfan_Sam",
 			"Cast_Track_Referee"
+		],
+		"ninjas": [
+			"Ninja_Crimson_Kunoichi",
+			"Ninja_Midnight_Shinobi",
+			"Ninja_Moon_Kitsune",
+			"Ninja_Shadow_Ronin"
 		],
 		"observatory": [
 			"Cast_Obs_CableOperator",

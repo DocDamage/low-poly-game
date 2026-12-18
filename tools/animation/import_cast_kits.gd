@@ -23,7 +23,7 @@ func _init() -> void:
 	var roster := {}
 	for kit in cfg.kits:
 		if cfg.kits[kit].has("skinned"):
-			var made := _skinned_kit(String(kit), cfg.kits[kit].skinned)
+			var made := _skinned_kit(String(kit), cfg.kits[kit].skinned, cfg.kits[kit].get("grips", {}))
 			if made.is_empty():
 				failed += 1
 			roster[kit] = made
@@ -84,7 +84,7 @@ func _init() -> void:
 ## bones rest (no rotation, like the jointed kits), the model as "Skin", and a
 ## SkinDriver that copies the joints' pose onto the bones. Their own bone
 ## attachments (a sword, a shield) become Grip_L / Grip_R. Returns the names.
-func _skinned_kit(kit: String, sources: Array) -> Array:
+func _skinned_kit(kit: String, sources: Array, grips: Dictionary = {}) -> Array:
 	var pack := Node3D.new()
 	pack.name = kit
 	var names: Array = []
@@ -128,20 +128,28 @@ func _skinned_kit(kit: String, sources: Array) -> Array:
 					mat = mat.duplicate()
 					mat.vertex_color_use_as_albedo = true
 					m.mesh.surface_set_material(i, mat)
-		# a sword goes in the right fist along the forearm, as the game holds every
-		# blade (Weapon.mount), so the clips swing it true
-		var grip_r := scene.find_child("Grip_R", true, false)
-		if grip_r and grip_r.get_child_count() > 0:
-			var sword := grip_r.get_child(0) as Node3D
-			Weapon.mount({"Hand_R": body.find_child("Hand_R", true, false)}, sword)
-			grip_r.remove_child(sword)
-			sword.free()
-		var grip_l := scene.find_child("Grip_L", true, false)
-		if grip_l and grip_l.get_child_count() > 0:
-			var shield := grip_l.get_child(0) as Node3D
-			Weapon.strap({"Hand_L": body.find_child("Hand_L", true, false)}, shield)
-			grip_l.remove_child(shield)
-			shield.free()
+		# what each hand holds (kit_sources "grips"): "blade" goes in the fist
+		# along the forearm (Weapon.mount, so clips swing it true), "shield" is
+		# strapped on the forearm, "held" keeps the model's own grip as a "Prop"
+		for side in ["R", "L"]:
+			var grip := scene.find_child("Grip_" + side, true, false) as BoneAttachment3D
+			if grip == null or grip.get_child_count() == 0:
+				continue
+			var item := grip.get_child(0) as Node3D
+			var hand := body.find_child("Hand_" + side, true, false) as Node3D
+			match String(grips.get(side, "blade" if side == "R" else "shield")):
+				"blade":
+					Weapon.mount({"Hand_" + side: hand}, item, "Hand_" + side)
+				"shield":
+					Weapon.strap({"Hand_" + side: hand}, item, "Hand_" + side)
+				_:
+					var rest := skel.get_bone_global_rest(skel.find_bone(grip.bone_name))
+					var keep := item.duplicate() as Node3D
+					keep.name = "Prop"
+					keep.transform = Transform3D(rest.basis, Vector3.ZERO) * item.transform
+					hand.add_child(keep)
+			grip.remove_child(item)
+			item.free()
 		scene.name = "Skin"
 		body.add_child(scene)
 		var drv := SkinDriver.new()

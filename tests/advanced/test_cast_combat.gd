@@ -33,6 +33,7 @@ func run() -> void:
 	everyone()
 	fight()
 	knights()
+	ninjas_and_holiday()
 	print(("PASS" if failed == 0 else "FAIL") + " cast combat %d/%d" % [checks - failed, checks])
 	quit(1 if failed else 0)
 
@@ -165,3 +166,28 @@ func knights() -> void:
 	ka.give_gear(gear)
 	steps(p, 0.5)
 	check(Weapon.holding(ka.elbows[0]) and ka.elbows[1].get_node_or_null("Shield") != null and k.style_id == "sword_shield", "given back, they fight sword and shield again (%s)" % k.style_id)
+
+
+## The NinjaRig ninjas fight with their own blades (two for the dual-wielders),
+## and the HolidayCast characters keep the props their models hold.
+func ninjas_and_holiday() -> void:
+	for who in CastActor.roles().people.ninjas:
+		var a := CastActor.spawn("ninjas", who)
+		root.add_child(a)
+		var dual: bool = CastActor.roles().people.ninjas[who] == "ninja_dual"
+		check(Weapon.holding(a.elbows[0]) and (a.elbows[1].get_node_or_null("Blade") != null) == dual, "%s holds their blade%s" % [who, "s" if dual else ""])
+		check(a.fight_style() == ("ninja_dual" if dual else "ninja_katana"), "%s fights %s" % [who, a.fight_style()])
+		var gear := a.remove_gear()
+		check(gear.has("Blade") and gear.has("Blade_L") == dual and not Weapon.holding(a.elbows[0]), "%s can be disarmed" % who)
+		a.give_gear(gear)
+		check(Weapon.holding(a.elbows[0]), "%s takes their blade back" % who)
+		a.free()
+	for who in CastActor.roles().people.holiday:
+		var a := CastActor.spawn("holiday", who)
+		root.add_child(a)
+		var held := 0
+		for e in a.elbows:
+			if (e as Node3D).has_node("Prop"):
+				held += 1
+		check(held >= 1, "%s holds their props (%d)" % [who, held])
+		a.free()

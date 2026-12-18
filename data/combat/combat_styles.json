@@ -12,7 +12,8 @@
   "arena: the Iron Rope Gym ladder. Fees and prizes in dollars. The sword trainers stand in for the Edo district masters until that district is built.",
   "Sword moves: juggle = launches the foe on its path for air_s seconds; air = strikes a launched foe (slam ends the juggle); dash_m = metres covered between dash_from and dash_to of the clip, hitting anyone along the line; wave = an energy projectile; finisher = cinematic kill when the foe is low.",
   "improvised: townsfolk fighting with what they carry (CastActor.to_fighter); weapon 'held' mounts their own item, whose damage and reach come from clip_props.json 'weapon'.",
-  "sword_shield: the KnightRig knights' style; weapon 'own' keeps the sword and shield their model already holds. Moves cut from the owner's sword-and-shield pack (SS_)."
+  "sword_shield: the KnightRig knights' style; weapon 'own' keeps the sword and shield their model already holds. Moves cut from the owner's sword-and-shield pack (SS_).",
+  "ninja_katana / ninja_dual: the NinjaRig ninjas fight with the blades their models already hold (weapon 'own')."
  ],
  "health": {
   "max": 100.0,
@@ -1172,6 +1173,71 @@
    "block": "SS_sword_and_shield_block",
    "parry": "Parry",
    "parry_bonus_s": 0.08
+  },
+  "ninja_katana": {
+   "name": "Ninja Katana",
+   "weapon": "own",
+   "stance": "Stance_Katana",
+   "light": [
+    "Fx_Katana_A",
+    "Fx_Katana_B",
+    "Fx_Katana_D",
+    "Katana_Thrust"
+   ],
+   "heavy": [
+    "Fx_Katana_Heavy",
+    "Katana_Spin_Slash",
+    "Fx_Katana_C"
+   ],
+   "grab": "Throw_Shoulder",
+   "counter": "Katana_Thrust",
+   "block": "Block_High",
+   "parry": "Parry",
+   "parry_bonus_s": 0.05,
+   "specials": {
+    "launch": "Katana_Rising_Slash",
+    "air": [
+     "Air_Slash_1",
+     "Air_Slash_2",
+     "Air_Slam"
+    ],
+    "dash": "Dash_Slash",
+    "wave": "Energy_Wave",
+    "finisher": "Sword_Finisher"
+   }
+  },
+  "ninja_dual": {
+   "name": "Ninja Dual Blades",
+   "weapon": "own",
+   "stance": "Stance_Dual",
+   "light": [
+    "Dual_Slash_1",
+    "Dual_Slash_2",
+    "Dual_Slash_3",
+    "Dual_Slash_4"
+   ],
+   "heavy": [
+    "Dual_Cross_Slash",
+    "Dual_Whirlwind",
+    "Dual_Cross_Slash"
+   ],
+   "grab": "Throw_Shoulder",
+   "counter": "Dual_Cross_Slash",
+   "block": "Block_High",
+   "parry": "Parry",
+   "parry_bonus_s": 0.0,
+   "specials": {
+    "launch": "Dual_Rising_Slash",
+    "air": [
+     "Air_Slash_1",
+     "Air_Slash_2",
+     "Air_Slash_1",
+     "Air_Slam"
+    ],
+    "dash": "Dash_Slash",
+    "wave": "Energy_Wave",
+    "finisher": "Sword_Finisher"
+   }
   }
  },
  "specials": {

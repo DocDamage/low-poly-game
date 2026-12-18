@@ -162,10 +162,11 @@ func weapon_item() -> Dictionary:
 ## hand to someone. With them gone the person fights bare-handed.
 func remove_gear() -> Dictionary:
 	var out := {}
-	for pair in [[elbows[0], "Blade"], [elbows[1], "Shield"]]:
+	for pair in [[elbows[0], "Blade", "Blade"], [elbows[1], "Shield", "Shield"], [elbows[1], "Blade", "Blade_L"]]:
 		var hand: Node3D = pair[0]
 		var g := hand.get_node_or_null(String(pair[1])) as Node3D if hand else null
 		if g:
+			pair[1] = pair[2]
 			var at := g.global_transform if g.is_inside_tree() else g.transform
 			hand.remove_child(g)
 			g.transform = at
@@ -182,8 +183,9 @@ func give_gear(gear: Dictionary) -> void:
 		var g: Node3D = gear[key]
 		if g.get_parent():
 			g.get_parent().remove_child(g)
+		g.name = "Blade" if key == "Blade_L" else key
 		hand.add_child(g)
-		g.transform = Transform3D(Basis.IDENTITY, Weapon.FIST) if key == "Blade" else g.get_meta("rest", g.transform)
+		g.transform = Transform3D(Basis.IDENTITY, Weapon.FIST) if g.name == "Blade" else g.get_meta("rest", g.transform)
 	if fighter and role.has("fight_style"):
 		fighter.switch_known(String(role.fight_style))
 
