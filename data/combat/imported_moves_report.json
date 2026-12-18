@@ -167,6 +167,24 @@
     "limb": "Hand_R",
     "reach_m": 0.57
   },
+  "Hx_Club_A": {
+    "hit_at": 0.56,
+    "length": 0.417,
+    "limb": "Hand_R",
+    "reach_m": 0.69
+  },
+  "Hx_Club_B": {
+    "hit_at": 0.43,
+    "length": 0.417,
+    "limb": "Hand_R",
+    "reach_m": 1.18
+  },
+  "Hx_Club_C": {
+    "hit_at": 0.55,
+    "length": 1.014,
+    "limb": "Hand_R",
+    "reach_m": 0.99
+  },
   "Hx_Cross": {
     "hit_at": 0.49,
     "length": 0.594,
@@ -202,6 +220,18 @@
     "length": 0.845,
     "limb": "Calf_L",
     "reach_m": 0.76
+  },
+  "Hx_Overhead": {
+    "hit_at": 0.49,
+    "length": 0.903,
+    "limb": "Hand_R",
+    "reach_m": 0.85
+  },
+  "Hx_Stab": {
+    "hit_at": 0.35,
+    "length": 0.607,
+    "limb": "Hand_R",
+    "reach_m": 0.82
   },
   "Mv_Hurt_Back": {
     "hit_at": 0.24,
@@ -256,5 +286,71 @@
     "length": 1.199,
     "limb": "Hand_R",
     "reach_m": 0.69
+  },
+  "SS_Attack_A": {
+    "hit_at": 0.38,
+    "length": 0.736,
+    "limb": "Hand_R",
+    "reach_m": 0.84
+  },
+  "SS_Attack_B": {
+    "hit_at": 0.51,
+    "length": 0.931,
+    "limb": "Hand_R",
+    "reach_m": 0.72
+  },
+  "SS_Attack_C": {
+    "hit_at": 0.33,
+    "length": 0.681,
+    "limb": "Hand_R",
+    "reach_m": 0.97
+  },
+  "SS_Attack_D": {
+    "hit_at": 0.5,
+    "length": 0.833,
+    "limb": "Hand_R",
+    "reach_m": 0.78
+  },
+  "SS_Bash": {
+    "hit_at": 0.0,
+    "length": 0.458,
+    "limb": "Hand_L",
+    "reach_m": 0.54
+  },
+  "SS_Kick": {
+    "hit_at": 0.54,
+    "length": 0.91,
+    "limb": "Calf_R",
+    "reach_m": 0.84
+  },
+  "SS_Slash_A": {
+    "hit_at": 0.54,
+    "length": 0.91,
+    "limb": "Hand_R",
+    "reach_m": 0.81
+  },
+  "SS_Slash_B": {
+    "hit_at": 0.82,
+    "length": 2.372,
+    "limb": "Hand_R",
+    "reach_m": 0.83
+  },
+  "SS_Slash_C": {
+    "hit_at": 0.4,
+    "length": 0.705,
+    "limb": "Hand_R",
+    "reach_m": 0.78
+  },
+  "SS_Slash_D": {
+    "hit_at": 0.71,
+    "length": 1.597,
+    "limb": "Hand_R",
+    "reach_m": 0.78
+  },
+  "SS_Slash_E": {
+    "hit_at": 0.71,
+    "length": 1.139,
+    "limb": "Hand_R",
+    "reach_m": 0.86
   }
 }
