@@ -7,11 +7,13 @@ extends Node3D
 ## startled. Use CastActor.spawn(kit, who).
 
 const ROLES := "res://data/animation/cast_roles.json"
+const PROPS := "res://data/animation/clip_props.json"
 const KITS := "res://data/cast/kits/"
 const BLEND := 0.25
 
 static var _roles: Dictionary = {}
 static var _kits: Dictionary = {}
+static var _props: Dictionary = {}
 
 var kit := ""
 var who := ""
@@ -25,6 +27,8 @@ var hold := 0.0
 var walking := false
 var _rng := RandomNumberGenerator.new()
 var _forced := ""
+## The prop in this person's hands for the current clip (null when empty-handed).
+var prop: Node3D
 
 
 static func roles() -> Dictionary:
@@ -92,6 +96,7 @@ func play(clip: String, seconds := -1.0) -> bool:
 	if not player.has_animation(clip):
 		return false
 	player.play(clip, BLEND)
+	_hold_prop(clip)
 	var anim := player.get_animation(clip)
 	hold = seconds if seconds > 0.0 else (anim.length * float(_rng.randi_range(2, 4)) if anim.loop_mode != Animation.LOOP_NONE else anim.length)
 	return true
@@ -150,3 +155,68 @@ func _process(dt: float) -> void:
 	hold -= dt
 	if hold <= 0.0:
 		_next()
+
+
+## Shows the prop the clip calls for (data/animation/clip_props.json), held at
+## the chest, or puts the current one away.
+func _hold_prop(clip: String) -> void:
+	if _props.is_empty():
+		_props = JSON.parse_string(FileAccess.get_file_as_string(PROPS))
+	var spec: Dictionary = _props.clips.get(clip, {})
+	var want := String(spec.get("roles", {}).get(role_name, spec.get("default", "")))
+	if prop and String(prop.get_meta("kind", "")) == want:
+		return
+	if prop:
+		prop.queue_free()
+		prop = null
+	var chest := body.find_child("Chest", true, false) as Node3D
+	if want == "" or chest == null or not _props.props.has(want):
+		return
+	prop = _make_prop(_props.props[want])
+	prop.set_meta("kind", want)
+	chest.add_child(prop)
+
+
+## A prop from simple shapes: {shape: box|cylinder|sphere, size [x,y,z], color,
+## at [x,y,z] on the chest, optional fill (a second colour heaped on top)}.
+static func _make_prop(p: Dictionary) -> Node3D:
+	var root := Node3D.new()
+	root.name = "Prop"
+	var sz := Vector3(p.size[0], p.size[1], p.size[2])
+	root.position = Vector3(p.at[0], p.at[1], p.at[2])
+	var m := MeshInstance3D.new()
+	match String(p.shape):
+		"cylinder":
+			var c := CylinderMesh.new()
+			c.top_radius = sz.x
+			c.bottom_radius = sz.x * 0.8
+			c.height = sz.y
+			m.mesh = c
+		"sphere":
+			var s := SphereMesh.new()
+			s.radius = 0.5
+			s.height = 1.0
+			m.mesh = s
+			m.scale = sz
+		_:
+			var b := BoxMesh.new()
+			b.size = sz
+			m.mesh = b
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(String(p.color))
+	mat.roughness = 0.85
+	m.material_override = mat
+	root.add_child(m)
+	if p.has("fill"):
+		var f := MeshInstance3D.new()
+		var s2 := SphereMesh.new()
+		s2.radius = 0.5
+		s2.height = 1.0
+		f.mesh = s2
+		f.scale = Vector3(sz.x * 1.6 if p.shape == "cylinder" else sz.x * 0.85, 0.12, sz.z * 1.6 if p.shape == "cylinder" else sz.z * 0.85)
+		f.position.y = sz.y * 0.5
+		var fm := StandardMaterial3D.new()
+		fm.albedo_color = Color(String(p.fill))
+		f.material_override = fm
+		root.add_child(f)
+	return root

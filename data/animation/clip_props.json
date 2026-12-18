@@ -1,0 +1,107 @@
+{
+ "notes": [
+  "Props a townsperson holds while a clip plays (scripts/world/rig/cast_actor.gd). Per clip: the default prop and role overrides.",
+  "Props are built from simple shapes in CastActor._make_prop and hang off the Chest joint, held in front of the body (forward is -Z)."
+ ],
+ "clips": {
+  "Hx_exported_model_Walk_Carry": {
+   "default": "crate",
+   "roles": {
+    "farmer": "basket",
+    "food_vendor": "tray",
+    "garbage_collector": "bin_bag",
+    "salvager": "scrap",
+    "sorter": "parcel",
+    "dockhand": "crate"
+   }
+  }
+ },
+ "props": {
+  "crate": {
+   "shape": "box",
+   "size": [
+    0.42,
+    0.32,
+    0.3
+   ],
+   "color": "8a6038",
+   "at": [
+    0,
+    0.18,
+    -0.3
+   ]
+  },
+  "parcel": {
+   "shape": "box",
+   "size": [
+    0.36,
+    0.26,
+    0.28
+   ],
+   "color": "b98d5a",
+   "at": [
+    0,
+    0.2,
+    -0.28
+   ]
+  },
+  "basket": {
+   "shape": "cylinder",
+   "size": [
+    0.2,
+    0.22,
+    0.2
+   ],
+   "color": "a87b3c",
+   "at": [
+    0,
+    0.16,
+    -0.3
+   ],
+   "fill": "4f8a32"
+  },
+  "tray": {
+   "shape": "box",
+   "size": [
+    0.44,
+    0.04,
+    0.3
+   ],
+   "color": "c9c9c9",
+   "at": [
+    0,
+    0.1,
+    -0.3
+   ],
+   "fill": "d9883a"
+  },
+  "bin_bag": {
+   "shape": "sphere",
+   "size": [
+    0.38,
+    0.34,
+    0.3
+   ],
+   "color": "1f2226",
+   "at": [
+    0,
+    0.16,
+    -0.3
+   ]
+  },
+  "scrap": {
+   "shape": "box",
+   "size": [
+    0.48,
+    0.18,
+    0.26
+   ],
+   "color": "6d7278",
+   "at": [
+    0,
+    0.2,
+    -0.3
+   ]
+  }
+ }
+}
