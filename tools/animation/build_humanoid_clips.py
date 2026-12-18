@@ -869,6 +869,11 @@ move("Get_Up_Face_Up", 1.3, [(0, P(hip=(1.52, 0, 0), y=-0.69, z=-0.4, t=0.05)), 
 move("Get_Up_Face_Down", 1.3, [(0, P(hip=(-1.52, 0, 0), y=-0.69, z=0.4, t=0.05, a=(2.0, 0, 0.6), h=1.2)), (0.35, P(hip=(-1.0, 0, 0), y=-0.55, t=1.7, k=-2.2, a=(1.6, 0, 0.3), h=0.2)),
                                (0.7, P(t=1.4, k=-2.2, y=-0.42, c=(-0.6, 0, 0), a=(0.6, 0, 0.4), h=0.4)), (1.0, P())])
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mc_clips  # the main character's wider move set
+mc_clips.register(move, P, keyed)
+
 # ------------------------------------------------------------ dances (full body)
 def dance(name, length, fn):
     GAITS[name] = (length, fn)
@@ -1026,7 +1031,7 @@ def build():
                 clips[cname] = sample(fn, length, loop)
             meta[cname] = {"layer": "action", "stance": st, "base": name}
     for name, (length, keys, loop) in PLAYER.items():
-        fn = keyed(keys, loop)
+        fn = keys if callable(keys) else keyed(keys, loop)
         clips[name] = sample(lambda u, fn=fn: full(fn(u)), length, loop)
         meta[name] = {"layer": "player"}
     for name, (length, a, b) in TRANS.items():

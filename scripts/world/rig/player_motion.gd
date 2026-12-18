@@ -41,6 +41,8 @@ var _fidget := 0
 var _tracks: Dictionary = {}
 var _scared := ""
 var _gesture_left := 0.0
+## Full-body emote from the wheel, held until the player moves.
+var emote_clip := ""
 
 
 static func tuning() -> Dictionary:
@@ -123,6 +125,22 @@ func gesture(kind: String, seconds := -1.0) -> void:
 	_gesture_left = seconds if seconds > 0.0 else anim.length
 
 
+## Starts a full-body emote (a clip from the wheel). Moving, jumping or another
+## base clip ends it.
+func emote(clip: String) -> bool:
+	if not ClipLibrary.library().has_animation(clip):
+		return false
+	emote_clip = clip
+	base = ""
+	play(clip, tuning().blend.gait, 1.0, _anim(clip).loop_mode == Animation.LOOP_NONE)
+	return true
+
+
+## A named interaction from player_motion.json "interactions" (talk, enter, pick_up).
+func interact(kind: String) -> void:
+	gesture(String(tuning().get("interactions", {}).get(kind, kind)))
+
+
 ## One frame on foot. ctx: speed (m/s), running, crouch (0..1), state (parkour
 ## state), vertical (m/s), roll (0..1 progress or -1), phase (vault/mantle 0..1),
 ## climb_rate (m/s), landed (bool).
@@ -150,6 +168,13 @@ func ground(dt: float, ctx: Dictionary) -> void:
 			elif not busy() or base != "Jump_Start":
 				play("Jump_Air", blend.one_shot)
 		_:
+			if emote_clip != "":
+				if speed > 0.6 or base != emote_clip or (one_shot and not busy()):
+					emote_clip = ""
+				else:
+					_last_speed = speed
+					_advance(dt)
+					return
 			var roll: float = ctx.get("roll", -1.0)
 			if _air > 0.0:
 				var hit := -_impact
@@ -166,12 +191,12 @@ func ground(dt: float, ctx: Dictionary) -> void:
 			elif busy() and not (speed > 1.0 and base in ["Land_Light", "Walk_Stop", "Run_Stop"]):
 				pass                                   # let the landing or stop finish
 			else:
-				_locomotion(dt, speed, ctx.get("running", false), float(ctx.get("crouch", 0.0)))
+				_locomotion(dt, speed, ctx.get("running", false), float(ctx.get("crouch", 0.0)), float(ctx.get("slope", 0.0)), float(ctx.get("rain", 0.0)))
 	_last_speed = speed
 	_advance(dt)
 
 
-func _locomotion(dt: float, speed: float, running: bool, crouch: float) -> void:
+func _locomotion(dt: float, speed: float, running: bool, crouch: float, slope := 0.0, rain := 0.0) -> void:
 	var t := tuning()
 	var blend: Dictionary = t.blend
 	if crouch > 0.5:
@@ -197,7 +222,8 @@ func _locomotion(dt: float, speed: float, running: bool, crouch: float) -> void:
 			_fidget = (_fidget + 1) % idle.fidgets.size()
 			play(String(idle.fidgets[_fidget]), blend.gait, 1.0, _anim(String(idle.fidgets[_fidget])).loop_mode == Animation.LOOP_NONE)
 		elif not busy() or base in ["Walk_Stop", "Run_Stop"] and not busy():
-			play(String(idle.clip), blend.gait)
+			var w: Dictionary = t.get("weather", {})
+			play(String(w.idle) if not w.is_empty() and rain >= float(w.rain_from) else String(idle.clip), blend.gait)
 		return
 	_still = 0.0
 	if _last_speed < 0.5 and speed > float(t.run_start_speed) and running:
@@ -208,6 +234,15 @@ func _locomotion(dt: float, speed: float, running: bool, crouch: float) -> void:
 		if speed >= float(g.from):
 			pick = g
 	var clip := walk_style if pick.clip == "walk_style" else String(pick.clip)
+	if pick.clip == "walk_style":
+		var g: Dictionary = t.get("terrain", {})
+		var w: Dictionary = t.get("weather", {})
+		if not g.is_empty() and absf(slope) >= float(g.stairs_from):
+			clip = String(g.stairs_up if slope > 0.0 else g.stairs_down)
+		elif not g.is_empty() and absf(slope) >= float(g.slope_from):
+			clip = String(g.up if slope > 0.0 else g.down)
+		elif not w.is_empty() and rain >= float(w.rain_from):
+			clip = String(w.walk)
 	play(clip, blend.gait, speed * _anim(clip).length / float(pick.cycle_m))
 
 

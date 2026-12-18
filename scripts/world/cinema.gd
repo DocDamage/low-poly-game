@@ -1040,7 +1040,10 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 		"speed":traveled/maxf(.0001,dt),"running":running,"crouch":duck,"state":ground_state,
 		"vertical":lift if on_tour else parkour.vertical,
 		"roll":1.-parkour.roll/parkour.ROLL_TIME if parkour.roll>0. else -1.,
-		"phase":parkour.phase,"climb_rate":Vector2(delta.y,Vector2(delta.x,delta.z).length()).length()/maxf(.0001,dt)*signf(delta.y+.0001)})
+		"phase":parkour.phase,
+		"slope":delta.y/maxf(.05,Vector2(delta.x,delta.z).length()) if parkour.grounded() and not on_tour else 0.,
+		"rain":last_weather if weather and not room else 0.,
+		"climb_rate":Vector2(delta.y,Vector2(delta.x,delta.z).length()).length()/maxf(.0001,dt)*signf(delta.y+.0001)})
 	var focus:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 	cam.fov=lerpf(cam.fov,saved_fov-10.*focus,1.-exp(-dt*10.))
 	var view:=basis.rotated(basis.x,pitch)
@@ -1117,12 +1120,14 @@ func play_input(e:InputEvent):
 			get_viewport().set_input_as_handled()
 			return
 		if e.keycode==KEY_E and venues.use(self):
+			PlayerMotion.of(avatar).interact("enter")
 			get_viewport().set_input_as_handled()
 			return
 	if e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and not main._typing() and tether.key(self,e.keycode):
 		get_viewport().set_input_as_handled()
 		return
 	if expedition and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_E and expedition.interact():
+		if expedition.cave and expedition.cave.body:PlayerMotion.of(expedition.cave.body).interact("pick_up")
 		get_viewport().set_input_as_handled()
 		return
 	if mode in ["Walk","Drive"] and not room and e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and e.keycode in [KEY_Z,KEY_G] and main.hud.atlas.available() and not main._typing():
@@ -1131,7 +1136,12 @@ func play_input(e:InputEvent):
 		else:atlas.gps.clear()
 		get_viewport().set_input_as_handled()
 		return
+	if mode=="Walk" and avatar and e is InputEventKey and e.pressed and not e.echo and not e.ctrl_pressed and e.keycode==KEY_O and not main._typing() and parkour.grounded():
+		EmoteWheel.open(self,avatar)
+		get_viewport().set_input_as_handled()
+		return
 	if main and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_T and main.encounters.interact():
+		PlayerMotion.of(avatar).interact("talk")
 		get_viewport().set_input_as_handled()
 		return
 	if mode=="Walk" and not room and ed.world.city.get("citizen",false) and e is InputEventKey and e.pressed and not e.echo and e.keycode==KEY_B:

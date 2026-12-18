@@ -2,19 +2,73 @@
   "notes": [
     "Tuning for scripts/world/rig/player_motion.gd, which plays the player's clips from data/animation/humanoid_clips.json.",
     "gaits: ground speed (m/s) at which each clip takes over, and the distance one clip cycle covers (m) so the feet keep pace.",
-    "blend: crossfade seconds. Short, so the controls feel instant; landings and stops carry the weight."
+    "blend: crossfade seconds. Short, so the controls feel instant; landings and stops carry the weight.",
+    "terrain: when walking, ground slope (rise / run) past slope_from picks the hill walks, past stairs_from the stair clips.",
+    "weather: rain (0..1, from the sky) past rain_from swaps the walk and idle for the hunched rain ones.",
+    "emotes: the emote wheel (O on foot), in wheel order. Moving or jumping ends an emote."
   ],
   "gaits": [
-    {"clip": "walk_style", "from": 0.15, "cycle_m": 1.6},
-    {"clip": "Jog", "from": 2.4, "cycle_m": 2.3},
-    {"clip": "Run", "from": 4.3, "cycle_m": 2.9},
-    {"clip": "Sprint", "from": 5.9, "cycle_m": 3.6}
+    {
+      "clip": "walk_style",
+      "from": 0.15,
+      "cycle_m": 1.6
+    },
+    {
+      "clip": "Jog",
+      "from": 2.4,
+      "cycle_m": 2.3
+    },
+    {
+      "clip": "Run",
+      "from": 4.3,
+      "cycle_m": 2.9
+    },
+    {
+      "clip": "Sprint",
+      "from": 5.9,
+      "cycle_m": 3.6
+    }
   ],
-  "crouch": {"idle": "Hunker_Crouch", "walk": "Crouch_Walk", "run": "Crouch_Run", "run_from": 2.6, "walk_cycle_m": 0.9, "run_cycle_m": 1.5},
-  "idle": {"clip": "Idle", "fidgets": ["Idle_Shift", "Idle_Look", "Stretch_Yawn", "Check_Watch"], "fidget_after_s": 9.0},
+  "crouch": {
+    "idle": "Hunker_Crouch",
+    "walk": "Crouch_Walk",
+    "run": "Crouch_Run",
+    "run_from": 2.6,
+    "walk_cycle_m": 0.9,
+    "run_cycle_m": 1.5
+  },
+  "idle": {
+    "clip": "Idle",
+    "fidgets": [
+      "Idle_Shift",
+      "Idle_Look",
+      "Stretch_Yawn",
+      "Check_Watch"
+    ],
+    "fidget_after_s": 9.0
+  },
   "walk_style_default": "Walk",
-  "walk_styles": ["Walk", "Walk_Brisk", "Walk_Casual", "Walk_Swagger", "Walk_Sneak", "Walk_Patrol", "Walk_Tactical", "Walk_Tired", "Walk_Elderly", "March", "Skip", "Pace"],
-  "blend": {"gait": 0.16, "one_shot": 0.08, "land": 0.05, "action": 0.12, "swim": 0.25},
+  "walk_styles": [
+    "Walk",
+    "Walk_Brisk",
+    "Walk_Casual",
+    "Walk_Swagger",
+    "Walk_Sneak",
+    "Walk_Patrol",
+    "Walk_Tactical",
+    "Walk_Tired",
+    "Walk_Elderly",
+    "March",
+    "Skip",
+    "Pace"
+  ],
+  "blend": {
+    "gait": 0.16,
+    "one_shot": 0.08,
+    "land": 0.05,
+    "action": 0.12,
+    "swim": 0.25
+  },
   "run_start_speed": 3.2,
   "run_stop_speed": 4.0,
   "heavy_landing_speed": 9.0,
@@ -22,8 +76,64 @@
   "jump_start_s": 0.22,
   "fall_speed": 5.5,
   "actions": {
-    "photo": "Photo_Take", "spell": "Spell_Cast", "fish": "Fishing_Cast", "fish_wait": "Fishing_Wait",
-    "wave": "Wave", "reach": "Reach_Shelf", "water": "Water_Plants"
+    "photo": "Photo_Take",
+    "spell": "Spell_Cast",
+    "fish": "Fishing_Cast",
+    "fish_wait": "Fishing_Wait",
+    "wave": "Wave",
+    "reach": "Reach_Shelf",
+    "water": "Water_Plants"
   },
-  "swim": {"tread": "Tread_Water", "stroke": "Swim", "sprint": "Swim_Sprint", "dive": "Dive_Swim", "stroke_from": 0.15, "dive_rate": -0.3}
+  "swim": {
+    "tread": "Tread_Water",
+    "stroke": "Swim",
+    "sprint": "Swim_Sprint",
+    "dive": "Dive_Swim",
+    "stroke_from": 0.15,
+    "dive_rate": -0.3
+  },
+  "terrain": {
+    "slope_from": 0.12,
+    "stairs_from": 0.45,
+    "up": "Walk_Uphill",
+    "down": "Walk_Downhill",
+    "stairs_up": "Stairs_Up",
+    "stairs_down": "Stairs_Down"
+  },
+  "weather": {
+    "rain_from": 0.5,
+    "walk": "Walk_Rain",
+    "idle": "Idle_Cold"
+  },
+  "emotes": [
+    "Wave",
+    "Emote_Flex",
+    "Emote_Air_Guitar",
+    "Emote_Laugh_Hard",
+    "Emote_Heart",
+    "Emote_Slow_Clap",
+    "Emote_Salute_Sharp",
+    "Emote_Headbang",
+    "Emote_Chicken_Dance",
+    "Emote_Sprinkler",
+    "Emote_Jumping_Jacks",
+    "Emote_Pushups",
+    "Emote_Shadow_Box",
+    "Emote_Meditate",
+    "Emote_Thinker",
+    "Emote_Zombie",
+    "Emote_Blow_Kiss",
+    "Emote_Point_Laugh",
+    "Emote_Cry",
+    "Emote_Angry_Stomp",
+    "Victory",
+    "Dance_Robot",
+    "Dance_Disco",
+    "Sit_Cross_Legged"
+  ],
+  "interactions": {
+    "talk": "Wave",
+    "enter": "Open_Door_Push",
+    "pick_up": "Pick_Up_Table"
+  }
 }

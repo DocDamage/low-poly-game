@@ -147,6 +147,7 @@ func _init() -> void:
 	run(sm, 0.5, {"speed": 1.4})
 	check(sm.base == "Walk" or sm.base == "Walk_Swagger", "walk style clip plays (%s)" % sm.base)
 	cave_view()
+	await more_moves()
 	print(("PASS" if failed == 0 else "FAIL") + " player motion %d/%d" % [checks - failed, checks])
 	quit(1 if failed else 0)
 
@@ -174,3 +175,45 @@ func cave_view() -> void:
 	cave.step(1.0 / 30.0, Vector2.ZERO, false, false, false, Vector2.ZERO)
 	check(not cave.body.visible, "first person hides the body in the cave")
 	cave.free()
+
+
+## The wider main-character set: hills, stairs, rain, emotes and the wheel.
+func more_moves() -> void:
+	var lib := ClipLibrary.library()
+	var mine := 0
+	for c in lib.get_animation_list():
+		if String(ClipLibrary.info(c).get("layer", "")) == "player":
+			mine += 1
+	check(mine >= 190, "the player has their own big move set (%d clips)" % mine)
+	for c in PlayerMotion.tuning().emotes:
+		check(lib.has_animation(String(c)), "emote clip exists: " + String(c))
+	var b := hero()
+	var m: PlayerMotion = PlayerMotion.of(b)
+	for i in 20: m.ground(1.0 / 30.0, {"speed": 1.3, "slope": 0.25})
+	check(m.base == "Walk_Uphill", "walking up a hill leans in (%s)" % m.base)
+	for i in 20: m.ground(1.0 / 30.0, {"speed": 1.3, "slope": -0.7})
+	check(m.base == "Stairs_Down", "steep steps down use the stair clip (%s)" % m.base)
+	for i in 20: m.ground(1.0 / 30.0, {"speed": 1.3, "rain": 0.8})
+	check(m.base == "Walk_Rain", "rain hunches the walk (%s)" % m.base)
+	for i in 30: m.ground(1.0 / 30.0, {"speed": 3.0, "rain": 0.8})
+	check(m.base == "Jog", "running in the rain is still a jog (%s)" % m.base)
+	for i in 40: m.ground(1.0 / 30.0, {"speed": 0.0, "rain": 0.8})
+	check(m.base == "Idle_Cold", "standing in the rain shivers (%s)" % m.base)
+	check(m.emote("Emote_Air_Guitar"), "an emote starts")
+	for i in 60: m.ground(1.0 / 30.0, {"speed": 0.0})
+	check(m.base == "Emote_Air_Guitar", "the emote holds while standing (%s)" % m.base)
+	m.ground(1.0 / 30.0, {"speed": 1.5})
+	m.ground(1.0 / 30.0, {"speed": 1.5})
+	check(m.emote_clip == "" and m.base != "Emote_Air_Guitar", "moving ends the emote (%s)" % m.base)
+	m.interact("talk")
+	check(m.action == "Wave", "talking waves (%s)" % m.action)
+	var host := Node.new()
+	root.add_child(host)
+	var w := EmoteWheel.open(host, b)
+	await process_frame
+	check(w != null and w.picks.size() >= 20, "the wheel lists the emotes")
+	w.choose(1)
+	await process_frame
+	check(m.emote_clip == String(PlayerMotion.tuning().emotes[1]) and not host.has_node("EmoteWheel"), "picking from the wheel plays it and closes (%s)" % m.emote_clip)
+	host.free()
+	b.free()
