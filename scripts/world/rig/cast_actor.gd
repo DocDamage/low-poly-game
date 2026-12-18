@@ -8,12 +8,15 @@ extends Node3D
 
 const ROLES := "res://data/animation/cast_roles.json"
 const PROPS := "res://data/animation/clip_props.json"
+## Modelled held props (tools/blender/HeldProps), one node per clip_props.json key.
+const PROP_MODELS := "res://data/props/held_props.glb"
 const KITS := "res://data/cast/kits/"
 const BLEND := 0.25
 
 static var _roles: Dictionary = {}
 static var _kits: Dictionary = {}
 static var _props: Dictionary = {}
+static var _models: Node
 
 var kit := ""
 var who := ""
@@ -175,9 +178,27 @@ func _hold_prop(clip: String) -> void:
 	var chest := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
 	if chest == null:
 		return
-	prop = _make_prop(spec_p)
+	prop = _model_prop(want, spec_p)
 	prop.set_meta("kind", want)
 	chest.add_child(prop)
+
+
+## The modelled prop, placed where the spec says; simple shapes if there is no model.
+static func _model_prop(kind: String, p: Dictionary) -> Node3D:
+	if _models == null and ResourceLoader.exists(PROP_MODELS):
+		_models = (load(PROP_MODELS) as PackedScene).instantiate()
+	var src: Node3D = _models.find_child(kind, true, false) as Node3D if _models else null
+	if src == null:
+		return _make_prop(p)
+	var root := Node3D.new()
+	root.name = "Prop"
+	root.position = Vector3(p.at[0], p.at[1], p.at[2])
+	if p.has("rot"):
+		root.rotation_degrees = Vector3(p.rot[0], p.rot[1], p.rot[2])
+	var m := src.duplicate() as Node3D
+	m.transform = Transform3D.IDENTITY
+	root.add_child(m)
+	return root
 
 
 ## A prop from simple shapes: {shape: box|cylinder|sphere, size [x,y,z], color,
