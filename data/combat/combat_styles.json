@@ -4,7 +4,7 @@
     "health: max points, regen points per second after regen_delay_s without being hit.",
     "defence: parry_window_s = how early before a hit a block press still parries; block_damage = share of damage that gets through a block; guard_break = share for heavy moves; dodge/sidestep: seconds of invulnerability and metres travelled.",
     "combo_window_s: time after a move ends in which the next press continues the combo.",
-    "moves: damage in health points, reach in metres, hit_at = point in the clip (0..1) where the blow lands, arc = half-angle in degrees in front of the attacker, stagger = seconds the target is stunned, knockdown = target falls, heavy = breaks guard, grab = cannot be blocked, only dodged.",
+    "moves: damage in health points, reach in metres, hit_at = point in the clip (0..1) where the blow lands, arc = half-angle in degrees in front of the attacker, stagger = seconds the target is stunned, knockdown = target falls, heavy = breaks guard, grab = cannot be blocked, only dodged. Grabs are paired throws: hit_at is the catch, land_at the moment the victim hits the floor (both 0..1 of the clip); path keys are [t, x, waist height in rest units, z, pitch, yaw] in the thrower's frame at the catch (-Z ahead), pitch about the victim's own right axis, ending lying flat (pitch ±π/2 mod 2π); victim = the clip the thrown body plays; turn = radians the thrower ends turned (its root turns with it).",
     "knockdown: launch speeds (m/s) given to a falling body, seconds it stays down before getting up.",
     "styles: light and heavy are the combo chains for each button; the stance plays when switching. starter = styles known from the start; the rest come from trainers.",
     "enemies: role tuning. aggression and the defence chances are 0..1 per decision; think_s is the time between decisions.",
@@ -37,10 +37,10 @@
     "Wrestle_Spear": {"damage": 16, "reach": 1.6, "hit_at": 0.5, "arc": 40, "stagger": 0.7, "heavy": true, "knockdown": true},
     "Lucha_Dropkick": {"damage": 18, "reach": 1.7, "hit_at": 0.5, "arc": 40, "stagger": 0.7, "heavy": true, "knockdown": true, "self_down": true},
     "Police_Push": {"damage": 4, "reach": 1.2, "hit_at": 0.4, "arc": 55, "stagger": 0.6},
-    "Police_Arm_Bar": {"damage": 12, "reach": 1.0, "hit_at": 0.65, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
-    "Throw_Shoulder": {"damage": 16, "reach": 1.0, "hit_at": 0.6, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
-    "Wrestle_Suplex": {"damage": 20, "reach": 1.0, "hit_at": 0.6, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
-    "Sidestep_Throw": {"damage": 15, "reach": 1.3, "hit_at": 0.55, "arc": 90, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Police_Arm_Bar": {"damage": 12, "reach": 1.0, "hit_at": 0.3, "land_at": 0.72, "victim": "Thrown_Takedown", "path": [[0, 0, 0.8, -0.7, 0, 3.14], [0.4, 0.15, 0.65, -0.8, -0.7, 3.4], [0.75, 0.3, 0.45, -1.0, -1.2, 3.7], [1, 0.4, 0.16, -1.2, -1.571, 3.9]], "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Throw_Shoulder": {"damage": 16, "reach": 1.0, "hit_at": 0.2, "land_at": 0.74, "turn": 3.14159, "victim": "Thrown_Air", "path": [[0, 0, 0.8, -0.75, 0, 3.14], [0.25, 0.1, 1.0, -0.45, -0.5, 3.14], [0.5, 0.15, 1.45, -0.05, -1.7, 3.14], [0.75, 0.15, 1.35, 0.55, -3.0, 3.14], [0.9, 0.1, 0.6, 1.0, -4.2, 3.14], [1, 0.1, 0.16, 1.15, -4.712, 3.14]], "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Wrestle_Suplex": {"damage": 20, "reach": 1.0, "hit_at": 0.22, "land_at": 0.76, "victim": "Thrown_Air", "path": [[0, 0, 0.8, -0.55, 0, 3.14], [0.3, 0, 1.25, -0.4, -1.3, 3.14], [0.55, 0, 2.05, -0.05, -3.0, 3.14], [0.8, 0, 1.1, 0.65, -4.0, 3.14], [1, 0, 0.16, 1.1, -4.712, 3.14]], "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Sidestep_Throw": {"damage": 15, "reach": 1.3, "hit_at": 0.42, "land_at": 0.86, "turn": 1.5708, "victim": "Thrown_Sweep", "path": [[0, 0, 0.8, -0.8, 0, 3.14], [0.4, -0.35, 0.95, -0.65, 0.5, 3.9], [0.75, -0.8, 0.75, -0.25, 1.2, 4.5], [1, -1.0, 0.16, 0.0, 1.571, 4.712]], "arc": 90, "stagger": 0.6, "grab": true, "knockdown": true},
     "Counter_Strike": {"damage": 12, "reach": 1.3, "hit_at": 0.5, "arc": 60, "stagger": 0.7}
   },
   "styles": {

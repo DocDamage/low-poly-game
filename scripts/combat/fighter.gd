@@ -12,13 +12,14 @@ signal event(kind: String, fighter: Fighter)   ## parry, counter, grab, hit, blo
 
 ## States and the states each may change to. Anything else is refused.
 const TRANSITIONS := {
-	"ready": ["attack", "guard", "dodge", "sidestep", "stagger", "down", "switch"],
-	"attack": ["ready", "stagger", "down"],
-	"guard": ["ready", "attack", "dodge", "sidestep", "stagger", "down"],
+	"ready": ["attack", "guard", "dodge", "sidestep", "stagger", "down", "switch", "thrown"],
+	"attack": ["ready", "stagger", "down", "thrown"],
+	"guard": ["ready", "attack", "dodge", "sidestep", "stagger", "down", "thrown"],
 	"dodge": ["ready", "attack"],
-	"sidestep": ["ready", "attack"],
-	"switch": ["ready", "stagger", "down"],
-	"stagger": ["ready", "down"],
+	"sidestep": ["ready", "attack", "thrown"],
+	"switch": ["ready", "stagger", "down", "thrown"],
+	"stagger": ["ready", "down", "thrown"],
+	"thrown": ["down"],
 	"down": ["getup", "defeated"],
 	"getup": ["ready"],
 	"defeated": ["getup"],
@@ -71,6 +72,15 @@ var _face_up := true
 var _rng := RandomNumberGenerator.new()
 var _face := Vector3.INF
 var _fall_dir := Vector3.BACK
+# being thrown: the thrower, its move, the frame at the catch, the damage due on landing
+var _thrower: Fighter = null
+var _throw_clip := ""
+var _throw_frame := Transform3D.IDENTITY
+var _throw_len := 1.0
+var _throw_damage := 0.0
+var _pitch := 0.0
+## The thrower's victim while a throw is in the air.
+var holding: Fighter = null
 
 
 static func cfg() -> Dictionary:
@@ -215,7 +225,7 @@ func walk(dir: Vector3, face: Vector3 = Vector3.INF) -> void:
 
 ## A blow from attacker with clip. Returns the result dictionary from CombatRules.resolve.
 func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
-	if not alive() or state in ["down", "getup"]:
+	if not alive() or state in ["down", "getup", "thrown"]:
 		return {"result": "missed"}
 	var toward := (attacker.pos - pos)
 	toward.y = 0.0
@@ -242,6 +252,10 @@ func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
 				_play(String(cfg().reactions.blocked), 0.04, true)
 			event.emit("blocked", self)
 		"hit":
+			if CombatRules.move(clip_).has("path") and can("thrown"):
+				_seized(clip_, attacker, float(r.damage))
+				event.emit("hit", self)
+				return r
 			_hurt(float(r.damage), attacker)
 			if health <= 0.0 or r.knockdown or CombatRules.move(clip_).get("grab", false):
 				knock_down(-toward)
@@ -249,6 +263,82 @@ func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
 				stagger(float(r.stagger), -toward)
 			event.emit("hit", self)
 	return r
+
+
+## Caught by attacker's throw clip_: the body is carried along the move's path
+## (in the thrower's frame at this moment) and lands for damage at its end.
+func _seized(clip_: String, attacker: Fighter, damage: float) -> void:
+	var m := CombatRules.move(clip_)
+	_enter("thrown")
+	_combo = 0
+	_queued = ""
+	_thrower = attacker
+	attacker.holding = self
+	_throw_clip = clip_
+	_throw_damage = damage
+	_throw_frame = Transform3D(Basis(Vector3.UP, attacker.yaw), attacker.pos)
+	var len := ClipLibrary.library().get_animation(clip_).length
+	_throw_len = maxf(0.1, (float(m.get("land_at", 0.8)) - float(m.get("hit_at", 0.3))) * len / attacker.motion_speed())
+	_throw_pose(0.0)
+	var v := String(m.get("victim", "Thrown_Air"))
+	_play_for(v, _throw_len)
+
+
+## Pose along the throw path at w (0..1): ground position, facing and hips.
+func _throw_pose(w: float) -> void:
+	var keys: Array = CombatRules.move(_throw_clip).path
+	var a: Array = keys[0]
+	var b: Array = keys[-1]
+	for i in range(keys.size() - 1):
+		if w >= float(keys[i][0]) and w <= float(keys[i + 1][0]):
+			a = keys[i]
+			b = keys[i + 1]
+			break
+	var span := float(b[0]) - float(a[0])
+	var u := clampf((w - float(a[0])) / span, 0.0, 1.0) if span > 0.0 else 1.0
+	u = u * u * (3.0 - 2.0 * u)
+	var k := []
+	for i in range(1, 6):
+		k.append(lerpf(float(a[i]), float(b[i]), u))
+	var p := _throw_frame * Vector3(k[0], 0.0, k[2])
+	pos = Vector3(p.x, 0.0, p.z)
+	yaw = _throw_frame.basis.get_euler().y + float(k[4])
+	_pitch = float(k[3])
+	var hips: Node3D = motion.joints.Hips
+	hips.quaternion = Quaternion(Vector3.RIGHT, _pitch)
+	hips.position = Vector3(0, float(k[1]), 0) * _scale
+
+
+## Hits the floor at the end of a throw: the damage lands and the ragdoll takes over
+## from the lying pose, with no jump (the ragdoll pivots about the feet).
+func _land() -> void:
+	var lie := wrapf(_pitch, -PI, PI)
+	if _thrower and is_instance_valid(_thrower) and _thrower.holding == self:
+		_thrower.holding = null
+	_thrower = null
+	_hurt(_throw_damage, null)
+	var hips: Node3D = motion.joints.Hips
+	var waist := pos + Basis(Vector3.UP, yaw) * hips.position
+	_enter("down")
+	_face_up = lie >= 0.0
+	_tilt_sign = 1.0 if _face_up else -1.0
+	_tilt = clampf(lie, -PI * 0.5, PI * 0.5)
+	_tilt_v = 0.0
+	_slide = Vector3.ZERO
+	var off := Basis(Vector3.UP, yaw) * (Basis(Vector3.RIGHT, _tilt) * Vector3(0, 0.798, 0) * _scale)
+	pos = Vector3(waist.x - off.x, 0.0, waist.z - off.z)
+	_fall_dir = Vector3(off.x, 0, off.z).normalized()
+	_limbs.clear()
+	for j in LIMBS:
+		var q: Quaternion = (motion.joints[j] as Node3D).quaternion
+		_limbs[j] = [q.get_euler(), Vector3(_rng.randf_range(-3, 3), 0, _rng.randf_range(-3, 3))]
+	_ragdoll(0.0)
+	event.emit("knockdown", self)
+
+
+## Playback speed of the current clip (1 unless a move was sped up).
+func motion_speed() -> float:
+	return 1.0
 
 
 ## Stunned for seconds, reeling away along push (world).
@@ -337,10 +427,28 @@ func step(dt: float) -> void:
 				_combo_left = float(cfg().combo_window_s)
 				if m.get("self_down", false):
 					knock_down(forward())
+				elif m.has("turn"):
+					# the thrower ends turned round: the root turns and the hips come back, no spin
+					yaw += float(m.turn)
+					_enter("ready")
+					motion.base = ""
+					motion.play(String(CombatRules.style(style_id).stance), 0.0, 1.0, false)
 				else:
 					_enter("ready")
 					if q != "":
 						press(q)
+		"thrown":
+			var w := state_time / _throw_len
+			var held := _thrower != null and is_instance_valid(_thrower) and _thrower.state == "attack" and _thrower.clip == _throw_clip
+			if w >= 1.0 or not held:
+				_land()
+				if not held and w < 1.0:
+					_slide = -forward() * 1.5
+			else:
+				motion._advance(dt)
+				_throw_pose(w)
+				_place()
+				return
 		"dodge", "sidestep":
 			_glide_step(dt)
 			if state_time >= _move_len:
@@ -445,7 +553,7 @@ func _strike() -> void:
 				event.emit("grab", self)
 
 
-func _hurt(amount: float, _attacker: Fighter) -> void:
+func _hurt(amount: float, _attacker) -> void:
 	health = maxf(0.0, health - amount)
 	_since_hit = 0.0
 
@@ -466,7 +574,7 @@ func _glide_step(_dt: float) -> void:
 func _keep_apart() -> void:
 	var gap := float(cfg().movement.keep_apart_m)
 	for o in opponents:
-		if not is_instance_valid(o) or o.state in ["down", "defeated"] or state in ["down", "defeated"]:
+		if not is_instance_valid(o) or o.state in ["down", "defeated", "thrown"] or state in ["down", "defeated", "thrown"] or o == holding:
 			continue
 		var d: Vector3 = pos - o.pos
 		d.y = 0.0
@@ -504,7 +612,7 @@ func _ragdoll(dt: float) -> void:
 	hips.position = p * _scale
 	var spring := float(k.limb_spring)
 	var damp := float(k.limb_damping)
-	var limp := {"Chest": Vector3.ZERO, "Head": Vector3(0.25 * _tilt_sign, 0.3, 0), "Arm_L": Vector3(0.4, 0, 1.2), "Arm_R": Vector3(0.6, 0, -1.0),
+	var limp := {"Chest": Vector3.ZERO, "Head": Vector3(-0.15 * _tilt_sign, 0.3, 0), "Arm_L": Vector3(0.4, 0, 1.2), "Arm_R": Vector3(0.6, 0, -1.0),
 		"Hand_L": Vector3(0.4, 0, 0), "Hand_R": Vector3(0.9, 0, 0), "Thigh_L": Vector3(0.15, 0, 0.2), "Thigh_R": Vector3(0.45, 0, -0.15),
 		"Calf_L": Vector3(-0.2, 0, 0), "Calf_R": Vector3(-0.7, 0, 0)}
 	for j in _limbs:

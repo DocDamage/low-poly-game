@@ -46,6 +46,7 @@ func steps(fs: Array, seconds: float, each := Callable()) -> void:
 func run() -> void:
 	rules()
 	bodies()
+	throws()
 	ai()
 	print(("PASS" if failed == 0 else "FAIL") + " combat %d/%d" % [checks - failed, checks])
 	quit(1 if failed else 0)
@@ -175,3 +176,37 @@ func ai() -> void:
 		for f in [p, e]:
 			f.body.free()
 			f.free()
+
+
+## Paired throws: the victim is carried along the path, stays above the floor,
+## lands flat with no jump and takes the damage; turning throws turn the thrower's root.
+func throws() -> void:
+	for t in ["Throw_Shoulder", "Wrestle_Suplex", "Police_Arm_Bar", "Sidestep_Throw"]:
+		var a := fighter(Vector3.ZERO, 0.0)
+		var v := fighter(Vector3(0, 0, -0.8), PI, "street", 2)
+		a.opponents = [v]
+		v.opponents = [a]
+		a._attack(t)
+		var low := 9.0
+		var last := Vector3.ZERO
+		var jump := 0.0
+		var flew := false
+		for i in 96:
+			a.step(DT)
+			v.step(DT)
+			var w: Vector3 = v.motion.joints.Hips.global_position
+			if v.state == "thrown":
+				flew = true
+				for j in v.motion.joints.values():
+					low = minf(low, (j as Node3D).global_position.y)
+			elif flew and jump == 0.0:
+				jump = w.distance_to(last) + 0.0001
+			last = w
+		check(flew, t + ": the victim is carried")
+		check(low > -0.05, t + ": the thrown body stays above the floor (%.2f)" % low)
+		check(jump < 0.35, t + ": no jump on landing (%.2f)" % jump)
+		check(v.health < v.max_health, t + ": the landing hurts")
+		check(is_equal_approx(wrapf(a.yaw, -PI, PI), wrapf(float(CombatRules.move(t).get("turn", 0.0)), -PI, PI)), t + ": the thrower ends turned by the move's turn")
+		for f in [a, v]:
+			f.body.queue_free()
+			f.queue_free()
