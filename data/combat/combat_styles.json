@@ -1,0 +1,79 @@
+{
+  "notes": [
+    "Tuning for the combat system (scripts/combat). Design: docs/player-character-combat-decisions.md, Combat.",
+    "health: max points, regen points per second after regen_delay_s without being hit.",
+    "defence: parry_window_s = how early before a hit a block press still parries; block_damage = share of damage that gets through a block; guard_break = share for heavy moves; dodge/sidestep: seconds of invulnerability and metres travelled.",
+    "combo_window_s: time after a move ends in which the next press continues the combo.",
+    "moves: damage in health points, reach in metres, hit_at = point in the clip (0..1) where the blow lands, arc = half-angle in degrees in front of the attacker, stagger = seconds the target is stunned, knockdown = target falls, heavy = breaks guard, grab = cannot be blocked, only dodged.",
+    "knockdown: launch speeds (m/s) given to a falling body, seconds it stays down before getting up.",
+    "styles: light and heavy are the combo chains for each button; the stance plays when switching. starter = styles known from the start; the rest come from trainers.",
+    "enemies: role tuning. aggression and the defence chances are 0..1 per decision; think_s is the time between decisions.",
+    "arena: the Iron Rope Gym ladder. Fees and prizes in dollars."
+  ],
+  "health": {"max": 100.0, "regen_per_s": 5.0, "regen_delay_s": 3.0},
+  "defence": {"parry_window_s": 0.2, "block_damage": 0.15, "guard_break": 0.5, "counter_window_s": 0.9, "counter_damage": 1.6,
+              "dodge_iframes_s": 0.4, "dodge_m": 2.6, "dodge_s": 0.55, "sidestep_iframes_s": 0.3, "sidestep_m": 1.2, "sidestep_s": 0.4},
+  "combo_window_s": 0.45,
+  "movement": {"walk_mps": 2.3, "lock_range_m": 9.0, "turn_rate": 9.0, "keep_apart_m": 0.85},
+  "knockdown": {"gravity": 9.8, "launch_mps": 2.6, "spin": 3.2, "down_s": 1.3, "getup_blend_s": 0.3, "limb_spring": 26.0, "limb_damping": 5.5},
+  "moves": {
+    "Punch_Jab": {"damage": 5, "reach": 1.25, "hit_at": 0.35, "arc": 50, "stagger": 0.25},
+    "Punch_Cross": {"damage": 7, "reach": 1.3, "hit_at": 0.4, "arc": 50, "stagger": 0.3},
+    "Punch_Hook": {"damage": 9, "reach": 1.1, "hit_at": 0.55, "arc": 70, "stagger": 0.4},
+    "Box_Body_Shot": {"damage": 8, "reach": 1.1, "hit_at": 0.45, "arc": 55, "stagger": 0.45},
+    "Box_Overhand": {"damage": 15, "reach": 1.3, "hit_at": 0.55, "arc": 55, "stagger": 0.6, "heavy": true},
+    "Punch_Uppercut": {"damage": 16, "reach": 1.0, "hit_at": 0.55, "arc": 45, "stagger": 0.5, "heavy": true, "knockdown": true},
+    "Street_Headbutt": {"damage": 14, "reach": 0.9, "hit_at": 0.5, "arc": 40, "stagger": 0.8, "heavy": true},
+    "Wing_Chun_Chain_Punch": {"damage": 9, "reach": 1.15, "hit_at": 0.5, "arc": 40, "stagger": 0.35},
+    "Wing_Chun_Palm": {"damage": 7, "reach": 1.2, "hit_at": 0.4, "arc": 45, "stagger": 0.35},
+    "Wing_Chun_Low_Kick": {"damage": 6, "reach": 1.3, "hit_at": 0.45, "arc": 45, "stagger": 0.4},
+    "Wing_Chun_Trap_Strike": {"damage": 14, "reach": 1.15, "hit_at": 0.6, "arc": 45, "stagger": 0.6, "heavy": true},
+    "Kick_Front": {"damage": 15, "reach": 1.5, "hit_at": 0.5, "arc": 40, "stagger": 0.5, "heavy": true, "knockdown": true},
+    "Kick_Roundhouse": {"damage": 17, "reach": 1.5, "hit_at": 0.55, "arc": 80, "stagger": 0.6, "heavy": true, "knockdown": true},
+    "Kick_Low": {"damage": 8, "reach": 1.35, "hit_at": 0.45, "arc": 50, "stagger": 0.45},
+    "Elbow_Strike": {"damage": 9, "reach": 0.9, "hit_at": 0.45, "arc": 60, "stagger": 0.4},
+    "Knee_Strike": {"damage": 10, "reach": 0.85, "hit_at": 0.45, "arc": 45, "stagger": 0.5},
+    "Wrestle_Clothesline": {"damage": 13, "reach": 1.4, "hit_at": 0.6, "arc": 70, "stagger": 0.6, "heavy": true, "knockdown": true},
+    "Wrestle_Spear": {"damage": 16, "reach": 1.6, "hit_at": 0.5, "arc": 40, "stagger": 0.7, "heavy": true, "knockdown": true},
+    "Lucha_Dropkick": {"damage": 18, "reach": 1.7, "hit_at": 0.5, "arc": 40, "stagger": 0.7, "heavy": true, "knockdown": true, "self_down": true},
+    "Police_Push": {"damage": 4, "reach": 1.2, "hit_at": 0.4, "arc": 55, "stagger": 0.6},
+    "Police_Arm_Bar": {"damage": 12, "reach": 1.0, "hit_at": 0.65, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Throw_Shoulder": {"damage": 16, "reach": 1.0, "hit_at": 0.6, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Wrestle_Suplex": {"damage": 20, "reach": 1.0, "hit_at": 0.6, "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Sidestep_Throw": {"damage": 15, "reach": 1.3, "hit_at": 0.55, "arc": 90, "stagger": 0.6, "grab": true, "knockdown": true},
+    "Counter_Strike": {"damage": 12, "reach": 1.3, "hit_at": 0.5, "arc": 60, "stagger": 0.7}
+  },
+  "styles": {
+    "street": {"name": "Boxing & Street", "stance": "Stance_Boxing", "light": ["Punch_Jab", "Punch_Cross", "Punch_Hook", "Box_Body_Shot"], "heavy": ["Box_Overhand", "Punch_Uppercut", "Street_Headbutt"],
+               "grab": "Throw_Shoulder", "counter": "Counter_Strike", "block": "Block_High", "parry": "Box_Slip", "parry_bonus_s": 0.0},
+    "wing_chun": {"name": "Wing Chun & Kung Fu", "stance": "Stance_Wing_Chun", "light": ["Wing_Chun_Chain_Punch", "Wing_Chun_Palm", "Wing_Chun_Low_Kick", "Wing_Chun_Chain_Punch"], "heavy": ["Wing_Chun_Trap_Strike", "Kick_Front", "Kick_Roundhouse"],
+                  "grab": "Throw_Shoulder", "counter": "Wing_Chun_Trap_Strike", "block": "Block_High", "parry": "Wing_Chun_Deflect", "parry_bonus_s": 0.1},
+    "wrestling": {"name": "Wrestling & Lucha", "stance": "Stance_Wrestling", "light": ["Elbow_Strike", "Knee_Strike", "Punch_Hook"], "heavy": ["Wrestle_Clothesline", "Wrestle_Spear", "Lucha_Dropkick"],
+                  "grab": "Wrestle_Suplex", "counter": "Wrestle_Suplex", "block": "Block_Low", "parry": "Parry", "parry_bonus_s": 0.0},
+    "police": {"name": "Police Tactics", "stance": "Stance_Police", "light": ["Police_Push", "Punch_Jab", "Kick_Low"], "heavy": ["Knee_Strike", "Punch_Cross"],
+               "grab": "Police_Arm_Bar", "counter": "Police_Arm_Bar", "block": "Block_High", "parry": "Parry", "parry_bonus_s": 0.05}
+  },
+  "starter_styles": ["street"],
+  "reactions": {"front": "Hurt_Front", "back": "Hurt_Back", "left": "Hurt_Left", "right": "Hurt_Right", "blocked": "Block_High", "stagger": "Stagger",
+                "dodge": "Dodge_Roll", "sidestep_l": "Sidestep_L", "sidestep_r": "Sidestep_R", "move": "Fight_Shuffle",
+                "getup_up": "Get_Up_Face_Up", "getup_down": "Get_Up_Face_Down", "win": "Victory", "taunt": "Taunt_Come_On"},
+  "enemies": {
+    "brawler": {"name": "Street Brawler", "style": "street", "health": 70, "aggression": 0.7, "block": 0.15, "parry": 0.0, "dodge": 0.05, "grab": 0.1, "speed": 2.1, "think_s": 0.55, "look": {"Coat": "7a3b2e", "Pants": "2d2f36"}},
+    "boxer": {"name": "Club Boxer", "style": "street", "health": 90, "aggression": 0.6, "block": 0.4, "parry": 0.1, "dodge": 0.15, "grab": 0.0, "speed": 2.4, "think_s": 0.45, "look": {"Coat": "b23a3a", "Pants": "1d2540"}},
+    "wrestler": {"name": "Masked Luchador", "style": "wrestling", "health": 120, "aggression": 0.55, "block": 0.25, "parry": 0.05, "dodge": 0.05, "grab": 0.35, "speed": 2.0, "think_s": 0.6, "look": {"Coat": "2d7d46", "Pants": "e1b12c"}},
+    "officer": {"name": "Off-Duty Officer", "style": "police", "health": 100, "aggression": 0.45, "block": 0.45, "parry": 0.15, "dodge": 0.1, "grab": 0.4, "speed": 2.2, "think_s": 0.45, "look": {"Coat": "1f2f57", "Pants": "1f2f57"}},
+    "sifu": {"name": "Wing Chun Senior", "style": "wing_chun", "health": 110, "aggression": 0.55, "block": 0.35, "parry": 0.35, "dodge": 0.2, "grab": 0.1, "speed": 2.5, "think_s": 0.35, "look": {"Coat": "e9e2d0", "Pants": "202020"}}
+  },
+  "arena": {
+    "name": "Iron Rope Gym",
+    "ring_half_m": 4.2,
+    "entry_fee": 20,
+    "defeat_fee": 15,
+    "ladder": [["brawler", 60], ["boxer", 90], ["wrestler", 130], ["officer", 160], ["sifu", 220]],
+    "trainers": {
+      "wing_chun": {"teacher": "Sifu Mei", "task": "parry", "count": 4, "partner": "sifu", "line": "Wing Chun lives in the hands. Turn four of my strikes aside and I will teach you the rest."},
+      "wrestling": {"teacher": "El Gran Abuelo", "task": "grab", "count": 3, "partner": "wrestler", "line": "Grab hold and throw me three times, kid. Then you'll be ready for the mask."},
+      "police": {"teacher": "Sergeant Okafor", "task": "counter", "count": 3, "partner": "officer", "line": "Control, not damage. Block, then counter. Three clean counters and you're certified."}
+    }
+  }
+}

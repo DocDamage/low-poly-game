@@ -71,3 +71,14 @@ Answers from the owner's Q&A. Nothing here is built yet.
 - Samurai and ninja masters (the ninja is hidden) teach swords through side missions.
 - Every building can be explored and used inside.
 - Gardens, rice paddies, fields, training dummies, and villagers including old-timers.
+
+## Combat build status (2026-12-18)
+Phase 1 built: scripts/combat (combat_rules.gd, fighter.gd, combat_ai.gd, arena.gd), tuning in data/combat/combat_styles.json.
+- Four unarmed styles (Boxing & Street, Wing Chun & Kung Fu, Wrestling & Lucha, Police Tactics), instant switching with a stance clip.
+- Light/heavy combos, guard, late-guard parry then counter, dodge roll, sidesteps, grabs and throws, sidestep-to-throw.
+- Knockdowns use a procedural ragdoll (tip over, limp spring limbs, face up/down) and blend into the get-up clips. Not a physics-body ragdoll yet.
+- Health regenerates after a pause. No pickups yet.
+- Enemy roles: street brawler, club boxer, masked luchador, off-duty officer, Wing Chun senior.
+- The Iron Rope Gym (phone outings page): a five-bout ladder with entry fee and prizes; losing wakes you in the corner for a fee.
+  Trainers (Sifu Mei, El Gran Abuelo, Sergeant Okafor) teach Wing Chun, Wrestling and Police tactics through tasks. Names are placeholders, not yet confirmed.
+Not yet built: swords and anime specials, weapon classes, ranged and aiming, non-lethal tools, cover, Wing Chun sticky hands, creatures and supernatural enemies, street fights in the city (waking at a clinic or home), police reacting to drawn swords, health pickups, the ninja kit, and the Edo district.

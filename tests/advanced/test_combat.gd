@@ -1,0 +1,177 @@
+extends SceneTree
+## Combat (scripts/combat): the rules on their own (hits, blocks, parries,
+## dodges, grabs, combos, regeneration), then fighters on real bodies: combos
+## land, a parry opens a counter, knockdowns ragdoll and get up face up or down,
+## styles switch only when known, and AI opponents of every role fight on their own.
+
+var failed := 0
+var checks := 0
+const DT := 1.0 / 30.0
+
+
+func check(ok: bool, what: String) -> void:
+	checks += 1
+	if not ok:
+		failed += 1
+		print("FAIL ", what)
+
+
+func _initialize() -> void:
+	run.call_deferred()
+
+
+func body() -> Node3D:
+	var R = load("res://scripts/world/resident.gd")
+	var b: Node3D = R.new()
+	root.add_child(b)
+	b.build(37, false, R.HARBOR.duplicate())
+	return b
+
+
+func fighter(at: Vector3, yaw: float, style := "street", seed := 1) -> Fighter:
+	var f := Fighter.new()
+	root.add_child(f)
+	f.setup(body(), style, at, yaw, seed)
+	return f
+
+
+func steps(fs: Array, seconds: float, each := Callable()) -> void:
+	for i in int(seconds / DT):
+		if each.is_valid():
+			each.call()
+		for f in fs:
+			f.step(DT)
+
+
+func run() -> void:
+	rules()
+	bodies()
+	ai()
+	print(("PASS" if failed == 0 else "FAIL") + " combat %d/%d" % [checks - failed, checks])
+	quit(1 if failed else 0)
+
+
+func rules() -> void:
+	var d := CombatRules.data()
+	for id in d.styles:
+		var s: Dictionary = d.styles[id]
+		for c in s.light + s.heavy + [s.grab, s.counter]:
+			check(d.moves.has(c), "%s move %s has numbers" % [id, c])
+		for c in s.light + s.heavy + [s.grab, s.counter, s.block, s.parry, s.stance]:
+			check(ClipLibrary.library().has_animation(String(c)), "%s clip %s exists" % [id, c])
+	for r in d.reactions.values():
+		check(ClipLibrary.library().has_animation(String(r)), "reaction clip %s exists" % r)
+	var hit := CombatRules.resolve("Punch_Cross", {})
+	check(hit.result == "hit" and is_equal_approx(float(hit.damage), 7.0), "an unguarded cross hits for 7")
+	var blk := CombatRules.resolve("Punch_Cross", {"blocking": true, "block_age": 1.0})
+	check(blk.result == "blocked" and float(blk.damage) < 2.0, "a held guard soaks most of it (%.1f)" % blk.damage)
+	var heavy := CombatRules.resolve("Box_Overhand", {"blocking": true, "block_age": 1.0})
+	check(heavy.result == "blocked" and float(heavy.damage) > float(blk.damage) * 3.0, "heavy moves break through the guard")
+	check(CombatRules.resolve("Punch_Cross", {"blocking": true, "block_age": 0.1}).result == "parried", "a late guard press parries")
+	check(CombatRules.resolve("Punch_Cross", {"blocking": true, "block_age": 0.25}).result == "blocked", "an early guard only blocks")
+	check(CombatRules.resolve("Punch_Cross", {"blocking": true, "block_age": 0.25, "parry_bonus": 0.1}).result == "parried", "Wing Chun's wider parry window")
+	check(CombatRules.resolve("Punch_Cross", {"blocking": true, "block_age": 0.1, "facing_dot": -1.0}).result == "hit", "a guard does not cover the back")
+	check(CombatRules.resolve("Wrestle_Suplex", {"blocking": true, "block_age": 1.0}).result == "hit", "grabs go through a guard")
+	check(CombatRules.resolve("Wrestle_Suplex", {"invulnerable": true}).result == "dodged", "a dodge beats a grab")
+	check(CombatRules.combo_clip("street", "light", 0) == "Punch_Jab" and CombatRules.combo_clip("street", "light", 1) == "Punch_Cross", "light presses chain jab, cross")
+	check(CombatRules.combo_clip("street", "heavy", 2) == "Punch_Uppercut", "heavy after two lights finishes with the uppercut")
+	check(CombatRules.in_reach("Punch_Jab", Vector3(0, 0, -1.0)) and not CombatRules.in_reach("Punch_Jab", Vector3(0, 0, 1.0)), "blows land in front, not behind")
+	check(not CombatRules.in_reach("Punch_Jab", Vector3(0, 0, -2.0)), "blows have reach")
+	check(CombatRules.regen(50, 1.0, 1.0) == 50.0 and CombatRules.regen(50, 5.0, 1.0) > 50.0, "health regenerates only after a pause")
+
+
+func bodies() -> void:
+	# a and b face each other one metre apart: a at z=0 facing -Z, b at z=-1 facing +Z
+	var a := fighter(Vector3.ZERO, 0.0)
+	var b := fighter(Vector3(0, 0, -1.0), PI)
+	a.opponents = [b]
+	b.opponents = [a]
+	a.press("light")
+	steps([a, b], 0.25)
+	a.press("light")
+	steps([a, b], 1.2)
+	check(b.health < 100.0 - 10.0, "a jab-cross combo lands (%.0f)" % b.health)
+	check(a.state == "ready", "the attacker recovers (%s)" % a.state)
+	# parry -> counter
+	b.health = 100.0
+	steps([a, b], 0.6)
+	a.press("light")
+	var t := a.time_to_hit()
+	steps([a, b], t - 0.1)
+	b.guard(true)
+	steps([a, b], 0.2)
+	check(a.state == "stagger", "a parried attacker reels (%s)" % a.state)
+	b.guard(false)
+	var countered := [false]
+	b.event.connect(func(k, _f): if k == "counter": countered[0] = true)
+	b.press("light")
+	steps([a, b], 1.0)
+	check(countered[0] and b.clip == String(CombatRules.style("street").counter), "attacking after a parry counters (%s)" % b.clip)
+	# knockdown and ragdoll
+	a.health = 100.0
+	steps([a, b], 1.0)
+	b.press("light"); steps([a, b], 0.3); b.press("light"); steps([a, b], 0.3); b.press("heavy")
+	var lowest := [99.0]
+	steps([a, b], 2.4, func(): lowest[0] = minf(lowest[0], (a.motion.joints.Hips as Node3D).position.y))
+	check(lowest[0] < 0.35, "the knocked-down body lies on the ground (hips %.2f)" % lowest[0])
+	steps([a, b], 2.5)
+	check(a.state == "ready", "it gets up again (%s)" % a.state)
+	# style switching
+	check(not a.switch_style("wing_chun"), "an unknown style cannot be used")
+	a.known_styles.append("wing_chun")
+	check(a.switch_style("wing_chun") and a.style_id == "wing_chun", "a learned style switches instantly")
+	steps([a, b], 0.5)
+	check(a.motion.base == "Stance_Wing_Chun", "the new stance plays (%s)" % a.motion.base)
+	# dodge
+	var before := a.pos
+	a.dodge(Vector3.BACK)
+	steps([a], 0.7)
+	check(a.pos.distance_to(before) > 2.0, "a dodge roll covers ground (%.1f m)" % a.pos.distance_to(before))
+	# defeat
+	b.health = 5.0
+	b.state = "ready"
+	a.pos = Vector3.ZERO; a.yaw = 0.0; b.pos = Vector3(0, 0, -1.0)
+	a.switch_style("street")
+	steps([a, b], 0.4)
+	a.press("heavy")
+	steps([a, b], 3.0)
+	check(b.state == "defeated" and not b.alive(), "the last blow defeats (%s)" % b.state)
+	for f in [a, b]:
+		f.body.free()
+		f.free()
+
+
+func ai() -> void:
+	for role in CombatRules.data().enemies:
+		var p := fighter(Vector3.ZERO, 0.0, "street", 3)
+		var e := fighter(Vector3(0, 0, -4.0), PI, String(CombatRules.data().enemies[role].style), 5)
+		p.opponents = [e]
+		e.opponents = [p]
+		p.bounds = 4.2
+		e.bounds = 4.2
+		var brain := CombatAI.new(e, p, role, 11)
+		var start := p.health
+		var hits := [0]
+		e.event.connect(func(k, _f): if k in ["grab", "counter"]: hits[0] += 1)
+		steps([p, e], 25.0, func(): brain.tick(DT))
+		check(p.health < start or p.state in ["down", "defeated", "getup"] or hits[0] > 0, "%s attacks on its own (player %.0f)" % [role, p.health])
+		# the AI defends against a stream of player attacks
+		var blocked := [0]
+		e.event.connect(func(k, _f): if k in ["blocked", "parry", "dodged"]: blocked[0] += 1)
+		p.health = 100.0
+		if p.state == "defeated":
+			p.get_up()
+		steps([p, e], 2.0, func(): brain.tick(DT))
+		for i in 40:
+			p.walk(Vector3.ZERO, e.pos)
+			if p.state == "ready" and p.pos.distance_to(e.pos) < 1.4:
+				p.press("light")
+			elif p.state == "ready":
+				p.walk((e.pos - p.pos).normalized(), e.pos)
+			steps([p, e], 0.25, func(): brain.tick(DT))
+		var guards: float = float(CombatRules.data().enemies[role].block) + float(CombatRules.data().enemies[role].parry) + float(CombatRules.data().enemies[role].dodge)
+		check(blocked[0] > 0 or guards < 0.25, "%s defends (%d)" % [role, blocked[0]])
+		check(absf(e.pos.x) <= 4.21 and absf(e.pos.z) <= 4.21, "%s stays in the ring" % role)
+		for f in [p, e]:
+			f.body.free()
+			f.free()

@@ -65,6 +65,7 @@ static func page(p):
 		for key in logbook:
 			var entry=logbook[key]
 			p.note("%s  •  %s  •  %02d:%02d  •  %s"%[str(key).capitalize(),entry[0],int(entry[1]),int(entry[1]*60)%60,Sites.TITLE.get(entry[2],entry[2])])
+	load("res://scripts/combat/arena.gd").page(p)
 	p.note("HARBOR PARK    /    Basketball",true)
 	for n in [1,2,3]:
 		var row=HBoxContainer.new()
@@ -185,7 +186,7 @@ func begin(mode,n,goal):
 		game.reparent(scene,false)
 		game.attach(self)
 	else:
-		game={"skate":preload("res://scripts/quad/skating/skate.gd"),"dizzy":preload("res://scripts/quad/parks/dizzy.gd"),"billa":preload("res://scripts/quad/parks/billa.gd"),"comics":preload("res://scripts/quad/campus/comics.gd"),"hoops":Hoops,"campus":Campus,"golf":Golf}[mode].new()
+		game={"skate":preload("res://scripts/quad/skating/skate.gd"),"dizzy":preload("res://scripts/quad/parks/dizzy.gd"),"billa":preload("res://scripts/quad/parks/billa.gd"),"comics":preload("res://scripts/quad/campus/comics.gd"),"hoops":Hoops,"campus":Campus,"golf":Golf,"fight":preload("res://scripts/combat/arena.gd")}[mode].new()
 		scene.add_child(game)
 		game.setup(self,n,goal)
 	if shared:part(venue+"Walk")

@@ -1,0 +1,522 @@
+class_name Fighter
+extends Node
+## One combatant: a jointed body (scripts/world/resident.gd) driven through
+## PlayerMotion clips, with a health pool, a fighting style, combos, guard and
+## parry, dodge and sidestep, grabs and throws, hit reactions and a procedural
+## ragdoll fall followed by a blended face-up or face-down get-up.
+## The player and the AI drive it through the same intent calls (press, guard,
+## dodge, sidestep, walk). Rules: scripts/combat/combat_rules.gd.
+## Design: docs/player-character-combat-decisions.md (Combat).
+
+signal event(kind: String, fighter: Fighter)   ## parry, counter, grab, hit, blocked, dodged, knockdown, defeated, style
+
+## States and the states each may change to. Anything else is refused.
+const TRANSITIONS := {
+	"ready": ["attack", "guard", "dodge", "sidestep", "stagger", "down", "switch"],
+	"attack": ["ready", "stagger", "down"],
+	"guard": ["ready", "attack", "dodge", "sidestep", "stagger", "down"],
+	"dodge": ["ready", "attack"],
+	"sidestep": ["ready", "attack"],
+	"switch": ["ready", "stagger", "down"],
+	"stagger": ["ready", "down"],
+	"down": ["getup", "defeated"],
+	"getup": ["ready"],
+	"defeated": ["getup"],
+}
+const LIMBS := ["Chest", "Head", "Arm_L", "Hand_L", "Arm_R", "Hand_R", "Thigh_L", "Calf_L", "Thigh_R", "Calf_R"]
+
+var body: Node3D
+var motion: PlayerMotion
+var display_name := ""
+var style_id := "street"
+var known_styles: Array = ["street"]
+var health := 100.0
+var max_health := 100.0
+var damage_scale := 1.0
+## Ground position (feet) and facing (yaw, forward is -Z rotated by yaw).
+var pos := Vector3.ZERO
+var yaw := 0.0
+var state := "ready"
+var state_time := 0.0
+var clip := ""
+var opponents: Array = []
+## Where the ring ends (half size, metres): fighters stay inside. 0 = no limit.
+var bounds := 0.0
+
+var _clip_len := 1.0
+var _struck := false
+var _combo := 0
+var _combo_left := 0.0
+var _queued := ""
+var _guard_age := 0.0
+var _invulnerable := 0.0
+var _since_hit := 99.0
+var _counter_left := 0.0
+var _move_dir := Vector3.ZERO
+var _move_from := Vector3.ZERO
+var _move_to := Vector3.ZERO
+var _move_len := 0.0
+var _scale := 1.0
+var _stagger_len := 0.0
+var _last_side := 0.0
+var _side_left := 0.0
+var _is_counter := false
+# ragdoll
+var _tilt := 0.0
+var _tilt_v := 0.0
+var _tilt_sign := 1.0
+var _slide := Vector3.ZERO
+var _limbs: Dictionary = {}
+var _face_up := true
+var _rng := RandomNumberGenerator.new()
+var _face := Vector3.INF
+var _fall_dir := Vector3.BACK
+
+
+static func cfg() -> Dictionary:
+	return CombatRules.data()
+
+
+## Wraps body (already built) as a fighter in style_id at position at, facing yaw_.
+func setup(actor: Node3D, style := "street", at := Vector3.ZERO, yaw_ := 0.0, seed := 1) -> void:
+	body = actor
+	motion = PlayerMotion.of(actor)
+	style_id = style
+	if not style in known_styles:
+		known_styles.append(style)
+	pos = at
+	yaw = yaw_
+	_rng.seed = seed
+	max_health = float(cfg().health.max)
+	health = max_health
+	_scale = actor.hips.scale.y
+	_enter("ready")
+	_place()
+
+
+## True when the state machine allows going from the current state to to.
+func can(to: String) -> bool:
+	return to in TRANSITIONS.get(state, [])
+
+
+func alive() -> bool:
+	return state != "defeated" and health > 0.0
+
+
+func forward() -> Vector3:
+	return Basis(Vector3.UP, yaw) * Vector3.FORWARD
+
+
+## Position of p in this fighter's own frame (-Z ahead).
+func local(p: Vector3) -> Vector3:
+	return Basis(Vector3.UP, yaw).inverse() * (p - pos)
+
+
+func nearest() -> Fighter:
+	var best: Fighter = null
+	for o in opponents:
+		if is_instance_valid(o) and o.alive() and (best == null or o.pos.distance_to(pos) < best.pos.distance_to(pos)):
+			best = o
+	return best
+
+
+## True while the current attack has not yet thrown its blow.
+func winding_up() -> bool:
+	return state == "attack" and not _struck
+
+
+## Seconds until this fighter's blow lands (or -1 when not attacking).
+func time_to_hit() -> float:
+	if state != "attack" or _struck:
+		return -1.0
+	return float(CombatRules.move(clip).get("hit_at", 0.5)) * _clip_len - state_time
+
+
+# --- intents -------------------------------------------------------------------------
+
+## Light or heavy attack press. Pressed during an attack it is queued for the combo;
+## inside a counter window after a parry it becomes the style's counter.
+func press(button: String) -> void:
+	if button == "grab":
+		_grab()
+		return
+	if state == "attack":
+		_queued = button
+		return
+	if not can("attack"):
+		return
+	var s := CombatRules.style(style_id)
+	if _counter_left > 0.0:
+		_counter_left = 0.0
+		_attack(String(s.counter), true)
+		event.emit("counter", self)
+		return
+	var step := _combo if _combo_left > 0.0 else 0
+	_attack(CombatRules.combo_clip(style_id, button, step))
+	_combo = step + 1 if button == "light" else 0
+
+
+## Holds or releases the guard.
+func guard(held: bool) -> void:
+	if held and state == "ready":
+		_enter("guard")
+		_guard_age = 0.0
+		_play(String(CombatRules.style(style_id).block), 0.06)
+	elif not held and state == "guard":
+		_enter("ready")
+
+
+## Dodge roll along dir (world, flat). Zero dir rolls backwards.
+func dodge(dir := Vector3.ZERO) -> void:
+	if not can("dodge"):
+		return
+	var d: Dictionary = cfg().defence
+	if dir.length() < 0.1:
+		dir = -forward()
+	_enter("dodge")
+	_invulnerable = float(d.dodge_iframes_s)
+	_glide(dir.normalized() * float(d.dodge_m), float(d.dodge_s))
+	_play_for(String(cfg().reactions.dodge), float(d.dodge_s))
+
+
+## Quick step to the side (side < 0 left, > 0 right) keeping the facing.
+func sidestep(side: float) -> void:
+	if not can("sidestep"):
+		return
+	var d: Dictionary = cfg().defence
+	_enter("sidestep")
+	_invulnerable = float(d.sidestep_iframes_s)
+	_last_side = signf(side)
+	_side_left = float(d.sidestep_s) + 0.3
+	var right := Basis(Vector3.UP, yaw) * Vector3.RIGHT
+	_glide(right * signf(side) * float(d.sidestep_m), float(d.sidestep_s))
+	_play_for(String(cfg().reactions.sidestep_r if side > 0.0 else cfg().reactions.sidestep_l), float(d.sidestep_s))
+
+
+## Switches style instantly (a short stance clip), if the style is known.
+func switch_style(id: String) -> bool:
+	if not id in known_styles or id == style_id or not (state == "ready" or state == "guard"):
+		return false
+	style_id = id
+	_combo = 0
+	_enter("switch")
+	_play(String(CombatRules.style(id).stance), 0.1)
+	event.emit("style", self)
+	return true
+
+
+## Walking input for this frame (world direction, length 0..1) and the point to face (INF = keep facing).
+func walk(dir: Vector3, face: Vector3 = Vector3.INF) -> void:
+	_move_dir = Vector3(dir.x, 0, dir.z).limit_length(1.0)
+	_face = face
+
+
+# --- receiving --------------------------------------------------------------------------
+
+## A blow from attacker with clip. Returns the result dictionary from CombatRules.resolve.
+func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
+	if not alive() or state in ["down", "getup"]:
+		return {"result": "missed"}
+	var toward := (attacker.pos - pos)
+	toward.y = 0.0
+	var dot := forward().dot(toward.normalized()) if toward.length() > 0.01 else 1.0
+	var r := CombatRules.resolve(clip_, {
+		"invulnerable": _invulnerable > 0.0,
+		"blocking": state == "guard",
+		"block_age": _guard_age,
+		"parry_bonus": float(CombatRules.style(style_id).get("parry_bonus_s", 0.0)),
+		"facing_dot": dot}, scale)
+	match String(r.result):
+		"dodged":
+			event.emit("dodged", self)
+		"parried":
+			_counter_left = float(cfg().defence.counter_window_s)
+			_play(String(CombatRules.style(style_id).parry), 0.04, true)
+			attacker.stagger(0.55, -toward)
+			event.emit("parry", self)
+		"blocked":
+			_hurt(float(r.damage), attacker)
+			if health > 0.0 and float(r.stagger) > 0.0:
+				stagger(float(r.stagger), -toward)
+			elif health > 0.0:
+				_play(String(cfg().reactions.blocked), 0.04, true)
+			event.emit("blocked", self)
+		"hit":
+			_hurt(float(r.damage), attacker)
+			if health <= 0.0 or r.knockdown or CombatRules.move(clip_).get("grab", false):
+				knock_down(-toward)
+			else:
+				stagger(float(r.stagger), -toward)
+			event.emit("hit", self)
+	return r
+
+
+## Stunned for seconds, reeling away along push (world).
+func stagger(seconds: float, push := Vector3.ZERO) -> void:
+	if not can("stagger"):
+		return
+	_enter("stagger")
+	_stagger_len = seconds
+	_combo = 0
+	_queued = ""
+	var lp := local(pos + push)
+	var reacts: Dictionary = cfg().reactions
+	var c := String(reacts.front)
+	if absf(lp.x) > absf(lp.z):
+		c = String(reacts.right if lp.x < 0.0 else reacts.left)
+	elif lp.z < 0.0:
+		c = String(reacts.back)
+	if seconds > 0.5:
+		c = String(reacts.stagger)
+	_play_for(c, maxf(seconds, 0.35))
+	if push.length() > 0.01:
+		_glide(push.normalized() * minf(0.6, seconds), maxf(0.2, seconds))
+
+
+## Falls down limp along push (world): the procedural ragdoll.
+func knock_down(push := Vector3.ZERO) -> void:
+	if not can("down"):
+		return
+	_enter("down")
+	_combo = 0
+	_queued = ""
+	var k: Dictionary = cfg().knockdown
+	var dir := push.normalized() if push.length() > 0.01 else -forward()
+	# Pushed backwards = falls on the back, face up.
+	_face_up = dir.dot(forward()) <= 0.0
+	_tilt_sign = 1.0 if _face_up else -1.0
+	_tilt = 0.0
+	_tilt_v = float(k.spin) * _tilt_sign
+	_slide = dir * float(k.launch_mps)
+	_fall_dir = dir
+	_limbs.clear()
+	for j in LIMBS:
+		var q: Quaternion = (motion.joints[j] as Node3D).quaternion
+		var v := Vector3(_rng.randf_range(-6, 6), _rng.randf_range(-3, 3), _rng.randf_range(-6, 6))
+		_limbs[j] = [q.get_euler(), v]
+	event.emit("knockdown", self)
+
+
+# --- frame --------------------------------------------------------------------------------
+
+## Advances the fighter by dt: moves, plays clips, lands blows on opponents.
+func step(dt: float) -> void:
+	state_time += dt
+	_invulnerable = maxf(0.0, _invulnerable - dt)
+	_since_hit += dt
+	_counter_left = maxf(0.0, _counter_left - dt)
+	_combo_left = maxf(0.0, _combo_left - dt)
+	_side_left = maxf(0.0, _side_left - dt)
+	_guard_age += dt
+	if alive():
+		health = CombatRules.regen(health, _since_hit, dt, max_health)
+	match state:
+		"ready", "guard", "switch":
+			if state == "switch" and state_time > 0.35:
+				_enter("ready")
+			if _face != Vector3.INF:
+				var to := _face - pos
+				if Vector2(to.x, to.z).length() > 0.05:
+					yaw = lerp_angle(yaw, atan2(-to.x, -to.z), 1.0 - exp(-float(cfg().movement.turn_rate) * dt))
+			var speed := float(cfg().movement.walk_mps) * (0.5 if state == "guard" else 1.0)
+			pos += _move_dir * speed * dt
+			if state != "guard":
+				if _move_dir.length() > 0.1:
+					_play(String(cfg().reactions.move), 0.15, false, _move_dir.length() * 1.2)
+				else:
+					_play(String(CombatRules.style(style_id).stance), 0.15)
+		"attack":
+			_glide_step(dt)
+			var m := CombatRules.move(clip)
+			if not _struck and state_time >= float(m.get("hit_at", 0.5)) * _clip_len:
+				_struck = true
+				_strike()
+			if state_time >= _clip_len:
+				var q := _queued
+				_queued = ""
+				_combo_left = float(cfg().combo_window_s)
+				if m.get("self_down", false):
+					knock_down(forward())
+				else:
+					_enter("ready")
+					if q != "":
+						press(q)
+		"dodge", "sidestep":
+			_glide_step(dt)
+			if state_time >= _move_len:
+				_enter("ready")
+		"stagger":
+			_glide_step(dt)
+			if state_time >= _stagger_len:
+				_enter("ready")
+		"down", "defeated":
+			_ragdoll(dt)
+			if state == "down" and state_time >= float(cfg().knockdown.down_s) and absf(_tilt_v) < 0.5:
+				if health <= 0.0:
+					_enter("defeated")
+					event.emit("defeated", self)
+				else:
+					get_up()
+		"getup":
+			if not motion.busy():
+				_enter("ready")
+	_keep_apart()
+	if bounds > 0.0:
+		pos.x = clampf(pos.x, -bounds, bounds)
+		pos.z = clampf(pos.z, -bounds, bounds)
+	if state != "down" and state != "defeated":
+		motion._advance(dt)
+	_place()
+
+
+## Gets up from lying down (also used to revive a defeated fighter with health).
+func get_up() -> void:
+	if not can("getup"):
+		return
+	_enter("getup")
+	motion.base = ""
+	var c := String(cfg().reactions.getup_up if _face_up else cfg().reactions.getup_down)
+	motion.play(c, float(cfg().knockdown.getup_blend_s), 1.0, true)
+
+
+## Restores health (pickups, waking up after a defeat).
+func heal(amount: float) -> void:
+	health = minf(max_health, health + amount)
+
+
+# --- internals ---------------------------------------------------------------------------
+
+func _enter(s: String) -> void:
+	state = s
+	state_time = 0.0
+
+
+func _play(c: String, blend: float, shot := false, speed := 1.0) -> void:
+	if c == "" or not ClipLibrary.library().has_animation(c):
+		return
+	if shot:
+		motion.base = ""
+	motion.play(c, blend, speed, shot)
+
+
+## Plays a one-shot so it fits in seconds.
+func _play_for(c: String, seconds: float) -> void:
+	if not ClipLibrary.library().has_animation(c):
+		return
+	var len := ClipLibrary.library().get_animation(c).length
+	motion.base = ""
+	motion.play(c, 0.06, len / maxf(0.05, seconds), true)
+
+
+func _attack(c: String, counter := false) -> void:
+	if c == "" or not ClipLibrary.library().has_animation(c):
+		return
+	_enter("attack")
+	clip = c
+	_struck = false
+	_is_counter = counter
+	_clip_len = ClipLibrary.library().get_animation(c).length
+	var t := nearest()
+	if t:
+		var to := t.pos - pos
+		yaw = atan2(-to.x, -to.z)
+	_glide(forward() * 0.25, _clip_len * 0.5)
+	_play(c, 0.06, true)
+
+
+func _grab() -> void:
+	if not can("attack"):
+		return
+	var c := String(CombatRules.style(style_id).grab)
+	if state == "sidestep" or _side_left > 0.0:
+		c = "Sidestep_Throw"
+	_attack(c)
+	event.emit("grab_try", self)
+
+
+func _strike() -> void:
+	var scale := damage_scale * (float(cfg().defence.counter_damage) if _is_counter else 1.0)
+	for o in opponents:
+		if not is_instance_valid(o) or not o.alive():
+			continue
+		if CombatRules.in_reach(clip, local(o.pos)):
+			var r: Dictionary = o.receive(clip, self, scale)
+			if CombatRules.move(clip).get("grab", false) and String(r.get("result", "")) == "hit":
+				event.emit("grab", self)
+
+
+func _hurt(amount: float, _attacker: Fighter) -> void:
+	health = maxf(0.0, health - amount)
+	_since_hit = 0.0
+
+
+func _glide(offset: Vector3, seconds: float) -> void:
+	_move_from = pos
+	_move_to = pos + offset
+	_move_len = maxf(0.01, seconds)
+
+
+func _glide_step(_dt: float) -> void:
+	if _move_len <= 0.0:
+		return
+	var w := clampf(state_time / _move_len, 0.0, 1.0)
+	pos = _move_from.lerp(_move_to, 1.0 - (1.0 - w) * (1.0 - w))
+
+
+func _keep_apart() -> void:
+	var gap := float(cfg().movement.keep_apart_m)
+	for o in opponents:
+		if not is_instance_valid(o) or o.state in ["down", "defeated"] or state in ["down", "defeated"]:
+			continue
+		var d: Vector3 = pos - o.pos
+		d.y = 0.0
+		if d.length() < gap:
+			pos += (d.normalized() if d.length() > 0.001 else Vector3.RIGHT) * (gap - d.length()) * 0.5
+
+
+## The ragdoll: the body tips about the feet under gravity until it lies flat,
+## slides with the blow, and every limb swings on a damped spring toward a limp pose.
+func _ragdoll(dt: float) -> void:
+	var k: Dictionary = cfg().knockdown
+	var lie := PI * 0.5
+	var g := float(k.gravity) / 0.9
+	_tilt_v += g * sin(absf(_tilt)) * _tilt_sign * dt
+	_tilt += _tilt_v * dt
+	if absf(_tilt) >= lie:
+		_tilt = lie * _tilt_sign
+		_tilt_v = -_tilt_v * 0.22
+		if absf(_tilt_v) < 0.6:
+			_tilt_v = 0.0
+		for j in _limbs:
+			_limbs[j][1] += Vector3(_rng.randf_range(-4, 4), 0, _rng.randf_range(-4, 4))
+	pos += _slide * dt
+	_slide = _slide.move_toward(Vector3.ZERO, 6.0 * dt)
+	if bounds > 0.0:
+		# the whole lying body stays inside the ring, not just the feet
+		var head := pos + _fall_dir * 1.6
+		pos.x -= maxf(0.0, absf(head.x) - bounds) * signf(head.x)
+		pos.z -= maxf(0.0, absf(head.z) - bounds) * signf(head.z)
+	var hips: Node3D = motion.joints.Hips
+	var axis := Vector3.RIGHT
+	hips.quaternion = Quaternion(axis, _tilt)
+	var p := Basis(axis, _tilt) * Vector3(0, 0.798, 0)
+	p.y = maxf(p.y, 0.16)
+	hips.position = p * _scale
+	var spring := float(k.limb_spring)
+	var damp := float(k.limb_damping)
+	var limp := {"Chest": Vector3.ZERO, "Head": Vector3(0.25 * _tilt_sign, 0.3, 0), "Arm_L": Vector3(0.4, 0, 1.2), "Arm_R": Vector3(0.6, 0, -1.0),
+		"Hand_L": Vector3(0.4, 0, 0), "Hand_R": Vector3(0.9, 0, 0), "Thigh_L": Vector3(0.15, 0, 0.2), "Thigh_R": Vector3(0.45, 0, -0.15),
+		"Calf_L": Vector3(-0.2, 0, 0), "Calf_R": Vector3(-0.7, 0, 0)}
+	for j in _limbs:
+		var a: Vector3 = _limbs[j][0]
+		var v: Vector3 = _limbs[j][1]
+		v += ((limp[j] as Vector3) - a) * spring * dt - v * damp * dt
+		a += v * dt
+		_limbs[j] = [a, v]
+		(motion.joints[j] as Node3D).quaternion = Quaternion.from_euler(a)
+
+
+func _place() -> void:
+	if body:
+		body.position = pos
+		body.rotation = Vector3(0, yaw, 0)

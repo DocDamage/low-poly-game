@@ -21,7 +21,8 @@ import tempfile
 
 ADVANCED = ["tests/advanced/test_advanced_foundation.gd", "tests/advanced/test_material_names.gd",
             "tests/advanced/test_coastal_landscape.gd", "tests/advanced/test_voxel_wing.gd",
-            "tests/advanced/test_dig_wing.gd", "tests/advanced/test_southern_keys.gd", "tests/advanced/test_cast_animation.gd", "tests/advanced/test_player_motion.gd"]
+            "tests/advanced/test_dig_wing.gd", "tests/advanced/test_southern_keys.gd", "tests/advanced/test_cast_animation.gd", "tests/advanced/test_player_motion.gd",
+            "tests/advanced/test_combat.gd", "tests/test_arena.gd"]
 SANDBOXED = re.compile(r"--out")
 
 
