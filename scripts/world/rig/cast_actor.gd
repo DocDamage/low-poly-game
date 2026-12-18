@@ -178,6 +178,8 @@ func _hold_prop(clip: String) -> void:
 	_own_tools(true)
 	if want == "" or not _props.props.has(want):
 		return
+	if _props.props[want].get("unless_kit_armed", false) and _kit_armed():
+		return  # the outfit already carries its own sword or shield
 	_own_tools(false)
 	var spec_p: Dictionary = _props.props[want]
 	if spec_p.has("hold"):
@@ -200,6 +202,19 @@ func _hold_prop(clip: String) -> void:
 		joint.add_child(prop)
 	prop.set_meta("kind", want)
 	_follow_hands()
+
+
+## True when the kit's forearm mesh is much bigger than a fist: a weapon
+## modelled into the arm (a riot shield). Small kit tools on a "Prop" node are
+## hidden instead (_own_tools).
+func _kit_armed() -> bool:
+	for side in ["Hand_R", "Hand_L"]:
+		var h := body.find_child(side, true, false)
+		if h == null:
+			continue
+		if h is MeshInstance3D and (h as MeshInstance3D).get_aabb().get_longest_axis_size() > 0.45:
+			return true
+	return false
 
 
 ## Shows or hides the tool a kit person carries in their own hand (a "Prop"

@@ -6,7 +6,8 @@
   "hold: both = between the fists, square to the body; upright = at one fist (along 0 right, 1 left), square to the body; line = along the right->left fist line. at/rot are offsets in that frame.",
   "grips: where each fist goes on the prop (prop model space, x = the holder's right). The arms are bent onto them every frame (CastActor._reach, two-bone IK).",
   "scale: size of the model (carried props are 0.72 to suit the townsfolk's proportions); grips are in the unscaled holder frame.",
-  "clear: front (default) keeps the prop ahead of the chest, side keeps it out past the shoulder, none skips it (the rifle's stock sits against the shoulder) (CastActor._clear_body)."
+  "clear: front (default) keeps the prop ahead of the chest, side keeps it out past the shoulder, none skips it (the rifle's stock sits against the shoulder) (CastActor._clear_body).",
+  "unless_kit_armed: skip this prop when the outfit already holds its own weapon (CastActor._kit_armed)."
  ],
  "clips": {
   "Hx_exported_model_Rifle_Idle": {
@@ -317,15 +318,16 @@
    "color": "d7dbe0",
    "at": [
     0,
-    -0.53,
-    -0.25
+    -0.6,
+    -0.12
    ],
    "joint": "Hand_R",
    "rot": [
-    -50,
+    -75,
     0,
     0
-   ]
+   ],
+   "unless_kit_armed": true
   },
   "shield": {
    "shape": "box",
@@ -346,7 +348,8 @@
     0
    ],
    "hold": "upright",
-   "along": 1.0
+   "along": 1.0,
+   "unless_kit_armed": true
   },
   "spear": {
    "shape": "cylinder",
