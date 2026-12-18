@@ -28,6 +28,9 @@ from avalon_world_kit import (
     avalon_paint, clean_export_glb, family, fresh, npcs,
 )
 
+# extra turn for the knight armour about the vertical axis (drawn facing +Y, as the face is)
+KNIGHT_TURN = 0.0
+
 HERE = wk.kit.HERE = Path(__file__).resolve().parent
 
 
@@ -190,15 +193,47 @@ def build_castle_cast(coll, origin=(0.0, 0.0, 0.0), showcase=False):
                 hb.cbox( 0.36, 0.0, 0.42, 0.11, 0.11, 0.11, GOLD, 0.03)
                 hz = 0.27
             else:
+                # flat-topped great helm fitted over the head (front is +Y), visor
+                # slit and breaths at eye height, a gold cross and a plume on top
                 hcol = CHROME if hat == "helm_s" else COAL
                 pcol = GOLD if hat == "helm_s" else RUST_RED
-                hb.cbox(0.0, 0.0, 0.04, 0.56, 0.58, 0.54, hcol, 0.08)
-                hb.cbox(0.0, 0.29, 0.06, 0.36, 0.06, 0.07, INK, 0.01)
-                hb.cbox(0.0, -0.04, 0.36, 0.10, 0.34, 0.22, pcol, 0.02)
-                hz = 0.06
+                hb.lathe([(-0.03, 0.318, 0.300), (0.08, 0.322, 0.304), (0.40, 0.322, 0.304),
+                          (0.50, 0.300, 0.285), (0.555, 0.24, 0.23), (0.565, 0.0, 0.0)], hcol, 16)
+                hb.lathe([(-0.04, 0.33, 0.312), (0.03, 0.33, 0.312)], spec["trim"], 16)
+                hb.box(0.0, 0.302, 0.235, 0.40, 0.03, 0.05, INK)
+                hb.box(0.0, 0.31, 0.13, 0.05, 0.03, 0.17, spec["trim"])
+                hb.box(0.0, 0.31, 0.235, 0.05, 0.035, 0.36, spec["trim"])
+                for k in range(3):
+                    hb.box(0.10, 0.30, 0.09 + k * 0.035, 0.05, 0.03, 0.014, INK)
+                hb.oval(0.0, -0.02, 0.62, 0.05, 0.16, 0.09, pcol, n=10, m=5)
+                hz = 0.0
             h_obj = hb.build_mesh(f"{cid}_Hat", coll)
             h_obj.parent = parts["Head"]
             h_obj.location = (0.0, 0.0, hz)
+            if hat in ("helm_s", "helm_b"):
+                h_obj.rotation_euler.z = KNIGHT_TURN
+            if hat in ("helm_s", "helm_b"):
+                # plate over the coat: breastplate, tabard with a cross, belt, gorget
+                plate = CHROME if hat == "helm_s" else COAL
+                tab = NAVY if hat == "helm_s" else RUST_RED
+                ab = Builder()
+                ab.cbox(0.0, 0.0, 0.34, 0.47, 0.37, 0.42, plate, 0.07)
+                ab.lathe([(0.53, 0.17, 0.15), (0.60, 0.15, 0.13)], plate, 12)
+                for sy in (1, -1):
+                    ab.box(0.0, sy * 0.19, 0.20, 0.34, 0.02, 0.50, tab)
+                    ab.box(0.0, sy * 0.202, 0.24, 0.06, 0.012, 0.30, spec["trim"])
+                    ab.box(0.0, sy * 0.202, 0.28, 0.22, 0.012, 0.06, spec["trim"])
+                ab.cbox(0.0, 0.0, 0.02, 0.49, 0.39, 0.07, TEAK, 0.02)
+                ab.cbox(0.0, 0.2, 0.02, 0.08, 0.02, 0.06, GOLD, 0.01)
+                a_obj = ab.build_mesh(f"{cid}_Armor", coll)
+                a_obj.parent = parts["Chest"]
+                a_obj.rotation_euler.z = KNIGHT_TURN
+                for side in ("Arm_L", "Arm_R"):
+                    pb2 = Builder()
+                    pb2.oval(0.0, 0.0, -0.01, 0.125, 0.125, 0.10, plate, n=12, m=6)
+                    pb2.lathe([(-0.08, 0.125, 0.125), (-0.06, 0.13, 0.13)], spec["trim"], 12)
+                    p_obj = pb2.build_mesh(f"{cid}_Pauldron_{side[-1]}", coll)
+                    p_obj.parent = parts[side]
 
         prop = spec.get("prop")
         if prop:

@@ -204,14 +204,17 @@ func _hold_prop(clip: String) -> void:
 	_follow_hands()
 
 
-## True when the kit's forearm mesh is much bigger than a fist: a weapon
-## modelled into the arm (a riot shield). Small kit tools on a "Prop" node are
-## hidden instead (_own_tools).
+## True when the kit already holds a weapon: a long "Prop" (a knight's sword)
+## or a forearm mesh much bigger than a fist (a riot shield modelled into the
+## arm). Small kit tools on a "Prop" node are hidden instead (_own_tools).
 func _kit_armed() -> bool:
 	for side in ["Hand_R", "Hand_L"]:
 		var h := body.find_child(side, true, false)
 		if h == null:
 			continue
+		var own := h.get_node_or_null("Prop") as MeshInstance3D
+		if own and own.get_aabb().get_longest_axis_size() > 0.6:
+			return true  # a real weapon of their own (a knight's longsword)
 		if h is MeshInstance3D and (h as MeshInstance3D).get_aabb().get_longest_axis_size() > 0.45:
 			return true
 	return false

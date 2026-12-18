@@ -414,15 +414,18 @@ def gear(m, kind):
         rifle(m, kind == "sniper")
     elif kind in ("shield", "riotshield"):
         col = KEVLAR if kind == "shield" else "b7d3dc"
+        # the riot shield is shorter, so the helmet shows over its top edge
+        top = .55 if kind == "shield" else .36
+        mid = (top - .5) / 2
         rows = []
         for y, k in ((.0, 1), (.028, 1)):
-            rows.append([(.24 + u * .3, .5 + y - .18 * u * u, .05 + v) for u, v in ((-1, -.5), (-.5, -.54), (0, -.55), (.5, -.54), (1, -.5), (1, .5), (.5, .54), (0, .55), (-.5, .54), (-1, .5))])
+            rows.append([(.24 + u * .3, .5 + y - .18 * u * u, .05 + v) for u, v in ((-1, -.5), (-.5, -.54), (0, -.55), (.5, -.54), (1, -.5), (1, top - .05), (.5, top - .01), (0, top), (-.5, top - .01), (-1, top - .05))])
         m.surface(rows, col)
         for u in (-1, 1):
-            m.rod((.24 + u * .3, .335, -.45), (.24 + u * .3, .335, .55), .018, WEB, 6)
-        m.cbox(.24, .53, .38, .3, .03, .12, "6f97a8" if kind == "shield" else WEB, .02)
-        m.box(.24, .532, .13, .42, .012, .12, KEVLAR)
-        m.text("SWAT" if kind == "shield" else "POLICE", .24, .544, .13, .12, IVORY, "+y", .38, .012)
+            m.rod((.24 + u * .3, .335, -.45), (.24 + u * .3, .335, top), .018, WEB, 6)
+        m.cbox(.24, .53, top - .17, .3, .03, .12, "6f97a8" if kind == "shield" else WEB, .02)
+        m.box(.24, .532, .13 + (mid - .025), .42, .012, .12, KEVLAR)
+        m.text("SWAT" if kind == "shield" else "POLICE", .24, .544, .13 + (mid - .025), .12, IVORY, "+y", .38, .012)
         m.box(.24, .44, .08, .04, .1, .2, INK)
     elif kind == "ram":
         m.rod((-.34, -.42, -.2), (-.34, .46, -.2), .062, RED, 10)
