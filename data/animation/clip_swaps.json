@@ -16,6 +16,11 @@
   "Jump_Start": "Mv_Jump_Start",
   "Jump_Air": "Mv_Jump_Air",
   "Land_Light": "Mv_Land_Light",
-  "Land_Heavy": "Mv_Land_Heavy"
+  "Land_Heavy": "Mv_Land_Heavy",
+  "Hurt_Front": "Mv_Hurt_Front",
+  "Hurt_Back": "Mv_Hurt_Back",
+  "Hurt_Left": "Mv_Hurt_Left",
+  "Hurt_Right": "Mv_Hurt_Right",
+  "Stagger": "Mv_Stagger"
  }
 }

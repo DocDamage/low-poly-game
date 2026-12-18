@@ -167,6 +167,30 @@
     "limb": "Hand_R",
     "reach_m": 0.57
   },
+  "Mv_Hurt_Back": {
+    "hit_at": 0.24,
+    "length": 0.603,
+    "limb": "Hand_L",
+    "reach_m": 0.73
+  },
+  "Mv_Hurt_Front": {
+    "hit_at": 0.08,
+    "length": 0.6,
+    "limb": "Hand_L",
+    "reach_m": 0.5
+  },
+  "Mv_Hurt_Left": {
+    "hit_at": 0.47,
+    "length": 0.6,
+    "limb": "Hand_R",
+    "reach_m": 0.59
+  },
+  "Mv_Hurt_Right": {
+    "hit_at": 0.4,
+    "length": 0.588,
+    "limb": "Hand_L",
+    "reach_m": 0.54
+  },
   "Mv_Jump_Air": {
     "hit_at": 0.17,
     "length": 0.1,
@@ -190,5 +214,11 @@
     "length": 0.5,
     "limb": "Hand_L",
     "reach_m": 0.5
+  },
+  "Mv_Stagger": {
+    "hit_at": 0.39,
+    "length": 1.199,
+    "limb": "Hand_R",
+    "reach_m": 0.69
   }
 }
