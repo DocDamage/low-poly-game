@@ -45,9 +45,10 @@ func run():
 		await frames(10)
 		var view := crowd.get_viewport().get_camera_3d().global_position
 		print("  player %s camera %s" % [cam.current, view])
-		var near: Array = crowd.people.filter(func(p): return p.kit == kit)
+		# the group's people still here (some may have walked off across town)
+		var near: Array = crowd.people.filter(func(p): return p.kit == kit and p.global_position.distance_to(at) < 45.)
 		var active := near.filter(func(p): return p.visible and p.can_process())
-		check(active.size() == near.size(), "%s at %s are awake near the player (%d)" % [kit, venues[kit].place, active.size()])
+		check(active.size() == near.size() and near.size() >= 3, "%s at %s are awake near the player (%d)" % [kit, venues[kit].place, active.size()])
 		var ground_ok := near.all(func(p): return absf(p.global_position.y - cam.current.y) < 3.0)
 		check(ground_ok, "%s stand on the ground" % kit)
 		var sunk := []
@@ -64,8 +65,29 @@ func run():
 		for i in near.size():
 			if near[i].global_position.distance_to(start[i]) > 1.5: moved += 1
 		check(moved >= 1, "%s walk around (%d of %d moved)" % [kit, moved, near.size()])
-		var c: Vector3 = near[0].get_meta("centre")
-		check(near.all(func(p): return Vector2(p.global_position.x - c.x, p.global_position.z - c.z).length() < 40.0), "%s stay near their venue" % kit)
+		# planted feet stay planted while walking, and nobody floats
+		var slip := 0.0
+		var walked := 0.0
+		var prev := {}
+		var up := {}
+		for t in 90:
+			await process_frame
+			for p in near:
+				var soles: Array = p.shins.map(func(sh): return sh.global_transform * Vector3(0, -p._sole, 0))
+				var low: int = 0 if soles[0].y <= soles[1].y else 1
+				if p.walking and p._stance >= 0:
+					low = p._stance
+					if prev.get(p, [-1])[0] == low:
+						slip += Vector2(soles[low].x - prev[p][1].x, soles[low].z - prev[p][1].z).length()
+					walked += get_root().get_process_delta_time() if false else 1.0 / Engine.get_frames_per_second()
+					prev[p] = [low, soles[low]]
+				else:
+					prev.erase(p)
+					var f: float = crowd._floor(p.global_position)
+					if not is_nan(f) and soles[low].y - f > 0.12: up[p] = up.get(p, 0) + 1
+		check(walked == 0.0 or slip / walked < 0.2, "%s walk without their feet sliding (%.2f m/s)" % [kit, slip / maxf(walked, 0.01)])
+		var high := up.keys().filter(func(p): return up[p] > 45).map(func(p): return p.name)
+		check(high.is_empty(), "%s don't float (off the ground over half the time) %s" % [kit, high])
 		var clips := {}
 		for p in near: clips[p.player.current_animation] = true
 		await frames(240)
@@ -74,7 +96,8 @@ func run():
 			if not clips.has(p.player.current_animation): changed += 1
 		check(clips.size() > 1, "%s act out different parts (%d clips)" % [kit, clips.size()])
 		var far := crowd.people.filter(func(p): return p.global_position.distance_to(cam.current) > 200.)
-		check(far.size() > 0 and far.all(func(p): return not p.visible and not p.can_process()), "far people sleep (%d)" % far.size())
+		var awake_far := far.filter(func(p): return p.visible or p.can_process()).map(func(p): return "%s %.0f" % [p.name, p.global_position.distance_to(cam.current)])
+		check(far.size() > 0 and awake_far.is_empty(), "far people sleep (%d) %s" % [far.size(), awake_far])
 		await shot(kit)
 	print("PASS story cast" if errors == 0 else "FAIL story cast %d" % errors)
 	quit(errors)

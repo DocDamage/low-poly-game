@@ -44,6 +44,8 @@ var thighs: Array = []
 var shins: Array = []
 ## The Fighter driving this body once to_fighter() is called (null until then).
 var fighter: Fighter
+var _stance := -1
+var _stance_z := 0.0
 var _sole := 0.0              # knee height above the soles at rest (see _keep_feet_up)
 const SOLE_CLEARANCE := 0.01
 
@@ -262,9 +264,56 @@ func set_walking(on: bool) -> void:
 		return
 	walking = on
 	if on:
-		play(String(role.gait), 1e9)
+		# their own gait, or now and then a walking version of their routine
+		var gait := String(role.gait)
+		var ways: Array = (role.get("work", []) + role.get("alt", [])).filter(func(c): return is_locomotion(String(c)) and not _SIDEWAYS.search(String(c)) and player.has_animation(String(c)))
+		if ways.size() > 0 and _rng.randf() < 0.35:
+			gait = String(ways[_rng.randi_range(0, ways.size() - 1)])
+		play(gait, 1e9)
+		_stance = -1
 	else:
 		_next()
+
+
+## Clips that move the feet as if travelling (walks, runs, sneaks, skips,
+## skating): played only while the person really moves, never standing still,
+## where the feet would step or skate on the spot.
+static func is_locomotion(clip: String) -> bool:
+	return _LOCO.search(clip) != null
+
+
+static var _SIDEWAYS := RegEx.create_from_string("(?i)(left|right|back|strafe|side)")
+static var _LOCO := RegEx.create_from_string("(?i)(walk|run|jog|sprint|sneak|skip|strafe|skate|_rm$|flying_forward)")
+
+
+## World position of the sole of the foot this walker has planted, or INF.
+func planted_sole() -> Vector3:
+	if _stance < 0 or shins.size() < 2 or shins[_stance] == null:
+		return Vector3.INF
+	return (shins[_stance] as Node3D).global_transform * Vector3(0, -_sole, 0)
+
+
+## How far the body should move forward this frame so the planted foot stays
+## planted: the lowest sole's backward travel relative to the body since last
+## frame (forward is -Z). Call once per physics frame while walking.
+func stride_step() -> float:
+	if shins.is_empty() or shins[0] == null:
+		return 0.0
+	var inv := body.global_transform.affine_inverse()
+	var soles := []
+	for sh in shins:
+		soles.append(inv * ((sh as Node3D).global_transform * Vector3(0, -_sole, 0)))
+	var low := 0 if soles[0].y <= soles[1].y else 1
+	# keep the planted foot until the other is clearly lower (crouched walks
+	# keep both feet near the floor)
+	if _stance >= 0 and low != _stance and (soles[_stance] as Vector3).y - (soles[low] as Vector3).y < 0.015:
+		low = _stance
+	var step := 0.0
+	if low == _stance:
+		step = (soles[low] as Vector3).z - _stance_z
+	_stance = low
+	_stance_z = (soles[low] as Vector3).z
+	return clampf(step, 0.0, 0.12)
 
 
 ## Something startled them: plays one of their reactions, then carries on.
@@ -298,6 +347,7 @@ func _next() -> void:
 		pool = role.alt
 	else:
 		pool = role.idle
+	pool = pool.filter(func(c): return not is_locomotion(String(c)))
 	if pool.is_empty():
 		pool = role.idle
 	play(String(pool[_rng.randi_range(0, pool.size() - 1)]))

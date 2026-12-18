@@ -7402,6 +7402,42 @@
     "Hx_exported_model_Idle_Talking",
     "Hx_exported_model_Idle_Listening"
    ]
+  },
+  "bo_monk": {
+   "gait": "Walk",
+   "work": [
+    "Hx_exported_model_Staff_Combo",
+    "Hx_exported_model_Staff_Spin",
+    "Hx_exported_model_Spear_Thrust"
+   ],
+   "alt": [
+    "Bow",
+    "Kung_Fu_Block",
+    "Hx_exported_model_Polearm_Idle"
+   ],
+   "idle": [
+    "Hx_exported_model_Polearm_Idle",
+    "Idle",
+    "Idle_Look"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ],
+   "react": [
+    "Flinch",
+    "Startle_Jump",
+    "Cower",
+    "Look_Around"
+   ]
   }
  },
  "people": {
@@ -7472,7 +7508,7 @@
    "Perf_10_WizardMerlin": "costume_wizard",
    "Perf_11_CyberGirl": "costume_cyber",
    "Perf_12_Luchador": "luchador",
-   "Perf_13_KungFuMonk": "kung_fu",
+   "Perf_13_KungFuMonk": "bo_monk",
    "Perf_14_DinoMascot": "mascot",
    "Perf_15_50sGreaser": "greaser",
    "Perf_16_DiscoDiva": "disco_diva",

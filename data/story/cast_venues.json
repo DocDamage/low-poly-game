@@ -1,7 +1,7 @@
 {
  "notes": [
   "Where each animated cast kit stands in Story mode (scripts/story/cast_crowd.gd). 'at' is a world position; people stand in rings around it.",
-  "wander: awake people walk with their gait to random spots within radius_m of their venue, resting rest_min_s..rest_max_s between walks."
+  "wander: awake people walk the sidewalks (the town's pedestrian network) to spots within radius_m of where they are, or with travel_chance to another group's venue across town, resting rest_min_s..rest_max_s between walks. Walk speed comes from each gait's stride (the planted foot stays put)."
  ],
  "spacing_m": 1.6,
  "active_m": 70,
@@ -178,8 +178,8 @@
  },
  "wander": {
   "radius_m": 30,
-  "speed_mps": 1.15,
-  "turn_rate": 4.0,
+  "travel_chance": 0.3,
+  "turn_rate": 5.0,
   "rest_min_s": 4,
   "rest_max_s": 14
  }

@@ -404,6 +404,9 @@ def build_performer(coll, cfg):
         hc = IVORY if gloved else SKIN
         mb.band(-0.228, 0.058, 0.062, 0.028, TRIM, n=12)
         mb.oval(0.0, 0.0, -0.281, 0.050, 0.059, 0.080, hc, n=9, m=5)
+        parts[side_h] = mb.build_mesh(f"{tag}_{side_h}", coll)
+        # what they hold is its own mesh ("Prop" in the game), so it can be
+        # hidden, dropped or swung as a weapon
 
         if s < 0 and prop == "torch":
             # Vertical along forearm when raised overhead with p_torch
@@ -425,7 +428,7 @@ def build_performer(coll, cfg):
             mb.rod((0.0, 0.05, -0.55), (0.0, 0.05, 0.25), 0.018, GOLD, 6)
             mb.oval(0.0, 0.05, 0.34, 0.065, 0.02, 0.085, GOLD, n=10, m=4)
         elif s < 0 and prop == "bo_staff":
-            mb.rod((0.0, 0.06, -0.95), (0.0, 0.06, 0.55), 0.018, WOOD_WARM, 7)
+            mb.rod((0.0, -0.50, -0.281), (0.0, 1.00, -0.281), 0.018, WOOD_WARM, 7)
         elif s < 0 and prop == "trumpet":
             mb.rod((0.0, 0.04, -0.26), (0.0, 0.36, -0.20), 0.016, GOLD, 7)
             mb.cone(0.0, 0.36, -0.20, 0.02, 0.075, 0.10, GOLD, tilt_x=radians(-90), n=10)
@@ -453,8 +456,11 @@ def build_performer(coll, cfg):
             mb.strand([(-0.14, 0.08, -0.26, 0.028), (0.14, 0.08, -0.26, 0.028)], IVORY, 8)
         elif s < 0 and prop == "violin":
             mb.oval(0.0, 0.16, -0.24, 0.11, 0.18, 0.03, WOOD_WARM, n=10, m=4)
-
-        parts[side_h] = mb.build_mesh(f"{tag}_{side_h}", coll)
+        elif s < 0 and prop == "cane":
+            mb.rod((0.0, 0.06, -0.30), (0.0, 0.06, -0.95), 0.016, WOOD_WARM, 7)
+            mb.oval(0.0, 0.06, -0.29, 0.03, 0.03, 0.03, GOLD, n=7, m=4)
+        if mb.faces:
+            mb.build_mesh(f"{tag}_Prop", coll).parent = parts[side_h]
 
     # 4. Legs & Shoes
     roller = cfg.get("roller")
@@ -611,7 +617,7 @@ def main():
         ("Perf_26_SaxBusker",     "vest",  "tophat",   "shades",    None,       p_hold,  {"sax_chest": True}, "761d34", GOLD, INK, None, None),
         ("Perf_27_ViolinVirtuoso","vest",  "crop",     None,        "violin",   p_hold,  {"smile": True}, INK, IVORY, INK, None, None),
         ("Perf_28_BucketDrummer", "tunic", "back_cap", None,        "drumsticks",p_both_up, {"smile": True}, STEEL_DARK, RED, "2c3c56", None, None),
-        ("Perf_29_TapDancer",     "vest",  "boater",   None,        "bo_staff", p_hold,  {"smile": True}, INK, RED, INK, None, None),
+        ("Perf_29_TapDancer",     "vest",  "boater",   None,        "cane",     p_hold,  {"smile": True}, INK, RED, INK, None, None),
         ("Perf_30_RollerDisco",   "striped","crop",    "star_shades",None,      p_both_up, {"roller": True, "smile": True}, ARC_CYAN, HOT_PINK, BLUE, None, None),
         ("Perf_31_SprayArtist",   "tunic", "back_cap", "respirator","spray",    p_hold,  {}, EMERALD, ARC_CYAN, INK, None, None),
         ("Perf_32_GlamourStar",   "tunic", "buns",     "shades",    "oscar",    p_hold,  {"smile": True}, EMERALD, GOLD, EMERALD, None, "e8cf86"),

@@ -107,7 +107,7 @@ func bind_world():
 	crowd=CastCrowd.new()
 	crowd.name="CastCrowd"
 	stage.add_child(crowd)
-	crowd.build()
+	crowd.build(stage.life)
 	cue()
 	interval=0.
 	ready_for_calls=6.
