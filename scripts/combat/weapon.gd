@@ -29,6 +29,54 @@ static func equip(joints: Dictionary, kind: String) -> void:
 			(joints.Hand_L as Node3D).add_child(blade(0.7))
 
 
+## Puts an improvised weapon (any model a townsperson carries) in the right
+## fist: its longest side runs along the forearm's forward axis, one end in
+## the fist, the way blade() holds a sword. The copy is named "Blade" so the
+## rest of combat treats it as a held weapon. Returns its length in metres.
+static func mount(joints: Dictionary, model: Node3D) -> float:
+	equip(joints, "")
+	var hand: Node3D = joints.Hand_R
+	var copy := model.duplicate() as Node3D
+	copy.visible = true
+	var box := AABB()
+	var first := true
+	for mi in ([copy] if copy is MeshInstance3D else []) + copy.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var bb: AABB = (Transform3D.IDENTITY if m == copy else _to_root(copy, m)) * m.get_aabb()
+		box = bb if first else box.merge(bb)
+		first = false
+	copy.transform = Transform3D.IDENTITY
+	var size := box.size * model.scale
+	var axis := 0 if size.x >= size.y and size.x >= size.z else (1 if size.y >= size.z else 2)
+	# turn the long axis onto -Z, then slide so its near end sits in the fist
+	var b := Basis.IDENTITY
+	match axis:
+		0: b = Basis(Vector3.UP, PI / 2)
+		1: b = Basis(Vector3.RIGHT, -PI / 2)
+	copy.basis = b.scaled(model.scale)
+	var root := Node3D.new()
+	root.name = "Blade"
+	root.position = FIST
+	root.add_child(copy)
+	var lo := b * (box.position * model.scale)
+	var hi := b * (box.end * model.scale)
+	var near_end := maxf(lo.z, hi.z)
+	var grip := 0.12 * minf(1.0, size[axis])  # hold a little way up the handle
+	var centre := (lo + hi) * 0.5
+	copy.position = Vector3(-centre.x, -centre.y, -(near_end - grip))
+	hand.add_child(root)
+	return size[axis]
+
+
+static func _to_root(root: Node3D, n: Node3D) -> Transform3D:
+	var t := Transform3D.IDENTITY
+	var cur: Node = n
+	while cur != root and cur != null:
+		t = (cur as Node3D).transform * t
+		cur = cur.get_parent()
+	return t
+
+
 ## True when the joint holds a blade.
 static func holding(joint: Node3D) -> bool:
 	return joint.get_node_or_null("Blade") != null

@@ -34,6 +34,8 @@ var known_styles: Array = ["street"]
 var health := 100.0
 var max_health := 100.0
 var damage_scale := 1.0
+## Extra metres of reach from a held item (an improvised weapon).
+var reach_bonus := 0.0
 ## Ground position (feet) and facing (yaw, forward is -Z rotated by yaw).
 var pos := Vector3.ZERO
 var yaw := 0.0
@@ -594,7 +596,7 @@ func _strike() -> void:
 	for o in opponents:
 		if not is_instance_valid(o) or (not o.alive() and o.state != "thrown"):
 			continue
-		var near := CombatRules.in_reach(clip, local(o.pos))
+		var near := CombatRules.in_reach(clip, local(o.pos), reach_bonus)
 		if m.has("dash_m"):
 			near = Geometry3D.get_closest_point_to_segment(o.pos, _move_from, pos).distance_to(o.pos) <= float(m.reach)
 		if near:

@@ -32,6 +32,18 @@ var _rng := RandomNumberGenerator.new()
 var _forced := ""
 ## The prop in this person's hands for the current clip (null when empty-handed).
 var prop: Node3D
+## Joint handles in the shape scripts/world/resident.gd has, so a combat
+## Fighter (PlayerMotion) can drive this body: arms/elbows/thighs/shins are
+## [right, left]. Set up in _setup.
+var hips: Node3D
+var chest: Node3D
+var head: Node3D
+var arms: Array = []
+var elbows: Array = []
+var thighs: Array = []
+var shins: Array = []
+## The Fighter driving this body once to_fighter() is called (null until then).
+var fighter: Fighter
 
 
 static func roles() -> Dictionary:
@@ -69,6 +81,14 @@ static func spawn(p_kit: String, p_who: String, seed_value := 0) -> CastActor:
 
 func _setup(p_role: String) -> void:
 	role_name = p_role
+	var j := func(n: String) -> Node3D: return body.find_child(n, true, false) as Node3D
+	hips = j.call("Hips")
+	chest = j.call("Chest")
+	head = j.call("Head")
+	arms = [j.call("Arm_R"), j.call("Arm_L")]
+	elbows = [j.call("Hand_R"), j.call("Hand_L")]
+	thighs = [j.call("Thigh_R"), j.call("Thigh_L")]
+	shins = [j.call("Calf_R"), j.call("Calf_L")]
 	role = roles().roles.get(p_role, roles().roles.citizen)
 	player = AnimationPlayer.new()
 	player.name = "Clips"
@@ -94,6 +114,88 @@ func repertoire() -> PackedStringArray:
 			if not out.has(c):
 				out.append(c)
 	return out
+
+
+## What this person would fight with: {kind, model, damage, reach}, or {} for
+## bare hands. In order: the prop in their hands now, a prop their own work
+## calls for (a garbage driver's bin bag), then a tool the outfit carries in a
+## hand (a dockhand's crowbar, a knight's sword). Carried boxes and baskets
+## are not weapons; data/animation/clip_props.json "weapon" says what is.
+func weapon_item() -> Dictionary:
+	if _props.is_empty():
+		_props = JSON.parse_string(FileAccess.get_file_as_string(PROPS))
+	var kinds: Array = []
+	if prop:
+		kinds.append(String(prop.get_meta("kind", "")))
+	for c in repertoire():
+		var spec: Dictionary = _props.clips.get(c, {})
+		var k := String(spec.get("roles", {}).get(role_name, spec.get("default", "")))
+		if k != "" and not kinds.has(k):
+			kinds.append(k)
+	for k in kinds:
+		var p: Dictionary = _props.props.get(k, {})
+		if p.has("weapon") and not (p.get("unless_kit_armed", false) and _kit_armed()):
+			return {"kind": k, "model": _prop_mesh(k, p), "damage": float(p.weapon.damage), "reach": float(p.weapon.reach)}
+	var tool_rule: Dictionary = _props.get("kit_tool_weapon", {})
+	for side in ["Hand_R", "Hand_L"]:
+		var h := body.find_child(side, true, false)
+		var own := h.get_node_or_null("Prop") as MeshInstance3D if h else null
+		if own == null:
+			continue
+		var sides := [own.get_aabb().size.x, own.get_aabb().size.y, own.get_aabb().size.z]
+		sides.sort()
+		var length: float = sides[2]
+		var width: float = maxf(0.001, sides[1])
+		# long and thin: a baton or a sword, not a clipboard or a bag
+		if length >= float(tool_rule.get("min_length", 0.2)) and length / width >= float(tool_rule.get("min_slender", 2.0)):
+			return {"kind": "own_tool", "model": own, "damage": float(tool_rule.get("damage", 1.2)),
+				"reach": minf(float(tool_rule.get("max_reach", 0.7)), length * float(tool_rule.get("reach_per_m", 0.6)))}
+	return {}
+
+
+## The fighting style this person uses: the role's "fight_style" if it has one,
+## else "improvised" when they have something to swing, else "street".
+func fight_style() -> String:
+	if role.has("fight_style"):
+		return String(role.fight_style)
+	return "improvised" if not weapon_item().is_empty() else "street"
+
+
+## Stops this person's routine and hands their body to a combat Fighter (added
+## as a child), fighting in fight_style() with whatever they carry as a weapon.
+## The Fighter is placed at at facing yaw; returns it.
+func to_fighter(at := Vector3.ZERO, yaw := 0.0, seed_value := 1) -> Fighter:
+	if fighter:
+		return fighter
+	set_walking(false)
+	player.stop()
+	if prop:
+		prop.queue_free()
+		prop = null
+	var w := weapon_item()
+	var style := fight_style()
+	fighter = Fighter.new()
+	fighter.name = "Fighter"
+	add_child(fighter)
+	fighter.display_name = who
+	fighter.setup(self, style, at, yaw, seed_value)
+	if style == "improvised" and not w.is_empty():
+		Weapon.mount(fighter.motion.joints, w.model)
+		fighter.damage_scale = w.damage
+		fighter.reach_bonus = w.reach
+		_own_tools(false)  # the tool now swings from the fist
+	return fighter
+
+
+static func _prop_mesh(kind: String, p: Dictionary) -> Node3D:
+	if _models == null and ResourceLoader.exists(PROP_MODELS):
+		_models = (load(PROP_MODELS) as PackedScene).instantiate()
+	var src: Node3D = _models.find_child(kind, true, false) as Node3D if _models else null
+	if src == null:
+		return _make_prop(p)
+	var m := src.duplicate() as Node3D
+	m.scale = Vector3.ONE * float(p.get("scale", 1.0))
+	return m
 
 
 ## Plays a clip now (blended), or false if it is not in the library.
@@ -244,6 +346,8 @@ func _fists() -> Array:
 ## square to the body (rifle pointing ahead, shield facing out, spear standing). "line": along the line from the right fist to the
 ## left one, a fraction "along" of the way (rifles, spears, staffs).
 func _follow_hands() -> void:
+	if not is_inside_tree():
+		return  # placed on the first frame in the scene
 	if prop == null or not prop.has_meta("hold"):
 		return
 	var f := _fists()

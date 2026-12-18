@@ -245,6 +245,31 @@
    "src": "Hx_exported_model_Kick_Spin",
    "speed": 1.4,
    "limb": "Calf_L"
+  },
+  "Hx_Club_A": {
+   "src": "Hx_exported_model_Sword_Regular_A",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Hx_Club_B": {
+   "src": "Hx_exported_model_Sword_Regular_B",
+   "speed": 1.3,
+   "limb": "Hand_R"
+  },
+  "Hx_Club_C": {
+   "src": "Hx_exported_model_Sword_Regular_C",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "Hx_Stab": {
+   "src": "Hx_exported_model_Dagger_Stab",
+   "speed": 1.4,
+   "limb": "Hand_R"
+  },
+  "Hx_Overhead": {
+   "src": "Hx_exported_model_Sword_Attack",
+   "speed": 1.2,
+   "limb": "Hand_R"
   }
  }
 }

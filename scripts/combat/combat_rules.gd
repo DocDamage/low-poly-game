@@ -67,10 +67,10 @@ static func resolve(clip: String, defender: Dictionary, damage_scale := 1.0) -> 
 
 ## True when target (relative position from the attacker, in the attacker's
 ## space: -Z forward) is inside the move's reach and arc.
-static func in_reach(clip: String, local: Vector3) -> bool:
+static func in_reach(clip: String, local: Vector3, extra := 0.0) -> bool:
 	var m := move(clip)
 	var flat := Vector2(local.x, -local.z)
-	if flat.length() > float(m.get("reach", 1.2)) or flat.length() < 0.001:
+	if flat.length() > float(m.get("reach", 1.2)) + extra or flat.length() < 0.001:
 		return flat.length() < 0.001
 	var angle := rad_to_deg(absf(atan2(flat.x, flat.y)))
 	return angle <= float(m.get("arc", 45.0))
