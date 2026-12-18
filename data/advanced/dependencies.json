@@ -48,7 +48,7 @@
       "zip_digest_matches_github": true,
       "platform": "windows-x64",
       "compatibility_minimum": "4.4.1",
-      "install_path": "%USERPROFILE%\\bin\\voxel\\v1.7x (lab copy only; stock engine, no custom module)",
+      "install_path": "addons/zylann.voxel (Windows x64 DLLs, LICENSE, voxel.gdextension); full release in %USERPROFILE%\\bin\\voxel\\v1.7x",
       "smoke_test": "VoxelLodTerrain+Transvoxel+VoxelGeneratorFlat(SDF)+VoxelStreamSQLite+VoxelViewer lab: 13/13 (real removal sdf -0.99->+1.50, protected box/edge/cooldown refused, save tracker completes, hole persists after unload and re-enter)"
     },
     {

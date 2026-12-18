@@ -10,5 +10,6 @@
   "voxel_size": 1.0,
   "dig_radius": {"min": 0.25, "max": 2.0},
   "cooldown_ms": 250,
+  "pick": {"radius": 1.2, "reach": 3.6},
   "notes": "South of the Pump Room, away from its three passages (Old Quarry to the east, Brine Lake to the north, Iron Chute to the south-west). The wing is a separate volume reached through a gate; it never overlays the authored cave. tests/advanced/test_voxel_wing.gd checks the bounds against every chamber and passage."
 }

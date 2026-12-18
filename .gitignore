@@ -164,6 +164,13 @@
 !/docs/advanced/*.md
 !/docs/engine-reference/**/*.md
 !/docs/CCGS-LICENSE.txt
+!/addons/
+!/addons/zylann.voxel/
+!/addons/zylann.voxel/*
+!/addons/zylann.voxel/bin/
+!/addons/zylann.voxel/bin/libvoxel.windows.*.dll
+!/tools/terrain/
+!/tools/terrain/*.py
 !/data/advanced/
 !/data/advanced/*.json
 !/tools/asset_pipeline/

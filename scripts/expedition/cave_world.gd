@@ -27,6 +27,7 @@ var gait := 0.
 var hop := 0.
 var jump_speed := 0.
 var last_jump := false
+var wing_state := {}   # set by expedition.gd while the player is in the Pump Room diggings
 
 func setup(entry: int, saved: Dictionary = {}):
 	entry_index = clampi(int(saved.get("entry",entry)),0,2)
@@ -52,7 +53,8 @@ func setup(entry: int, saved: Dictionary = {}):
 
 func snapshot() -> Dictionary:
 	return {"entry":entry_index, "room":room, "passage":passage, "along":along,
-		"side":side, "x":feet.x, "z":feet.z, "heading":heading, "pitch":pitch, "clipped":clipped}
+		"side":side, "x":feet.x, "z":feet.z, "heading":heading, "pitch":pitch, "clipped":clipped}.merged(
+		{"wing":wing_state} if not wing_state.is_empty() else {})
 
 func _restore(data: Dictionary):
 	if data.is_empty(): return

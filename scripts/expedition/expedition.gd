@@ -8,6 +8,8 @@ const Cave = preload("res://scripts/expedition/cave_world.gd")
 const Chart = preload("res://scripts/expedition/cave_chart.gd")
 const Life = preload("res://scripts/world/citizen_life.gd")
 const App = preload("res://scripts/expedition/expedition_phone.gd")
+const Wing = preload("res://scripts/expedition/dig_wing.gd")
+const WING_REACH := 3.4   # metres from the Pump Room gate at which E opens the diggings
 var phone
 var tale
 var cam
@@ -27,6 +29,8 @@ var selected:=""
 var field_choice:={}
 var secret_lead:={}
 var surface_entry:=0
+var wing:Wing
+var closing:Array[Wing]=[]   # wings writing their dug rock before they are freed
 
 func setup(owner_phone):
 	phone=owner_phone
@@ -225,11 +229,16 @@ func enter(index:int, snapshot:Dictionary={}):
 	add_child(cave)
 	cave.setup(index,snapshot)
 	cave.camera.make_current()
+	var gate:Dictionary=Wing.config()
+	if not gate.is_empty():
+		cave.stone.sign_at(Wing.v3(gate.gate)+Vector3.UP*2.6,"DIGGINGS  ↓" if Wing.available() else "DIGGINGS  (sealed)",.5,Color("e19768"))
+	if snapshot.has("wing"):enter_wing(snapshot.wing)
 	tell(Letters.GATES[index]+"   /   G or LB faces the next passage. P opens the survey.")
 	save()
 
 func release():
 	if not cave:return
+	leave_wing()
 	cave.camera.clear_current(false)
 	cave.hide()
 	cave.queue_free()
@@ -308,12 +317,65 @@ func cave_input(e:InputEvent)->bool:
 			KEY_G:cave.orient(route_id())
 	return e is InputEventMouseMotion or e is InputEventJoypadMotion or e is InputEventJoypadButton or e is InputEventKey
 
+func wing_gate_near()->bool:
+	if not cave or wing or cave.room!=Wing.config().get("joins","") or cave.passage!=-1:return false
+	return cave.feet.distance_to(Wing.v3(Wing.config().gate))<WING_REACH
+
+## Steps from the Pump Room into the diggings. False when the voxel add-on is missing.
+func enter_wing(saved:Dictionary={})->bool:
+	if not cave or wing or not Wing.available():return false
+	wing=Wing.new()
+	wing.position=cave.position
+	add_child(wing)
+	if not wing.setup():
+		wing.queue_free()
+		wing=null
+		return false
+	wing.restore(saved)
+	wing.camera.make_current()
+	cave.wing_state=wing.snapshot()
+	tell("Pump Room diggings   /   E swings the pick. Walk back to the ladder and press E to leave.")
+	save()
+	return true
+
+## Back to the Pump Room. The dug rock is written to disk before the wing is freed.
+func leave_wing():
+	if not wing:return
+	if wing.save_started():closing.append(wing)
+	else:wing.queue_free()
+	wing.hide()
+	wing.set_process(false)
+	wing=null
+	if cave:
+		cave.wing_state={}
+		cave.camera.make_current()
+		var gate:=Wing.v3(Wing.config().gate)
+		cave.feet=gate-(gate-Chart.center(cave.room)).normalized()*2.2
+		cave.feet.y=Chart.center(cave.room).y
+	save()
+
+func _close_wings():
+	for w in closing.duplicate():
+		if w.save_state()!=0:
+			closing.erase(w)
+			w.queue_free()
+
 func step(dt:float):
 	var axis:=Vector2(float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A)),float(Input.is_physical_key_pressed(KEY_S))-float(Input.is_physical_key_pressed(KEY_W)))
 	axis+=cam.pad.stick(JOY_AXIS_LEFT_X)
 	var jump:bool=Input.is_key_pressed(KEY_SPACE) or cam.pad.jump()
 	var sprint:bool=Input.is_key_pressed(KEY_SHIFT) or cam.pad.sprint()
 	look+=cam.pad.stick(JOY_AXIS_RIGHT_X)*Vector2(3.32,-2.48 if cam.pad.invert else 2.48)*cam.pad.sensitivity*dt
+	if wing:
+		wing.step(dt,axis.limit_length(),jump,sprint,use_rope,look)
+		cave.wing_state=wing.snapshot()
+		use_rope=false
+		look=Vector2.ZERO
+		if wing.exited:leave_wing()
+		return
+	if use_rope and wing_gate_near():
+		use_rope=false
+		if not enter_wing():tell("The diggings are sealed: this build has no Voxel Tools add-on.")
 	cave.step(dt,axis.limit_length(),jump,sprint,use_rope,look)
 	use_rope=false
 	look=Vector2.ZERO
@@ -321,6 +383,7 @@ func step(dt:float):
 
 func _process(dt:float):
 	sync()
+	_close_wings()
 	card.hide()
 	if not enabled():
 		if lots:lots.hide()
@@ -352,7 +415,10 @@ func _process(dt:float):
 	var lines:=PackedStringArray()
 	if not next.is_empty():lines.append(str(next.title).to_upper()+"   /   "+next.hint)
 	if direction!="":lines.append(direction)
-	if cave:lines.append(cave.hint)
+	if wing:lines.append(wing.hint)
+	elif cave:
+		lines.append(cave.hint)
+		if wing_gate_near():lines.append("E   /   D-pad →     "+("Climb down into the diggings" if Wing.available() else "The diggings are sealed"))
 	if cam.swim.active:lines.append(cam.swim.hint)
 	var cue:=prompt()
 	if cue!="":lines.append("E   /   D-pad →     "+cue)

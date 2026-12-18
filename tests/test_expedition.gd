@@ -94,6 +94,60 @@ func check(test:bool,detail:String):
 func _initialize():
 	run.call_deferred()
 
+func press_e(t):
+	var key:=InputEventKey.new()
+	key.pressed=true
+	key.keycode=KEY_E
+	t.cave_input(key)
+
+## Pump Room diggings: the gate prompt, entering, saving inside, reloading and climbing out.
+## Without the Voxel Tools add-on the gate must stay sealed instead.
+func diggings(t):
+	var wing_cfg:Dictionary=t.Wing.config()
+	check(not wing_cfg.is_empty(),"diggings config")
+	t.enter(2,{"room":"pump_room"})
+	var gate:Vector3=t.Wing.v3(wing_cfg.gate)
+	var center:Vector3=t.Chart.center("pump_room")
+	t.cave.feet=center+(gate-center).normalized()*(t.Chart.radius("pump_room")-1.5)
+	check(t.wing_gate_near(),"diggings gate prompt in the Pump Room")
+	press_e(t)
+	t.step(.016)
+	if not t.Wing.available():
+		check(not t.wing,"diggings sealed without the add-on")
+		t.surface()
+		return
+	check(t.wing and t.wing.camera.current,"climb down into the diggings")
+	for n in 600:
+		if t.wing.loaded():break
+		t.step(1./60.)
+		await physics_frame
+	check(t.wing.loaded(),"diggings rock loads")
+	for n in 30:
+		t.step(1./60.)
+		await physics_frame
+	var saved=JSON.parse_string(JSON.stringify(t.cave.snapshot()))
+	check(saved.has("wing"),"save records the diggings")
+	t.release()
+	await process_frame
+	t.resume({"survey":saved})
+	check(t.wing!=null,"reload returns to the diggings")
+	for n in 600:
+		if t.wing.loaded():break
+		t.step(1./60.)
+		await physics_frame
+	t.wing.body.position=t.wing.entry+Vector3.DOWN*1.4
+	t.step(1./60.)
+	await physics_frame
+	press_e(t)
+	t.step(1./60.)
+	check(not t.wing and t.cave and t.cave.camera.current and t.cave.room=="pump_room","climb back to the Pump Room")
+	for n in 120:
+		if t.closing.is_empty():break
+		t._close_wings()
+		await process_frame
+	check(t.closing.is_empty(),"diggings saved and freed")
+	t.surface()
+
 func road_grid():
 	var grid=preload("res://scripts/world/road_height_index.gd").new()
 	var routes=[{"line":[Vector3(-24,1.2,-35),Vector3(-4,2.3,-12),Vector3(4,1.1,-3)],"width":16.},
@@ -160,6 +214,7 @@ func run():
 		trips.cave_input(key)
 		trips.step(.016)
 		check(not trips.cave and shell.camera.current,"return camera to street")
+	await diggings(trips)
 	trips.travel("New Haven Green")
 	trips._process(.01)
 	check(trips.interact() and trips.letters.data.opened,"postbag starts investigation")
