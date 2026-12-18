@@ -158,7 +158,7 @@ func _process(dt: float) -> void:
 
 
 ## Shows the prop the clip calls for (data/animation/clip_props.json), held at
-## the chest, or puts the current one away.
+## the chest or in a hand, or puts the current one away.
 func _hold_prop(clip: String) -> void:
 	if _props.is_empty():
 		_props = JSON.parse_string(FileAccess.get_file_as_string(PROPS))
@@ -169,10 +169,13 @@ func _hold_prop(clip: String) -> void:
 	if prop:
 		prop.queue_free()
 		prop = null
-	var chest := body.find_child("Chest", true, false) as Node3D
-	if want == "" or chest == null or not _props.props.has(want):
+	if want == "" or not _props.props.has(want):
 		return
-	prop = _make_prop(_props.props[want])
+	var spec_p: Dictionary = _props.props[want]
+	var chest := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
+	if chest == null:
+		return
+	prop = _make_prop(spec_p)
 	prop.set_meta("kind", want)
 	chest.add_child(prop)
 
@@ -184,6 +187,8 @@ static func _make_prop(p: Dictionary) -> Node3D:
 	root.name = "Prop"
 	var sz := Vector3(p.size[0], p.size[1], p.size[2])
 	root.position = Vector3(p.at[0], p.at[1], p.at[2])
+	if p.has("rot"):
+		root.rotation_degrees = Vector3(p.rot[0], p.rot[1], p.rot[2])
 	var m := MeshInstance3D.new()
 	match String(p.shape):
 		"cylinder":

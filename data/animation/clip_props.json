@@ -1,7 +1,8 @@
 {
  "notes": [
   "Props a townsperson holds while a clip plays (scripts/world/rig/cast_actor.gd). Per clip: the default prop and role overrides.",
-  "Props are built from simple shapes in CastActor._make_prop and hang off the Chest joint, held in front of the body (forward is -Z)."
+  "Props are built from simple shapes in CastActor._make_prop and hang off the Chest joint, held in front of the body (forward is -Z).",
+  "joint: the body joint the prop hangs off (Chest, or Hand_R/Hand_L = the forearm, fist at (0,-0.25,0)); rot: degrees."
  ],
  "clips": {
   "Hx_exported_model_Walk_Carry": {
@@ -13,6 +14,72 @@
     "salvager": "scrap",
     "sorter": "parcel",
     "dockhand": "crate"
+   }
+  },
+  "Hx_exported_model_Rifle_Idle": {
+   "default": "rifle",
+   "roles": {}
+  },
+  "Hx_exported_model_Rifle_Walk": {
+   "default": "rifle",
+   "roles": {}
+  },
+  "Hx_exported_model_Rifle_Reload": {
+   "default": "rifle",
+   "roles": {}
+  },
+  "Hx_exported_model_Rifle_Fire": {
+   "default": "rifle",
+   "roles": {}
+  },
+  "Hx_exported_model_Rifle_Run": {
+   "default": "rifle",
+   "roles": {}
+  },
+  "Hx_exported_model_Pistol_Idle": {
+   "default": "pistol",
+   "roles": {}
+  },
+  "Hx_exported_model_Pistol_Idle_Aim": {
+   "default": "pistol",
+   "roles": {}
+  },
+  "Hx_exported_model_Pistol_Reload": {
+   "default": "pistol",
+   "roles": {}
+  },
+  "Hx_exported_model_Pistol_Shoot": {
+   "default": "pistol",
+   "roles": {}
+  },
+  "Hx_exported_model_Pistol_Walk": {
+   "default": "pistol",
+   "roles": {}
+  },
+  "Hx_exported_model_Idle_Sword": {
+   "default": "sword",
+   "roles": {}
+  },
+  "Hx_exported_model_One_Hand_Weapon_Idle": {
+   "default": "sword",
+   "roles": {}
+  },
+  "Hx_exported_model_Weapon_Draw": {
+   "default": "sword",
+   "roles": {}
+  },
+  "Hx_exported_model_Idle_Shield": {
+   "default": "shield",
+   "roles": {}
+  },
+  "Hx_exported_model_Weapon_Block": {
+   "default": "shield",
+   "roles": {}
+  },
+  "Hx_exported_model_Polearm_Idle": {
+   "default": "spear",
+   "roles": {
+    "kung_fu": "staff"
    }
   }
  },
@@ -101,6 +168,111 @@
     0,
     0.2,
     -0.3
+   ]
+  },
+  "rifle": {
+   "shape": "box",
+   "size": [
+    0.06,
+    0.1,
+    0.75
+   ],
+   "color": "2b2d30",
+   "at": [
+    0,
+    -0.25,
+    -0.2
+   ],
+   "joint": "Hand_R"
+  },
+  "pistol": {
+   "shape": "box",
+   "size": [
+    0.04,
+    0.1,
+    0.2
+   ],
+   "color": "26282b",
+   "at": [
+    0,
+    -0.27,
+    -0.06
+   ],
+   "joint": "Hand_R"
+  },
+  "sword": {
+   "shape": "box",
+   "size": [
+    0.03,
+    0.06,
+    0.8
+   ],
+   "color": "c8ccd2",
+   "at": [
+    0,
+    -0.25,
+    -0.42
+   ],
+   "joint": "Hand_R"
+  },
+  "shield": {
+   "shape": "box",
+   "size": [
+    0.5,
+    0.62,
+    0.05
+   ],
+   "color": "3b4a66",
+   "at": [
+    0.06,
+    -0.18,
+    0
+   ],
+   "joint": "Hand_L",
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  "spear": {
+   "shape": "cylinder",
+   "size": [
+    0.02,
+    1.7,
+    0.02
+   ],
+   "color": "7a5634",
+   "at": [
+    0,
+    -0.25,
+    0
+   ],
+   "joint": "Hand_R",
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  "staff": {
+   "shape": "cylinder",
+   "size": [
+    0.025,
+    1.5,
+    0.025
+   ],
+   "color": "8a6a3f",
+   "at": [
+    0,
+    -0.25,
+    0
+   ],
+   "joint": "Hand_R",
+   "rot": [
+    90,
+    0,
+    0
    ]
   }
  }

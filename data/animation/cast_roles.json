@@ -409,7 +409,9 @@
     "Hands_Hips",
     "Thumbs_Up",
     "Swim",
-    "Tread_Water"
+    "Tread_Water",
+    "Hx_exported_model_Swim_Idle",
+    "Hx_exported_model_Swim_2"
    ],
    "idle": [
     "Idle",
@@ -2432,7 +2434,7 @@
    ]
   },
   "diver": {
-   "gait": "Swim",
+   "gait": "Hx_exported_model_Swim_Fwd",
    "work": [
     "Dive_Swim",
     "Swim",
@@ -2441,7 +2443,9 @@
    "alt": [
     "Lantern_Hold",
     "Scoop_Sample_Kneel",
-    "Inspect_Ground_Kneel"
+    "Inspect_Ground_Kneel",
+    "Hx_exported_model_Swim_Idle",
+    "Hx_exported_model_Swim_2"
    ],
    "idle": [
     "Idle",
@@ -3788,7 +3792,9 @@
     "Interrogate_Lean_Sit",
     "Phone_Call",
     "Badge_Show",
-    "Think"
+    "Think",
+    "Hx_exported_model_Pistol_Idle_Aim",
+    "Hx_exported_model_Pistol_Reload"
    ],
    "idle": [
     "Idle",
@@ -3827,7 +3833,9 @@
     "Text_Phone",
     "Drink_Coffee",
     "Badge_Show",
-    "Aim_Pistol_Walk"
+    "Aim_Pistol_Walk",
+    "Hx_exported_model_Pistol_Idle_Aim",
+    "Hx_exported_model_Pistol_Reload"
    ],
    "idle": [
     "Idle",
@@ -3940,7 +3948,9 @@
     "Aim_Pistol_Walk",
     "Talk_Calm",
     "Hx_exported_model_Idle_TalkingPhone",
-    "Hx_exported_model_Walk_Texting"
+    "Hx_exported_model_Walk_Texting",
+    "Hx_exported_model_Pistol_Idle_Aim",
+    "Hx_exported_model_Pistol_Reload"
    ],
    "idle": [
     "Idle",
@@ -4018,7 +4028,9 @@
     "Aim_Rifle_Crouch",
     "Aim_Rifle_Kneel",
     "Shoot_Rifle",
-    "Run_Tactical"
+    "Run_Tactical",
+    "Hx_exported_model_Rifle_Walk",
+    "Hx_exported_model_Rifle_Reload"
    ],
    "idle": [
     "Idle",
@@ -4052,7 +4064,9 @@
    ],
    "alt": [
     "Aim_Rifle_Kneel",
-    "Run_Tactical"
+    "Run_Tactical",
+    "Hx_exported_model_Rifle_Walk",
+    "Hx_exported_model_Rifle_Reload"
    ],
    "idle": [
     "Idle",
@@ -4087,7 +4101,9 @@
    "alt": [
     "Binoculars_Kneel",
     "Aim_Rifle_Kneel",
-    "Shoot_Rifle_Kneel"
+    "Shoot_Rifle_Kneel",
+    "Hx_exported_model_Rifle_Reload",
+    "Hx_exported_model_Rifle_Fire"
    ],
    "idle": [
     "Idle",
@@ -4121,7 +4137,8 @@
    ],
    "alt": [
     "Shield_Advance_Crouch",
-    "Aim_Pistol_Walk"
+    "Aim_Pistol_Walk",
+    "Hx_exported_model_Weapon_Block"
    ],
    "idle": [
     "Idle",
@@ -4156,7 +4173,9 @@
    "alt": [
     "Aim_Pistol_Crouch",
     "Run_Tactical",
-    "Medic_Check_Kneel"
+    "Medic_Check_Kneel",
+    "Hx_exported_model_Rifle_Walk",
+    "Hx_exported_model_Rifle_Reload"
    ],
    "idle": [
     "Idle",
@@ -4194,7 +4213,8 @@
    "alt": [
     "Shield_Advance",
     "Baton_Ready_Walk",
-    "Handcuff"
+    "Handcuff",
+    "Hx_exported_model_Weapon_Block"
    ],
    "idle": [
     "Idle",
@@ -4985,7 +5005,8 @@
     "Idle_Shift",
     "Idle_Look",
     "Hx_exported_model_Idle_A",
-    "Hx_exported_model_Idle_Subtle"
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Pistol_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -5022,7 +5043,8 @@
     "Idle_Shift",
     "Idle_Look",
     "Hx_exported_model_Idle_A",
-    "Hx_exported_model_Idle_Subtle"
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_One_Hand_Weapon_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -5059,7 +5081,8 @@
     "Idle_Look",
     "Hx_exported_model_Idle_A",
     "Hx_exported_model_Idle_Subtle",
-    "Hx_exported_model_Idle_Sword"
+    "Hx_exported_model_Idle_Sword",
+    "Hx_exported_model_One_Hand_Weapon_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -5281,7 +5304,8 @@
     "Idle_Shift",
     "Idle_Look",
     "Hx_exported_model_Idle_A",
-    "Hx_exported_model_Idle_Subtle"
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Polearm_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -5977,7 +6001,8 @@
     "Idle_Shift",
     "Idle_Look",
     "Hx_exported_model_Idle_A",
-    "Hx_exported_model_Idle_Subtle"
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Polearm_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -6009,7 +6034,9 @@
     "Sword_Salute",
     "Sword_Swing_Walk",
     "Sword_Block_Walk",
-    "Bow_Courtly"
+    "Bow_Courtly",
+    "Hx_exported_model_One_Hand_Weapon_Idle",
+    "Hx_exported_model_Weapon_Draw"
    ],
    "idle": [
     "Idle",
@@ -6803,7 +6830,8 @@
     "Idle_Shift",
     "Idle_Look",
     "Hx_exported_model_Idle_A",
-    "Hx_exported_model_Idle_Subtle"
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Pistol_Idle"
    ],
    "social": [
     "Talk_Calm",
