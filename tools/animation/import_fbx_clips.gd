@@ -186,7 +186,7 @@ func _sample(skel: Skeleton3D, player: AnimationPlayer, anim: String, map: Dicti
 	var turn := Basis(Vector3.UP, PI - atan2(fwd.x, fwd.z))
 	var rest_hip := _world(skel, map.Hips, true).origin
 	var foot_y := minf(_world(skel, map.Foot_L, true).origin.y, _world(skel, map.Foot_R, true).origin.y)
-	var hip_h := maxf(0.01, rest_hip.y - foot_y)
+	var hip_h := maxf(0.00001, rest_hip.y - foot_y)   # rigs come in metres or centimetres x 0.01: no larger floor
 	var rest_w := {}
 	for j in ["Hips", "Chest", "Head"]:
 		rest_w[j] = turn * _world(skel, map[j], true).basis.orthonormalized()
@@ -200,6 +200,18 @@ func _sample(skel: Skeleton3D, player: AnimationPlayer, anim: String, map: Dicti
 		if file.to_lower().contains(w) or anim.to_lower().contains(w):
 			loop = true
 	player.play(anim)
+	# Units differ between rigs (metres, centimetres, rest and animation at different
+	# scales), so measure in the animation itself: leg length from the first frame,
+	# and the ground as the lowest the feet reach in the whole clip.
+	var leg_rest := _leg(skel, map, true)
+	var lowest := INF
+	for f in n:
+		player.seek(minf(a.length, f / FPS), true)
+		lowest = minf(lowest, minf((turn * _world(skel, map.Foot_L).origin).y, (turn * _world(skel, map.Foot_R).origin).y))
+	player.seek(0.0, true)
+	var scale := _leg(skel, map, false) / maxf(0.0000001, leg_rest)
+	hip_h = maxf(0.0000001, hip_h * scale)
+	foot_y = lowest
 	var start := Vector3.ZERO
 	var end := Vector3.ZERO
 	var hinge_prev := {}
@@ -224,10 +236,31 @@ func _sample(skel: Skeleton3D, player: AnimationPlayer, anim: String, map: Dicti
 		if f == 0:
 			start = hp
 		end = hp
-		hips.append([snappedf(t, 0.001), snappedf((hp.y - foot_y) / hip_h * HIP, 0.0001), 0.0])
+		# height the retargeted legs reach down from the hips (stance leg on the ground)
+		var reach := 0.0
+		for side in ["L", "R"]:
+			reach = maxf(reach, 0.5 * (g["Thigh_" + side] as Basis).y.y + 0.5 * (g["Calf_" + side] as Basis).y.y)
+		hips.append([snappedf(t, 0.001), snappedf((hp.y - foot_y) / hip_h * HIP, 0.0001), 0.0, snappedf(reach * HIP, 0.0001)])
+	# hip height from translation, unless the rig's translation units are unusable
+	var bad := 0
+	for k in hips:
+		if float(k[1]) < -0.15 or float(k[1]) > 2.6:
+			bad += 1
+	var by_legs := bad > hips.size() / 4
+	for k in hips:
+		if by_legs:
+			k[1] = k[3]
+		k.resize(3)
 	var travel := end - start
 	return {"clip": {"length": snappedf(a.length, 0.001), "loop": loop, "rot": keys, "hips": hips},
-		"meta": {"layer": "imported", "source": file, "anim": anim, "root_motion_m": [snappedf(travel.x / hip_h * HIP, 0.01), snappedf(travel.z / hip_h * HIP, 0.01)]}}
+		"meta": {"layer": "imported", "source": file, "anim": anim, "root_motion_m": [0.0, 0.0] if by_legs else [snappedf(travel.x / hip_h * HIP, 0.01), snappedf(travel.z / hip_h * HIP, 0.01)],
+			"hip_height": "legs" if by_legs else "translation"}}
+
+
+## Thigh plus shin length of the source skeleton (rest or current pose).
+func _leg(skel: Skeleton3D, map: Dictionary, rest: bool) -> float:
+	return _world(skel, map.Thigh_L, rest).origin.distance_to(_world(skel, map.Calf_L, rest).origin) \
+		+ _world(skel, map.Calf_L, rest).origin.distance_to(_world(skel, map.Foot_L, rest).origin)
 
 
 ## Our joint's world basis in the standing rest pose (rest rotations chained).

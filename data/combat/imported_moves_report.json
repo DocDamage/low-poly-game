@@ -1,0 +1,170 @@
+{
+  "Fx_Air_A": {
+    "hit_at": 1.0,
+    "length": 0.4,
+    "limb": "Hand_R",
+    "reach_m": 0.43
+  },
+  "Fx_Air_B": {
+    "hit_at": 0.29,
+    "length": 0.567,
+    "limb": "Hand_R",
+    "reach_m": 1.06
+  },
+  "Fx_Axe_Kick": {
+    "hit_at": 0.62,
+    "length": 1.197,
+    "limb": "Calf_R",
+    "reach_m": 0.9
+  },
+  "Fx_Back_Kick": {
+    "hit_at": 0.59,
+    "length": 1.114,
+    "limb": "Calf_R",
+    "reach_m": 0.63
+  },
+  "Fx_Body_Blow": {
+    "hit_at": 0.54,
+    "length": 0.696,
+    "limb": "Hand_R",
+    "reach_m": 1.14
+  },
+  "Fx_Cross": {
+    "hit_at": 0.63,
+    "length": 0.735,
+    "limb": "Hand_R",
+    "reach_m": 0.86
+  },
+  "Fx_Get_Up": {
+    "hit_at": 0.01,
+    "length": 2.067,
+    "limb": "Calf_L",
+    "reach_m": 0.71
+  },
+  "Fx_Hook": {
+    "hit_at": 0.66,
+    "length": 0.818,
+    "limb": "Hand_R",
+    "reach_m": 0.72
+  },
+  "Fx_Katana_A": {
+    "hit_at": 0.64,
+    "length": 0.367,
+    "limb": "Hand_R",
+    "reach_m": 0.6
+  },
+  "Fx_Katana_B": {
+    "hit_at": 0.38,
+    "length": 0.433,
+    "limb": "Hand_R",
+    "reach_m": 0.78
+  },
+  "Fx_Katana_C": {
+    "hit_at": 0.69,
+    "length": 1.041,
+    "limb": "Hand_R",
+    "reach_m": 0.73
+  },
+  "Fx_Katana_D": {
+    "hit_at": 0.62,
+    "length": 0.853,
+    "limb": "Hand_R",
+    "reach_m": 0.7
+  },
+  "Fx_Katana_Heavy": {
+    "hit_at": 0.64,
+    "length": 0.611,
+    "limb": "Hand_R",
+    "reach_m": 0.7
+  },
+  "Fx_Katana_Pound": {
+    "hit_at": 0.35,
+    "length": 0.85,
+    "limb": "Hand_R",
+    "reach_m": 0.51
+  },
+  "Fx_Katana_Rising": {
+    "hit_at": 0.24,
+    "length": 0.7,
+    "limb": "Hand_R",
+    "reach_m": 0.92
+  },
+  "Fx_Kip_Up": {
+    "hit_at": 0.74,
+    "length": 1.848,
+    "limb": "Hand_R",
+    "reach_m": 0.88
+  },
+  "Fx_Knee": {
+    "hit_at": 0.35,
+    "length": 0.654,
+    "limb": "Calf_R",
+    "reach_m": 0.3
+  },
+  "Fx_Lead_Jab": {
+    "hit_at": 0.46,
+    "length": 0.535,
+    "limb": "Hand_L",
+    "reach_m": 0.77
+  },
+  "Fx_Lead_Roundhouse": {
+    "hit_at": 0.67,
+    "length": 1.044,
+    "limb": "Calf_R",
+    "reach_m": 0.68
+  },
+  "Fx_Leg_Sweep": {
+    "hit_at": 0.63,
+    "length": 0.98,
+    "limb": "Calf_R",
+    "reach_m": 0.42
+  },
+  "Fx_Martelo": {
+    "hit_at": 0.92,
+    "length": 1.083,
+    "limb": "Calf_R",
+    "reach_m": 0.56
+  },
+  "Fx_Meia_Lua": {
+    "hit_at": 0.48,
+    "length": 0.808,
+    "limb": "Calf_R",
+    "reach_m": 0.28
+  },
+  "Fx_Pontera": {
+    "hit_at": 0.55,
+    "length": 1.014,
+    "limb": "Calf_R",
+    "reach_m": 0.89
+  },
+  "Fx_Push_Kick": {
+    "hit_at": 0.62,
+    "length": 0.967,
+    "limb": "Calf_R",
+    "reach_m": 0.87
+  },
+  "Fx_Roundhouse_R": {
+    "hit_at": 0.4,
+    "length": 0.705,
+    "limb": "Calf_R",
+    "reach_m": 0.77
+  },
+  "Fx_Step_L": {
+    "hit_at": 0.59,
+    "length": 0.41,
+    "limb": "Hand_R",
+    "reach_m": 0.73
+  },
+  "Fx_Step_R": {
+    "hit_at": 0.48,
+    "length": 0.417,
+    "limb": "Hand_R",
+    "reach_m": 0.65
+  },
+  "Fx_Uppercut": {
+    "hit_at": 0.42,
+    "length": 0.633,
+    "limb": "Hand_R",
+    "reach_m": 0.57
+  }
+}

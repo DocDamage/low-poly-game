@@ -1,0 +1,147 @@
+{
+ "notes": [
+  "Combat moves cut from the imported Mixamo/Fab clips by tools/animation/cut_combat_clips.gd. speed > 1 plays the cut faster; from/to (seconds) override the automatic trim; keep_end keeps the clip's own recovery."
+ ],
+ "cuts": {
+  "Fx_Lead_Jab": {
+   "src": "Mx_Lead_Jab",
+   "speed": 1.9,
+   "limb": "Hand_L"
+  },
+  "Fx_Hook": {
+   "src": "Mx_Hook_Punch",
+   "speed": 2.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Cross": {
+   "src": "Mx_Cross_Punch",
+   "speed": 2.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Uppercut": {
+   "src": "Mx_Uppercut",
+   "speed": 1.5,
+   "limb": "Hand_R"
+  },
+  "Fx_Body_Blow": {
+   "src": "Mx_Big_Body_Blow",
+   "speed": 1.7,
+   "limb": "Hand_R"
+  },
+  "Fx_Roundhouse_R": {
+   "src": "Mx_Kick_roundhouse_right",
+   "speed": 1.3,
+   "limb": "Calf_R"
+  },
+  "Fx_Lead_Roundhouse": {
+   "src": "Mx_Kick_lead_roundhouse_right",
+   "speed": 1.6,
+   "limb": "Calf_R"
+  },
+  "Fx_Axe_Kick": {
+   "src": "Mx_Kick_axe_kick",
+   "speed": 1.2,
+   "limb": "Calf_R"
+  },
+  "Fx_Push_Kick": {
+   "src": "Mx_Kick_push_kick_right",
+   "speed": 1.5,
+   "limb": "Calf_R"
+  },
+  "Fx_Back_Kick": {
+   "src": "Mx_Kick_back_kick",
+   "speed": 1.2,
+   "limb": "Calf_R"
+  },
+  "Fx_Knee": {
+   "src": "Mx_Kick_knee_strike",
+   "speed": 1.3,
+   "limb": "Calf_R"
+  },
+  "Fx_Leg_Sweep": {
+   "src": "Mx_Leg_Sweep",
+   "speed": 1.5,
+   "limb": "Calf_R"
+  },
+  "Fx_Meia_Lua": {
+   "src": "Cap_meia_lua_de_frente",
+   "speed": 1.3,
+   "limb": "Calf_R"
+  },
+  "Fx_Martelo": {
+   "src": "Cap_martelo_2",
+   "speed": 1.2,
+   "limb": "Calf_R"
+  },
+  "Fx_Pontera": {
+   "src": "Cap_pontera",
+   "speed": 1.2,
+   "limb": "Calf_R"
+  },
+  "Fx_Katana_A": {
+   "src": "Mx_Sword_light_slash_A",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_B": {
+   "src": "Mx_Sword_light_slash_B",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_C": {
+   "src": "Mx_Stable_Sword_Inward_Slash",
+   "speed": 1.7,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_D": {
+   "src": "Mx_Sword_slash",
+   "speed": 1.7,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_Heavy": {
+   "src": "Mx_Sword_heavy_slash_A",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_Rising": {
+   "src": "Mx_Sword_uppercut_slash",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Katana_Pound": {
+   "src": "Mx_Sword_ground_pound",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Air_A": {
+   "src": "Mx_Sword_aerial_slash_A",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Air_B": {
+   "src": "Mx_Sword_aerial_slash_B",
+   "speed": 1.0,
+   "limb": "Hand_R"
+  },
+  "Fx_Get_Up": {
+   "src": "Mx_Getting_Up",
+   "speed": 1.3,
+   "keep_end": true
+  },
+  "Fx_Kip_Up": {
+   "src": "Mx_Kip_Up",
+   "speed": 1.1,
+   "keep_end": true
+  },
+  "Fx_Step_L": {
+   "src": "Mx_Medium_Left_Side_Step",
+   "speed": 2.0,
+   "keep_end": true
+  },
+  "Fx_Step_R": {
+   "src": "Mx_Medium_Right_Side_Step",
+   "speed": 2.0,
+   "keep_end": true
+  }
+ }
+}
