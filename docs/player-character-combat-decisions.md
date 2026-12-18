@@ -81,4 +81,11 @@ Phase 1 built: scripts/combat (combat_rules.gd, fighter.gd, combat_ai.gd, arena.
 - Enemy roles: street brawler, club boxer, masked luchador, off-duty officer, Wing Chun senior.
 - The Iron Rope Gym (phone outings page): a five-bout ladder with entry fee and prizes; losing wakes you in the corner for a fee.
   Trainers (Sifu Mei, El Gran Abuelo, Sergeant Okafor) teach Wing Chun, Wrestling and Police tactics through tasks. Names are placeholders, not yet confirmed.
-Not yet built: swords and anime specials, weapon classes, ranged and aiming, non-lethal tools, cover, Wing Chun sticky hands, creatures and supernatural enemies, street fights in the city (waking at a clinic or home), police reacting to drawn swords, health pickups, the ninja kit, and the Edo district.
+Throws (fixed 2026-12-18): paired. The victim is caught early, carried along a keyed path in the thrower's frame (lift, flip, slam), lands flat with no jump and takes the damage on landing. Turning throws turn the thrower's root.
+
+Phase 2 built (2026-12-18): swords and anime specials.
+- Two sword styles: Katana (4-cut light chain, overhead and spin heavies) and Twin Blades (fast alternating cuts, cross cut, whirlwind). Blades are primitive-mesh props in the fists (scripts/combat/weapon.gd).
+- Specials are free, one button (R / R3), picked from the situation: launcher (foe flies up), aerial combo (light presses or special while the foe is airborne, ending in a slam), dash slash (when moving; cuts through and ends past the foe), energy wave (when the foe is far; a glowing projectile), cinematic finisher (foe under 25% health and close; slow motion).
+- Sword enemies on the ladder: Wandering Ronin, Twin Blade Duelist (rungs 6-7).
+- Sword trainers in the gym stand in for the Edo masters until that district exists: Sensei Hoshino (katana: land 3 specials) and Master Vey (twin blades: 2 air hits). A practice blade is lent for the lesson. Names are placeholders.
+Not yet built: weapon classes, ranged and aiming, non-lethal tools, cover, Wing Chun sticky hands, creatures and supernatural enemies, street fights in the city (waking at a clinic or home), police reacting to drawn swords, health pickups, the ninja kit, and the Edo district.

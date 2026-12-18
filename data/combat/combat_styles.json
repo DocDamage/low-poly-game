@@ -8,7 +8,8 @@
     "knockdown: launch speeds (m/s) given to a falling body, seconds it stays down before getting up.",
     "styles: light and heavy are the combo chains for each button; the stance plays when switching. starter = styles known from the start; the rest come from trainers.",
     "enemies: role tuning. aggression and the defence chances are 0..1 per decision; think_s is the time between decisions.",
-    "arena: the Iron Rope Gym ladder. Fees and prizes in dollars."
+    "arena: the Iron Rope Gym ladder. Fees and prizes in dollars. The sword trainers stand in for the Edo district masters until that district is built.",
+    "Sword moves: juggle = launches the foe on its path for air_s seconds; air = strikes a launched foe (slam ends the juggle); dash_m = metres covered between dash_from and dash_to of the clip, hitting anyone along the line; wave = an energy projectile; finisher = cinematic kill when the foe is low."
   ],
   "health": {"max": 100.0, "regen_per_s": 5.0, "regen_delay_s": 3.0},
   "defence": {"parry_window_s": 0.2, "block_damage": 0.15, "guard_break": 0.5, "counter_window_s": 0.9, "counter_damage": 1.6,
@@ -41,7 +42,30 @@
     "Throw_Shoulder": {"damage": 16, "reach": 1.0, "hit_at": 0.2, "land_at": 0.74, "turn": 3.14159, "victim": "Thrown_Air", "path": [[0, 0, 0.8, -0.75, 0, 3.14], [0.25, 0.1, 1.0, -0.45, -0.5, 3.14], [0.5, 0.15, 1.45, -0.05, -1.7, 3.14], [0.75, 0.15, 1.35, 0.55, -3.0, 3.14], [0.9, 0.1, 0.6, 1.0, -4.2, 3.14], [1, 0.1, 0.16, 1.15, -4.712, 3.14]], "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
     "Wrestle_Suplex": {"damage": 20, "reach": 1.0, "hit_at": 0.22, "land_at": 0.76, "victim": "Thrown_Air", "path": [[0, 0, 0.8, -0.55, 0, 3.14], [0.3, 0, 1.25, -0.4, -1.3, 3.14], [0.55, 0, 2.05, -0.05, -3.0, 3.14], [0.8, 0, 1.1, 0.65, -4.0, 3.14], [1, 0, 0.16, 1.1, -4.712, 3.14]], "arc": 50, "stagger": 0.6, "grab": true, "knockdown": true},
     "Sidestep_Throw": {"damage": 15, "reach": 1.3, "hit_at": 0.42, "land_at": 0.86, "turn": 1.5708, "victim": "Thrown_Sweep", "path": [[0, 0, 0.8, -0.8, 0, 3.14], [0.4, -0.35, 0.95, -0.65, 0.5, 3.9], [0.75, -0.8, 0.75, -0.25, 1.2, 4.5], [1, -1.0, 0.16, 0.0, 1.571, 4.712]], "arc": 90, "stagger": 0.6, "grab": true, "knockdown": true},
-    "Counter_Strike": {"damage": 12, "reach": 1.3, "hit_at": 0.5, "arc": 60, "stagger": 0.7}
+    "Counter_Strike": {"damage": 12, "reach": 1.3, "hit_at": 0.5, "arc": 60, "stagger": 0.7},
+    "Katana_Slash_1": {"damage": 9, "reach": 1.8, "hit_at": 0.5, "arc": 60, "stagger": 0.35},
+    "Katana_Slash_2": {"damage": 9, "reach": 1.8, "hit_at": 0.5, "arc": 80, "stagger": 0.35},
+    "Katana_Slash_3": {"damage": 10, "reach": 1.7, "hit_at": 0.5, "arc": 50, "stagger": 0.4},
+    "Katana_Thrust": {"damage": 12, "reach": 2.1, "hit_at": 0.55, "arc": 30, "stagger": 0.5},
+    "Katana_Overhead": {"damage": 20, "reach": 1.9, "hit_at": 0.62, "arc": 45, "stagger": 0.7, "heavy": true, "knockdown": true},
+    "Katana_Spin_Slash": {"damage": 16, "reach": 2.0, "hit_at": 0.5, "arc": 180, "stagger": 0.6, "heavy": true, "knockdown": true},
+    "Katana_Rising_Slash": {"damage": 12, "reach": 1.8, "hit_at": 0.42, "arc": 60, "heavy": true, "juggle": true, "air_s": 1.8,
+                            "path": [[0, 0, 0.8, -1.0, 0, 3.14], [0.2, 0, 2.0, -1.05, 0.5, 3.14], [0.35, 0, 2.55, -1.1, 0.9, 3.14], [0.7, 0, 2.45, -1.15, 1.2, 3.14], [0.85, 0, 1.6, -1.2, 1.45, 3.14], [1, 0, 0.16, -1.3, 1.571, 3.14]]},
+    "Dual_Slash_1": {"damage": 6, "reach": 1.6, "hit_at": 0.5, "arc": 60, "stagger": 0.3},
+    "Dual_Slash_2": {"damage": 6, "reach": 1.6, "hit_at": 0.5, "arc": 60, "stagger": 0.3},
+    "Dual_Slash_3": {"damage": 8, "reach": 1.6, "hit_at": 0.5, "arc": 90, "stagger": 0.35},
+    "Dual_Slash_4": {"damage": 9, "reach": 1.8, "hit_at": 0.5, "arc": 35, "stagger": 0.45},
+    "Dual_Cross_Slash": {"damage": 18, "reach": 1.7, "hit_at": 0.55, "arc": 60, "stagger": 0.7, "heavy": true, "knockdown": true},
+    "Dual_Whirlwind": {"damage": 15, "reach": 1.9, "hit_at": 0.55, "arc": 180, "stagger": 0.6, "heavy": true, "knockdown": true},
+    "Dual_Rising_Slash": {"damage": 11, "reach": 1.7, "hit_at": 0.42, "arc": 60, "heavy": true, "juggle": true, "air_s": 1.8,
+                          "path": [[0, 0, 0.8, -1.0, 0, 3.14], [0.2, 0, 2.0, -1.05, 0.5, 3.14], [0.35, 0, 2.55, -1.1, 0.9, 3.14], [0.7, 0, 2.45, -1.15, 1.2, 3.14], [0.85, 0, 1.6, -1.2, 1.45, 3.14], [1, 0, 0.16, -1.3, 1.571, 3.14]]},
+    "Air_Slash_1": {"damage": 7, "reach": 1.9, "hit_at": 0.5, "arc": 70, "air": true},
+    "Air_Slash_2": {"damage": 7, "reach": 1.9, "hit_at": 0.5, "arc": 70, "air": true},
+    "Air_Slam": {"damage": 14, "reach": 2.0, "hit_at": 0.45, "arc": 70, "air": true, "slam": true},
+    "Dash_Slash": {"damage": 16, "reach": 1.2, "hit_at": 0.45, "arc": 180, "stagger": 0.8, "heavy": true, "dash_m": 5.0, "dash_from": 0.2, "dash_to": 0.5},
+    "Energy_Wave": {"damage": 14, "reach": 0.0, "hit_at": 0.58, "arc": 0, "stagger": 0.6, "heavy": true, "knockdown": true, "wave": {"speed_mps": 14.0, "range_m": 16.0, "width_m": 1.8}},
+    "Sword_Finisher": {"damage": 999, "reach": 2.2, "hit_at": 0.08, "land_at": 0.97, "arc": 70, "grab": true, "finisher": true, "turn": 3.14159, "victim": "Finished_Fall",
+                       "path": [[0, 0, 0.8, -1.3, 0, 3.14], [0.85, 0, 0.8, -1.3, 0, 3.14], [0.93, 0, 0.6, -1.35, -0.9, 3.14], [1, 0, 0.16, -1.45, -1.571, 3.14]]}
   },
   "styles": {
     "street": {"name": "Boxing & Street", "stance": "Stance_Boxing", "light": ["Punch_Jab", "Punch_Cross", "Punch_Hook", "Box_Body_Shot"], "heavy": ["Box_Overhand", "Punch_Uppercut", "Street_Headbutt"],
@@ -51,8 +75,15 @@
     "wrestling": {"name": "Wrestling & Lucha", "stance": "Stance_Wrestling", "light": ["Elbow_Strike", "Knee_Strike", "Punch_Hook"], "heavy": ["Wrestle_Clothesline", "Wrestle_Spear", "Lucha_Dropkick"],
                   "grab": "Wrestle_Suplex", "counter": "Wrestle_Suplex", "block": "Block_Low", "parry": "Parry", "parry_bonus_s": 0.0},
     "police": {"name": "Police Tactics", "stance": "Stance_Police", "light": ["Police_Push", "Punch_Jab", "Kick_Low"], "heavy": ["Knee_Strike", "Punch_Cross"],
-               "grab": "Police_Arm_Bar", "counter": "Police_Arm_Bar", "block": "Block_High", "parry": "Parry", "parry_bonus_s": 0.05}
+               "grab": "Police_Arm_Bar", "counter": "Police_Arm_Bar", "block": "Block_High", "parry": "Parry", "parry_bonus_s": 0.05},
+    "katana": {"name": "Katana", "weapon": "katana", "stance": "Stance_Katana", "light": ["Katana_Slash_1", "Katana_Slash_2", "Katana_Slash_3", "Katana_Thrust"], "heavy": ["Katana_Overhead", "Katana_Spin_Slash", "Katana_Overhead"],
+               "grab": "Throw_Shoulder", "counter": "Katana_Thrust", "block": "Block_High", "parry": "Parry", "parry_bonus_s": 0.05,
+               "specials": {"launch": "Katana_Rising_Slash", "air": ["Air_Slash_1", "Air_Slash_2", "Air_Slam"], "dash": "Dash_Slash", "wave": "Energy_Wave", "finisher": "Sword_Finisher"}},
+    "dual": {"name": "Twin Blades", "weapon": "dual", "stance": "Stance_Dual", "light": ["Dual_Slash_1", "Dual_Slash_2", "Dual_Slash_3", "Dual_Slash_4"], "heavy": ["Dual_Cross_Slash", "Dual_Whirlwind", "Dual_Cross_Slash"],
+             "grab": "Throw_Shoulder", "counter": "Dual_Cross_Slash", "block": "Block_High", "parry": "Parry", "parry_bonus_s": 0.0,
+             "specials": {"launch": "Dual_Rising_Slash", "air": ["Air_Slash_1", "Air_Slash_2", "Air_Slash_1", "Air_Slam"], "dash": "Dash_Slash", "wave": "Energy_Wave", "finisher": "Sword_Finisher"}}
   },
+  "specials": {"finisher_below": 0.25, "finisher_range_m": 2.4, "wave_from_m": 2.6, "dash_when_moving": 0.5, "air_hang_s": 0.35, "notes": "Specials are free (no meter): the special button picks one from the situation. Foe in the air -> next aerial strike; foe low on health and close -> finisher; moving -> dash slash; foe far -> energy wave; otherwise the launcher. Light presses while the foe is in the air also run the aerial chain."},
   "starter_styles": ["street"],
   "reactions": {"front": "Hurt_Front", "back": "Hurt_Back", "left": "Hurt_Left", "right": "Hurt_Right", "blocked": "Block_High", "stagger": "Stagger",
                 "dodge": "Dodge_Roll", "sidestep_l": "Sidestep_L", "sidestep_r": "Sidestep_R", "move": "Fight_Shuffle",
@@ -62,18 +93,22 @@
     "boxer": {"name": "Club Boxer", "style": "street", "health": 90, "aggression": 0.6, "block": 0.4, "parry": 0.1, "dodge": 0.15, "grab": 0.0, "speed": 2.4, "think_s": 0.45, "look": {"Coat": "b23a3a", "Pants": "1d2540"}},
     "wrestler": {"name": "Masked Luchador", "style": "wrestling", "health": 120, "aggression": 0.55, "block": 0.25, "parry": 0.05, "dodge": 0.05, "grab": 0.35, "speed": 2.0, "think_s": 0.6, "look": {"Coat": "2d7d46", "Pants": "e1b12c"}},
     "officer": {"name": "Off-Duty Officer", "style": "police", "health": 100, "aggression": 0.45, "block": 0.45, "parry": 0.15, "dodge": 0.1, "grab": 0.4, "speed": 2.2, "think_s": 0.45, "look": {"Coat": "1f2f57", "Pants": "1f2f57"}},
-    "sifu": {"name": "Wing Chun Senior", "style": "wing_chun", "health": 110, "aggression": 0.55, "block": 0.35, "parry": 0.35, "dodge": 0.2, "grab": 0.1, "speed": 2.5, "think_s": 0.35, "look": {"Coat": "e9e2d0", "Pants": "202020"}}
+    "sifu": {"name": "Wing Chun Senior", "style": "wing_chun", "health": 110, "aggression": 0.55, "block": 0.35, "parry": 0.35, "dodge": 0.2, "grab": 0.1, "speed": 2.5, "think_s": 0.35, "look": {"Coat": "e9e2d0", "Pants": "202020"}},
+    "ronin": {"name": "Wandering Ronin", "style": "katana", "health": 130, "aggression": 0.55, "block": 0.35, "parry": 0.2, "dodge": 0.2, "grab": 0.05, "special": 0.3, "speed": 2.4, "think_s": 0.45, "look": {"Coat": "3b3f5c", "Pants": "1b1b22"}},
+    "twin_blade": {"name": "Twin Blade Duelist", "style": "dual", "health": 140, "aggression": 0.7, "block": 0.25, "parry": 0.15, "dodge": 0.3, "grab": 0.0, "special": 0.35, "speed": 2.7, "think_s": 0.35, "look": {"Coat": "7a1f2b", "Pants": "202020"}}
   },
   "arena": {
     "name": "Iron Rope Gym",
     "ring_half_m": 4.2,
     "entry_fee": 20,
     "defeat_fee": 15,
-    "ladder": [["brawler", 60], ["boxer", 90], ["wrestler", 130], ["officer", 160], ["sifu", 220]],
+    "ladder": [["brawler", 60], ["boxer", 90], ["wrestler", 130], ["officer", 160], ["sifu", 220], ["ronin", 280], ["twin_blade", 350]],
     "trainers": {
       "wing_chun": {"teacher": "Sifu Mei", "task": "parry", "count": 4, "partner": "sifu", "line": "Wing Chun lives in the hands. Turn four of my strikes aside and I will teach you the rest."},
       "wrestling": {"teacher": "El Gran Abuelo", "task": "grab", "count": 3, "partner": "wrestler", "line": "Grab hold and throw me three times, kid. Then you'll be ready for the mask."},
-      "police": {"teacher": "Sergeant Okafor", "task": "counter", "count": 3, "partner": "officer", "line": "Control, not damage. Block, then counter. Three clean counters and you're certified."}
+      "police": {"teacher": "Sergeant Okafor", "task": "counter", "count": 3, "partner": "officer", "line": "Control, not damage. Block, then counter. Three clean counters and you're certified."},
+      "katana": {"teacher": "Sensei Hoshino", "task": "special", "count": 3, "partner": "ronin", "line": "The blade is patience, then lightning. Land three special techniques on me and the katana is yours."},
+      "dual": {"teacher": "Master Vey", "task": "aerial", "count": 2, "partner": "twin_blade", "line": "Two blades, no ground. Launch me and catch me in the air twice."}
     }
   }
 }

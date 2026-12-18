@@ -873,6 +873,8 @@ import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import mc_clips  # the main character's wider move set
 mc_clips.register(move, P, keyed)
+import sword_clips  # katana and twin blades, aerials, dash slash, energy wave, finisher
+sword_clips.register(move, P, keyed)
 
 # ------------------------------------------------------------ dances (full body)
 def dance(name, length, fn):

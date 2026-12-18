@@ -81,6 +81,10 @@ var _throw_damage := 0.0
 var _pitch := 0.0
 ## The thrower's victim while a throw is in the air.
 var holding: Fighter = null
+## Energy waves in flight: {node, pos, dir, left, clip}.
+var waves: Array = []
+var _air_step := 0
+var _juggle := false
 
 
 static func cfg() -> Dictionary:
@@ -100,6 +104,7 @@ func setup(actor: Node3D, style := "street", at := Vector3.ZERO, yaw_ := 0.0, se
 	max_health = float(cfg().health.max)
 	health = max_health
 	_scale = actor.hips.scale.y
+	Weapon.equip(motion.joints, String(CombatRules.style(style).get("weapon", "")))
 	_enter("ready")
 	_place()
 
@@ -149,6 +154,15 @@ func time_to_hit() -> float:
 func press(button: String) -> void:
 	if button == "grab":
 		_grab()
+		return
+	if button == "special":
+		if state == "attack":
+			_queued = button
+		else:
+			special()
+		return
+	if button == "light" and state != "attack" and _air_target() != null:
+		_attack(_air_clip())
 		return
 	if state == "attack":
 		_queued = button
@@ -209,6 +223,7 @@ func switch_style(id: String) -> bool:
 		return false
 	style_id = id
 	_combo = 0
+	Weapon.equip(motion.joints, String(CombatRules.style(id).get("weapon", "")))
 	_enter("switch")
 	_play(String(CombatRules.style(id).stance), 0.1)
 	event.emit("style", self)
@@ -225,6 +240,8 @@ func walk(dir: Vector3, face: Vector3 = Vector3.INF) -> void:
 
 ## A blow from attacker with clip. Returns the result dictionary from CombatRules.resolve.
 func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
+	if state == "thrown" and _juggle and CombatRules.move(clip_).get("air", false):
+		return _air_hit(clip_, attacker, scale)
 	if not alive() or state in ["down", "getup", "thrown"]:
 		return {"result": "missed"}
 	var toward := (attacker.pos - pos)
@@ -270,6 +287,7 @@ func receive(clip_: String, attacker: Fighter, scale := 1.0) -> Dictionary:
 func _seized(clip_: String, attacker: Fighter, damage: float) -> void:
 	var m := CombatRules.move(clip_)
 	_enter("thrown")
+	_juggle = m.get("juggle", false)
 	_combo = 0
 	_queued = ""
 	_thrower = attacker
@@ -279,6 +297,11 @@ func _seized(clip_: String, attacker: Fighter, damage: float) -> void:
 	_throw_frame = Transform3D(Basis(Vector3.UP, attacker.yaw), attacker.pos)
 	var len := ClipLibrary.library().get_animation(clip_).length
 	_throw_len = maxf(0.1, (float(m.get("land_at", 0.8)) - float(m.get("hit_at", 0.3))) * len / attacker.motion_speed())
+	if _juggle:
+		# launched: hurt now, then hang in the air for the aerial combo
+		_throw_len = float(m.get("air_s", 1.6))
+		_hurt(damage, attacker)
+		_throw_damage = 0.0
 	_throw_pose(0.0)
 	var v := String(m.get("victim", "Thrown_Air"))
 	_play_for(v, _throw_len)
@@ -400,6 +423,7 @@ func step(dt: float) -> void:
 	_guard_age += dt
 	if alive():
 		health = CombatRules.regen(health, _since_hit, dt, max_health)
+	_fly_waves(dt)
 	match state:
 		"ready", "guard", "switch":
 			if state == "switch" and state_time > 0.35:
@@ -416,8 +440,12 @@ func step(dt: float) -> void:
 				else:
 					_play(String(CombatRules.style(style_id).stance), 0.15)
 		"attack":
-			_glide_step(dt)
 			var m := CombatRules.move(clip)
+			if m.has("dash_m"):
+				var w := inverse_lerp(float(m.dash_from), float(m.dash_to), state_time / _clip_len)
+				pos = _move_from.lerp(_move_to, clampf(w, 0.0, 1.0))
+			else:
+				_glide_step(dt)
 			if not _struck and state_time >= float(m.get("hit_at", 0.5)) * _clip_len:
 				_struck = true
 				_strike()
@@ -425,6 +453,8 @@ func step(dt: float) -> void:
 				var q := _queued
 				_queued = ""
 				_combo_left = float(cfg().combo_window_s)
+				if m.get("air", false):
+					_air_step += 1
 				if m.get("self_down", false):
 					knock_down(forward())
 				elif m.has("turn"):
@@ -440,6 +470,7 @@ func step(dt: float) -> void:
 		"thrown":
 			var w := state_time / _throw_len
 			var held := _thrower != null and is_instance_valid(_thrower) and _thrower.state == "attack" and _thrower.clip == _throw_clip
+			held = held or _juggle
 			if w >= 1.0 or not held:
 				_land()
 				if not held and w < 1.0:
@@ -468,7 +499,8 @@ func step(dt: float) -> void:
 		"getup":
 			if not motion.busy():
 				_enter("ready")
-	_keep_apart()
+	if not (state == "attack" and CombatRules.move(clip).has("dash_m")):
+		_keep_apart()
 	if bounds > 0.0:
 		pos.x = clampf(pos.x, -bounds, bounds)
 		pos.z = clampf(pos.z, -bounds, bounds)
@@ -528,7 +560,18 @@ func _attack(c: String, counter := false) -> void:
 	if t:
 		var to := t.pos - pos
 		yaw = atan2(-to.x, -to.z)
-	_glide(forward() * 0.25, _clip_len * 0.5)
+	var m := CombatRules.move(c)
+	if m.has("dash_m"):
+		_move_from = pos
+		var far := float(m.dash_m)
+		if t:
+			far = minf(far, pos.distance_to(t.pos) + 1.6)   # end just beyond the foe
+		_move_to = pos + forward() * far
+		_invulnerable = (float(m.dash_to) - float(m.dash_from)) * _clip_len + 0.1
+	elif m.get("air", false) and t:
+		_glide((t.pos - forward() * 1.0) - pos, _clip_len * 0.4)   # stay under the launched foe
+	else:
+		_glide(forward() * 0.25, _clip_len * 0.5)
 	_play(c, 0.06, true)
 
 
@@ -544,13 +587,112 @@ func _grab() -> void:
 
 func _strike() -> void:
 	var scale := damage_scale * (float(cfg().defence.counter_damage) if _is_counter else 1.0)
+	var m := CombatRules.move(clip)
+	if m.has("wave"):
+		_launch_wave(m.wave)
+		return
 	for o in opponents:
-		if not is_instance_valid(o) or not o.alive():
+		if not is_instance_valid(o) or (not o.alive() and o.state != "thrown"):
 			continue
-		if CombatRules.in_reach(clip, local(o.pos)):
+		var near := CombatRules.in_reach(clip, local(o.pos))
+		if m.has("dash_m"):
+			near = Geometry3D.get_closest_point_to_segment(o.pos, _move_from, pos).distance_to(o.pos) <= float(m.reach)
+		if near:
 			var r: Dictionary = o.receive(clip, self, scale)
 			if CombatRules.move(clip).get("grab", false) and String(r.get("result", "")) == "hit":
 				event.emit("grab", self)
+
+
+## The special button: one free special picked from the situation (see the
+## "specials" notes in the data). Returns the clip started, or "".
+func special() -> String:
+	var sp: Dictionary = CombatRules.style(style_id).get("specials", {})
+	if sp.is_empty() or not can("attack"):
+		return ""
+	var c := ""
+	var t := nearest()
+	var rules: Dictionary = cfg().specials
+	if _air_target() != null:
+		c = _air_clip()
+	elif t and t.health <= t.max_health * float(rules.finisher_below) and pos.distance_to(t.pos) <= float(rules.finisher_range_m):
+		c = String(sp.finisher)
+	elif _move_dir.length() >= float(rules.dash_when_moving):
+		c = String(sp.dash)
+	elif t and pos.distance_to(t.pos) >= float(rules.wave_from_m):
+		c = String(sp.wave)
+	else:
+		c = String(sp.launch)
+	_attack(c)
+	if c == String(sp.get("launch", "")):
+		_air_step = 0
+	event.emit("finisher" if c == String(sp.finisher) else "special", self)
+	return c
+
+
+## An opponent hanging in the air from this fighter's launcher, if any.
+func _air_target() -> Fighter:
+	if CombatRules.style(style_id).get("specials", {}).is_empty():
+		return null
+	for o in opponents:
+		if is_instance_valid(o) and o.state == "thrown" and o._juggle and o._thrower == self:
+			return o
+	return null
+
+
+func _air_clip() -> String:
+	var chain: Array = CombatRules.style(style_id).specials.air
+	return String(chain[mini(_air_step, chain.size() - 1)])
+
+
+## A strike on this fighter while it hangs in the air: damage, and it hangs a
+## little longer, unless the move slams it down.
+func _air_hit(clip_: String, attacker: Fighter, scale: float) -> Dictionary:
+	var m := CombatRules.move(clip_)
+	var dmg := float(m.get("damage", 0.0)) * scale
+	_hurt(dmg, attacker)
+	var hang := float(cfg().specials.air_hang_s)
+	if m.get("slam", false):
+		state_time = maxf(state_time, _throw_len * 0.86)
+	else:
+		state_time = clampf(state_time - hang, minf(state_time, _throw_len * 0.35), _throw_len * 0.7)
+	event.emit("hit", self)
+	event.emit("air_hit", attacker)
+	return {"result": "hit", "damage": dmg, "stagger": 0.0, "knockdown": false}
+
+
+func _launch_wave(w: Dictionary) -> void:
+	var node := Weapon.wave(float(w.width_m))
+	var parent := body.get_parent()
+	if parent == null:
+		return
+	parent.add_child(node)
+	var at := pos + forward() * 0.8
+	node.position = at
+	node.rotation.y = yaw
+	waves.append({"node": node, "pos": at, "dir": forward(), "left": float(w.range_m), "speed": float(w.speed_mps), "width": float(w.width_m), "clip": clip})
+
+
+## Moves energy waves on and hits whoever they pass through.
+func _fly_waves(dt: float) -> void:
+	for wv in waves.duplicate():
+		var stepm: float = wv.speed * dt
+		var from: Vector3 = wv.pos
+		wv.pos = from + (wv.dir as Vector3) * stepm
+		wv.left -= stepm
+		var gone: bool = wv.left <= 0.0
+		for o in opponents:
+			if gone or not is_instance_valid(o) or not o.alive():
+				continue
+			var near := Geometry3D.get_closest_point_to_segment(o.pos, from, wv.pos)
+			if near.distance_to(o.pos) <= float(wv.width) * 0.5:
+				o.receive(String(wv.clip), self, damage_scale)
+				gone = true
+		if is_instance_valid(wv.node):
+			(wv.node as Node3D).position = wv.pos
+		if gone:
+			if is_instance_valid(wv.node):
+				(wv.node as Node3D).queue_free()
+			waves.erase(wv)
 
 
 func _hurt(amount: float, _attacker) -> void:

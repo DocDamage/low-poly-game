@@ -8,11 +8,14 @@ extends Node3D
 ## Controls: WASD move (camera-relative) • mouse look • LMB / J light • RMB / K heavy
 ## • F grab (after a sidestep: throw) • hold Shift guard (press just before a hit to
 ## parry, then attack to counter) • Space dodge • Q / E sidestep • 1-4 or Tab style •
-## Gamepad: X light, Y heavy, B grab, RB guard, A dodge, LB sidestep, D-pad style.
+## R special (sword styles: launcher, aerials, dash slash, energy wave, finisher).
+## Gamepad: X light, Y heavy, B grab, R3 special, RB guard, A dodge, LB sidestep, D-pad style.
 ## Tuning: data/combat/combat_styles.json "arena". Design: docs/player-character-combat-decisions.md.
 
 const Life = preload("res://scripts/world/citizen_life.gd")
-const STYLE_ORDER := ["street", "wing_chun", "wrestling", "police"]
+const STYLE_ORDER := ["street", "wing_chun", "wrestling", "police", "katana", "dual"]
+## Seconds of slow motion left after a finisher starts, and its speed.
+var slow_left := 0.0
 
 var tour
 var player: Fighter
@@ -90,6 +93,10 @@ func setup(host, n: int, goal: int) -> void:
 	add_child(foe)
 	foe.setup(tour.person(200 + rung * 7 + role_id.length(), look), String(role.style), Vector3(0, 0, -2.2), PI, 9)
 	brain = CombatAI.new(foe, player, role_id, 17 + rung)
+	if trainer != "" and CombatRules.style(trainer).has("weapon") and not trainer in player.known_styles:
+		# sword lessons lend a practice blade for the session
+		player.known_styles.append(trainer)
+		player.switch_style(trainer)
 	if trainer != "":
 		foe.damage_scale = 0.5
 		foe.display_name = String(a.trainers[trainer].teacher)
@@ -190,7 +197,7 @@ func say(text: String, seconds := 2.0) -> void:
 func _help() -> void:
 	var s := CombatRules.style(player.style_id)
 	var title := message if message_left > 0.0 else "%s   •   %s" % [CombatRules.data().arena.name, s.name]
-	tour.hud(title, "LMB/J light   •   RMB/K heavy   •   F grab   •   Shift guard (late = parry, then attack = counter)   •   Space dodge   •   Q/E sidestep   •   1-4 / Tab style")
+	tour.hud(title, "LMB/J light   •   RMB/K heavy   •   R special (swords)   •   F grab   •   Shift guard (late = parry, then attack = counter)   •   Space dodge   •   Q/E sidestep   •   1-6 / Tab style")
 
 
 func _on_event(kind: String, who: Fighter) -> void:
@@ -211,6 +218,17 @@ func _on_event(kind: String, who: Fighter) -> void:
 				say("THROW!", 1.0)
 				if trainer != "" and String(CombatRules.data().arena.trainers[trainer].task) == "grab":
 					_task_step()
+		"special":
+			if mine and trainer != "" and String(CombatRules.data().arena.trainers[trainer].task) == "special":
+				_task_step()
+		"air_hit":
+			if mine:
+				say("AIR COMBO!", 0.8)
+				if trainer != "" and String(CombatRules.data().arena.trainers[trainer].task) == "aerial":
+					_task_step()
+		"finisher":
+			say("FINISHER!", 2.0)
+			slow_left = 1.6
 		"knockdown":
 			for g in _crowd:
 				g.perform("wave", 0.0, 0.0)
@@ -308,7 +326,8 @@ func controller(e: InputEvent) -> bool:
 			KEY_Q: player.sidestep(-1.0)
 			KEY_E: player.sidestep(1.0)
 			KEY_TAB: _cycle_style()
-			KEY_1, KEY_2, KEY_3, KEY_4: player.switch_style(STYLE_ORDER[k - KEY_1])
+			KEY_R: player.press("special")
+			KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6: player.switch_style(STYLE_ORDER[k - KEY_1])
 			_: return false
 		return true
 	if e is InputEventJoypadButton:
@@ -317,11 +336,12 @@ func controller(e: InputEvent) -> bool:
 				player.guard(e.pressed)
 				return true
 		if not e.pressed:
-			return e.button_index in [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_B, JOY_BUTTON_A, JOY_BUTTON_LEFT_SHOULDER]
+			return e.button_index in [JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_B, JOY_BUTTON_A, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_STICK]
 		match e.button_index:
 			JOY_BUTTON_X: player.press("light")
 			JOY_BUTTON_Y: player.press("heavy")
 			JOY_BUTTON_B: player.press("grab")
+			JOY_BUTTON_RIGHT_STICK: player.press("special")
 			JOY_BUTTON_A: player.dodge(_move_world())
 			JOY_BUTTON_LEFT_SHOULDER: player.sidestep(-1.0 if tour.left.x < 0.0 else 1.0)
 			JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT: _cycle_style()
@@ -355,6 +375,9 @@ func _move_world() -> Vector3:
 
 
 func step(dt: float, move: Vector2) -> void:
+	if slow_left > 0.0:
+		slow_left -= dt
+		dt *= 0.35          # the finisher plays in slow motion
 	_time += dt
 	_move = move
 	var target := foe.pos if foe.alive() and player.pos.distance_to(foe.pos) < float(CombatRules.data().movement.lock_range_m) else Vector3.INF

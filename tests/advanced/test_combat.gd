@@ -47,6 +47,7 @@ func run() -> void:
 	rules()
 	bodies()
 	throws()
+	swords()
 	ai()
 	print(("PASS" if failed == 0 else "FAIL") + " combat %d/%d" % [checks - failed, checks])
 	quit(1 if failed else 0)
@@ -210,3 +211,88 @@ func throws() -> void:
 		for f in [a, v]:
 			f.body.queue_free()
 			f.queue_free()
+
+
+func _pair(style: String, gap: float) -> Array:
+	var a := Fighter.new()
+	root.add_child(a)
+	a.known_styles = [style]
+	a.setup(body(), style, Vector3.ZERO, 0.0, 1)
+	var v := fighter(Vector3(0, 0, -gap), PI, "street", 2)
+	a.opponents = [v]
+	v.opponents = [a]
+	return [a, v]
+
+
+## Swords: blades in the fists, combos land, and each free special does its job.
+func swords() -> void:
+	for st in ["katana", "dual"]:
+		var s := CombatRules.style(st)
+		for c in s.light + s.heavy + s.specials.values().filter(func(x): return x is String) + s.specials.air:
+			check(ClipLibrary.library().has_animation(String(c)) and not CombatRules.move(String(c)).is_empty(), st + ": clip and numbers for " + String(c))
+	var p := _pair("katana", 1.6)
+	var a: Fighter = p[0]
+	var v: Fighter = p[1]
+	check(Weapon.holding(a.motion.joints.Hand_R) and not Weapon.holding(a.motion.joints.Hand_L), "a katana sits in the right fist")
+	a.known_styles.append("dual")
+	a.switch_style("dual")
+	check(Weapon.holding(a.motion.joints.Hand_L), "twin blades fill both fists")
+	steps([a, v], 0.5)
+	a.known_styles.append("street")
+	a.switch_style("street")
+	check(not Weapon.holding(a.motion.joints.Hand_R), "bare-handed styles put the blades away")
+	check(a.special() == "", "no specials without a sword")
+	steps([a, v], 0.5)
+	a.switch_style("katana")
+	steps([a, v], 0.5)
+	# launcher and aerial combo
+	var got := a.special()
+	check(got == "Katana_Rising_Slash", "near foe: the special is the launcher (%s, %s, %.2f)" % [got, a.state, a.pos.distance_to(v.pos)])
+	var top := [0.0]
+	steps([a, v], 0.6, func(): top[0] = maxf(top[0], v.motion.joints.Hips.global_position.y))
+	check(v.state == "thrown" and a._air_target() == v, "the launcher throws the foe into the air")
+	var hp := v.health
+	for i in 3:
+		a.press("light")
+		steps([a, v], 0.45, func(): top[0] = maxf(top[0], v.motion.joints.Hips.global_position.y))
+	check(v.health < hp, "light presses run the aerial combo")
+	check(top[0] > 1.8, "the foe flies high (%.2f)" % top[0])
+	steps([a, v], 3.0)
+	check(v.state in ["down", "getup", "ready"], "the juggled foe comes down")
+	for f in p:
+		f.body.queue_free()
+		f.queue_free()
+	# energy wave at range
+	p = _pair("katana", 7.0)
+	a = p[0]
+	v = p[1]
+	check(a.special() == "Energy_Wave", "far foe: the special is the energy wave")
+	steps([a, v], 1.6)
+	check(v.health < v.max_health and a.waves.is_empty(), "the wave crosses the gap and hits")
+	for f in p:
+		f.body.queue_free()
+		f.queue_free()
+	# dash slash while moving, ending past the foe
+	p = _pair("katana", 4.0)
+	a = p[0]
+	v = p[1]
+	a.walk(Vector3.FORWARD)
+	check(a.special() == "Dash_Slash", "moving: the special is the dash slash")
+	steps([a, v], 1.0)
+	check(v.health < v.max_health and a.pos.z < v.pos.z, "the dash slash cuts through and ends beyond the foe")
+	for f in p:
+		f.body.queue_free()
+		f.queue_free()
+	# finisher on a weak foe
+	p = _pair("katana", 1.6)
+	a = p[0]
+	v = p[1]
+	v.health = 10.0
+	var fin := [false]
+	a.event.connect(func(k, _f): if k == "finisher": fin[0] = true)
+	check(a.special() == "Sword_Finisher" and fin[0], "weak foe close by: the special is the finisher")
+	steps([a, v], 4.5)
+	check(v.state == "defeated", "the finisher ends the fight")
+	for f in p:
+		f.body.queue_free()
+		f.queue_free()

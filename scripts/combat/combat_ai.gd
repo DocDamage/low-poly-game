@@ -70,12 +70,22 @@ func tick(dt: float) -> void:
 			dir = -to.normalized() * 0.7
 	me.walk(dir * float(role.speed) / float(CombatRules.data().movement.walk_mps), target.pos)
 	# keep a chain going
-	if me.state == "attack" and _chain > 0 and me.time_to_hit() < 0.0:
+	if me.state == "attack" and me._air_target() != null and me.time_to_hit() < 0.0 and me._queued == "":
+		me.press("light")
+	elif me.state == "attack" and _chain > 0 and me.time_to_hit() < 0.0:
 		_chain -= 1
 		me.press("light")
 
 
 func _decide(dist: float, reach: float) -> void:
+	var special := float(role.get("special", 0.0))
+	if me._air_target() != null:
+		me.press("light")          # keep the launched foe in the air
+		return
+	if special > 0.0 and rng.randf() < special:
+		me.press("special")        # far: energy wave; moving: dash; near: launcher; low foe: finisher
+		_plan = "approach"
+		return
 	if dist > reach + 0.4:
 		_plan = "approach" if rng.randf() < 0.55 + float(role.aggression) * 0.45 else "circle"
 		_circle = -1.0 if rng.randf() < 0.5 else 1.0
