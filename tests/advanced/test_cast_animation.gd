@@ -76,6 +76,9 @@ func _init() -> void:
 			a.free()
 	for clip in still_clips:
 		check(false, "%s barely moves from idle" % clip)
-	check(total == 280, "%d kit people" % total)
+	var listed := 0
+	for kit in CastActor.roles().people:
+		listed += CastActor.roles().people[kit].size()
+	check(total == listed and total >= 288, "%d kit people of %d listed" % [total, listed])
 	print(("PASS" if failed == 0 else "FAIL") + " cast animation %d/%d (%d people, %d clip plays)" % [checks - failed, checks, total, clips_checked])
 	quit(1 if failed else 0)

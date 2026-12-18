@@ -219,6 +219,14 @@ func sidestep(side: float) -> void:
 	_play_for(String(cfg().reactions.sidestep_r if side > 0.0 else cfg().reactions.sidestep_l), float(d.sidestep_s))
 
 
+## Learns style id if needed and switches to it (used when a fighter loses or
+## regains their weapon). False when the switch is refused right now.
+func switch_known(id: String) -> bool:
+	if not id in known_styles:
+		known_styles.append(id)
+	return id == style_id or switch_style(id)
+
+
 ## Switches style instantly (a short stance clip), if the style is known.
 func switch_style(id: String) -> bool:
 	if not id in known_styles or id == style_id or not (state == "ready" or state == "guard"):

@@ -173,6 +173,16 @@
 			"Perf_SilverStatue",
 			"Perf_SuperheroCap"
 		],
+		"knights": [
+			"Knight_Crimson_Rose",
+			"Knight_Emerald_Templar",
+			"Knight_Moonlight_Astral",
+			"Knight_Rigged_IK",
+			"Knight_Shadow_Onyx",
+			"Knight_Solaris_Lioness",
+			"Knight_Sunfire_Champion",
+			"Knight_Valkyrie_Azure"
+		],
 		"monster_trucks": [
 			"Cast_Chief_Mechanic",
 			"Cast_Driver_Goliath",

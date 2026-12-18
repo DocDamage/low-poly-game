@@ -270,6 +270,46 @@
    "src": "Hx_exported_model_Sword_Attack",
    "speed": 1.2,
    "limb": "Hand_R"
+  },
+  "SS_Slash_A": {
+   "src": "SS_sword_and_shield_slash",
+   "speed": 1.3,
+   "limb": "Hand_R"
+  },
+  "SS_Slash_C": {
+   "src": "SS_sword_and_shield_slash_3",
+   "speed": 1.3,
+   "limb": "Hand_R"
+  },
+  "SS_Slash_E": {
+   "src": "SS_sword_and_shield_slash_5",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "SS_Attack_A": {
+   "src": "SS_sword_and_shield_attack",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "SS_Attack_B": {
+   "src": "SS_sword_and_shield_attack_2",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "SS_Attack_C": {
+   "src": "SS_sword_and_shield_attack_3",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "SS_Attack_D": {
+   "src": "SS_sword_and_shield_attack_4",
+   "speed": 1.2,
+   "limb": "Hand_R"
+  },
+  "SS_Kick": {
+   "src": "SS_sword_and_shield_kick",
+   "speed": 1.3,
+   "limb": "Calf_R"
   }
  }
 }

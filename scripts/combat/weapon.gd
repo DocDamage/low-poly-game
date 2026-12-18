@@ -15,6 +15,8 @@ const WAVE := Color("8fe8ff")
 
 ## Puts the blades for kind ("katana", "dual" or "") in the body's fists, removing old ones.
 static func equip(joints: Dictionary, kind: String) -> void:
+	if kind == "own":
+		return  # the body already holds its own weapon (a knight's sword)
 	for side in ["Hand_R", "Hand_L"]:
 		var hand: Node3D = joints[side]
 		var old := hand.get_node_or_null("Blade")
@@ -29,13 +31,18 @@ static func equip(joints: Dictionary, kind: String) -> void:
 			(joints.Hand_L as Node3D).add_child(blade(0.7))
 
 
-## Puts an improvised weapon (any model a townsperson carries) in the right
-## fist: its longest side runs along the forearm's forward axis, one end in
-## the fist, the way blade() holds a sword. The copy is named "Blade" so the
-## rest of combat treats it as a held weapon. Returns its length in metres.
-static func mount(joints: Dictionary, model: Node3D) -> float:
-	equip(joints, "")
-	var hand: Node3D = joints.Hand_R
+## Puts an improvised weapon (any model a townsperson carries, or a knight's
+## own sword) in the right fist: its longest side runs along the forearm's
+## forward axis (-Z of the elbow joint), the way blade() holds a sword. The
+## grip is the end nearer the model's own origin (models are built at the hand
+## or the hilt); the far end points out. The copy is named "Blade" so the rest
+## of combat treats it as a held weapon. Returns its length in metres.
+static func mount(joints: Dictionary, model: Node3D, side := "Hand_R") -> float:
+	var hand: Node3D = joints[side]
+	var old := hand.get_node_or_null("Blade")
+	if old:
+		hand.remove_child(old)
+		old.queue_free()
 	var copy := model.duplicate() as Node3D
 	copy.visible = true
 	var box := AABB()
@@ -45,27 +52,76 @@ static func mount(joints: Dictionary, model: Node3D) -> float:
 		var bb: AABB = (Transform3D.IDENTITY if m == copy else _to_root(copy, m)) * m.get_aabb()
 		box = bb if first else box.merge(bb)
 		first = false
-	copy.transform = Transform3D.IDENTITY
 	var size := box.size * model.scale
-	var axis := 0 if size.x >= size.y and size.x >= size.z else (1 if size.y >= size.z else 2)
-	# turn the long axis onto -Z, then slide so its near end sits in the fist
+	var axis := size.max_axis_index()
+	# turn the long axis onto Z
 	var b := Basis.IDENTITY
 	match axis:
 		0: b = Basis(Vector3.UP, PI / 2)
 		1: b = Basis(Vector3.RIGHT, -PI / 2)
-	copy.basis = b.scaled(model.scale)
+	var lo := b * (box.position * model.scale)
+	var hi := b * (box.end * model.scale)
+	var z0 := minf(lo.z, hi.z)
+	var z1 := maxf(lo.z, hi.z)
+	# the grip end is the one nearer the model's origin (z = 0); the rest points to -Z
+	if absf(z0) < absf(z1):
+		b = Basis(Vector3.UP, PI) * b
+		var t := z0
+		z0 = -z1
+		z1 = -t
+		lo = Basis(Vector3.UP, PI) * lo
+		hi = Basis(Vector3.UP, PI) * hi
+	copy.transform = Transform3D(b.scaled(model.scale), Vector3.ZERO)
 	var root := Node3D.new()
 	root.name = "Blade"
 	root.position = FIST
 	root.add_child(copy)
-	var lo := b * (box.position * model.scale)
-	var hi := b * (box.end * model.scale)
-	var near_end := maxf(lo.z, hi.z)
-	var grip := 0.12 * minf(1.0, size[axis])  # hold a little way up the handle
 	var centre := (lo + hi) * 0.5
-	copy.position = Vector3(-centre.x, -centre.y, -(near_end - grip))
+	var grip := 0.12 * minf(1.0, size[axis])  # hold a little way up the handle
+	copy.position = Vector3(-centre.x, -centre.y, -(z1 - grip))
 	hand.add_child(root)
 	return size[axis]
+
+
+## Straps a shield model flat on the outside of a forearm: its thinnest side
+## faces out (the face is the side away from the model's origin, its handle) (+X on the left arm, -X on the right), its longest side runs down
+## the forearm, centred between elbow and fist. Named "Shield".
+static func strap(joints: Dictionary, model: Node3D, side := "Hand_L") -> void:
+	var arm: Node3D = joints[side]
+	var copy := model.duplicate() as Node3D
+	copy.visible = true
+	var box := AABB()
+	var first := true
+	for mi in ([copy] if copy is MeshInstance3D else []) + copy.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		var bb: AABB = (Transform3D.IDENTITY if m == copy else _to_root(copy, m)) * m.get_aabb()
+		box = bb if first else box.merge(bb)
+		first = false
+	var size := box.size * model.scale
+	var thin := size.min_axis_index()
+	var long := size.max_axis_index()
+	var mid := 3 - thin - long
+	# columns: where the model's thin, long and middle axes go (X out, Y down the arm, Z along the fist)
+	var cols := [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]
+	var out := 1.0 if side == "Hand_L" else -1.0
+	# the handle is at the model's origin and the face bulges away from it
+	var face := -1.0 if box.get_center()[thin] < 0.0 else 1.0
+	cols[thin] = Vector3(out * face, 0, 0)
+	cols[long] = Vector3(0, 1, 0)
+	cols[mid] = Vector3(0, 0, 1)
+	var b := Basis(cols[0], cols[1], cols[2])
+	if b.determinant() < 0.0:
+		cols[mid] = -cols[mid]
+		b = Basis(cols[0], cols[1], cols[2])
+	var centre := b * (box.get_center() * model.scale)
+	copy.transform = Transform3D(b.scaled(model.scale), Vector3.ZERO)
+	var root := Node3D.new()
+	root.name = "Shield"
+	root.position = Vector3(out * (0.07 + size[thin] * 0.5), -0.15, 0.0)
+	root.add_child(copy)
+	copy.position = -centre
+	root.set_meta("rest", root.transform)  # where it straps back on (CastActor.give_gear)
+	arm.add_child(root)
 
 
 static func _to_root(root: Node3D, n: Node3D) -> Transform3D:

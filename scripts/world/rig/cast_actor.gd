@@ -119,11 +119,14 @@ func repertoire() -> PackedStringArray:
 ## What this person would fight with: {kind, model, damage, reach}, or {} for
 ## bare hands. In order: the prop in their hands now, a prop their own work
 ## calls for (a garbage driver's bin bag), then a tool the outfit carries in a
-## hand (a dockhand's crowbar, a knight's sword). Carried boxes and baskets
-## are not weapons; data/animation/clip_props.json "weapon" says what is.
+## hand (a wrench, a knight's sword; or any tool at all when the role has
+## "fights_with_own_tool", as the dockhand's cargo hook). Carried boxes and
+## baskets are not weapons; data/animation/clip_props.json "weapon" says what is.
 func weapon_item() -> Dictionary:
 	if _props.is_empty():
 		_props = JSON.parse_string(FileAccess.get_file_as_string(PROPS))
+	if elbows.size() > 0 and Weapon.holding(elbows[0]):
+		return {"kind": "own_blade", "model": null, "damage": 1.0, "reach": 0.0}  # a sword built into the model (the knights)
 	var kinds: Array = []
 	if prop:
 		kinds.append(String(prop.get_meta("kind", "")))
@@ -147,16 +150,48 @@ func weapon_item() -> Dictionary:
 		var length: float = sides[2]
 		var width: float = maxf(0.001, sides[1])
 		# long and thin: a baton or a sword, not a clipboard or a bag
-		if length >= float(tool_rule.get("min_length", 0.2)) and length / width >= float(tool_rule.get("min_slender", 2.0)):
+		if bool(role.get("fights_with_own_tool", false)) or (length >= float(tool_rule.get("min_length", 0.2)) and length / width >= float(tool_rule.get("min_slender", 2.0))):
 			return {"kind": "own_tool", "model": own, "damage": float(tool_rule.get("damage", 1.2)),
 				"reach": minf(float(tool_rule.get("max_reach", 0.7)), length * float(tool_rule.get("reach_per_m", 0.6)))}
 	return {}
 
 
+## Takes this person's own weapon and shield off (the knights' sword and
+## shield): returns {"Blade": node, "Shield": node} for whichever they had,
+## detached and still in world position, for the caller to drop, hang up or
+## hand to someone. With them gone the person fights bare-handed.
+func remove_gear() -> Dictionary:
+	var out := {}
+	for pair in [[elbows[0], "Blade"], [elbows[1], "Shield"]]:
+		var hand: Node3D = pair[0]
+		var g := hand.get_node_or_null(String(pair[1])) as Node3D if hand else null
+		if g:
+			var at := g.global_transform if g.is_inside_tree() else g.transform
+			hand.remove_child(g)
+			g.transform = at
+			out[pair[1]] = g
+	if fighter and not out.is_empty():
+		fighter.switch_known("street")
+	return out
+
+
+## Puts a weapon ("Blade") and/or shield back: gear as remove_gear returned it.
+func give_gear(gear: Dictionary) -> void:
+	for key in gear:
+		var hand: Node3D = elbows[0] if key == "Blade" else elbows[1]
+		var g: Node3D = gear[key]
+		if g.get_parent():
+			g.get_parent().remove_child(g)
+		hand.add_child(g)
+		g.transform = Transform3D(Basis.IDENTITY, Weapon.FIST) if key == "Blade" else g.get_meta("rest", g.transform)
+	if fighter and role.has("fight_style"):
+		fighter.switch_known(String(role.fight_style))
+
+
 ## The fighting style this person uses: the role's "fight_style" if it has one,
 ## else "improvised" when they have something to swing, else "street".
 func fight_style() -> String:
-	if role.has("fight_style"):
+	if role.has("fight_style") and (elbows.is_empty() or Weapon.holding(elbows[0])):
 		return String(role.fight_style)
 	return "improvised" if not weapon_item().is_empty() else "street"
 
@@ -179,7 +214,7 @@ func to_fighter(at := Vector3.ZERO, yaw := 0.0, seed_value := 1) -> Fighter:
 	add_child(fighter)
 	fighter.display_name = who
 	fighter.setup(self, style, at, yaw, seed_value)
-	if style == "improvised" and not w.is_empty():
+	if style == "improvised" and not w.is_empty() and w.model != null:
 		Weapon.mount(fighter.motion.joints, w.model)
 		fighter.damage_scale = w.damage
 		fighter.reach_bonus = w.reach

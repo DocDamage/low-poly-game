@@ -269,8 +269,12 @@ def limbs(m, coll, tag, cfg, sleeve, parts):
         if cfg.get("garters"):
             m.band(-.02, .078, .082, .025, INK, n=12)
         m.oval(0, 0, -.281, .05, .059, .08, cfg.get("glove", SKIN), n=9, m=5)
-        held(m, cfg.get("prop"), s)
         parts["Hand_" + L] = m.build_mesh(f"{tag}_Hand_{L}", coll)
+        # what they carry is its own mesh ("Prop" in the game), so it can be
+        # hidden, swapped or swung as a weapon apart from the hand
+        held(m, cfg.get("prop"), s)
+        if m.faces:
+            m.build_mesh(f"{tag}_Prop", coll).parent = parts["Hand_" + L]
         if lady:
             m.lathe([(.05, .095, .105), (-.22, .085, .092), (-.376, .07, .076)], STOCKING, 12)
         elif cfg.get("knickers"):                          # plus fours, full at the knee

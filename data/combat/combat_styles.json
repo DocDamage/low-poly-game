@@ -11,7 +11,8 @@
   "Fx_ moves are cut from licensed Mixamo/Fab animations (data/combat/imported_moves.json, tools/animation/cut_combat_clips.gd); hit_at is measured from the clip (data/combat/imported_moves_report.json).",
   "arena: the Iron Rope Gym ladder. Fees and prizes in dollars. The sword trainers stand in for the Edo district masters until that district is built.",
   "Sword moves: juggle = launches the foe on its path for air_s seconds; air = strikes a launched foe (slam ends the juggle); dash_m = metres covered between dash_from and dash_to of the clip, hitting anyone along the line; wave = an energy projectile; finisher = cinematic kill when the foe is low.",
-  "improvised: townsfolk fighting with what they carry (CastActor.to_fighter); weapon 'held' mounts their own item, whose damage and reach come from clip_props.json 'weapon'."
+  "improvised: townsfolk fighting with what they carry (CastActor.to_fighter); weapon 'held' mounts their own item, whose damage and reach come from clip_props.json 'weapon'.",
+  "sword_shield: the KnightRig knights' style; weapon 'own' keeps the sword and shield their model already holds. Moves cut from the owner's sword-and-shield pack (SS_)."
  ],
  "health": {
   "max": 100.0,
@@ -911,12 +912,13 @@
    "stagger": 0.3
   },
   "Hx_Club_C": {
-   "damage": 15,
+   "damage": 17,
    "reach": 1.4,
    "hit_at": 0.55,
    "arc": 50,
    "stagger": 0.6,
-   "heavy": true
+   "heavy": true,
+   "knockdown": true
   },
   "Hx_Overhead": {
    "damage": 18,
@@ -926,6 +928,66 @@
    "stagger": 0.7,
    "heavy": true,
    "knockdown": true
+  },
+  "SS_Slash_A": {
+   "damage": 9,
+   "reach": 1.6,
+   "hit_at": 0.54,
+   "arc": 60,
+   "stagger": 0.35
+  },
+  "SS_Slash_C": {
+   "damage": 9,
+   "reach": 1.6,
+   "hit_at": 0.4,
+   "arc": 60,
+   "stagger": 0.35
+  },
+  "SS_Attack_A": {
+   "damage": 10,
+   "reach": 1.7,
+   "hit_at": 0.38,
+   "arc": 45,
+   "stagger": 0.35
+  },
+  "SS_Attack_C": {
+   "damage": 10,
+   "reach": 1.8,
+   "hit_at": 0.33,
+   "arc": 35,
+   "stagger": 0.4
+  },
+  "SS_Attack_B": {
+   "damage": 18,
+   "reach": 1.7,
+   "hit_at": 0.51,
+   "arc": 50,
+   "stagger": 0.7,
+   "heavy": true
+  },
+  "SS_Attack_D": {
+   "damage": 20,
+   "reach": 1.7,
+   "hit_at": 0.5,
+   "arc": 45,
+   "stagger": 0.7,
+   "heavy": true,
+   "knockdown": true
+  },
+  "SS_Slash_E": {
+   "damage": 19,
+   "reach": 1.7,
+   "hit_at": 0.71,
+   "arc": 70,
+   "stagger": 0.7,
+   "heavy": true
+  },
+  "SS_Kick": {
+   "damage": 8,
+   "reach": 1.3,
+   "hit_at": 0.54,
+   "arc": 45,
+   "stagger": 0.6
   }
  },
  "styles": {
@@ -1082,14 +1144,34 @@
     "Hx_Stab"
    ],
    "heavy": [
-    "Hx_Club_C",
-    "Hx_Overhead"
+    "SS_Attack_D"
    ],
    "grab": "Throw_Shoulder",
    "counter": "Hx_Club_B",
    "block": "Block_High",
    "parry": "Parry",
    "parry_bonus_s": 0.0
+  },
+  "sword_shield": {
+   "name": "Sword & Shield",
+   "weapon": "own",
+   "stance": "SS_sword_and_shield_idle",
+   "light": [
+    "SS_Slash_A",
+    "SS_Slash_C",
+    "SS_Attack_A",
+    "SS_Attack_C"
+   ],
+   "heavy": [
+    "SS_Attack_B",
+    "SS_Attack_D",
+    "SS_Slash_E"
+   ],
+   "grab": "Throw_Shoulder",
+   "counter": "SS_Kick",
+   "block": "SS_sword_and_shield_block",
+   "parry": "Parry",
+   "parry_bonus_s": 0.08
   }
  },
  "specials": {

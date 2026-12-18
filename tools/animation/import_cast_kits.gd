@@ -22,6 +22,12 @@ func _init() -> void:
 	var failed := 0
 	var roster := {}
 	for kit in cfg.kits:
+		if cfg.kits[kit].has("skinned"):
+			var made := _skinned_kit(String(kit), cfg.kits[kit].skinned)
+			if made.is_empty():
+				failed += 1
+			roster[kit] = made
+			continue
 		var src := ProjectSettings.globalize_path("res://" + String(cfg.kits[kit].source))
 		if not FileAccess.file_exists(src):
 			print("MISSING ", kit, " ", src)
@@ -71,6 +77,91 @@ func _init() -> void:
 	f.store_string(JSON.stringify({"notes": "Written by tools/animation/import_cast_kits.gd: the people in each imported kit.", "kits": roster}, "\t"))
 	f.close()
 	quit(1 if failed else 0)
+
+
+## A kit of skinned models (one mesh on an 11-bone skeleton each, as
+## tools/blender/KnightRig): each person gets plain joints standing where the
+## bones rest (no rotation, like the jointed kits), the model as "Skin", and a
+## SkinDriver that copies the joints' pose onto the bones. Their own bone
+## attachments (a sword, a shield) become Grip_L / Grip_R. Returns the names.
+func _skinned_kit(kit: String, sources: Array) -> Array:
+	var pack := Node3D.new()
+	pack.name = kit
+	var names: Array = []
+	for rel in sources:
+		var src := ProjectSettings.globalize_path("res://" + String(rel))
+		var doc := GLTFDocument.new()
+		var state := GLTFState.new()
+		if not FileAccess.file_exists(src) or doc.append_from_file(src, state) != OK:
+			print("FAIL load ", kit, " ", rel)
+			continue
+		var scene := doc.generate_scene(state)
+		var skel := scene.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+		var who := String(rel).get_file().get_basename()
+		var body := Node3D.new()
+		body.name = who
+		pack.add_child(body)
+		var made := {}
+		for b in skel.get_bone_count():
+			var j := Node3D.new()
+			j.name = skel.get_bone_name(b)
+			var p := skel.get_bone_parent(b)
+			var at := skel.get_bone_global_rest(b).origin
+			if p < 0:
+				body.add_child(j)
+				j.position = at
+			else:
+				(made[p] as Node3D).add_child(j)
+				j.position = at - skel.get_bone_global_rest(p).origin
+			made[b] = j
+		for ap in scene.find_children("*", "AnimationPlayer", true, false):
+			ap.get_parent().remove_child(ap)
+			ap.free()
+		for att: BoneAttachment3D in scene.find_children("*", "BoneAttachment3D", true, false):
+			att.name = "Grip_" + att.bone_name.right(1)
+		# some exports lose the link between a material and the vertex colours
+		for m: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
+			for i in m.mesh.get_surface_count():
+				var mat := m.get_active_material(i) as BaseMaterial3D
+				var arr := m.mesh.surface_get_arrays(i)
+				if mat and not mat.vertex_color_use_as_albedo and arr[Mesh.ARRAY_COLOR] != null and (arr[Mesh.ARRAY_COLOR] as PackedColorArray).size() > 0:
+					mat = mat.duplicate()
+					mat.vertex_color_use_as_albedo = true
+					m.mesh.surface_set_material(i, mat)
+		# a sword goes in the right fist along the forearm, as the game holds every
+		# blade (Weapon.mount), so the clips swing it true
+		var grip_r := scene.find_child("Grip_R", true, false)
+		if grip_r and grip_r.get_child_count() > 0:
+			var sword := grip_r.get_child(0) as Node3D
+			Weapon.mount({"Hand_R": body.find_child("Hand_R", true, false)}, sword)
+			grip_r.remove_child(sword)
+			sword.free()
+		var grip_l := scene.find_child("Grip_L", true, false)
+		if grip_l and grip_l.get_child_count() > 0:
+			var shield := grip_l.get_child(0) as Node3D
+			Weapon.strap({"Hand_L": body.find_child("Hand_L", true, false)}, shield)
+			grip_l.remove_child(shield)
+			shield.free()
+		scene.name = "Skin"
+		body.add_child(scene)
+		var drv := SkinDriver.new()
+		drv.name = "SkinDriver"
+		body.add_child(drv)
+		drv.joints_root = drv.get_path_to(body)
+		drv.skeleton_path = drv.get_path_to(skel)
+		var missing := JOINTS.filter(func(n): return body.find_child(n, true, false) == null)
+		if missing.size() > 0:
+			print("WARN ", kit, "/", who, " lacks ", missing)
+		names.append(who)
+	for n in pack.get_children():
+		_own(n, pack)
+	var packed := PackedScene.new()
+	var err := packed.pack(pack)
+	if err == OK:
+		err = ResourceSaver.save(packed, OUT + kit + ".scn", ResourceSaver.FLAG_COMPRESS)
+	print("%s %s: %d people (skinned)" % ["OK" if err == OK else "FAIL", kit, names.size()])
+	pack.free()
+	return names if err == OK else []
 
 
 ## The kits write palette slots into vertex colours (alpha < 0.5: red*10 is the slot,

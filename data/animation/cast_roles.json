@@ -2,7 +2,8 @@
  "notes": [
   "Which clips each kind of person plays (data/animation/humanoid_clips.json), and the role of every imported cast-kit person.",
   "gait = how they walk; work = their job or activity loops; alt = occasional variations; idle/social/react = standing about, talking, startled; sit = seated versions.",
-  "Hx_exported_model_* clips come from the owner's Human Animations/exported-model.fbx (data/animation/imported_clips.json)."
+  "Hx_exported_model_* clips come from the owner's Human Animations/exported-model.fbx (data/animation/imported_clips.json).",
+  "sworn_knight: the KnightRig knights (skinned, own sword and shield): the owner's sword-and-shield pack (SS_) for walking, idles, drills and reactions; fights in sword_shield."
  ],
  "common": {
   "transitions": [
@@ -2861,7 +2862,8 @@
     "Startle_Jump",
     "Cower",
     "Look_Around"
-   ]
+   ],
+   "fights_with_own_tool": true
   },
   "astronomer": {
    "gait": "Walk",
@@ -7034,6 +7036,50 @@
     "Look_Around"
    ],
    "note": "The game's own street people and the player (scripts/world/resident.gd): their gestures photo, spell, fish, wave, reach and water map onto these clips."
+  },
+  "sworn_knight": {
+   "gait": "SS_sword_and_shield_walk",
+   "work": [
+    "SS_sword_and_shield_slash",
+    "SS_sword_and_shield_slash_2",
+    "SS_sword_and_shield_slash_3",
+    "SS_sword_and_shield_attack",
+    "SS_sword_and_shield_attack_2",
+    "SS_sword_and_shield_block",
+    "SS_sword_and_shield_kick"
+   ],
+   "alt": [
+    "SS_sword_and_shield_power_up",
+    "SS_sword_and_shield_block_idle",
+    "SS_sword_and_shield_turn",
+    "SS_sword_and_shield_crouch_block_idle",
+    "Sword_Salute",
+    "Bow_Courtly"
+   ],
+   "idle": [
+    "SS_sword_and_shield_idle",
+    "SS_sword_and_shield_idle_2",
+    "SS_sword_and_shield_idle_3",
+    "SS_sword_and_shield_idle_4"
+   ],
+   "social": [
+    "Talk_Calm",
+    "Talk_Animated",
+    "Nod",
+    "Laugh",
+    "Wave",
+    "Point",
+    "Shrug",
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
+   ],
+   "react": [
+    "SS_sword_and_shield_impact",
+    "SS_sword_and_shield_impact_2",
+    "SS_sword_and_shield_impact_3"
+   ],
+   "fight_style": "sword_shield"
   }
  },
  "people": {
@@ -7352,6 +7398,16 @@
    "Char_Prison_Doctor_MedBay": "prison_doctor",
    "Char_Riot_Guard_Officer": "riot_officer",
    "Char_Warden_Vance": "warden"
+  },
+  "knights": {
+   "Knight_Crimson_Rose": "sworn_knight",
+   "Knight_Emerald_Templar": "sworn_knight",
+   "Knight_Moonlight_Astral": "sworn_knight",
+   "Knight_Rigged_IK": "sworn_knight",
+   "Knight_Shadow_Onyx": "sworn_knight",
+   "Knight_Solaris_Lioness": "sworn_knight",
+   "Knight_Sunfire_Champion": "sworn_knight",
+   "Knight_Valkyrie_Azure": "sworn_knight"
   }
  }
 }
