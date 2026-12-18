@@ -1,0 +1,14 @@
+{
+  "id": "pump_room_wing",
+  "name": "Pump Room diggings",
+  "space": "cave chart coordinates (scripts/expedition/cave_chart.gd), metres",
+  "joins": "pump_room",
+  "gate": [650.0, -55.0, 655.0],
+  "gate_facing": [0.0, 0.0, 1.0],
+  "bounds": {"min": [625.0, -75.0, 668.0], "size": [50.0, 30.0, 50.0]},
+  "keep_clear": 6.0,
+  "voxel_size": 1.0,
+  "dig_radius": {"min": 0.25, "max": 2.0},
+  "cooldown_ms": 250,
+  "notes": "South of the Pump Room, away from its three passages (Old Quarry to the east, Brine Lake to the north, Iron Chute to the south-west). The wing is a separate volume reached through a gate; it never overlays the authored cave. tests/advanced/test_voxel_wing.gd checks the bounds against every chamber and passage."
+}

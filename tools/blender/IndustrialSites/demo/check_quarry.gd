@@ -120,6 +120,11 @@ func faults(w: Node3D) -> void:
 	w.sys.pitwork.blast()
 	await c.wait(6.0)
 	c.expect("blast throws rock", c.heard.has("blasted"))
+	for k in 70:
+		w.sys.pitwork.throw("boulder_granite_2", Vector3(236, -110, -100) + Vector3(k % 7, k / 7, 0) * 3.0)
+	await c.wait(.2)
+	var live: int = w.sys.pitwork.loose.filter(is_instance_valid).size()
+	c.expect("loose boulders stay capped at %d (live %d)" % [w.sys.pitwork.LOOSE_LIMIT, live], live <= w.sys.pitwork.LOOSE_LIMIT)
 	for k in ["slide", "breakdown", "outage"]:
 		w.sys.events.start(k)
 		await c.wait(.4)

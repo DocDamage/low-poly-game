@@ -7,6 +7,8 @@ var trucks := []
 var blocked := Vector3.INF                                  # a rockslide on the road stops traffic here
 var charge := false
 var blown := 0
+const LOOSE_LIMIT := 64                                    # live boulders; the oldest settles out first
+var loose: Array[RigidBody3D] = []
 
 
 func _ready() -> void:
@@ -125,5 +127,10 @@ func throw(asset: String, at: Vector3, v := Vector3.ZERO) -> RigidBody3D:
 	b.angular_velocity = Vector3(randf(), randf(), randf()) * 3
 	b.collision_layer = 4
 	b.collision_mask = 5
+	b.continuous_cd = true
 	add_child(b)
+	loose = loose.filter(is_instance_valid)
+	loose.append(b)
+	while loose.size() > LOOSE_LIMIT:
+		loose.pop_front().queue_free()
 	return b

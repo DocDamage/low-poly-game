@@ -78,9 +78,15 @@ The owner's 4.7.2 release export template had been truncated by an interrupted d
 
 Not assessed: the editor place/pick/undo flow across all six maps, Story and Citizen session preservation, and frame-time benchmarks of the plan's drive scenarios.
 
+## Owner-chosen sites (2026-12-17)
+
+- **Landscape.** `tools/terrain/coastal_landscape.py` writes an original procedural height map (seed 1928) into `build/Examples/NewAvalon.world.json`: a low ridge along the north (up to 37 m), pine hills on the outer west and east, and dunes behind the beaches. Every placed object, street path, site, district centre and position written in the scripts is protected (0 m, blending up over 170 m), water stays at 0 m, and slopes are limited to 18 %. It refuses to overwrite a world whose terrain is not flat. New games get it. Existing Story saves keep their own flat terrain, because saves are not rewritten. Test: `tests/advanced/test_coastal_landscape.gd` (7/7). Screenshot: `production/qa/evidence/landscape_north_ridge.png`. `tools/avalon_layout.py` still passes. So do the expedition, parkour, secrets, swimming and terrain tests.
+- **Physics zone.** The Ironridge quarry demo already runs Jolt boulders on layer 3 with mask 1+3, the same layers as `physics_zone.gd`. Live boulders are now capped at 64 (`pitwork.gd LOOSE_LIMIT`, oldest freed first, continuous collision on), and `events.gd` guards boulders already freed. `check_quarry.gd` adds "loose boulders stay capped at 64".
+- **Voxel wing.** `data/advanced/voxel_wing.json`: a 50 × 30 × 50 m box south of the Pump Room, at least 6 m clear of every chamber and passage, with its gate on the Pump Room wall. Test: `tests/advanced/test_voxel_wing.gd` (27/27).
+
 ## What is left, and who it waits on
 
 1. **Art (a person, in desktop tools):** author the 12 Material Maker graphs and export them in the GUI (headless export crashes here), and author the Effekseer effects.
-2. **Owner choices:** the first physics-zone site (Colossus or IndustrialSites quarry) and its rectangle; the Terrain3D production patch rectangle (West Rock or outer Emerald Basin); the voxel pit location and its protected boxes.
+2. **Owner choices (decided 2026-12-17):** physics zone = IndustrialSites quarry (Ironridge demo); landscape = an original coastal island across New Avalon's empty land; voxel pit = a side wing south of the cave's Pump Room. What was built for each is under "Owner-chosen sites" below. Still to do: the in-city quarry venue, the Terrain3D display patch over the new hills, and the playable wing (the voxel extension in the game's addons, a gate in the cave mesh and a CharacterBody controller for the wing).
 4. **Interactive:** run `/adopt`, `/project-stage-detect` and `/next-step` in a `claude` session at the repo root. Take the frame-time benchmarks (the downtown, snow, harbor and similar drives need a player at the wheel; this machine is the plan's RTX 3060 target). Play through the editor and the Story and Citizen sessions.
 5. **Pre-existing failures to fix separately:** `check_story.py` timing out on `test_story_activities` (90 s limit), `test_road_sculpt` ([bend] stops after 18 checks), `test_motor_world` (`animal.gd:36`), the IndustrialSites quarry mission "Two overdue below".

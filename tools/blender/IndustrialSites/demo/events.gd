@@ -97,7 +97,8 @@ func end() -> void:
 			world.sys.uses.drop(k)
 	keep = []
 	for r in rocks:
-		r.queue_free()
+		if is_instance_valid(r):
+			r.queue_free()
 	rocks = []
 	if world.sys.has("pitwork"):
 		world.sys.pitwork.blocked = Vector3.INF

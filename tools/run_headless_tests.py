@@ -19,7 +19,8 @@ import subprocess
 import sys
 import tempfile
 
-ADVANCED = ["tests/advanced/test_advanced_foundation.gd", "tests/advanced/test_material_names.gd"]
+ADVANCED = ["tests/advanced/test_advanced_foundation.gd", "tests/advanced/test_material_names.gd",
+            "tests/advanced/test_coastal_landscape.gd", "tests/advanced/test_voxel_wing.gd"]
 SANDBOXED = re.compile(r"--out")
 
 
