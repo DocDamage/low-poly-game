@@ -3,7 +3,9 @@
   "Props a townsperson holds while a clip plays (scripts/world/rig/cast_actor.gd). Per clip: the default prop and role overrides.",
   "Props are built from simple shapes in CastActor._make_prop and hang off the Chest joint, held in front of the body (forward is -Z).",
   "joint: the body joint the prop hangs off (Chest, or Hand_R/Hand_L = the forearm, fist at (0,-0.25,0)); rot: degrees.",
-  "hold: both = between the fists, square to the body; upright = at one fist (along 0 right, 1 left), square to the body; line = along the right->left fist line. at/rot are offsets in that frame."
+  "hold: both = between the fists, square to the body; upright = at one fist (along 0 right, 1 left), square to the body; line = along the right->left fist line. at/rot are offsets in that frame.",
+  "grips: where each fist goes on the prop (prop model space, x = the holder's right). The arms are bent onto them every frame (CastActor._reach, two-bone IK).",
+  "scale: size of the model (carried props are 0.72 to suit the townsfolk's proportions); grips are in the unscaled holder frame."
  ],
  "clips": {
   "Hx_exported_model_Walk_Carry": {
@@ -95,10 +97,23 @@
    "color": "8a6038",
    "at": [
     0,
-    0.12,
-    0.1
+    0.096,
+    0.06
    ],
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.139104,
+     -0.06,
+     -0.02
+    ],
+    "L": [
+     -0.139104,
+     -0.06,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "parcel": {
    "shape": "box",
@@ -110,10 +125,23 @@
    "color": "b98d5a",
    "at": [
     0,
-    0.1,
-    0.1
+    0.08000000000000002,
+    0.06
    ],
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.119232,
+     -0.06,
+     -0.02
+    ],
+    "L": [
+     -0.119232,
+     -0.06,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "basket": {
    "shape": "cylinder",
@@ -125,11 +153,24 @@
    "color": "a87b3c",
    "at": [
     0,
-    0.06,
-    0.1
+    0.048,
+    0.06
    ],
    "fill": "4f8a32",
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.12585600000000002,
+     -0.06,
+     -0.02
+    ],
+    "L": [
+     -0.12585600000000002,
+     -0.06,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "tray": {
    "shape": "box",
@@ -141,11 +182,24 @@
    "color": "c9c9c9",
    "at": [
     0,
-    0.03,
-    0.1
+    0.024,
+    0.06
    ],
    "fill": "d9883a",
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.145728,
+     -0.01,
+     -0.02
+    ],
+    "L": [
+     -0.145728,
+     -0.01,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "bin_bag": {
    "shape": "sphere",
@@ -157,10 +211,23 @@
    "color": "1f2226",
    "at": [
     0,
-    0.12,
-    0.1
+    0.096,
+    0.06
    ],
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.09936,
+     -0.06,
+     -0.02
+    ],
+    "L": [
+     -0.09936,
+     -0.06,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "scrap": {
    "shape": "box",
@@ -172,10 +239,23 @@
    "color": "6d7278",
    "at": [
     0,
-    0.06,
-    0.1
+    0.048,
+    0.06
    ],
-   "hold": "both"
+   "hold": "both",
+   "grips": {
+    "R": [
+     0.145728,
+     -0.06,
+     -0.02
+    ],
+    "L": [
+     -0.145728,
+     -0.06,
+     -0.02
+    ]
+   },
+   "scale": 0.72
   },
   "rifle": {
    "shape": "box",
@@ -196,7 +276,19 @@
     0,
     0,
     0
-   ]
+   ],
+   "grips": {
+    "R": [
+     0,
+     -0.08,
+     0.1
+    ],
+    "L": [
+     0,
+     -0.03,
+     -0.22
+    ]
+   }
   },
   "pistol": {
    "shape": "box",

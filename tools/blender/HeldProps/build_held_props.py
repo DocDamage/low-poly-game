@@ -126,10 +126,15 @@ for i, (x, y, c) in enumerate(((-0.12, -0.05, "d9883a"), (0.0, 0.06, "c23b2a"), 
     p.append(ball(0.04, (x, y, 0.05), mat(c), scale=(1, 1, 0.6)))
 join("tray", p)
 
-bag = mat("1f2226", 0.35)
-join("bin_bag", [ball(0.19, (0, 0, -0.01), bag, scale=(1, 0.8, 0.9), sub=2),
-                 ball(0.06, (0, 0, 0.17), bag, scale=(1, 1, 1.4)),
-                 ball(0.035, (0.04, 0, 0.24), bag, scale=(1.6, 0.6, 0.6))])
+bag = mat("2a2e33", 0.3)
+# a lumpy sack of rubbish tied at the top, not a round ball
+join("bin_bag", [ball(0.16, (0, 0, -0.04), bag, scale=(1.15, 0.85, 0.95), sub=1),
+                 ball(0.11, (0.07, 0.03, 0.06), bag, scale=(1, 0.9, 1), sub=1),
+                 ball(0.1, (-0.08, -0.03, 0.05), bag, scale=(1, 0.9, 1), sub=1),
+                 cyl(0.035, 0.1, (0, 0, 0.16), bag, verts=6, r2=0.02),
+                 ball(0.03, (0.05, 0, 0.22), bag, scale=(1.8, 0.5, 0.7)),
+                 ball(0.03, (-0.05, 0, 0.22), bag, scale=(1.8, 0.5, 0.7)),
+                 box((0.08, 0.002, 0.03), (0.1, -0.135, -0.02), mat("e3c34a"), 0)])
 
 rust, grey = mat("8a5a3a", 0.9, 0.3), mat("6d7278", 0.6, 0.7)
 join("scrap", [box((0.46, 0.24, 0.03), (0, 0, -0.06), grey, 0.002, rot=(0, 0.08, 0.05)),

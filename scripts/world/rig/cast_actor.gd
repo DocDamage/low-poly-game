@@ -75,6 +75,8 @@ func _setup(p_role: String) -> void:
 	body.add_child(player)
 	player.root_node = NodePath("..")
 	player.add_animation_library("", ClipLibrary.library())
+	# run after the AnimationPlayer so the hand IK lands on top of the clip's pose
+	process_priority = 100
 	player.animation_finished.connect(func(_n): hold = 0.0)
 	_next()
 
@@ -182,7 +184,10 @@ func _hold_prop(clip: String) -> void:
 		prop.name = "Held"
 		prop.set_meta("hold", String(spec_p.hold))
 		prop.set_meta("along", float(spec_p.get("along", 0.5)))
-		prop.add_child(_model_prop(want, spec_p))
+		var model := _model_prop(want, spec_p)
+		model.name = "Model"
+		prop.add_child(model)
+		prop.set_meta("grips", spec_p.get("grips", {}))
 		add_child(prop)
 	else:
 		var joint := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
@@ -223,6 +228,47 @@ func _follow_hands() -> void:
 		var d := (l - r).normalized()
 		b = Basis.looking_at(d, up if absf(d.dot(up)) < 0.95 else global_transform.basis.z)
 	prop.global_transform = Transform3D(b, at)
+	var grips: Dictionary = prop.get_meta("grips", {})
+	var model := prop.get_node_or_null("Model") as Node3D
+	if model:
+		var frame := Transform3D(model.global_basis.orthonormalized(), model.global_position)
+		for side in grips:
+			var g: Array = grips[side]
+			_reach(String(side), frame * Vector3(g[0], g[1], g[2]))
+
+
+## Two-bone IK: bends one arm (Arm_<side> shoulder, Hand_<side> elbow) so its
+## fist lands on target (world), keeping the clip's elbow direction as the pole.
+func _reach(side: String, target: Vector3) -> void:
+	var arm := body.find_child("Arm_" + side, true, false) as Node3D
+	var fore := body.find_child("Hand_" + side, true, false) as Node3D
+	if arm == null or fore == null:
+		return
+	var sh := arm.global_position
+	var el := fore.global_position
+	var fist := fore.global_transform * Vector3(0, -0.25, 0)
+	var l1 := sh.distance_to(el)
+	var l2 := el.distance_to(fist)
+	var to := target - sh
+	var d := clampf(to.length(), absf(l1 - l2) + 0.001, l1 + l2 - 0.001)
+	if to.length() < 0.001:
+		return
+	var dir := to.normalized()
+	var pole := (el - sh) - dir * (el - sh).dot(dir)
+	if pole.length() < 0.001:
+		pole = -global_transform.basis.z
+	pole = pole.normalized()
+	var a := (l1 * l1 - l2 * l2 + d * d) / (2.0 * d)
+	var h := sqrt(maxf(0.0, l1 * l1 - a * a))
+	var el2 := sh + dir * a + pole * h
+	var q1 := Quaternion((el - sh).normalized(), (el2 - sh).normalized())
+	arm.global_basis = Basis(q1) * arm.global_basis
+	fist = fore.global_transform * Vector3(0, -0.25, 0)
+	var e := fore.global_position
+	var want := sh + dir * d
+	if (fist - e).length() > 0.001 and (want - e).length() > 0.001:
+		var q2 := Quaternion((fist - e).normalized(), (want - e).normalized())
+		fore.global_basis = Basis(q2) * fore.global_basis
 
 
 ## The modelled prop, placed where the spec says; simple shapes if there is no model.
@@ -239,6 +285,7 @@ static func _model_prop(kind: String, p: Dictionary) -> Node3D:
 		root.rotation_degrees = Vector3(p.rot[0], p.rot[1], p.rot[2])
 	var m := src.duplicate() as Node3D
 	m.transform = Transform3D.IDENTITY
+	m.scale = Vector3.ONE * float(p.get("scale", 1.0))
 	root.add_child(m)
 	return root
 
