@@ -30,6 +30,7 @@ from avalon_world_kit import (
 
 # extra turn for the knight armour about the vertical axis (drawn facing +Y, as the face is)
 KNIGHT_TURN = 0.0
+SWORD_TIP = 0.6  # radians the hanging sword leans from straight down
 
 HERE = wk.kit.HERE = Path(__file__).resolve().parent
 
@@ -274,6 +275,11 @@ def build_castle_cast(coll, origin=(0.0, 0.0, 0.0), showcase=False):
             p_obj = pb.build_mesh(f"{cid}_Prop", coll)
             p_obj.parent = parts["Hand_R"]
             p_obj.location = (0.0, 0.06, -0.02)
+            if prop == "sword":
+                # the Hand part is the forearm, its origin the elbow: grip the sword in
+                # the fist and let it hang point-down, tipped a little forward
+                p_obj.location = (0.0, 0.0, -0.31)
+                p_obj.rotation_euler.x = pi + SWORD_TIP
 
         pal = {
             SKIN: spec["skin"], HAIR: spec["hair"], COAT: spec["coat"],
