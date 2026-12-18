@@ -215,6 +215,36 @@
    "speed": 1.14,
    "layer": "motion",
    "keep_end": true
+  },
+  "Hx_Jab": {
+   "src": "Hx_exported_model_Punch_Jab",
+   "speed": 1.8,
+   "limb": "Hand_L"
+  },
+  "Hx_Cross": {
+   "src": "Hx_exported_model_Punch_Cross",
+   "speed": 1.8,
+   "limb": "Hand_R"
+  },
+  "Hx_Kick_Front": {
+   "src": "Hx_exported_model_Kick_Front",
+   "speed": 1.5,
+   "limb": "Calf_L"
+  },
+  "Hx_Kick_Side": {
+   "src": "Hx_exported_model_Kick_Side",
+   "speed": 1.5,
+   "limb": "Calf_R"
+  },
+  "Hx_Kick_Roundhouse": {
+   "src": "Hx_exported_model_Kick_Roundhouse",
+   "speed": 1.5,
+   "limb": "Calf_L"
+  },
+  "Hx_Kick_Spin": {
+   "src": "Hx_exported_model_Kick_Spin",
+   "speed": 1.4,
+   "limb": "Calf_L"
   }
  }
 }

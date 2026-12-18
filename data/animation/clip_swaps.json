@@ -21,6 +21,7 @@
   "Hurt_Back": "Mv_Hurt_Back",
   "Hurt_Left": "Mv_Hurt_Left",
   "Hurt_Right": "Mv_Hurt_Right",
-  "Stagger": "Mv_Stagger"
+  "Stagger": "Mv_Stagger",
+  "Stance_Boxing": "Hx_exported_model_Fighting_Idle"
  }
 }
