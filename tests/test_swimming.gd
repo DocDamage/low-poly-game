@@ -31,13 +31,15 @@ class TestWorld:
 class Actor extends Node3D:
 	var hips := Node3D.new()
 	var head := Node3D.new()
+	var chest := Node3D.new()
 	var arms := []
 	var elbows := []
 	var thighs := []
 	var shins := []
 	func _init():
 		add_child(hips)
-		add_child(head)
+		hips.add_child(chest)
+		chest.add_child(head)
 		for pair in [arms, elbows, thighs, shins]:
 			for i in 2:
 				var limb := Node3D.new()
@@ -171,6 +173,7 @@ func viewpoint():
 	cam.third_person = true
 	swim.camera(cam, .016, Basis.IDENTITY)
 	check(avatar.visible and lens.global_position.y < scene.water.level(), "third person underwater")
+	for i in 30: swim.camera(cam, .016, Basis.IDENTITY)   # the body blends into the swim clip
 	check(avatar.hips.rotation.x < -1., "swimming pose")
 	travel(3., Vector3.ZERO, false, true)
 	swim.camera(cam, .016, Basis.IDENTITY)

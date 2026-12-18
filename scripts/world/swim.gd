@@ -17,6 +17,7 @@ var recovering := false
 var _vertical := 0.
 var _phase := 0.
 var _wake := 0.
+var _sprint := false
 var _veil: MeshInstance3D
 var _bubbles: CPUParticles3D
 var _lamp: SpotLight3D
@@ -90,6 +91,7 @@ func _position(cam, point: Vector3, requested: float, column: float):
 	cam.parkour.safe = point
 
 func move(cam, dt: float, target: Vector3, held: bool, running: bool) -> bool:
+	_sprint = running
 	var space: Space = cam.parkour.space
 	space.swim_enabled = not cam.room
 	if active and (cam.room or cam.parkour.feet != cam.current): reset(cam)
@@ -222,21 +224,10 @@ func _stroke(cam, dt: float, submerged: float, bob: float):
 	var yaw: float = cam.heading if v.length() < .12 else atan2(-v.x, -v.z)
 	var facing := lerp_angle(actor.rotation.y, yaw, 1. - exp(-dt * 12.))
 	actor.transform = Transform3D(Basis(Vector3.UP, facing), cam.current)
-	actor.pose(_phase, 0.)
-	var lean := lerpf(-.37, -1.28, pace)
-	lean -= submerged * .68 * clampf(_vertical / DIVE_RATE, -1., 1.)
-	actor.hips.position.y = lerpf(lerpf(-.55, -.15, pace) + bob, -.04, submerged) + .025 * sin(_phase)
-	actor.hips.rotation.x = lean
-	actor.hips.rotation.z = .11 * pace * sin(_phase)
-	actor.head.rotation.x = -.64 * lean
-	for i in 2:
-		var t := _phase + PI * i
-		var side := -1. if i == 0 else 1.
-		actor.arms[i].rotation.x = lerpf(.76 + .25 * sin(t), 1.25 + 1.66 * cos(t), pace)
-		actor.arms[i].rotation.z = side * lerpf(1. + .33 * cos(t), .28 + .32 * sin(t), pace)
-		actor.elbows[i].rotation.x = .44 + .39 * sin(t)
-		actor.thighs[i].rotation.x = .18 + .32 * sin(2. * _phase + PI * i)
-		actor.shins[i].rotation.x = -.2 - .38 * maxf(0., cos(2. * _phase + PI * i))
+	var hips_y := lerpf(lerpf(-.55, -.15, pace) + bob, -.04, submerged) + .025 * sin(_phase)
+	PlayerMotion.of(actor).swim(dt, pace, _vertical * submerged, _sprint)
+	# The clips swim; the body's depth stays with the water.
+	actor.hips.position = Vector3(0, hips_y, 0)
 
 func _effects(cam, lens: Camera3D, amount: float, pos: Vector3):
 	if amount <= 0. and not is_instance_valid(_veil): return

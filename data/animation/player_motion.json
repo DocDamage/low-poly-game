@@ -1,0 +1,29 @@
+{
+  "notes": [
+    "Tuning for scripts/world/rig/player_motion.gd, which plays the player's clips from data/animation/humanoid_clips.json.",
+    "gaits: ground speed (m/s) at which each clip takes over, and the distance one clip cycle covers (m) so the feet keep pace.",
+    "blend: crossfade seconds. Short, so the controls feel instant; landings and stops carry the weight."
+  ],
+  "gaits": [
+    {"clip": "walk_style", "from": 0.15, "cycle_m": 1.6},
+    {"clip": "Jog", "from": 2.4, "cycle_m": 2.3},
+    {"clip": "Run", "from": 4.3, "cycle_m": 2.9},
+    {"clip": "Sprint", "from": 5.9, "cycle_m": 3.6}
+  ],
+  "crouch": {"idle": "Hunker_Crouch", "walk": "Crouch_Walk", "run": "Crouch_Run", "run_from": 2.6, "walk_cycle_m": 0.9, "run_cycle_m": 1.5},
+  "idle": {"clip": "Idle", "fidgets": ["Idle_Shift", "Idle_Look", "Stretch_Yawn", "Check_Watch"], "fidget_after_s": 9.0},
+  "walk_style_default": "Walk",
+  "walk_styles": ["Walk", "Walk_Brisk", "Walk_Casual", "Walk_Swagger", "Walk_Sneak", "Walk_Patrol", "Walk_Tactical", "Walk_Tired", "Walk_Elderly", "March", "Skip", "Pace"],
+  "blend": {"gait": 0.16, "one_shot": 0.08, "land": 0.05, "action": 0.12, "swim": 0.25},
+  "run_start_speed": 3.2,
+  "run_stop_speed": 4.0,
+  "heavy_landing_speed": 9.0,
+  "roll_landing_speed": 13.0,
+  "jump_start_s": 0.22,
+  "fall_speed": 5.5,
+  "actions": {
+    "photo": "Photo_Take", "spell": "Spell_Cast", "fish": "Fishing_Cast", "fish_wait": "Fishing_Wait",
+    "wave": "Wave", "reach": "Reach_Shelf", "water": "Water_Plants"
+  },
+  "swim": {"tread": "Tread_Water", "stroke": "Swim", "sprint": "Swim_Sprint", "dive": "Dive_Swim", "stroke_from": 0.15, "dive_rate": -0.3}
+}

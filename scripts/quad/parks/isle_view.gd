@@ -27,6 +27,8 @@ var message:=""
 var message_time:=0.
 var spin:=0.
 var start_at:=0.
+## The player on the truck bed or tower deck, seen over the shoulder unless zoomed.
+var rider:Node3D
 
 func open(owner_cam,owner_isle,p_kind:String,p_title:String)->void:
 	cam=owner_cam
@@ -48,6 +50,8 @@ func open(owner_cam,owner_isle,p_kind:String,p_title:String)->void:
 	info.add_theme_stylebox_override("normal",UITheme.box(Color("101a29ed"),Color("e0702a"),8,10))
 	cam.activity=self
 	if cam.avatar:cam.avatar.hide()
+	rider=PlayerMotion.rider(cam)
+	isle.add_child(rider)
 	var data:Dictionary=isle.layout()
 	if kind=="safari":
 		var route:Array=data.route
@@ -111,10 +115,20 @@ func _place(dt:float)->void:
 		eye=truck.position+truck.basis*Vector3(0,2.75,.2)
 		basis=Basis(Vector3.UP,heading+yaw)
 	else:basis=Basis(Vector3.UP,yaw)
+	var look_yaw:=(heading+yaw) if kind=="safari" else yaw
 	basis=basis*Basis(Vector3.RIGHT,pitch)
+	var view_eye:=eye
+	if is_instance_valid(rider):
+		rider.position=eye-Vector3(0,1.65,0)
+		rider.rotation=Vector3(0,look_yaw,0)
+		var m:=PlayerMotion.of(rider)
+		if zoom:m.clip(dt,"Binoculars")
+		else:m.ground(dt,{"speed":0.})
+		rider.visible=not zoom
+		if not zoom:view_eye+=Basis(Vector3.UP,look_yaw)*Vector3(.34,.2,1.7)
 	var camera:Camera3D=cam.ed.rig.camera
 	camera.near=.08
-	camera.global_transform=isle.global_transform*Transform3D(basis,eye)
+	camera.global_transform=isle.global_transform*Transform3D(basis,view_eye)
 	camera.fov=lerpf(camera.fov,22. if zoom else old_fov,1.-exp(-dt*8.)) if dt>0. else old_fov
 	cam.ed.rig.target=camera.global_position-camera.global_basis.z*10.
 	cam.ed.rig._cur_target=cam.ed.rig.target
@@ -173,6 +187,7 @@ func visible_beasts()->Array:
 	return seen
 
 func log_view()->void:
+	if is_instance_valid(rider):PlayerMotion.of(rider).gesture("Take_Notes",1.6)
 	var seen:=visible_beasts()
 	if seen.is_empty():
 		note("Nothing in view   •   turn toward a herd or raise the binoculars")
@@ -221,6 +236,7 @@ func finish()->void:
 	close()
 
 func close()->void:
+	if is_instance_valid(rider):rider.queue_free()
 	if cam.activity==self:cam.activity=null
 	var camera:Camera3D=cam.ed.rig.camera
 	camera.fov=old_fov

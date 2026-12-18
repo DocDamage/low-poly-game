@@ -28,6 +28,71 @@ var hop := 0.
 var jump_speed := 0.
 var last_jump := false
 var wing_state := {}   # set by expedition.gd while the player is in the Pump Room diggings
+## The player's body, seen over the shoulder (docs/player-character-combat-decisions.md:
+## the cave is third person). Null keeps the old first-person view.
+var body: Node3D
+var third_person := true
+var _facing := 0.
+var _dt := 0.
+var _last_feet := Vector3.ZERO
+const BOOM := 2.3
+## The player's palette shader (scripts/world/wardrobe.gdshader) lit like the cave rock
+## (scripts/expedition/cave_mesh.gd HEADLIGHT): a lamp at the eye plus a faint blue fill.
+const BODY_HEADLAMP := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform vec4 skin : source_color;
+uniform vec4 hair : source_color;
+uniform vec4 coat : source_color;
+uniform vec4 pants : source_color;
+uniform vec4 trim : source_color;
+uniform vec4 iris : source_color;
+uniform vec4 knit : source_color;
+uniform vec4 whiskers : source_color;
+void vertex(){
+	if(COLOR.a < 0.5){
+		int slot = int(round(COLOR.r * 10.0));
+		vec3 tone = slot == 1 ? skin.rgb : (slot == 2 ? hair.rgb : (slot == 3 ? coat.rgb : (slot == 4 ? pants.rgb : trim.rgb)));
+		if(slot==6) tone=iris.rgb;
+		if(slot==7) tone=knit.rgb;
+		if(slot==8) tone=whiskers.rgb;
+		if(slot==9) tone=skin.rgb*vec3(1.0,.63,.61);
+		COLOR = vec4(tone * COLOR.g * COLOR.g, 1.);
+	} else {
+		COLOR.rgb = pow(COLOR.rgb,vec3(2.2));
+	}
+}
+void fragment(){
+	vec3 n = normalize(NORMAL);
+	vec3 view = normalize(-VERTEX);
+	float d = length(VERTEX);
+	float power = (.55 + 1.6 * smoothstep(.4, .95, view.z)) * max(.25, abs(dot(n, view))) / (1. + .006 * d * d);
+	float sky = abs(dot(n, normalize(vec3(.33, .74, .61))));
+	vec3 c = COLOR.rgb * (vec3(.19,.24,.34) * (.6 + sky) + vec3(1.,.915,.71) * power);
+	ALBEDO = OUTPUT_IS_SRGB ? pow(c, vec3(.454545)) : c;
+}
+"""
+const SHOULDER := .34
+
+## Shows the player's body in the cave on the cave's render layer.
+func show_body(actor: Node3D):
+	body = actor
+	if body.get_parent(): body.reparent(self, false)
+	else: add_child(body)
+	for m: VisualInstance3D in body.find_children("*", "VisualInstance3D", true, false):
+		m.layers = Stone.MASK
+	# The cave is unlit: its rock fakes a headlamp from the eye. Give the body the same light.
+	var lit := Shader.new()
+	lit.code = BODY_HEADLAMP
+	for m: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		var mat := m.material_override as ShaderMaterial
+		if mat:
+			var copy := mat.duplicate() as ShaderMaterial
+			copy.shader = lit
+			m.material_override = copy
+	_facing = heading
+	_last_feet = feet
+	PlayerMotion.of(body)
 
 func setup(entry: int, saved: Dictionary = {}):
 	entry_index = clampi(int(saved.get("entry",entry)),0,2)
@@ -117,6 +182,7 @@ func step(dt: float, axis: Vector2, jump_held: bool, sprint: bool, interact: boo
 		gait += feet.distance_to(was)*1.84
 		pressed = false
 		interact = false
+	_dt = dt
 	_refresh()
 
 func _in_room(p: Vector3):
@@ -221,6 +287,7 @@ func _on_line(edge: Dictionary, dt: float, stick: Vector2, grab: bool):
 func _refresh():
 	camera.position = feet + Vector3.UP*(1.65+hop+sin(gait)*.031)
 	camera.rotation = Vector3(pitch,heading,0.)
+	if body: _show_body()
 	landmark = ""
 	if passage == -1:
 		if feet.distance_to(Chart.center(room)) <= REACH or feet.distance_to(stone.features[room]) < 4.2:
@@ -253,6 +320,47 @@ func _refresh():
 		var next: String = edge.b if _forward().dot(edge.points[i+1]-edge.points[i])>0. else edge.a
 		var left: float = edge.length-along if next==edge.b else along
 		hint = "%s   •   %d m   /   Depth %d m" % [Chart.title(next),ceili(left+Chart.radius(next)),roundi(absf(feet.y))]
+
+func _show_body():
+	var moved := Chart.flat(feet - _last_feet)
+	var speed := moved.length() / maxf(.0001, _dt)
+	_last_feet = feet
+	if clipped:
+		var edge: Dictionary = chart.paths[passage]
+		var wall := Chart.flat(edge.points[edge.lip+1]-edge.points[edge.lip])
+		if wall.length() > .01: _facing = lerp_angle(_facing, atan2(-wall.x, -wall.z), 1. - exp(-_dt * 14.))
+	elif speed > .2:
+		_facing = lerp_angle(_facing, atan2(-moved.x, -moved.z), 1. - exp(-_dt * 14.))
+	body.position = feet + Vector3.UP * hop
+	body.rotation = Vector3(0, _facing, 0)
+	if _dt > 0.:
+		PlayerMotion.of(body).ground(_dt, {"speed": speed, "running": speed > 6., "state": "climb" if clipped else ("air" if hop > 0. else "ground"),
+			"vertical": jump_speed, "climb_rate": speed})
+	body.visible = third_person
+	if not third_person: return
+	# Over the shoulder; the boom shortens so the eye stays inside this room or tunnel.
+	var view := Basis.from_euler(Vector3(pitch, heading, 0.))
+	var eye := feet + Vector3.UP * (1.62 + hop)
+	var offset := view.z * BOOM + view.x * SHOULDER + Vector3.UP * .18
+	var d := 1.
+	while d > .25 and not _inside(eye + offset * d): d -= .08
+	camera.position = eye + offset * maxf(d, 0.)
+	body.visible = d > .35
+
+## True when a point lies inside the walkable space around the player.
+func _inside(p: Vector3) -> bool:
+	if p.y < feet.y + .4 or p.y > feet.y + 3.1: return false
+	if passage == -1:
+		return Chart.flat(p - Chart.center(room)).length() < Chart.radius(room) - .5
+	var edge: Dictionary = chart.paths[passage]
+	var best := INF
+	var step := -3.
+	while step <= 3.:
+		var a := clampf(along + step, 0., edge.length)
+		var centre := Chart.at(edge, a, 0.)
+		best = minf(best, Chart.flat(p - centre).length() - (Chart.width(edge, a) - .3))
+		step += .5
+	return best < 0.
 
 func _route(id: String) -> Dictionary:
 	if id == "exit":

@@ -23,6 +23,9 @@ var flash_rect:ColorRect
 var old_fov:=70.
 var view_yaw:=0.
 var old_env:Environment
+## The player, seated in the car and reacting (docs/player-character-combat-decisions.md).
+var rider:Node3D
+const SEAT:=Vector3(0,.12,.15)
 
 func open(owner_cam,owner_park)->void:
 	cam=owner_cam
@@ -96,6 +99,11 @@ func open(owner_cam,owner_park)->void:
 	car.add_child(lantern)
 	cam.activity=self
 	if cam.avatar:cam.avatar.hide()
+	rider=PlayerMotion.rider(cam)
+	car.add_child(rider)
+	rider.position=SEAT
+	rider.rotation.y=PI
+	PlayerMotion.of(rider).seated(0.,"Ride_Hold")
 	note("Keep your hands inside the car.",2.5)
 
 func note(text:String,seconds:=2.5)->void:
@@ -148,6 +156,12 @@ func _process(dt:float)->void:
 		want=atan2(-to.x,-to.z)
 	view_yaw=lerp_angle(view_yaw,want,dt*3.) if travelled>speed*dt*1.5 else want
 	var eye:Vector3=pos+Vector3(0,1.45,0)
+	if is_instance_valid(rider):
+		var sight:=""
+		if near[0]!=null and float(near[1])<6.:sight=String(near[0].key)
+		PlayerMotion.of(rider).ride(dt,sight,sight!="" and float(near[1])<3.2)
+		# over the rider's shoulder, still turning toward whatever is lit
+		eye+=Vector3(sin(view_yaw),0,cos(view_yaw))*1.35+Vector3.UP*.4
 	var tilt:=-.12
 	if near[0]!=null:tilt=clampf(({"bats":3.6,"spider":3.3,"portraits":3.0}.get(String(near[0].key),1.4)-1.45)/maxf(float(near[1]),1.5),-.3,.6)
 	var look:=eye+Vector3(-sin(view_yaw),tilt,-cos(view_yaw))
@@ -168,6 +182,8 @@ func photograph()->void:
 	var here:=at(travelled)
 	var near:=scene_near(here[0],here[1])
 	flash=.9
+	if is_instance_valid(rider):
+		PlayerMotion.of(rider).gesture("photo",1.2)
 	if near[0]==null:
 		note("Just the dark. Something in it giggles.")
 		return
@@ -206,7 +222,7 @@ func finish()->void:
 	park.check_case("train")
 
 func close()->void:
-	for node in [car,skeleton,bride]:
+	for node in [car,skeleton,bride,rider]:
 		if is_instance_valid(node):node.queue_free()
 	for key in lights:
 		if is_instance_valid(lights[key]):lights[key].queue_free()

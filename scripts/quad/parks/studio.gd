@@ -308,6 +308,7 @@ func answer(kind:int)->void:
 	viewers+=gain+randf()*15.
 	shot=(shot+1)%3
 	var mood:=" (the audience loves it)" if gain>=90. else " (polite laughter)" if gain>=45. else " (a long pause)"
+	react("Laugh" if gain>=90. else "Nod" if gain>=45. else "Facepalm",1.8)
 	line("You: \""+String(QUESTIONS[step][kind])+"\"\n"+String(guest[2])+": \""+reply+"\""+mood)
 	step+=1
 	if step<3:show_questions()
@@ -324,6 +325,7 @@ func air_ad()->void:
 	var s:Array=SPONSORS[sponsor]
 	var script:=String(s[2][picks[0]])+"  "+String(s[3][picks[1]])+"  "+String(s[4][picks[2]])
 	shot=1
+	react("Thumbs_Up",1.6)
 	line("ON AIR  •  "+script)
 	end_show(String(s[0])+" commercial",script)
 
@@ -363,10 +365,12 @@ func live_press(i:int)->void:
 		shot=i
 		viewers+=6.
 		say("Camera %d   •   clean cut"%(i+1),1.)
+		react("Point",.9)
 	else:
 		misses+=1
 		viewers=maxf(10.,viewers-6.)
 		say("Wrong camera   •   the director sighs",1.2)
+		react("Shrug",1.2)
 	cue=-1
 	cue_left=.8+randf()*.8
 
@@ -420,9 +424,17 @@ func pick(i:int)->void:
 	if stage=="live":live_press(i)
 	else:choose(i)
 
+## The host (the player) performs for each segment (docs/player-character-combat-decisions.md:
+## full performance on set and on the monitors). Reactions come through react().
+const HOST_CLIPS:={"talk":"Talk_Calm","ad":"Present_Gesture","live":"Present_News","done":"Bow"}
+
+func react(kind:String,seconds:=-1.)->void:
+	if is_instance_valid(host_body):PlayerMotion.of(host_body).gesture(kind,seconds)
+
 func _process(dt:float)->void:
 	if not is_inside_tree() or cam.activity!=self or not is_instance_valid(channel):return
 	if stage=="live":live_tick(dt)
+	if is_instance_valid(host_body):PlayerMotion.of(host_body).clip(dt,String(HOST_CLIPS.get(stage,"Idle")))
 	for a in actors:
 		if not is_instance_valid(a):continue
 		if a.has_method("approach"):a.pose("look",dt,.26)

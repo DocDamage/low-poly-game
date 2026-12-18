@@ -1032,14 +1032,15 @@ func foot_camera(dt:float,basis:Basis,previous_step:Vector3,road:bool,running:bo
 	var visual_lift:=jump_y if on_tour else 0.
 	duck=move_toward(duck,1. if crouch else 0.,dt*5.5)
 	avatar.transform=Transform3D(Basis(Vector3.UP,facing),current+Vector3.UP*visual_lift)
-	avatar.pose(walk_phase,clampf(traveled/maxf(.001,dt*2.7),0.,1.))
-	if running and jump_y<=0:avatar.run_stride(walk_phase,smoothstep(3.,5.8,velocity.length()))
-	avatar.hips.position.y-=duck*.25
-	avatar.chest.rotation.x-=duck*.32
-	for j in 2:
-		avatar.thighs[j].rotation.x+=duck*.87+minf(1.,jump_y*3.)*(.89 if j else .44)
-		avatar.shins[j].rotation.x-=duck*1.63+minf(1.,jump_y*3.)*1.12
-	if not on_tour:parkour.pose(avatar)
+	# The body plays real clips (scripts/world/rig/player_motion.gd) from what the
+	# feet and parkour are doing this frame.
+	var ground_state:String=parkour.state
+	if on_tour:ground_state="air" if jump_y>0. else "ground"
+	PlayerMotion.of(avatar).ground(dt,{
+		"speed":traveled/maxf(.0001,dt),"running":running,"crouch":duck,"state":ground_state,
+		"vertical":lift if on_tour else parkour.vertical,
+		"roll":1.-parkour.roll/parkour.ROLL_TIME if parkour.roll>0. else -1.,
+		"phase":parkour.phase,"climb_rate":Vector2(delta.y,Vector2(delta.x,delta.z).length()).length()/maxf(.0001,dt)*signf(delta.y+.0001)})
 	var focus:=pad.trigger(JOY_AXIS_TRIGGER_LEFT)
 	cam.fov=lerpf(cam.fov,saved_fov-10.*focus,1.-exp(-dt*10.))
 	var view:=basis.rotated(basis.x,pitch)

@@ -17,6 +17,7 @@ const PATHS := {
 
 static var _library: AnimationLibrary
 static var _meta: Dictionary = {}
+static var _rest: Dictionary = {}
 
 
 ## The library, built once from the JSON and shared by every AnimationPlayer.
@@ -25,6 +26,9 @@ static func library() -> AnimationLibrary:
 		return _library
 	var doc: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
 	_meta = doc.get("meta", {})
+	for j in doc.rest:
+		var r: Array = doc.rest[j]
+		_rest[j] = Quaternion.from_euler(Vector3(r[0], r[1], r[2]))
 	_library = AnimationLibrary.new()
 	for clip_name in doc.clips:
 		_library.add_animation(StringName(clip_name), _build(doc.clips[clip_name]))
@@ -35,6 +39,12 @@ static func library() -> AnimationLibrary:
 static func info(clip: String) -> Dictionary:
 	library()
 	return _meta.get(clip, {})
+
+
+## Standing rest rotation of a joint, used where a clip leaves the joint unkeyed.
+static func rest(joint: String) -> Quaternion:
+	library()
+	return _rest.get(joint, Quaternion.IDENTITY)
 
 
 static func names() -> PackedStringArray:

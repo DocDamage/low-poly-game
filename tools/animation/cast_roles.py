@@ -312,7 +312,9 @@ for kit, m in ASSIGN.items():
             problems.append(f"unknown person {kit}/{n}")
         if r not in R:
             problems.append(f"unknown role {r}")
-clips = set(json.loads((ROOT / "data/animation/humanoid_clips.json").read_text(encoding="utf-8"))["clips"])
+_lib = json.loads((ROOT / "data/animation/humanoid_clips.json").read_text(encoding="utf-8"))
+# player-only moves (jumps, landings, parkour, rides) are played by scripts/world/rig/player_motion.gd
+clips = {c for c in _lib["clips"] if _lib["meta"].get(c, {}).get("layer") != "player"}
 used = set()
 for group in COMMON.values():
     for c in group:

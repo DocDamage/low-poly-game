@@ -228,6 +228,8 @@ func enter(index:int, snapshot:Dictionary={}):
 	cave.position=Vector3(0,-1400,0)
 	add_child(cave)
 	cave.setup(index,snapshot)
+	if "main" in cam and cam.main and "life" in cam.main:
+		cave.show_body(cam.main.life._person(37,false,cam.ed.world.city.get("player",{})))
 	cave.camera.make_current()
 	var gate:Dictionary=Wing.config()
 	if not gate.is_empty():
@@ -315,6 +317,7 @@ func cave_input(e:InputEvent)->bool:
 			KEY_ESCAPE:surface()
 			KEY_P,KEY_Y:phone.open("Expeditions")
 			KEY_G:cave.orient(route_id())
+			KEY_V:cave.third_person=not cave.third_person
 	return e is InputEventMouseMotion or e is InputEventJoypadMotion or e is InputEventJoypadButton or e is InputEventKey
 
 func wing_gate_near()->bool:

@@ -246,6 +246,9 @@ func run_stride(t:float,pace:float):
 		elbows[i].rotation.x+=.83*pace
 
 func perform(action:String,t:float,power:float):
+	if has_node("Motion"):
+		get_node("Motion").perform(action,t,power)
+		return
 	var ease:=sin(clampf(t,0.,1.)*PI)
 	match action:
 		"photo","spell","fish":
