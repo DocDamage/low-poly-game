@@ -1,7 +1,8 @@
 {
  "notes": [
   "Which clips each kind of person plays (data/animation/humanoid_clips.json), and the role of every imported cast-kit person.",
-  "gait = how they walk; work = their job or activity loops; alt = occasional variations; idle/social/react = standing about, talking, startled; sit = seated versions."
+  "gait = how they walk; work = their job or activity loops; alt = occasional variations; idle/social/react = standing about, talking, startled; sit = seated versions.",
+  "Hx_exported_model_* clips come from the owner's Human Animations/exported-model.fbx (data/animation/imported_clips.json)."
  ],
  "common": {
   "transitions": [
@@ -57,12 +58,16 @@
    "alt": [
     "Check_Watch_Walk",
     "Hail_Taxi",
-    "Check_Watch"
+    "Check_Watch",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -72,7 +77,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -98,7 +105,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -108,7 +117,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -131,7 +142,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -141,7 +154,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -165,7 +180,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -175,7 +192,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -185,7 +204,7 @@
    ]
   },
   "shopper": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Relaxed",
    "work": [
     "Carry_Bags_Walk",
     "Shop_Browse_Walk",
@@ -199,7 +218,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -209,7 +230,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -231,7 +254,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -241,7 +266,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -265,7 +292,9 @@
    "idle": [
     "Idle",
     "Idle_Sit",
-    "Idle_Look_Sit"
+    "Idle_Look_Sit",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -275,7 +304,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -303,7 +334,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -313,7 +346,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -326,7 +361,7 @@
    ]
   },
   "tourist": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Happy",
    "work": [
     "Photo_Take",
     "Selfie_Walk",
@@ -341,7 +376,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -351,7 +388,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -375,7 +414,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -385,7 +426,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -402,12 +445,15 @@
    "alt": [
     "Cross_Arms",
     "Text_Phone",
-    "Idle_Bored"
+    "Idle_Bored",
+    "Hx_exported_model_Drunk_Walk"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -417,7 +463,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -427,7 +475,7 @@
    ]
   },
   "music_fan": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Relaxed",
    "work": [
     "Headphones_Listen",
     "Clap"
@@ -440,7 +488,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -450,7 +500,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -474,7 +526,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -484,7 +538,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -507,7 +563,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -517,7 +575,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -527,7 +587,7 @@
    ]
   },
   "exec": {
-   "gait": "Walk_Brisk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Phone_Call_Walk",
     "Phone_Call",
@@ -537,12 +597,16 @@
     "Argue",
     "Shake_Hand",
     "Typing_Sit",
-    "Hands_Hips"
+    "Hands_Hips",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -552,7 +616,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -566,7 +632,7 @@
    ]
   },
   "traveler": {
-   "gait": "Walk_Tired",
+   "gait": "Hx_exported_model_Walk_Injured",
    "work": [
     "Carry_Bags_Walk",
     "Check_Watch"
@@ -579,7 +645,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -589,7 +657,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -599,7 +669,7 @@
    ]
   },
   "superfan": {
-   "gait": "Walk_Swagger",
+   "gait": "Hx_exported_model_Walk_Happy",
    "work": [
     "Fan_Cheer_Sign",
     "Cheer"
@@ -613,7 +683,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -623,7 +695,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -633,7 +707,7 @@
    ]
   },
   "vip_guest": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Happy",
    "work": [
     "Toast_Goblet",
     "Fan_Self"
@@ -647,7 +721,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -657,7 +733,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -683,7 +761,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -693,7 +773,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -716,7 +798,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -726,7 +810,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -748,7 +834,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -758,7 +846,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -781,7 +871,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -791,7 +883,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -815,7 +909,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -825,7 +921,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -847,7 +945,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -857,7 +957,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -880,7 +982,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -890,7 +994,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -900,7 +1006,7 @@
    ]
   },
   "food_vendor": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Sell_Shout",
     "Cook_Flip",
@@ -914,7 +1020,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -924,7 +1032,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -948,7 +1058,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -958,7 +1070,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -981,7 +1095,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -991,7 +1107,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1014,7 +1132,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1024,7 +1144,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1034,7 +1156,7 @@
    ]
   },
   "concierge": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Present_Gesture",
     "Typing"
@@ -1047,7 +1169,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1057,7 +1181,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1080,7 +1206,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1090,7 +1218,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1113,7 +1243,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1123,7 +1255,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1150,7 +1284,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1160,7 +1296,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1170,7 +1308,7 @@
    ]
   },
   "curator": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Present_Gesture",
     "Clipboard_Check"
@@ -1183,7 +1321,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1193,7 +1333,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1203,7 +1345,7 @@
    ]
   },
   "news_anchor": {
-   "gait": "Walk_Brisk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Present_News_Sit",
     "Present_News"
@@ -1211,12 +1353,16 @@
    "alt": [
     "Read_Newspaper_Sit",
     "Nod_Sit",
-    "Talk_Calm"
+    "Talk_Calm",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1226,7 +1372,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1251,7 +1399,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1261,7 +1411,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1271,7 +1423,7 @@
    ]
   },
   "banker": {
-   "gait": "Walk_Brisk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Count_Money",
     "Stamp_Papers_Sit"
@@ -1284,7 +1436,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1294,7 +1448,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1321,7 +1477,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1331,7 +1489,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1354,7 +1514,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1364,7 +1526,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1387,7 +1551,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1397,7 +1563,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1422,7 +1590,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1432,7 +1602,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1445,7 +1617,7 @@
    ]
   },
   "boater": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Relaxed",
    "work": [
     "Row_Oars_Sit",
     "Haul_Rope"
@@ -1457,7 +1629,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Rail"
    ],
    "social": [
     "Talk_Calm",
@@ -1467,7 +1642,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1492,7 +1669,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1502,7 +1681,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1528,7 +1709,9 @@
    "idle": [
     "Idle",
     "Hands_Hips",
-    "Idle_Shift"
+    "Idle_Shift",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1538,7 +1721,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1562,7 +1747,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1572,7 +1759,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1597,7 +1786,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1607,7 +1798,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1632,7 +1825,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1642,7 +1837,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1666,7 +1863,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1676,7 +1875,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1689,7 +1890,7 @@
    ]
   },
   "driller": {
-   "gait": "Walk_Tired",
+   "gait": "Hx_exported_model_Walk_Large",
    "work": [
     "Jackhammer",
     "Drill_Wall",
@@ -1698,12 +1899,15 @@
    "alt": [
     "Pickaxe",
     "Wipe_Brow",
-    "Lantern_Hold_Walk"
+    "Lantern_Hold_Walk",
+    "Hx_exported_model_Idle_Torch"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1713,7 +1917,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1733,12 +1939,16 @@
     "Lantern_Hold_Walk",
     "Push_Cart_Walk",
     "Wipe_Brow",
-    "Dig_Tunnel_Kneel"
+    "Dig_Tunnel_Kneel",
+    "Hx_exported_model_Idle_Lantern",
+    "Hx_exported_model_Idle_Torch"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1748,7 +1958,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1773,7 +1985,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1783,7 +1997,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1793,7 +2009,7 @@
    ]
   },
   "foreman": {
-   "gait": "Walk_Brisk",
+   "gait": "Hx_exported_model_Walk_Large",
    "work": [
     "Clipboard_Check_Walk",
     "Point",
@@ -1807,7 +2023,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -1817,7 +2036,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1841,7 +2062,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1851,7 +2074,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1875,7 +2100,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -1885,7 +2113,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1908,7 +2138,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1918,7 +2150,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1944,7 +2178,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1954,7 +2190,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1976,7 +2214,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -1986,7 +2226,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -1996,7 +2238,7 @@
    ]
   },
   "sorter": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Sort_Conveyor"
    ],
@@ -2008,7 +2250,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2018,7 +2262,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2037,12 +2283,16 @@
    "alt": [
     "Typing",
     "Radio_Call",
-    "Drink_Coffee_Sit"
+    "Drink_Coffee_Sit",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2052,7 +2302,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2065,7 +2317,7 @@
    ]
   },
   "garbage_collector": {
-   "gait": "Walk_Brisk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Carry_Bags_Walk",
     "Push_Cart_Walk",
@@ -2080,7 +2332,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2090,7 +2344,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2100,7 +2356,7 @@
    ]
   },
   "hazmat": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Cautious",
    "work": [
     "Scan_Device",
     "Scan_Device_Crouch",
@@ -2114,7 +2370,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2124,7 +2382,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2134,7 +2394,7 @@
    ]
   },
   "salvager": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Carry_Box_Walk",
     "Pickaxe",
@@ -2148,7 +2408,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2158,7 +2420,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2182,7 +2446,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2192,7 +2458,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2202,7 +2470,7 @@
    ]
   },
   "farmer": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Plant_Seedling_Kneel",
     "Water_Plants",
@@ -2216,7 +2484,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2226,7 +2496,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2250,7 +2522,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2260,7 +2534,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2279,12 +2555,15 @@
    "alt": [
     "Climb_Ladder",
     "Radio_Call",
-    "Turn_Valve"
+    "Turn_Valve",
+    "Hx_exported_model_Idle_Lantern"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2294,7 +2573,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2312,12 +2593,15 @@
    "alt": [
     "Wave_Flag",
     "Lantern_Hold_Walk",
-    "Turn_Valve"
+    "Turn_Valve",
+    "Hx_exported_model_Idle_Lantern"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2327,7 +2611,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2349,7 +2635,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2359,7 +2647,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2372,7 +2662,7 @@
    ]
   },
   "artist": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Relaxed",
    "work": [
     "Paint_Canvas",
     "Sketch_Sit"
@@ -2385,7 +2675,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2395,7 +2687,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2405,7 +2699,7 @@
    ]
   },
   "forger": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Stealth",
    "work": [
     "Tinker_Small_Sit",
     "Stamp_Papers_Sit"
@@ -2417,7 +2711,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2427,7 +2723,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2449,12 +2747,16 @@
    "alt": [
     "Look_Around",
     "Cross_Arms",
-    "Count_Money"
+    "Count_Money",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2464,7 +2766,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2483,12 +2787,17 @@
    "alt": [
     "Cross_Arms",
     "Point",
-    "Argue"
+    "Argue",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -2498,7 +2807,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2511,7 +2822,7 @@
    ]
   },
   "dockhand": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Carry",
    "work": [
     "Haul_Rope",
     "Carry_Box_Walk",
@@ -2525,7 +2836,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2535,7 +2848,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2558,7 +2873,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2568,7 +2885,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2578,7 +2897,7 @@
    ]
   },
   "observer": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Cautious",
    "work": [
     "Binoculars",
     "Telescope_Look_Sit"
@@ -2591,7 +2910,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2601,7 +2922,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2624,7 +2947,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2634,7 +2959,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2661,7 +2988,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2671,7 +3000,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2694,7 +3025,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2704,7 +3037,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2727,7 +3062,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2737,7 +3074,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2761,7 +3100,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2771,7 +3112,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2795,7 +3138,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2805,7 +3150,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2826,12 +3173,15 @@
    "alt": [
     "Binoculars",
     "Wipe_Brow",
-    "Stretch_Hamstring"
+    "Stretch_Hamstring",
+    "Hx_exported_model_Idle_Torch"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2841,7 +3191,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2866,7 +3218,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2876,7 +3230,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2899,7 +3255,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2909,7 +3267,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2935,7 +3295,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2945,7 +3307,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -2963,12 +3327,16 @@
    "alt": [
     "VR_Headset_Sit",
     "Think",
-    "Drink_Coffee"
+    "Drink_Coffee",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -2978,7 +3346,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3004,7 +3374,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Rail"
    ],
    "social": [
     "Talk_Calm",
@@ -3014,7 +3387,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3037,7 +3412,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3047,7 +3424,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3070,7 +3449,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3080,7 +3461,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3103,7 +3486,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3113,7 +3498,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3138,7 +3525,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3148,7 +3537,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3170,7 +3561,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3180,7 +3573,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan",
@@ -3200,7 +3595,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3210,7 +3607,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan",
@@ -3236,7 +3635,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -3246,7 +3648,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3270,7 +3674,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3280,7 +3686,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3303,7 +3711,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3313,7 +3723,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3341,7 +3753,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3351,7 +3765,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3377,7 +3793,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Pistol_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3387,7 +3806,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3396,7 +3817,7 @@
    ]
   },
   "undercover": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Stealth",
    "work": [
     "Phone_Call",
     "Read_Newspaper",
@@ -3411,7 +3832,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Pistol_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3421,7 +3845,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Aim_Pistol",
@@ -3443,7 +3869,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3453,7 +3881,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3463,7 +3893,7 @@
    ]
   },
   "bomb_tech": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Cautious",
    "work": [
     "Defuse_Kneel",
     "Scan_Device_Crouch"
@@ -3476,7 +3906,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3486,7 +3918,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Cower_Crouch",
@@ -3504,12 +3938,17 @@
     "Aim_Pistol_Kneel",
     "Aim_Pistol",
     "Aim_Pistol_Walk",
-    "Talk_Calm"
+    "Talk_Calm",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Pistol_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3519,7 +3958,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Aim_Pistol",
@@ -3541,7 +3982,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3551,7 +3994,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3577,7 +4022,10 @@
    ],
    "idle": [
     "Idle",
-    "Look_Around"
+    "Look_Around",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Rifle_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3587,7 +4035,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Aim_Rifle_Crouch",
@@ -3607,7 +4057,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Rifle_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3617,14 +4070,16 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Aim_Rifle_Crouch"
    ]
   },
   "marksman": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Stealth",
    "work": [
     "Sniper_Aim_Lie",
     "Sniper_Aim_Kneel"
@@ -3637,7 +4092,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Rifle_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3647,7 +4105,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Sniper_Aim_Kneel"
@@ -3666,7 +4126,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Shield"
    ],
    "social": [
     "Talk_Calm",
@@ -3676,7 +4139,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Shield_Advance_Crouch"
@@ -3696,7 +4161,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Rifle_Idle"
    ],
    "social": [
     "Talk_Calm",
@@ -3706,7 +4174,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3729,7 +4199,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Shield"
    ],
    "social": [
     "Talk_Calm",
@@ -3739,7 +4212,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Shield_Advance_Crouch"
@@ -3759,7 +4234,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -3769,7 +4247,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3792,7 +4272,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3802,7 +4284,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3828,7 +4312,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -3838,7 +4325,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3862,7 +4351,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -3872,7 +4364,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3895,7 +4389,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -3905,7 +4402,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3915,7 +4414,7 @@
    ]
   },
   "inmate_lifter": {
-   "gait": "Walk_Swagger",
+   "gait": "Hx_exported_model_Walk_Large",
    "work": [
     "Lift_Barbell",
     "Bench_Press_Lie"
@@ -3928,7 +4427,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3938,7 +4439,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3948,7 +4451,7 @@
    ]
   },
   "inmate_mastermind": {
-   "gait": "Walk_Sneak",
+   "gait": "Hx_exported_model_Walk_Stealth",
    "work": [
     "Dig_Tunnel_Kneel",
     "Tinker_Small_Sit"
@@ -3961,7 +4464,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -3971,7 +4476,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -3994,7 +4501,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4004,7 +4513,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4024,7 +4535,9 @@
     "Wave"
    ],
    "idle": [
-    "Statue_Freeze"
+    "Statue_Freeze",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4034,7 +4547,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Startle_Jump"
@@ -4055,7 +4570,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4065,7 +4582,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4088,7 +4607,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4098,7 +4619,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4116,12 +4639,15 @@
    "alt": [
     "Bow",
     "Wipe_Brow",
-    "Cheer"
+    "Cheer",
+    "Hx_exported_model_Idle_Torch"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4131,7 +4657,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4149,12 +4677,16 @@
    "alt": [
     "Magic_Card_Sit",
     "Bow",
-    "Wizard_Cast"
+    "Wizard_Cast",
+    "Hx_exported_model_Spell_Simple_Idle",
+    "Hx_exported_model_Levitate_Idle"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4164,7 +4696,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4187,7 +4721,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4197,7 +4733,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4219,7 +4757,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4229,7 +4769,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4252,7 +4794,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4262,7 +4806,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4285,7 +4831,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4295,7 +4843,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4316,7 +4866,9 @@
    ],
    "idle": [
     "Idle_Sit",
-    "Idle"
+    "Idle",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4326,7 +4878,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4352,7 +4906,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4362,7 +4918,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4388,7 +4946,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4398,7 +4958,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4421,7 +4983,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4431,7 +4995,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4454,7 +5020,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4464,7 +5032,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4486,7 +5056,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Sword"
    ],
    "social": [
     "Talk_Calm",
@@ -4496,7 +5069,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4518,7 +5093,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4528,7 +5105,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4551,7 +5130,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4561,7 +5142,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4580,12 +5163,16 @@
     "Spell_Cast_Walk",
     "Spell_Cast",
     "Bow",
-    "Laugh"
+    "Laugh",
+    "Hx_exported_model_Spell_Simple_Idle",
+    "Hx_exported_model_Levitate_Idle"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4595,7 +5182,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4617,7 +5206,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4627,7 +5218,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4650,7 +5243,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4660,7 +5255,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4682,7 +5279,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4692,7 +5291,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4715,7 +5316,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4725,7 +5328,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4743,12 +5348,15 @@
    "alt": [
     "Ghost_Moan_Walk",
     "Haunt_Reach_Walk",
-    "Bow"
+    "Bow",
+    "Hx_exported_model_Zombie_Idle"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4758,7 +5366,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan"
@@ -4778,7 +5388,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4788,7 +5400,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4810,7 +5424,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4820,7 +5436,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4842,7 +5460,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4852,7 +5472,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4873,7 +5495,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4883,7 +5507,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4906,7 +5532,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4916,7 +5544,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4938,7 +5568,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4948,7 +5580,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -4970,7 +5604,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -4980,7 +5616,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5003,7 +5641,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5013,7 +5653,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5035,7 +5677,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5045,7 +5689,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5055,7 +5701,7 @@
    ]
   },
   "busker_guitar": {
-   "gait": "Walk_Casual",
+   "gait": "Hx_exported_model_Walk_Relaxed",
    "work": [
     "Play_Guitar_Sit",
     "Play_Guitar"
@@ -5068,7 +5714,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5078,7 +5726,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5103,7 +5753,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5113,7 +5765,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5135,7 +5789,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5145,7 +5801,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5167,7 +5825,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5177,7 +5837,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5203,7 +5865,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5213,7 +5877,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5236,7 +5902,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5246,7 +5914,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5269,7 +5939,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5279,7 +5951,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5301,7 +5975,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5311,7 +5987,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5336,7 +6014,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_Sword"
    ],
    "social": [
     "Talk_Calm",
@@ -5346,7 +6027,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5368,7 +6051,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5378,7 +6063,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5400,7 +6087,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5410,7 +6099,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5431,7 +6122,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5441,7 +6134,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5467,7 +6162,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5477,7 +6174,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5501,7 +6200,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5511,7 +6212,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5533,7 +6236,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5543,7 +6248,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5566,7 +6273,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5576,7 +6285,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5599,7 +6310,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5609,7 +6322,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5633,7 +6348,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5643,7 +6360,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5665,7 +6384,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5675,7 +6396,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5698,7 +6421,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5708,7 +6433,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5734,7 +6461,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -5744,7 +6474,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5767,7 +6499,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5777,7 +6511,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5800,7 +6536,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5810,7 +6548,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5832,7 +6572,10 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle",
+    "Hx_exported_model_Idle_FoldArms"
    ],
    "social": [
     "Talk_Calm",
@@ -5842,7 +6585,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5852,7 +6597,7 @@
    ]
   },
   "judge": {
-   "gait": "Walk",
+   "gait": "Hx_exported_model_Walk_Formal",
    "work": [
     "Judge_Score_Sit",
     "Judge_Score"
@@ -5865,7 +6610,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5875,7 +6622,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5901,7 +6650,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5911,7 +6662,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5934,7 +6687,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5944,7 +6699,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5968,7 +6725,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -5978,7 +6737,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -5997,12 +6758,16 @@
    "alt": [
     "Look_Around",
     "Text_Phone",
-    "Sprint"
+    "Sprint",
+    "Hx_exported_model_Idle_TalkingPhone",
+    "Hx_exported_model_Walk_Texting"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6012,7 +6777,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -6034,7 +6801,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6044,7 +6813,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan"
@@ -6063,7 +6834,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6073,7 +6846,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan"
@@ -6092,7 +6867,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6102,7 +6879,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Ghost_Moan"
@@ -6117,12 +6896,15 @@
    "alt": [
     "Shake_Cocktail",
     "Serve_Tray",
-    "Cower"
+    "Cower",
+    "Hx_exported_model_Drunk_Walk"
    ],
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6132,7 +6914,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -6154,7 +6938,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6164,7 +6950,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",
@@ -6195,7 +6983,9 @@
    "idle": [
     "Idle",
     "Idle_Shift",
-    "Idle_Look"
+    "Idle_Look",
+    "Hx_exported_model_Idle_A",
+    "Hx_exported_model_Idle_Subtle"
    ],
    "social": [
     "Talk_Calm",
@@ -6205,7 +6995,9 @@
     "Wave",
     "Point",
     "Shrug",
-    "Shake_Head"
+    "Shake_Head",
+    "Hx_exported_model_Idle_Talking",
+    "Hx_exported_model_Idle_Listening"
    ],
    "react": [
     "Flinch",

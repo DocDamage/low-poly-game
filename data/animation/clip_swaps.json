@@ -22,6 +22,9 @@
   "Hurt_Left": "Mv_Hurt_Left",
   "Hurt_Right": "Mv_Hurt_Right",
   "Stagger": "Mv_Stagger",
-  "Stance_Boxing": "Hx_exported_model_Fighting_Idle"
+  "Stance_Boxing": "Hx_exported_model_Fighting_Idle",
+  "Walk_Casual": "Hx_exported_model_Walk_Relaxed",
+  "Walk_Brisk": "Hx_exported_model_Walk_Formal",
+  "Walk_Sneak": "Hx_exported_model_Walk_Stealth"
  }
 }
