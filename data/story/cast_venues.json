@@ -1,0 +1,178 @@
+{
+ "notes": [
+  "Where each animated cast kit stands in Story mode (scripts/story/cast_crowd.gd). 'at' is a world position; people stand in rings around it."
+ ],
+ "spacing_m": 1.6,
+ "active_m": 70,
+ "visible_m": 140,
+ "kits": {
+  "avalon1928": {
+   "place": "Old Town",
+   "at": [
+    -1504.0,
+    0.0,
+    -477.0
+   ]
+  },
+  "city_npcs": {
+   "place": "High Street arcade",
+   "at": [
+    382.5,
+    0.0,
+    -153.0
+   ]
+  },
+  "city_performers": {
+   "place": "Green",
+   "at": [
+    -16.0,
+    0.0,
+    -548.0
+   ]
+  },
+  "hollywood": {
+   "place": "Neon Mile",
+   "at": [
+    1470.0,
+    0.0,
+    -529.0
+   ]
+  },
+  "quarry_crew": {
+   "place": "Stacks",
+   "at": [
+    88.0,
+    0.0,
+    -995.0
+   ]
+  },
+  "ghost_town": {
+   "place": "Westbrook",
+   "at": [
+    -1470.0,
+    0.0,
+    -997.0
+   ]
+  },
+  "emberfall": {
+   "place": "Beach",
+   "at": [
+    -1470.0,
+    0.0,
+    895.0
+   ]
+  },
+  "underground": {
+   "place": "Wharf",
+   "at": [
+    -110.0,
+    0.0,
+    99.0
+   ]
+  },
+  "observatory": {
+   "place": "East Ridge",
+   "at": [
+    1470.0,
+    0.0,
+    -996.0
+   ]
+  },
+  "prison": {
+   "place": "Jetty",
+   "at": [
+    -66.0,
+    0.0,
+    99.0
+   ]
+  },
+  "monster_trucks": {
+   "place": "Motor Row",
+   "at": [
+    1470.0,
+    0.0,
+    2.0
+   ]
+  },
+  "bands": {
+   "place": "Bandstand",
+   "at": [
+    16.0,
+    0.0,
+    -533.0
+   ]
+  },
+  "rappers": {
+   "place": "Record shop",
+   "at": [
+    194.0,
+    0.0,
+    -92.0
+   ]
+  },
+  "police": {
+   "place": "Council",
+   "at": [
+    -85.0,
+    0.0,
+    -527.0
+   ]
+  },
+  "reclamation": {
+   "place": "Ironworks",
+   "at": [
+    1470.0,
+    0.0,
+    703.0
+   ]
+  },
+  "castle": {
+   "place": "Northfield",
+   "at": [
+    1470.0,
+    0.0,
+    -1497.0
+   ]
+  },
+  "robot_arena": {
+   "place": "Roof course",
+   "at": [
+    1436.0,
+    0.0,
+    713.0
+   ]
+  },
+  "underground_shops": {
+   "place": "Fern",
+   "at": [
+    210.0,
+    0.0,
+    -100.0
+   ]
+  },
+  "knights": {
+   "place": "Green",
+   "at": [
+    -30.0,
+    0.0,
+    -562.0
+   ]
+  },
+  "ninjas": {
+   "place": "Quad",
+   "at": [
+    -107.0,
+    0.0,
+    -997.0
+   ]
+  },
+  "holiday": {
+   "place": "Courtyard",
+   "at": [
+    -1450.0,
+    0.0,
+    58.0
+   ]
+  }
+ }
+}

@@ -44,6 +44,8 @@ var thighs: Array = []
 var shins: Array = []
 ## The Fighter driving this body once to_fighter() is called (null until then).
 var fighter: Fighter
+var _sole := 0.0              # knee height above the soles at rest (see _keep_feet_up)
+const SOLE_CLEARANCE := 0.01
 
 
 static func roles() -> Dictionary:
@@ -89,6 +91,14 @@ func _setup(p_role: String) -> void:
 	elbows = [j.call("Hand_R"), j.call("Hand_L")]
 	thighs = [j.call("Thigh_R"), j.call("Thigh_L")]
 	shins = [j.call("Calf_R"), j.call("Calf_L")]
+	# how far below each knee the sole is, at rest (the knee's height off the floor)
+	if shins[0]:
+		var t := Transform3D.IDENTITY
+		var n: Node = shins[0]
+		while n and n != body:
+			t = (n as Node3D).transform * t
+			n = n.get_parent()
+		_sole = t.origin.y
 	role = roles().roles.get(p_role, roles().roles.citizen)
 	player = AnimationPlayer.new()
 	player.name = "Clips"
@@ -294,12 +304,28 @@ func _next() -> void:
 
 
 func _process(dt: float) -> void:
+	_keep_feet_up()
 	_follow_hands()
 	if walking:
 		return
 	hold -= dt
 	if hold <= 0.0:
 		_next()
+
+
+## Lifts the body when a clip (a crouch, a kneel, a lunge) would push a sole
+## below the floor this person stands on (their own origin), and lets it back
+## down otherwise. The sole is _sole below the knee along the shin.
+func _keep_feet_up() -> void:
+	if _sole <= 0.0 or shins.is_empty() or shins[0] == null or not is_inside_tree():
+		return
+	body.position.y = 0.0
+	var floor_y := global_position.y + SOLE_CLEARANCE
+	var lift := 0.0
+	for s in shins:
+		var sole := (s as Node3D).global_transform * Vector3(0, -_sole, 0)
+		lift = maxf(lift, floor_y - sole.y)
+	body.position.y = lift
 
 
 ## Shows the prop the clip calls for (data/animation/clip_props.json), held at

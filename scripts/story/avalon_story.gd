@@ -103,9 +103,16 @@ func bind_world():
 	stage=preload("res://scripts/story/avalon_stage.gd").new()
 	hud.ed.add_child(stage)
 	stage.setup(self)
+	# the animated cast (knights, ninjas, holiday characters, townsfolk) at their venues
+	crowd=CastCrowd.new()
+	crowd.name="CastCrowd"
+	stage.add_child(crowd)
+	crowd.build()
 	cue()
 	interval=0.
 	ready_for_calls=6.
+
+var crowd:CastCrowd
 
 func unbind():
 	ui.clear()
@@ -113,6 +120,7 @@ func unbind():
 		stage.restore_traffic()
 		stage.queue_free()
 		stage=null
+		crowd=null
 	zone=""
 	driving=false
 	checkpoint=false
