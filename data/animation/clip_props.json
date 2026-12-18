@@ -2,7 +2,8 @@
  "notes": [
   "Props a townsperson holds while a clip plays (scripts/world/rig/cast_actor.gd). Per clip: the default prop and role overrides.",
   "Props are built from simple shapes in CastActor._make_prop and hang off the Chest joint, held in front of the body (forward is -Z).",
-  "joint: the body joint the prop hangs off (Chest, or Hand_R/Hand_L = the forearm, fist at (0,-0.25,0)); rot: degrees."
+  "joint: the body joint the prop hangs off (Chest, or Hand_R/Hand_L = the forearm, fist at (0,-0.25,0)); rot: degrees.",
+  "hold: both = between the fists, square to the body; upright = at one fist (along 0 right, 1 left), square to the body; line = along the right->left fist line. at/rot are offsets in that frame."
  ],
  "clips": {
   "Hx_exported_model_Walk_Carry": {
@@ -94,9 +95,10 @@
    "color": "8a6038",
    "at": [
     0,
-    0.18,
-    -0.3
-   ]
+    0.12,
+    0.1
+   ],
+   "hold": "both"
   },
   "parcel": {
    "shape": "box",
@@ -108,9 +110,10 @@
    "color": "b98d5a",
    "at": [
     0,
-    0.2,
-    -0.28
-   ]
+    0.1,
+    0.1
+   ],
+   "hold": "both"
   },
   "basket": {
    "shape": "cylinder",
@@ -122,10 +125,11 @@
    "color": "a87b3c",
    "at": [
     0,
-    0.16,
-    -0.3
+    0.06,
+    0.1
    ],
-   "fill": "4f8a32"
+   "fill": "4f8a32",
+   "hold": "both"
   },
   "tray": {
    "shape": "box",
@@ -137,10 +141,11 @@
    "color": "c9c9c9",
    "at": [
     0,
-    0.1,
-    -0.3
+    0.03,
+    0.1
    ],
-   "fill": "d9883a"
+   "fill": "d9883a",
+   "hold": "both"
   },
   "bin_bag": {
    "shape": "sphere",
@@ -152,9 +157,10 @@
    "color": "1f2226",
    "at": [
     0,
-    0.16,
-    -0.3
-   ]
+    0.12,
+    0.1
+   ],
+   "hold": "both"
   },
   "scrap": {
    "shape": "box",
@@ -166,9 +172,10 @@
    "color": "6d7278",
    "at": [
     0,
-    0.2,
-    -0.3
-   ]
+    0.06,
+    0.1
+   ],
+   "hold": "both"
   },
   "rifle": {
    "shape": "box",
@@ -180,10 +187,16 @@
    "color": "7a6a4f",
    "at": [
     0,
-    -0.25,
-    -0.22
+    0.02,
+    -0.18
    ],
-   "joint": "Hand_R"
+   "hold": "upright",
+   "along": 0.0,
+   "rot": [
+    0,
+    0,
+    0
+   ]
   },
   "pistol": {
    "shape": "box",
@@ -229,16 +242,17 @@
    ],
    "color": "3b4a66",
    "at": [
-    0.06,
-    -0.18,
-    0
+    0.02,
+    0.12,
+    -0.1
    ],
-   "joint": "Hand_L",
    "rot": [
     0,
-    90,
+    0,
     0
-   ]
+   ],
+   "hold": "upright",
+   "along": 1.0
   },
   "spear": {
    "shape": "cylinder",
@@ -250,15 +264,16 @@
    "color": "7a5634",
    "at": [
     0,
-    -0.25,
+    0.15,
     0
    ],
-   "joint": "Hand_R",
    "rot": [
-    90,
+    0,
     0,
     0
-   ]
+   ],
+   "hold": "upright",
+   "along": 0.0
   },
   "staff": {
    "shape": "cylinder",
@@ -270,15 +285,16 @@
    "color": "8a6a3f",
    "at": [
     0,
-    -0.25,
+    0.15,
     0
    ],
-   "joint": "Hand_R",
    "rot": [
-    90,
+    0,
     0,
     0
-   ]
+   ],
+   "hold": "upright",
+   "along": 0.0
   }
  }
 }

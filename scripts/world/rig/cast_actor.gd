@@ -153,6 +153,7 @@ func _next() -> void:
 
 
 func _process(dt: float) -> void:
+	_follow_hands()
 	if walking:
 		return
 	hold -= dt
@@ -175,12 +176,53 @@ func _hold_prop(clip: String) -> void:
 	if want == "" or not _props.props.has(want):
 		return
 	var spec_p: Dictionary = _props.props[want]
-	var chest := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
-	if chest == null:
-		return
-	prop = _model_prop(want, spec_p)
+	if spec_p.has("hold"):
+		# held in both hands: a holder that follows the fists every frame (_follow_hands)
+		prop = Node3D.new()
+		prop.name = "Held"
+		prop.set_meta("hold", String(spec_p.hold))
+		prop.set_meta("along", float(spec_p.get("along", 0.5)))
+		prop.add_child(_model_prop(want, spec_p))
+		add_child(prop)
+	else:
+		var joint := body.find_child(String(spec_p.get("joint", "Chest")), true, false) as Node3D
+		if joint == null:
+			return
+		prop = _model_prop(want, spec_p)
+		joint.add_child(prop)
 	prop.set_meta("kind", want)
-	chest.add_child(prop)
+	_follow_hands()
+
+
+## Fist positions (world) of the right and left hands; the hand joints are the
+## forearms, with the fist 0.25 down each.
+func _fists() -> Array:
+	var r := body.find_child("Hand_R", true, false) as Node3D
+	var l := body.find_child("Hand_L", true, false) as Node3D
+	if r == null or l == null:
+		return []
+	return [r.global_transform * Vector3(0, -0.25, 0), l.global_transform * Vector3(0, -0.25, 0)]
+
+
+## Moves a held prop with the hands. "both": between the fists, square to the
+## body (crates, trays); "upright": at a fist ("along" 0 = right, 1 = left) but
+## square to the body (rifle pointing ahead, shield facing out, spear standing). "line": along the line from the right fist to the
+## left one, a fraction "along" of the way (rifles, spears, staffs).
+func _follow_hands() -> void:
+	if prop == null or not prop.has_meta("hold"):
+		return
+	var f := _fists()
+	if f.is_empty():
+		return
+	var r: Vector3 = f[0]
+	var l: Vector3 = f[1]
+	var up := global_transform.basis.y.normalized()
+	var at := r.lerp(l, float(prop.get_meta("along")))
+	var b := global_transform.basis.orthonormalized()
+	if String(prop.get_meta("hold")) == "line" and r.distance_to(l) > 0.08:
+		var d := (l - r).normalized()
+		b = Basis.looking_at(d, up if absf(d.dot(up)) < 0.95 else global_transform.basis.z)
+	prop.global_transform = Transform3D(b, at)
 
 
 ## The modelled prop, placed where the spec says; simple shapes if there is no model.
