@@ -166,5 +166,29 @@
     "length": 0.633,
     "limb": "Hand_R",
     "reach_m": 0.57
+  },
+  "Mv_Jump_Air": {
+    "hit_at": 0.17,
+    "length": 0.1,
+    "limb": "Hand_L",
+    "reach_m": 0.5
+  },
+  "Mv_Jump_Start": {
+    "hit_at": 0.56,
+    "length": 0.225,
+    "limb": "Hand_R",
+    "reach_m": 0.64
+  },
+  "Mv_Land_Heavy": {
+    "hit_at": 0.44,
+    "length": 0.9,
+    "limb": "Hand_R",
+    "reach_m": 0.68
+  },
+  "Mv_Land_Light": {
+    "hit_at": 0.0,
+    "length": 0.5,
+    "limb": "Hand_L",
+    "reach_m": 0.5
   }
 }

@@ -79,8 +79,12 @@ func run() -> void:
 		var speed := float(c.get("speed", 1.0))
 		var cut := _slice(src, a, b, speed)
 		cut["loop"] = c.get("loop", false)
+		# "hips_y": hold the hips at one height (airborne pieces: the game lifts the body itself)
+		if c.has("hips_y"):
+			for k in cut.hips:
+				k[1] = float(c.hips_y)
 		doc.clips[name] = cut
-		doc.meta[name] = {"layer": "combat", "cut_from": c.src, "window_s": [snappedf(a, 0.01), snappedf(b, 0.01)], "speed": speed}
+		doc.meta[name] = {"layer": String(c.get("layer", "combat")), "cut_from": c.src, "window_s": [snappedf(a, 0.01), snappedf(b, 0.01)], "speed": speed}
 		var hit := (float(peak.t) - a) / maxf(0.01, b - a)
 		report[name] = {"length": float(cut.length), "hit_at": snappedf(hit, 0.01), "limb": peak.limb, "reach_m": snappedf(float(peak.v), 0.01)}
 		print("%-28s len %.2f  hit_at %.2f  %s reach %.2f" % [name, float(cut.length), hit, peak.limb, float(peak.v)])
